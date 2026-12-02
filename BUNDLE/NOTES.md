@@ -59,3 +59,88 @@ If the repo disagrees with the handoff, the repo wins (handoff rule 7).
 - **Latency knob side effect** (source survey): a non-zero `PLATFORM_MEMORY_LATENCY` also enlarges
   `DCACHE_MSHR_SIZE` (16→64 at 200) and `LSU_PENDING_LIMIT` (32→256). The old E2 rows carry this.
   Phase 3 adds L1p (MSHR and LSU pending pinned) to separate the two.
+
+## 3 Dec — extra checks before Phase 2 (advisor review)
+
+- **Non-default configs reproduce exactly.** 25 old rows rerun with `run_sweep2.sh` (scratch CSV), all
+  identical in cycles, instrs, idle, occupancy, simt_util, scrb stalls, load latency, branches and
+  divergent: E1 at 32×4, 16×16 and 1×2 (vecadd, sgemm, sgemv, diverge); E2 at +400 (4 warps) and
+  +200 (16 warps); E3 (default issue width) at 32×8; E4 diverge_loop/diverge_large at 4×2 and 16×8.
+  So `-DVX_CFG_*` overrides (warps, threads, issue width, latency) take effect on this build.
+- **Config guard** now reads SimX's own `sw/runtime/simx_config.stamp` after each run and requires
+  every intended flag as an exact token (status `CFGERR` otherwise); the stamp is copied next to the log.
+- **PASS rows without counters** (`ocl_stencil`, `ocl_kmeans` print PASSED but no PERF lines) get status
+  `NOPERF`; logs with more than one `PERF: instrs=` block get `MULTIPERF` (not counted until checked).
+  All 31 probe logs with counters have exactly one block.
+- **PoCL cache:** each worker has its own `POCL_CACHE_DIR` on /scratch. `ocl_nw` at 8×4 gave identical
+  cycles (63783) with a cold and a warm cache.
+
+## 3 Dec — Phase 1 (probe) and app selection
+
+Probe: 38 candidates at 4×4, issue width 1, default sizes (`experiments/results_probe.csv`, exp `P0`).
+Then one source-reading agent per app (`experiments/app_sizing_reports.json`) reported what each option
+means, whether size is total or per thread, how the launch maps onto W×T, the self-check, the compiled
+branches (objdump), and multi-launch behaviour. Proposed sizes are then checked by real runs (`S0` rows in
+`experiments/results_sizing.csv`) at 1×4, 1×16, 4×4, 4×32, 32×16 before Phase 2.
+
+**Kept (27 incl. the 6 old apps), with args and class in `experiments/apps.tsv`.** Classes corrected
+from the source where the handoff's guess was wrong: dropout and arith are streaming maps; sort and jacobi
+are dense (rank sort, row GEMV); conv3 is a stencil; mstress is an irregular gather; uniform_ld is a
+memory-latency kernel with real divergence; dotproduct is a block reduction; ocl_cfd is irregular.
+
+**Structural limits recorded, not hidden:**
+- Several stock apps hard-code their CTA / work-group size and the runtime refuses a CTA larger than
+  W×T: sgemmx, async_barrier, ocl_hotspot, ocl_nw (16 threads). They cannot run at 1×4, 2×4 or 4×2;
+  those rows are recorded as FAIL with this reason, and their warp scaling is read from the t=16 curve
+  (1×16 onward). At T=32 their 16-thread CTAs fill half a warp (lane utilization ≤ 50% by construction).
+- ocl_cfd and ocl_srad: the host caps the local size at 16, so they use `-b {T16}` (= min(T,16)); at T=32
+  half of each warp is idle by construction.
+- Multi-launch apps (pathfinder 1023 launches, ocl_srad 18, ocl_pathfinder 16, ocl_nw 31, ocl_bfs, ocl_cfd,
+  ocl_hotspot 4): PERF counters are dumped once at the end (one `PERF: instrs=` block per log; checked).
+- raycast prints PASSED without comparing against any reference (source reading). Kept as the main
+  strongly divergent app; every claim using it carries this caveat.
+- ocl_bfs prints "Passed!"/"Failed!" after a real CPU-reference comparison; the driver accepts "Passed!".
+- ocl_bfs input is fixed (graph4k.txt); total work is fixed but cannot be scaled.
+
+**Dropped (with reason):**
+| app | reason |
+|---|---|
+| chase, chase.cold | single thread by design (grid=1, block=1): W and T have no effect. Used only as a latency probe in Phase 3 (L1). chase.cold default args were invalid (`-i` must be ≤ elements); valid: `-b131072 -i1024 -c` |
+| wsync | always launches exactly one warp; occupancy 1 at any W |
+| bfs (regression) | work fixed at a 91-vertex graph (~20k cycles); no option scales it |
+| softmax | -n sets rows and columns; filling 512 lanes needs N ≥ 512, where its own self-check fails (errors from N=256) |
+| stencil3d | Makefile default `-n32-b2` lacks a space; `-b` is not a valid option; CTA fixed at 8 threads |
+| sgemm2 | CTA = t² ≥ 16 threads and no other gain over sgemmx/sgemm; dropped to save time |
+| ocl_saxpy, ocl_spmv, ocl_blackscholes | host hard-codes local size 1: each work-item is a 1-lane CTA, so T has no effect (simt_util = 1.0 in the probe) |
+| ocl_lud, ocl_backprop, ocl_transpose | fixed 16-item work-groups plus launch/barrier-bound tiny CTAs; covered by kept apps of the same class |
+| ocl_psum | its order-sensitive 6-ULP self-check caps n at ~2048, too small (~0.15M cycles) |
+| ocl_histogram | needs EXT_A (atomics), off by default: clBuildProgram fails |
+| ocl_stencil, ocl_kmeans | PASSED but no PERF lines printed |
+
+## 3 Dec — X7 (behaviour over time) dropped
+
+Time-resolved data needs SimX's debug trace (`blackbox --debug`, converted by `ci/perfetto.py`); PERF
+counters are end-of-run totals only. The debug build does not compile in this environment:
+`sw/common/util.h:36` defines a 2-argument `__assert` macro, and conda's glibc 2.17 `<assert.h>`
+(no `_ASSERT_H_DECLS` guard) later declares the 3-argument `__assert` function ("macro passed 3
+arguments"). Pre-including `<assert.h>` does not help with these headers. Fixing it would mean swapping the
+host sysroot while the sweeps are building against the current one, so X7 is not run. Questions 4.3.1-4.3.3,
+5.3.5 and 8.3.1 are left to literature/reasoning and marked "not measured here" in the question map.
+
+## 3 Dec — multi-core PERF format
+
+With `--cores=N` each core prints `PERF: coreK: ...` lines and then aggregate lines without a prefix;
+the aggregate `cycles` is the maximum over cores. The CSV parser reads the aggregate lines (checked on a
+2-core vecadd run). Phase 3 runs X3 variants under labels `X3c1/X3c2/X3c4` (L2 on).
+
+## 3 Dec — Phase 2 complete
+
+- 27 apps × 18 unique (W,T) configs (the handoff's "19" counts one overlap twice: W1∪W2∪T1∪T2 = 6+6+3+3).
+  486 E1 rows: 471 PASS, 15 FAIL. All 15 failures are the expected ones: sgemmx, async_barrier, ocl_hotspot,
+  ocl_nw, ocl_bfs at 1×4, 2×4 and 4×2 (fixed 16-thread CTA > W×T; the runtime rejects the launch).
+- Occupancy below 80% of the configured warps (rule 4 flag) in E1: ocl_nw at 8–32 warps (5.9–22.9 active
+  warps), sgemv at 32×16, 16×32, 32×32 (256 rows cannot fill > 256 hardware threads), vecadd 32×2 (24.6),
+  and chase.cold everywhere (one thread by design). These points are marked work-limited in the report.
+- Old E1 rows of the 4 original apps were reused (same key); diverge_loop/diverge_large were rerun as E1 and
+  compared with the old E4 rows in the report's checks.
+- Phase 3 (L1, L1p, I1, P4/P7, X3, X4, X5, X8) runs concurrently on a second set of build dirs (`build_pNN`).

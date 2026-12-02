@@ -1,0 +1,45 @@
+DRIVER: exp=E1 app=dropout W=1 T=4 lat=0 iw=1 opts= args=-n262144 build=/scratch/sricharan.v/vortex/build_w01
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=1 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=1 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/regression/dropout" runtime-simx > /dev/null
+Running: OPTS="-n262144" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=1 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/regression/dropout" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_w01/tests/regression/dropout'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=1 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_w01/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_w01/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_w01/sw/runtime/stub'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_w01/sw/runtime/stub'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=1 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_w01/sw/runtime/simx DESTDIR=/scratch/sricharan.v/vortex/build_w01/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_w01/sw/runtime/simx'
+DESTDIR=/scratch/sricharan.v/vortex/build_w01/sw/runtime make -C /scratch/sricharan.v/vortex/build_w01/sim/simx /scratch/sricharan.v/vortex/build_w01/sw/runtime/libsimx.so
+make[2]: Entering directory '/scratch/sricharan.v/vortex/build_w01/sim/simx'
+make[2]: Leaving directory '/scratch/sricharan.v/vortex/build_w01/sim/simx'
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_w01/sw/runtime/simx'
+LD_LIBRARY_PATH=/scratch/sricharan.v/vortex/build_w01/sw/runtime:/scratch/sricharan.v/mamba/envs/vx/lib VORTEX_DRIVER=simx ./dropout -n262144
+open device connection
+number of points: 262144
+dropout probability: 0.2
+data type: float
+buffer size: 1048576 bytes
+allocate device memory
+dev_src0=0x30000
+dev_dst=0x130000
+allocate host buffers
+upload source buffer0
+load kernel module
+start device
+download destination buffer
+wait for completion
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=25 target=26 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000560bcc53a140 HEAD_ADDR=0x0000560bcc54a200 CMPL_ADDR=0x0000560bcc54a300
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+verify result
+cleanup
+PERF: scheduler: idle=91%, occupancy=1.0 (99%), simt_util=3.8 (96%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=18%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=56%, lsu=12%, sfu=21%, fpu=11%
+PERF: branches: total=300862, divergent=38718 (rate=13%)
+PERF: memory: ifetch_lat=6.00, load_lat=11.62, loads=1416174, stores=262144
+PERF: instrs=3681475, cycles=41358095, IPC=0.089
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_w01/tests/regression/dropout'

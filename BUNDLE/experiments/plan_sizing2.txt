@@ -1,0 +1,6 @@
+S1 4 4 0 1 pathfinder args.pathfinder=-n512
+S1 32 16 0 1 pathfinder args.pathfinder=-n512
+S1 1 4 0 1 pathfinder args.pathfinder=-n512
+S2 4 4 0 1 pathfinder args.pathfinder=-n256
+S2 32 16 0 1 pathfinder args.pathfinder=-n256
+S2 1 4 0 1 pathfinder args.pathfinder=-n256

@@ -1,0 +1,4 @@
+S3 32 16 0 1 relu,conv3,sgemmx,async_barrier args.relu=-n1048576;args.conv3=-n512;args.sgemmx=-n256;args.async_barrier=-n128 -t4
+S3 1 4 0 1 relu,conv3 args.relu=-n1048576;args.conv3=-n512
+S3 1 16 0 1 sgemmx,async_barrier args.sgemmx=-n256;args.async_barrier=-n128 -t4
+S3 4 32 0 1 relu,conv3,sgemmx,async_barrier args.relu=-n1048576;args.conv3=-n512;args.sgemmx=-n256;args.async_barrier=-n128 -t4

@@ -1,0 +1,26 @@
+DRIVER: exp=E1 app=ocl_nw W=8 T=4 lat=0 iw=1 opts= args=-n 256 -p 10 build=/scratch/sricharan.v/vortex/build_w02
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/opencl/nw" runtime-simx > /dev/null
+Running: OPTS="-n 256 -p 10" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/opencl/nw" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_w02/tests/opencl/nw'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"    make -C /scratch/sricharan.v/vortex/build_w02/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_w02/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_w02/sw/runtime/stub'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_w02/sw/runtime/stub'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"    make -C /scratch/sricharan.v/vortex/build_w02/sw/runtime/simx DESTDIR=/scratch/sricharan.v/vortex/build_w02/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_w02/sw/runtime/simx'
+DESTDIR=/scratch/sricharan.v/vortex/build_w02/sw/runtime make -C /scratch/sricharan.v/vortex/build_w02/sim/simx /scratch/sricharan.v/vortex/build_w02/sw/runtime/libsimx.so
+make[2]: Entering directory '/scratch/sricharan.v/vortex/build_w02/sim/simx'
+make[2]: Leaving directory '/scratch/sricharan.v/vortex/build_w02/sim/simx'
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_w02/sw/runtime/simx'
+LD_LIBRARY_PATH=/scratch/sricharan.v/mamba/envs/vx/lib:/scratch/sricharan.v/tools/pocl/lib:/scratch/sricharan.v/vortex/build_w02/sw/runtime:/scratch/sricharan.v/tools/llvm-vortex/lib:/scratch/sricharan.v/mamba/envs/vx/lib POCL_VORTEX_XLEN=32 LLVM_PREFIX=/scratch/sricharan.v/tools/llvm-vortex POCL_VORTEX_BINTOOL="OBJCOPY=/scratch/sricharan.v/tools/llvm-vortex/bin/llvm-objcopy /scratch/sricharan.v/vortex/sw/kernel/scripts/vxbin.py" POCL_VORTEX_CFLAGS="-march=rv32imaf -mabi=ilp32f --target=riscv32-unknown-elf -O3 -mcmodel=medany --sysroot=/scratch/sricharan.v/tools/riscv32-gnu-toolchain/riscv32-unknown-elf --gcc-toolchain=/scratch/sricharan.v/tools/riscv32-gnu-toolchain -fno-rtti -fno-exceptions -nostartfiles -nostdlib -fdata-sections -ffunction-sections -I/scratch/sricharan.v/vortex/build_w02/sw -I/scratch/sricharan.v/vortex/build_w02/hw -I/scratch/sricharan.v/vortex/sw/kernel/include -DVX_CFG_XLEN=32 -DVX_CFG_XLEN_32 -DNDEBUG -DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -D__VORTEX__ -Xclang -target-feature -Xclang +xvortex -Xclang -target-feature -Xclang +zicond -mllvm -disable-loop-idiom-all	 -Wall -Wextra -Wfatal-errors -Werror" POCL_VORTEX_LDFLAGS="-fuse-ld=lld -Wl,-z,norelro -Wl,-Bstatic,--gc-sections,-T/scratch/sricharan.v/vortex/sw/kernel/scripts/link32.ld,--defsym=STARTUP_ADDR=0x80000000 /scratch/sricharan.v/vortex/build_w02/sw/kernel/libvortex2.a -L/scratch/sricharan.v/tools/libc32/lib -lm -lc /scratch/sricharan.v/tools/libcrt32/lib/baremetal/libclang_rt.builtins-riscv32.a" OCL_ICD_VENDORS=/scratch/sricharan.v/tools/pocl/etc/OpenCL/vendors VORTEX_DRIVER=simx ./nw -n 256 -p 10
+Needleman-Wunsch: dimension=256 penalty=10 block_size=16
+Elapsed time: 5949 ms
+PERF: scheduler: idle=49%, occupancy=7.6 (95%), simt_util=3.8 (95%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=44%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=61%, lsu=26%, sfu=13%, fpu=0%
+PERF: branches: total=213664, divergent=6400 (rate=3%)
+PERF: memory: ifetch_lat=6.12, load_lat=16.74, loads=834624, stores=586944
+PERF: instrs=1442848, cycles=2806922, IPC=0.514
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_w02/tests/opencl/nw'

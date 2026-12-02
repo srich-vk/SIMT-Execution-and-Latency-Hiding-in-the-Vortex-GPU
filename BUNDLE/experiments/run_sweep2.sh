@@ -38,7 +38,8 @@ app_args() { # app W T [override]
   local app=$1 w=$2 t=$3 a
   a=$(awk -F'\t' -v a="$app" '$1==a {print $2; exit}' "$APPS")
   [ -n "${4:-}" ] && a=$4
-  a=${a//\{WT\}/$((w*t))}; a=${a//\{W\}/$w}; a=${a//\{T\}/$t}
+  local t16=$(( t < 16 ? t : 16 ))
+  a=${a//\{WT\}/$((w*t))}; a=${a//\{W\}/$w}; a=${a//\{T16\}/$t16}; a=${a//\{T\}/$t}
   while [[ $a =~ \{PER:([0-9]+)\} ]]; do a=${a/"${BASH_REMATCH[0]}"/$(( BASH_REMATCH[1] / (w*t) ))}; done
   echo "$a"
 }
@@ -46,7 +47,7 @@ app_args() { # app W T [override]
 run_line() { # worker_dir plan_line
   local VX=$1; shift
   local exp w t lat iw apps opts; read -r exp w t lat iw apps opts <<< "$*"
-  local cfg="-DVX_CFG_PLATFORM_MEMORY_LATENCY=$lat" bb="" perf=1 o k v
+  local cfg="-DVX_CFG_PLATFORM_MEMORY_LATENCY=$lat" bb="" perf=1 o k v; unset VORTEX_DRAM_MODEL
   [ "$iw" != "-" ] && cfg="$cfg -DVX_CFG_ISSUE_WIDTH=$iw"
   declare -A ov=()
   IFS=';' read -ra OPTS <<< "${opts:-}"
@@ -58,6 +59,7 @@ run_line() { # worker_dir plan_line
       clusters) bb="$bb --clusters=$v" ;;
       l2) [ "$v" = 1 ] && bb="$bb --l2cache" ;;
       perf) perf=$v ;;
+      env) export "${v%%:*}=${v#*:}" ;;   # env=NAME:VALUE (e.g. VORTEX_DRAM_MODEL:bank)
       args.*) ov[${k#args.}]=$v ;;
     esac
   done
@@ -72,7 +74,8 @@ run_line() { # worker_dir plan_line
       CONFIGS="$cfg" timeout 1800 ./ci/blackbox.sh --driver=simx --app="$bapp" \
         --warps="$w" --threads="$t" --perf="$perf" $bb "${aa[@]}" ) > "$log" 2>&1
     rc=$?; wall=$(( $(date +%s) - s ))
-    if grep -q "^PASSED" "$log"; then st=PASS; elif [ $rc -eq 124 ]; then st=TIMEOUT; else st=FAIL; fi
+    # success string: "PASSED!" for all apps except opencl/bfs, whose self-check prints "Passed!" / "Failed!"
+    if grep -qE "^(PASSED|Passed!)" "$log"; then st=PASS; elif [ $rc -eq 124 ]; then st=TIMEOUT; else st=FAIL; fi
     # guards (a row counts only if all hold; otherwise the status says why):
     #  CFGERR    SimX's config stamp lacks an intended flag (CONFIGS dropped or mis-passed)
     #  NOPERF    PASSED but printed no PERF counters
@@ -113,7 +116,7 @@ PY
 }
 
 worker() { # id
-  local id=$1 VX; VX=$(printf "%s/build_w%02d" "$VORTEX_HOME" "$id")
+  local id=$1 VX; VX=$(printf "%s/%s%02d" "$VORTEX_HOME" "${BUILD_PREFIX:-build_w}" "$id")   # BUILD_PREFIX lets two drivers run at once
   ensure_build "$VX" || { echo "worker $id: build dir setup failed" >&2; return 1; }
   export POCL_CACHE_DIR="$VX/pocl_cache"; mkdir -p "$POCL_CACHE_DIR"   # per-worker OpenCL kernel cache (default ~/.cache/pocl is shared NFS)
   while :; do
@@ -125,7 +128,7 @@ worker() { # id
   done
 }
 
-rm -f "$CTR"
+[ "${JOIN_QUEUE:-0}" = 1 ] || rm -f "$CTR"   # JOIN_QUEUE=1: add workers to a running sweep of the same plan
 for i in $(seq 1 "$NW"); do worker "$i" & sleep 2; done
 wait
 echo "SWEEP_DONE $(date) $PLAN" >> "$(dirname "$OUT")/progress.txt"

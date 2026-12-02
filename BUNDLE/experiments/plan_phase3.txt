@@ -1,0 +1,83 @@
+E1 1 4 0 1 chase.cold
+E1 2 4 0 1 chase.cold
+E1 4 4 0 1 chase.cold
+E1 8 4 0 1 chase.cold
+E1 16 4 0 1 chase.cold
+E1 32 4 0 1 chase.cold
+E2 1 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 2 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 4 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 8 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 16 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 32 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 1 4 200 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 2 4 200 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 4 4 200 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 8 4 200 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 16 4 200 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 32 4 200 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 1 4 100 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 2 4 100 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 4 4 100 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 8 4 100 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 16 4 100 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 32 4 100 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+L1p 1 4 0 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 2 4 0 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 4 4 0 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 8 4 0 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 16 4 0 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 32 4 0 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 1 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 2 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 4 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 8 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 16 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 32 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+I1 8 4 0 2 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs
+I1 8 4 0 2 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw
+I1 16 4 0 2 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs
+I1 16 4 0 2 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw
+I1 32 4 0 2 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs
+I1 32 4 0 2 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw
+I1 8 4 0 4 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs
+I1 8 4 0 4 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw
+I1 16 4 0 4 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs
+I1 16 4 0 4 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw
+I1 32 4 0 4 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs
+I1 32 4 0 4 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw
+P4 16 4 0 1 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs perf=4
+P4 16 4 0 1 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw perf=4
+P4 32 16 0 1 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs perf=4
+P4 32 16 0 1 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw perf=4
+P4 4 4 0 1 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs perf=4
+P4 4 4 0 1 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw perf=4
+P7 16 4 0 1 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs perf=7
+P7 16 4 0 1 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw perf=7
+P7 32 16 0 1 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs perf=7
+P7 32 16 0 1 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw perf=7
+P7 4 4 0 1 vecadd,sgemv,relu,dropout,arith,sgemm,mixfu,madmax,sort,jacobi,sgemmx,uniform_ld,mstress,ocl_bfs perf=7
+P7 4 4 0 1 ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder,ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,async_barrier,ocl_nw perf=7
+X3c1 4 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cores=1;l2=1
+X3c1 8 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cores=1;l2=1
+X3c1 16 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cores=1;l2=1
+X3c2 4 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cores=2;l2=1
+X3c2 8 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cores=2;l2=1
+X3c2 16 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cores=2;l2=1
+X3c4 4 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cores=4;l2=1
+X3c4 8 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cores=4;l2=1
+X3c4 16 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cores=4;l2=1
+X4d8 16 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cfg=-DVX_CFG_DCACHE_SIZE=8192
+X4d8 4 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cfg=-DVX_CFG_DCACHE_SIZE=8192
+X4d64 16 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cfg=-DVX_CFG_DCACHE_SIZE=65536
+X4d64 4 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cfg=-DVX_CFG_DCACHE_SIZE=65536
+X5ib1 16 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cfg=-DVX_CFG_IBUF_SIZE=1
+X5ib2 16 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cfg=-DVX_CFG_IBUF_SIZE=2
+X5ib8 16 4 0 1 vecadd,sgemm,sgemv,relu,madmax,conv3,mstress,dotproduct,raycast,ocl_srad,diverge_loop cfg=-DVX_CFG_IBUF_SIZE=8
+X8s 32 16 0 1 vecadd,relu,dotproduct,conv3 args.vecadd=-n4096;args.relu=-n65536;args.dotproduct=-n16384;args.conv3=-n128
+X8s 4 4 0 1 vecadd,relu,dotproduct,conv3 args.vecadd=-n4096;args.relu=-n65536;args.dotproduct=-n16384;args.conv3=-n128
+X8l 32 16 0 1 vecadd,relu,dotproduct,conv3 args.vecadd=-n262144;args.relu=-n4194304;args.dotproduct=-n1048576;args.conv3=-n1024
+X8l 4 4 0 1 vecadd,relu,dotproduct,conv3 args.vecadd=-n262144;args.relu=-n4194304;args.dotproduct=-n1048576;args.conv3=-n1024
+X8w 1 4 0 1 chase
+X8w 4 4 0 1 chase
+E1 64 4 0 1 vecadd,sgemm

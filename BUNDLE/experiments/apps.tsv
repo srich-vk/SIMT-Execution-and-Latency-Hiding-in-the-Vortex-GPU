@@ -1,0 +1,30 @@
+app	args	class	notes
+vecadd	-n16384	streaming	old app (bundle); 2 loads + 1 store per element
+sgemv	-m256 -n256	streaming	old app (bundle); memory-bound row-per-thread GEMV; only 256 rows (work-limited above 256 hw threads, M-004)
+relu	-n1048576	streaming	1 load + 1 store per element; total work
+dropout	-n262144	streaming	elementwise map with integer hash (probe class "reduction" corrected by source reading)
+arith	-n524288	streaming	1 load, 2 stores, shifts per element (probe class "dense" corrected)
+sgemm	-n64	dense	old app (bundle); naive SGEMM
+mixfu	-n64 -i192	dense	compute-bound mixed ALU/FPU loop, no loads in loop
+madmax	-n64	dense	FPU-latency-bound FMA chains (88% fpu)
+sort	-n{PER:1024}	dense	O(N^2) rank sort, uniform-address loads; -n is per hardware thread (total 1024) (probe class "irregular" corrected)
+jacobi	-n512	dense	row-per-thread dense GEMV (probe class "stencil" corrected); one launch
+sgemmx	-n256	dense	shared-memory tiled SGEMM with barriers; CTA fixed at 16 threads: fails where W*T<16
+uniform_ld	-n{PER:131072}	memlat	per-lane gathered loads with real divergence; -n per hardware thread (total 131072)
+mstress	-n {PER:65536}	irregular	8 indexed gathers per output; -n per hardware thread (total 65536) (probe class "streaming" corrected)
+ocl_bfs	DEFAULT	irregular	Rodinia BFS on graph4k.txt (fixed input, cannot scale); 16-item work-group: fails where W*T<16; multi-launch; success string "Passed!"
+ocl_cfd	-n 4096 -i 2 -b {T16}	irregular	Rodinia CFD euler3d; work-group = min(T,16) (host caps local size at 16); multi-launch
+conv3	-n512	stencil	3x3 2D convolution, 9 neighbor loads (probe class "dense" corrected)
+pathfinder	-n512	stencil	1D 3-point min stencil; 511 launches (stock host segfaults after ~1000 launches at -n1024) per run, counters dumped once at end
+ocl_srad	-r 64 -c 64 -n 8 -b {T16}	stencil	Rodinia SRAD 5-point stencil; work-group min(T,16); 18 launches
+ocl_pathfinder	-r 17 -c 4096 -y 1 -b {WT}	stencil	Rodinia pathfinder; work-group = W*T; 16 launches
+ocl_hotspot	-r 64 -c 64 -y 1 -i 4 -b 4	stencil	Rodinia HotSpot 5-point; 4x4 work-group fixed: fails where W*T<16; 4 launches
+dotproduct	-n262144	reduction	per-CTA tree reduction in local memory with barriers (probe class "streaming" corrected)
+diverge	-n{PER:1024} -d4	divergent	old app; compiler if-converts its branches (0 divergence, M-007): kept as a control
+diverge_loop	-n4096	divergent	old E4 app; real divergence (data-dependent loop trip counts)
+diverge_large	-n4096	divergent	old E4 app; real divergence (nested data-dependent branches)
+raycast	DEFAULT	divergent	BVH ray traversal, data-dependent loops; NOTE: prints PASSED without any reference check
+async_barrier	-n128 -t4	sync	tiled matmul with split-phase barriers; CTA fixed at 16 threads: fails where W*T<16
+ocl_nw	-n 256 -p 10	sync	Rodinia Needleman-Wunsch wavefront, ~34 barriers per CTA; 16-item work-group fixed: fails where W*T<16; 31 launches
+chase.cold	-b1048576 -i8192 -c	memlat	Phase 3 only: single-thread pointer chase with cold misses (grid=1, block=1); a direct probe of memory latency
+chase	-b65536 -i32768	memlat	Phase 3 only (X8): same chase with a warm 64 KB footprint

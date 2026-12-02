@@ -1,0 +1,43 @@
+DRIVER: exp=E1 app=sort W=1 T=4 lat=0 iw=1 opts= args=-n256 build=/scratch/sricharan.v/vortex/build_w02
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=1 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=1 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/regression/sort" runtime-simx > /dev/null
+Running: OPTS="-n256" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=1 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/regression/sort" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_w02/tests/regression/sort'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=1 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_w02/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_w02/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_w02/sw/runtime/stub'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_w02/sw/runtime/stub'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=1 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_w02/sw/runtime/simx DESTDIR=/scratch/sricharan.v/vortex/build_w02/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_w02/sw/runtime/simx'
+DESTDIR=/scratch/sricharan.v/vortex/build_w02/sw/runtime make -C /scratch/sricharan.v/vortex/build_w02/sim/simx /scratch/sricharan.v/vortex/build_w02/sw/runtime/libsimx.so
+make[2]: Entering directory '/scratch/sricharan.v/vortex/build_w02/sim/simx'
+make[2]: Leaving directory '/scratch/sricharan.v/vortex/build_w02/sim/simx'
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_w02/sw/runtime/simx'
+LD_LIBRARY_PATH=/scratch/sricharan.v/vortex/build_w02/sw/runtime:/scratch/sricharan.v/mamba/envs/vx/lib VORTEX_DRIVER=simx ./sort -n256
+open device connection
+number of points: 1024
+buffer size: 4096 bytes
+allocate device memory
+dev_src=0x30000
+dev_dst=0x31000
+allocate host buffers
+upload source buffer
+load kernel module
+start device
+download destination buffer
+wait for completion
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=25 target=26 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000561ded9e9140 HEAD_ADDR=0x0000561ded9f9200 CMPL_ADDR=0x0000561ded9f9300
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000680
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+verify result
+cleanup
+PERF: scheduler: idle=90%, occupancy=1.0 (100%), simt_util=4.0 (100%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=6%, opds=3%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=91%, lsu=9%, sfu=0%, fpu=0%
+PERF: branches: total=262912, divergent=0 (rate=0%)
+PERF: memory: ifetch_lat=6.00, load_lat=10.51, loads=1052672, stores=1024
+PERF: instrs=2889732, cycles=28116767, IPC=0.103
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_w02/tests/regression/sort'
