@@ -145,6 +145,8 @@ def app_metrics(db, app):
     m["dc_hit_r_16x4"] = pd16.get("dc_hit_r")
     r32, rq = db.e1(app, 32, 4), db.g("X5fq8", app, 32, 4)
     m["fpuq8_speedup_32x4"] = (r32["cycles"] / rq["cycles"]) if r32 and rq else None
+    r164b, rd = db.e1(app, 16, 4), db.g("D2dq8", app, 16, 4)
+    m["dq8_speedup_16x4"] = (r164b["cycles"] / rd["cycles"]) if r164b and rd else None
     m["occ_4x32"] = r432["occupancy"] if r432 else None
     # thread sweep: speedup over 2 threads at 4 and 16 warps; idle change
     for w in (4, 16):
@@ -167,6 +169,7 @@ RULES = [
     ("latency-limited", "idle still falling at the end of the warp sweep: idle(32w) at least 5 points below idle(16w) at 4 threads, and 16->32 warps gives at least 1.10x"),
     ("memory-limited", "at 16 warps, load latency at least doubles from 2 to 32 threads while idle at 32 threads is not more than 5 points below idle at 2 threads"),
     ("memory-limited (corroborated)", "the memory-limited rule above AND, at 32 warps x 16 threads, dcache read hit rate below 60% (--perf=4) and at least 50 DRAM requests per 1000 cycles (--perf=7). Added after reading the P4/P7 counters (not in the handoff); apps meeting only the load-latency rule are labelled 'load latency rises with T (not memory-bound by cache/DRAM counters)'"),
+    ("dispatch-queue-limited", "added after diagnosing the diverge plateau (not in the handoff): rerunning at 16 warps x 4 threads with VX_CFG_DISPATCH_QUEUE_SIZE=8 instead of the default 4 cuts cycles by at least 1.2x (exp D2dq8, all apps)"),
     ("FPU-in-flight-limited", "added after the sweep (not in the handoff): rerunning at 32 warps x 4 threads with VX_CFG_FPU_QUEUE_SIZE=8 instead of the default 2 cuts cycles by at least 1.2x (exp X5fq8, all apps at 16 and 32 warps x 4 threads)"),
 ]
 
@@ -186,6 +189,7 @@ def classify(m):
         h, q = m.get("dc_hit_r_32x16"), m.get("dram_per_kcyc_32x16")
         if h is not None and q is not None and h < 60 and q >= 50: labels.append("memory-limited (corroborated)")
         else: labels.append("load latency rises with T (not memory-bound by cache/DRAM counters)")
+    if (m.get("dq8_speedup_16x4") or 0) >= 1.2: labels.append("dispatch-queue-limited")
     if (m.get("fpuq8_speedup_32x4") or 0) >= 1.2: labels.append("FPU-in-flight-limited")
     return labels or ["none of the rules (plateau below IPC 0.8 with no single counter signature)"]
 

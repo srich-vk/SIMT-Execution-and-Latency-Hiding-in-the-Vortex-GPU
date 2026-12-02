@@ -1,0 +1,4 @@
+D1 8 4 0 1 sgemv,diverge
+D1 16 4 0 1 sgemv,diverge
+D1 32 4 0 1 sgemv,diverge
+D1 4 4 0 1 sgemv,diverge

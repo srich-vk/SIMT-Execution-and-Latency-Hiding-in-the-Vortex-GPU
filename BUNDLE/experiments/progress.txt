@@ -6,3 +6,8 @@ SWEEP_DONE Thu Dec  3 01:33:10 IST 2026 /home/sricharan.v/warpscope/BUNDLE/exper
 SWEEP_DONE Thu Dec  3 01:43:44 IST 2026 /home/sricharan.v/warpscope/BUNDLE/experiments/plan_phase3.txt
 SWEEP_DONE Thu Dec  3 01:49:45 IST 2026 /home/sricharan.v/warpscope/BUNDLE/experiments/plan_fpuq.txt
 SWEEP_DONE Thu Dec  3 02:24:09 IST 2026 /home/sricharan.v/warpscope/BUNDLE/experiments/plan_final.txt
+SWEEP_DONE Thu Dec  3 03:10:05 IST 2026 /home/sricharan.v/warpscope/BUNDLE/experiments/plan_diag.txt
+SWEEP_DONE Thu Dec  3 03:14:19 IST 2026 /home/sricharan.v/warpscope/BUNDLE/experiments/plan_diag2.txt
+SWEEP_DONE Thu Dec  3 03:18:50 IST 2026 /home/sricharan.v/warpscope/BUNDLE/experiments/plan_diag3.txt
+SWEEP_DONE Thu Dec  3 03:20:52 IST 2026 /home/sricharan.v/warpscope/BUNDLE/experiments/plan_diag4.txt
+SWEEP_DONE Thu Dec  3 03:26:29 IST 2026 /home/sricharan.v/warpscope/BUNDLE/experiments/plan_diag5.txt

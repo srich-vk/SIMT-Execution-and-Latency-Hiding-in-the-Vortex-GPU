@@ -1,0 +1,732 @@
+{
+ "rows": [
+  {
+   "id": "1.2.1",
+   "question": "Which resource on the chip is scarcest?",
+   "current_row": {
+    "id": "1.2.1",
+    "status": "partial",
+    "method_used": "SIM",
+    "answer": "In the SimX workload sweep (1 core, issue width 1) [M-011], plateau labels are memory-limited with cache/DRAM corroboration 8, load latency rising with T but not memory-bound 5, issue-limited 7, FPU-in-flight 5, divergence 4, work 2, latency 1, and 5 fit no rule; labels overlap, several kernels carry 2-3 [M-015]. For four kernels at 16 warps x 4 threads, scoreboard stalls are 75-98% of cycles [M-002]. IPC at 32 warps spans 0.23 (madmax) to 0.85 [M-014]. Raising the FPU queue 2 to 8 speeds madmax 2.42x at 16 warps; sgemm is unchanged (0.99x) [M-016]. Reasoning: no single resource; memory-limited with cache/DRAM corroboration (8 of 27) and issue-limited (7) are the most frequent labels.",
+    "evidence_ids": [
+     "M-011",
+     "M-015",
+     "M-002",
+     "V069",
+     "M-014",
+     "M-016"
+    ],
+    "gap": "The scoreboard-stall counter mixes data hazards with unit credit [V069]; per-unit stall counters (STALL_LSU/FPU etc.) per kernel are not in the evidence; 5 kernels fit no rule; labels come from heuristic counter rules on 1 core. W1-052 (H100 exp vs matmul throughput) is another chip and not used."
+   },
+   "evidence": [
+    {
+     "eid": "M-002",
+     "fact": "At 16 warps and 4 threads the scoreboard-stall share of cycles is vecadd 75%, sgemm 90%, sgemv 98%, diverge 89% while issue width is 1; sgemm IPC (warp instructions per cycle) reaches 0.83 at 16 warps and 0.85 at 32.",
+     "source": "experiments/results.csv, E1, warps 16 and 32, threads=4"
+    },
+    {
+     "eid": "M-011",
+     "fact": "Across 27 stock Vortex kernels in 8 classes (1 core, issue width 1, 4 threads per warp, fixed total work per kernel), the smallest warp count reaching 90% of the kernel's best speedup is: 4 warps for 1 kernels, 8 warps for 9 kernels, 16 warps for 17 kernels. Per kernel: arith 16; async_barrier 16; conv3 16; diverge 8; diverge_large 16; diverge_loop 16; dotproduct 16; dropout 16; jacobi 16; madmax 4; mixfu 8; mstress 8; ocl_bfs 16; ocl_cfd 8; ocl_hotspot 16; ocl_nw 16; ocl_pathfinder 16; ocl_srad 16; pathfinder 16; raycast 16; relu 16; sgemm 8; sgemmx 8; sgemv 8; sort 8; uniform_ld 8; vecadd 16.",
+     "source": "experiments/results.csv, exp E1, threads=4, warps 1-32"
+    },
+    {
+     "eid": "M-014",
+     "fact": "IPC (warp instructions per cycle; ceiling 1.0 at issue width 1) at 32 warps x 4 threads: arith 0.70; async_barrier 0.62; conv3 0.82; diverge 0.62; diverge_large 0.65; diverge_loop 0.80; dotproduct 0.74; dropout 0.73; jacobi 0.70; madmax 0.23; mixfu 0.53; mstress 0.42; ocl_bfs 0.83; ocl_cfd 0.38; ocl_hotspot 0.76; ocl_nw 0.70; ocl_pathfinder 0.70; ocl_srad 0.71; pathfinder 0.78; raycast 0.85; relu 0.83; sgemm 0.85; sgemmx 0.39; sgemv 0.58; sort 0.50; uniform_ld 0.57; vecadd 0.81.",
+     "source": "experiments/results.csv, exp E1, 32x4"
+    },
+    {
+     "eid": "M-015",
+     "fact": "Applying fixed counter rules to each kernel at its plateau (rules in report/simx_workloads.pdf section 5): memory-limited (corroborated) 8, issue-limited 7, load latency rises with T (not memory-bound by cache/DRAM counters) 5, FPU-in-flight-limited 5, dispatch-queue-limited 4, divergence-limited 4, none of the rules (plateau below IPC 0.8 with no single counter signature) 3, work-limited 2, latency-limited 1. Per kernel: arith: memory-limited (corroborated); async_barrier: FPU-in-flight-limited; conv3: issue-limited/load latency rises with T (not memory-bound by cache/DRAM counters); diverge: dispatch-queue-limited; diverge_large: divergence-limited/load latency rises with T (not memory-bound by cache/DRAM counters); diverge_loop: divergence-limited/issue-limited; dotproduct: none of the rules (plateau below IPC 0.8 with no single counter signature); dropout: none of the rules (plateau below IPC 0.8 with no single counter signature); jacobi: memory-limited (corroborated); madmax: FPU-in-flight-limited; mixfu: FPU-in-flight-limited; mstress: memory-limited (corroborated); ocl_bfs: issue-limited; ocl_cfd: divergence-limited/memory-limited (corroborated)/FPU-in-flight-limited; ocl_hotspot: none of the rules (plateau below IPC 0.8 with no single counter signature); ocl_nw: work-limited; ocl_pathfinder: load latency rises with T (not memory-bound by cache/DRAM counters); ocl_srad: memory-limited (corroborated)/dispatch-queue-limited; pathfinder: load latency rises with T (not memory-bound by cache/DRAM counters); raycast: divergence-limited/issue-limited/memory-limited (corroborated); relu: issue-limited/latency-limited; sgemm: issue-limited/load latency rises with T (not memory-bound by cache/DRAM counters); sgemmx: FPU-in-flight-limited; sgemv: work-limited/memory-limited (corroborated); sort: dispatch-queue-limited; uniform_ld: memory-limited (corroborated)/dispatch-queue-limited; vecadd: issue-limited.",
+     "source": "report/simx_workloads_summary.json (computed from results.csv)"
+    },
+    {
+     "eid": "M-016",
+     "fact": "Raising VX_CFG_FPU_QUEUE_SIZE from its default 2 to 8 (the FPU admits a new operation only while fewer results than this are in flight) changes cycles by: madmax at 4 warps 1.24x (IPC 0.226 -> 0.279); madmax at 16 warps 2.42x (IPC 0.226 -> 0.549); madmax at 32 warps 2.43x (IPC 0.226 -> 0.549); mixfu at 4 warps 1.00x (IPC 0.417 -> 0.418); mixfu at 16 warps 1.50x (IPC 0.526 -> 0.787); mixfu at 32 warps 1.50x (IPC 0.526 -> 0.787); sgemmx at 4 warps 1.08x (IPC 0.265 -> 0.288); sgemmx at 16 warps 1.48x (IPC 0.362 -> 0.537); sgemmx at 32 warps 1.53x (IPC 0.390 -> 0.597); async_barrier at 4 warps 1.04x (IPC 0.311 -> 0.325); async_barrier at 16 warps 1.25x (IPC 0.604 -> 0.753); async_barrier at 32 warps 1.25x (IPC 0.620 -> 0.774); sgemm at 4 warps 1.00x (IPC 0.425 -> 0.426); sgemm at 16 warps 0.99x (IPC 0.831 -> 0.822); sgemm at 32 warps 0.99x (IPC 0.847 -> 0.841); sort at 4 warps 1.00x (IPC 0.400 -> 0.400); sort at 16 warps 1.00x (IPC 0.502 -> 0.502); sort at 32 warps 1.00x (IPC 0.502 -> 0.502) (4 threads per warp). For all 27 kernels at 32 warps x 4 threads: arith 1.00x; async_barrier 1.25x; conv3 0.98x; diverge 1.00x; diverge_large 1.00x; diverge_loop 0.99x; dotproduct 1.00x; dropout 1.00x; jacobi 1.00x; madmax 2.43x; mixfu 1.50x; mstress 1.00x; ocl_bfs 1.00x; ocl_cfd 1.97x; ocl_hotspot 1.00x; ocl_nw 1.00x; ocl_pathfinder 1.00x; ocl_srad 1.00x; pathfinder 1.00x; raycast 1.02x; relu 1.00x; sgemm 0.99x; sgemmx 1.53x; sgemv 0.98x; sort 1.00x; uniform_ld 1.00x; vecadd 1.00x.",
+     "source": "experiments/results.csv, exp X5fq8 vs E1; sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158"
+    },
+    {
+     "eid": "M-034",
+     "fact": "Raising VX_CFG_DISPATCH_QUEUE_SIZE from 4 to 8 at 16 warps x 4 threads changes speed by: arith 0.99x; async_barrier 1.02x; conv3 1.01x; diverge 1.33x; diverge_large 1.09x; diverge_loop 1.04x; dotproduct 1.11x; dropout 1.14x; jacobi 1.07x; madmax 1.00x; mixfu 1.00x; mstress 0.99x; ocl_bfs 1.04x; ocl_cfd 1.00x; ocl_hotspot 1.17x; ocl_nw 1.11x; ocl_pathfinder 1.13x; ocl_srad 1.26x; pathfinder 0.99x; raycast 1.02x; relu 1.02x; sgemm 1.03x; sgemmx 0.94x; sgemv 1.01x; sort 1.57x; uniform_ld 1.44x; vecadd 1.00x. For diverge, IPC goes from 0.617 to 0.821 and idle from 38% to 18%; at 32 warps with a dispatch queue of 8 or 16, diverge aborts with a SimX issue timeout.",
+     "source": "experiments/results.csv, exps D2dq8, D2dq16 vs E1; sim/simx/core.cpp:906-911, 1033-1044"
+    },
+    {
+     "eid": "M-035",
+     "fact": "sgemv (-m256 -n256) at 16 warps x 4 threads: IPC 0.585 with 8, 16 and 32 warps alike. One-structure changes give: IBUF_SIZE 8 1.01x; DISPATCH_QUEUE_SIZE 8 1.01x; NUM_OPCS 2 1.00x; NUM_GPR_BANKS 8 1.01x; LSU_PENDING_LIMIT 128 1.00x; DCACHE_MSHR_SIZE 64 1.01x; DCACHE_WORD_SIZE 4 0.92x; FPU_QUEUE_SIZE 8 at 32 warps 0.98x. Issue width 2 gives 1.77x (IPC 1.036); its dcache requests per cycle rise from 0.82 to 1.33 (--perf=4). Setting NUM_LSU_BLOCKS=2 at issue width 1 makes SimX abort (port index error).",
+     "source": "experiments/results.csv, exps D1, D2*, D3iw2 vs E1; logs P4_sgemv_w16_t4_l0_iw1, D3iw2p4_sgemv_w16_t4_l0_iw2"
+    },
+    {
+     "eid": "V069",
+     "fact": "Pipeline stall counters: STALL_FETCH, STALL_IBUF (TOML: ibuffer full), STALL_SCRB (TOML: 'scoreboard stalled due to data dependency'), STALL_OPDS (TOML: register bank conflict) and per-unit dispatch stalls STALL_ALU, STALL_FPU, STALL_LSU, STALL_SFU, STALL_TCU. In the RTL, STALL_SCRB adds one per issue slice per cycle in which any warp's staged instruction is valid but not ready, readiness combining register hazards with the target unit's going-full credit state; the count does not depend on whether another warp issues that cycle.",
+     "source": "VX_types.toml:648-666; hw/rtl/core/VX_scoreboard.sv:65-80; hw/rtl/core/VX_scoreboard_table.sv:121-122,174-180; hw/rtl/core/VX_issue_slice.sv:60; hw/rtl/core/VX_csr_mpm.sv:73-76"
+    }
+   ]
+  },
+  {
+   "id": "3.3.2",
+   "question": "Can smarter scheduling do anything extra hardware cannot?",
+   "current_row": {
+    "id": "3.3.2",
+    "status": "partial",
+    "method_used": "ARG+LIT",
+    "answer": "Only W2-057 bears directly on scheduling: two-level scheduling gave 9.9% with no extra storage cost [W2-057]. Other items show warp-count and hardware effects: 1 to 16 warps sped diverge_loop 9.22x and diverge_large 7.99x (8 threads/warp) but active lanes stayed 5.9/8 and 4.8/8 [M-009]; madmax gained 1.00x from 8 to 16 warps [M-012] but 2.42x at 16 warps from FPU queue 2 to 8 [M-016]; per-partition fetch cut sgemm cycles 31.6% (16x16, ISSUE_WIDTH 4, FETCH_WIDTH 2) [V026]. Reasoning: scheduling reorders work but adds no lanes or in-flight capacity; its shown edge is cost.",
+    "evidence_ids": [
+     "W2-057",
+     "M-009",
+     "M-012",
+     "M-016",
+     "V026"
+    ],
+    "gap": "No alternative scheduling policy was run in SimX; M-009 varies warp count (occupancy), not scheduling policy."
+   },
+   "evidence": [
+    {
+     "eid": "M-009",
+     "fact": "For the same divergent kernels at 8 threads per warp, cycles from 1 to 16 warps fall by diverge_loop 9.22x (1 to 8 warps 7.35x), diverge_large 7.99x (1 to 8 warps 6.96x), while active lanes per instruction stay at diverge_loop 5.9 of 8, diverge_large 4.8 of 8 at every warp count.",
+     "source": "experiments/results_e4.csv, E4, threads=8"
+    },
+    {
+     "eid": "M-012",
+     "fact": "Speedup from 1 to 8 resident warps at 4 threads per warp, and from 8 to 16 and 16 to 32: arith 6.54x/1.12x/0.99x; async_barrier n/a/1.14x/1.03x; conv3 7.19x/1.13x/1.02x; diverge 6.73x/1.07x/1.01x; diverge_large 7.03x/1.14x/1.01x; diverge_loop 7.31x/1.24x/1.10x; dotproduct 4.81x/1.41x/1.06x; dropout 6.73x/1.13x/1.07x; jacobi 6.95x/1.13x/1.01x; madmax 3.24x/1.00x/1.00x; mixfu 5.02x/1.00x/1.00x; mstress 5.07x/0.86x/0.89x; ocl_bfs n/a/1.33x/0.99x; ocl_cfd 4.79x/1.02x/1.00x; ocl_hotspot n/a/1.29x/1.03x; ocl_nw n/a/1.25x/1.05x; ocl_pathfinder 11.92x/1.17x/1.07x; ocl_srad 6.67x/1.13x/1.00x; pathfinder 6.93x/1.24x/1.05x; raycast 7.38x/1.41x/1.05x; relu 7.45x/1.24x/1.10x; sgemm 7.37x/1.06x/1.02x; sgemmx n/a/0.99x/1.08x; sgemv 6.11x/1.00x/1.00x; sort 4.86x/1.01x/1.00x; uniform_ld 5.84x/1.01x/1.00x; vecadd 7.31x/1.23x/1.07x (n/a = the kernel's fixed 16-thread CTA cannot run at 1 warp x 4 threads).",
+     "source": "experiments/results.csv, exp E1, threads=4"
+    },
+    {
+     "eid": "M-016",
+     "fact": "Raising VX_CFG_FPU_QUEUE_SIZE from its default 2 to 8 (the FPU admits a new operation only while fewer results than this are in flight) changes cycles by: madmax at 4 warps 1.24x (IPC 0.226 -> 0.279); madmax at 16 warps 2.42x (IPC 0.226 -> 0.549); madmax at 32 warps 2.43x (IPC 0.226 -> 0.549); mixfu at 4 warps 1.00x (IPC 0.417 -> 0.418); mixfu at 16 warps 1.50x (IPC 0.526 -> 0.787); mixfu at 32 warps 1.50x (IPC 0.526 -> 0.787); sgemmx at 4 warps 1.08x (IPC 0.265 -> 0.288); sgemmx at 16 warps 1.48x (IPC 0.362 -> 0.537); sgemmx at 32 warps 1.53x (IPC 0.390 -> 0.597); async_barrier at 4 warps 1.04x (IPC 0.311 -> 0.325); async_barrier at 16 warps 1.25x (IPC 0.604 -> 0.753); async_barrier at 32 warps 1.25x (IPC 0.620 -> 0.774); sgemm at 4 warps 1.00x (IPC 0.425 -> 0.426); sgemm at 16 warps 0.99x (IPC 0.831 -> 0.822); sgemm at 32 warps 0.99x (IPC 0.847 -> 0.841); sort at 4 warps 1.00x (IPC 0.400 -> 0.400); sort at 16 warps 1.00x (IPC 0.502 -> 0.502); sort at 32 warps 1.00x (IPC 0.502 -> 0.502) (4 threads per warp). For all 27 kernels at 32 warps x 4 threads: arith 1.00x; async_barrier 1.25x; conv3 0.98x; diverge 1.00x; diverge_large 1.00x; diverge_loop 0.99x; dotproduct 1.00x; dropout 1.00x; jacobi 1.00x; madmax 2.43x; mixfu 1.50x; mstress 1.00x; ocl_bfs 1.00x; ocl_cfd 1.97x; ocl_hotspot 1.00x; ocl_nw 1.00x; ocl_pathfinder 1.00x; ocl_srad 1.00x; pathfinder 1.00x; raycast 1.02x; relu 1.00x; sgemm 0.99x; sgemmx 1.53x; sgemv 0.98x; sort 1.00x; uniform_ld 1.00x; vecadd 1.00x.",
+     "source": "experiments/results.csv, exp X5fq8 vs E1; sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158"
+    },
+    {
+     "eid": "M-034",
+     "fact": "Raising VX_CFG_DISPATCH_QUEUE_SIZE from 4 to 8 at 16 warps x 4 threads changes speed by: arith 0.99x; async_barrier 1.02x; conv3 1.01x; diverge 1.33x; diverge_large 1.09x; diverge_loop 1.04x; dotproduct 1.11x; dropout 1.14x; jacobi 1.07x; madmax 1.00x; mixfu 1.00x; mstress 0.99x; ocl_bfs 1.04x; ocl_cfd 1.00x; ocl_hotspot 1.17x; ocl_nw 1.11x; ocl_pathfinder 1.13x; ocl_srad 1.26x; pathfinder 0.99x; raycast 1.02x; relu 1.02x; sgemm 1.03x; sgemmx 0.94x; sgemv 1.01x; sort 1.57x; uniform_ld 1.44x; vecadd 1.00x. For diverge, IPC goes from 0.617 to 0.821 and idle from 38% to 18%; at 32 warps with a dispatch queue of 8 or 16, diverge aborts with a SimX issue timeout.",
+     "source": "experiments/results.csv, exps D2dq8, D2dq16 vs E1; sim/simx/core.cpp:906-911, 1033-1044"
+    },
+    {
+     "eid": "V026",
+     "fact": "The CHANGELOG reports for per-partition fetch: sgemm at 16 warps x 16 threads, ISSUE_WIDTH 4, -31.6% cycles at FETCH_WIDTH 2.",
+     "source": "CHANGELOG.md:24-28"
+    },
+    {
+     "eid": "W2-057",
+     "fact": "The paper reports two-level scheduling alone improves performance by 9.9% and combined with the large warp microarchitecture by 19.1% over the baseline (11.5% over thread block compaction); Section 3.4 states 'Two-level warp scheduling does not require any additional storage cost'.",
+     "source": "Abstract; Sections 3.4, 5.1"
+    }
+   ]
+  },
+  {
+   "id": "4.5.1",
+   "question": "Do different workloads strain different parts of the chip?",
+   "current_row": {
+    "id": "4.5.1",
+    "status": "partial",
+    "method_used": "SIM",
+    "answer": "Evidence suggests yes. In SimX (1 core) [M-011], fixed counter rules label plateaus memory-limited with cache/DRAM corroboration 8, load latency rising with T but not memory-bound 5, issue-limited 7, FPU-in-flight 5, divergence 4, work 2, latency 1, and 5 fit no rule; labels overlap [M-015]. Raising the FPU queue 2 to 8 sped madmax 2.42x at 16 warps, while sgemm stayed 0.99-1.00x and sort 1.00x [M-016]. The Vortex paper saw near-linear core scaling for compute-bound benchmarks and less for memory-bound ones [S075], and memory-bandwidth limits for texture filtering [S079]. Parboil kernels split between bandwidth-bound and compute-bound [W2-041].",
+    "evidence_ids": [
+     "M-011",
+     "M-015",
+     "M-016",
+     "S075",
+     "S079",
+     "W2-041",
+     "V069",
+     "V070"
+    ],
+    "gap": "Labels from heuristic counter rules on 1 core; 5 kernels fit no rule; per-unit stall counters and INSTR_* mix [V069][V070] not in evidence."
+   },
+   "evidence": [
+    {
+     "eid": "M-011",
+     "fact": "Across 27 stock Vortex kernels in 8 classes (1 core, issue width 1, 4 threads per warp, fixed total work per kernel), the smallest warp count reaching 90% of the kernel's best speedup is: 4 warps for 1 kernels, 8 warps for 9 kernels, 16 warps for 17 kernels. Per kernel: arith 16; async_barrier 16; conv3 16; diverge 8; diverge_large 16; diverge_loop 16; dotproduct 16; dropout 16; jacobi 16; madmax 4; mixfu 8; mstress 8; ocl_bfs 16; ocl_cfd 8; ocl_hotspot 16; ocl_nw 16; ocl_pathfinder 16; ocl_srad 16; pathfinder 16; raycast 16; relu 16; sgemm 8; sgemmx 8; sgemv 8; sort 8; uniform_ld 8; vecadd 16.",
+     "source": "experiments/results.csv, exp E1, threads=4, warps 1-32"
+    },
+    {
+     "eid": "M-015",
+     "fact": "Applying fixed counter rules to each kernel at its plateau (rules in report/simx_workloads.pdf section 5): memory-limited (corroborated) 8, issue-limited 7, load latency rises with T (not memory-bound by cache/DRAM counters) 5, FPU-in-flight-limited 5, dispatch-queue-limited 4, divergence-limited 4, none of the rules (plateau below IPC 0.8 with no single counter signature) 3, work-limited 2, latency-limited 1. Per kernel: arith: memory-limited (corroborated); async_barrier: FPU-in-flight-limited; conv3: issue-limited/load latency rises with T (not memory-bound by cache/DRAM counters); diverge: dispatch-queue-limited; diverge_large: divergence-limited/load latency rises with T (not memory-bound by cache/DRAM counters); diverge_loop: divergence-limited/issue-limited; dotproduct: none of the rules (plateau below IPC 0.8 with no single counter signature); dropout: none of the rules (plateau below IPC 0.8 with no single counter signature); jacobi: memory-limited (corroborated); madmax: FPU-in-flight-limited; mixfu: FPU-in-flight-limited; mstress: memory-limited (corroborated); ocl_bfs: issue-limited; ocl_cfd: divergence-limited/memory-limited (corroborated)/FPU-in-flight-limited; ocl_hotspot: none of the rules (plateau below IPC 0.8 with no single counter signature); ocl_nw: work-limited; ocl_pathfinder: load latency rises with T (not memory-bound by cache/DRAM counters); ocl_srad: memory-limited (corroborated)/dispatch-queue-limited; pathfinder: load latency rises with T (not memory-bound by cache/DRAM counters); raycast: divergence-limited/issue-limited/memory-limited (corroborated); relu: issue-limited/latency-limited; sgemm: issue-limited/load latency rises with T (not memory-bound by cache/DRAM counters); sgemmx: FPU-in-flight-limited; sgemv: work-limited/memory-limited (corroborated); sort: dispatch-queue-limited; uniform_ld: memory-limited (corroborated)/dispatch-queue-limited; vecadd: issue-limited.",
+     "source": "report/simx_workloads_summary.json (computed from results.csv)"
+    },
+    {
+     "eid": "M-016",
+     "fact": "Raising VX_CFG_FPU_QUEUE_SIZE from its default 2 to 8 (the FPU admits a new operation only while fewer results than this are in flight) changes cycles by: madmax at 4 warps 1.24x (IPC 0.226 -> 0.279); madmax at 16 warps 2.42x (IPC 0.226 -> 0.549); madmax at 32 warps 2.43x (IPC 0.226 -> 0.549); mixfu at 4 warps 1.00x (IPC 0.417 -> 0.418); mixfu at 16 warps 1.50x (IPC 0.526 -> 0.787); mixfu at 32 warps 1.50x (IPC 0.526 -> 0.787); sgemmx at 4 warps 1.08x (IPC 0.265 -> 0.288); sgemmx at 16 warps 1.48x (IPC 0.362 -> 0.537); sgemmx at 32 warps 1.53x (IPC 0.390 -> 0.597); async_barrier at 4 warps 1.04x (IPC 0.311 -> 0.325); async_barrier at 16 warps 1.25x (IPC 0.604 -> 0.753); async_barrier at 32 warps 1.25x (IPC 0.620 -> 0.774); sgemm at 4 warps 1.00x (IPC 0.425 -> 0.426); sgemm at 16 warps 0.99x (IPC 0.831 -> 0.822); sgemm at 32 warps 0.99x (IPC 0.847 -> 0.841); sort at 4 warps 1.00x (IPC 0.400 -> 0.400); sort at 16 warps 1.00x (IPC 0.502 -> 0.502); sort at 32 warps 1.00x (IPC 0.502 -> 0.502) (4 threads per warp). For all 27 kernels at 32 warps x 4 threads: arith 1.00x; async_barrier 1.25x; conv3 0.98x; diverge 1.00x; diverge_large 1.00x; diverge_loop 0.99x; dotproduct 1.00x; dropout 1.00x; jacobi 1.00x; madmax 2.43x; mixfu 1.50x; mstress 1.00x; ocl_bfs 1.00x; ocl_cfd 1.97x; ocl_hotspot 1.00x; ocl_nw 1.00x; ocl_pathfinder 1.00x; ocl_srad 1.00x; pathfinder 1.00x; raycast 1.02x; relu 1.00x; sgemm 0.99x; sgemmx 1.53x; sgemv 0.98x; sort 1.00x; uniform_ld 1.00x; vecadd 1.00x.",
+     "source": "experiments/results.csv, exp X5fq8 vs E1; sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158"
+    },
+    {
+     "eid": "M-034",
+     "fact": "Raising VX_CFG_DISPATCH_QUEUE_SIZE from 4 to 8 at 16 warps x 4 threads changes speed by: arith 0.99x; async_barrier 1.02x; conv3 1.01x; diverge 1.33x; diverge_large 1.09x; diverge_loop 1.04x; dotproduct 1.11x; dropout 1.14x; jacobi 1.07x; madmax 1.00x; mixfu 1.00x; mstress 0.99x; ocl_bfs 1.04x; ocl_cfd 1.00x; ocl_hotspot 1.17x; ocl_nw 1.11x; ocl_pathfinder 1.13x; ocl_srad 1.26x; pathfinder 0.99x; raycast 1.02x; relu 1.02x; sgemm 1.03x; sgemmx 0.94x; sgemv 1.01x; sort 1.57x; uniform_ld 1.44x; vecadd 1.00x. For diverge, IPC goes from 0.617 to 0.821 and idle from 38% to 18%; at 32 warps with a dispatch queue of 8 or 16, diverge aborts with a SimX issue timeout.",
+     "source": "experiments/results.csv, exps D2dq8, D2dq16 vs E1; sim/simx/core.cpp:906-911, 1033-1044"
+    },
+    {
+     "eid": "S075",
+     "fact": "Section 6.2.3 states \"Figure 18 shows the performance scaling of the Vortex processor at various core configurations on the FPGA in terms of IPC\"; \"For the compute-bounded benchmarks, the IPC increases almost linearly with the addition of cores\"; \"For the memory-bounded benchmarks, the results still see some IPC increase with the core count\". The core counts on Figure 18's axis were not retrieved.",
+     "source": "paper: Section 6.2.3 (Performance Scaling); Figure 18"
+    },
+    {
+     "eid": "S079",
+     "fact": "Section 6.4 states \"the point-sampling difference is very negligible across all core configurations\"; bilinear filtering \"shows more improvement, with an almost 2x speed up on a single core where the memory bandwidth is less saturated\"; \"As the core count increases, that speed is slightly reduced due to memory bandwidth\"; trilinear gains \"are not as strong when compared with bilinear filtering, mainly due to memory bandwidth since trilinear doubles the number of requests to the memory\"; and \"we also observe the effect of memory contention as the number of cores increase\".",
+     "source": "paper: Section 6.4 (Texture Sampling); Figure 20"
+    },
+    {
+     "eid": "V069",
+     "fact": "Pipeline stall counters: STALL_FETCH, STALL_IBUF (TOML: ibuffer full), STALL_SCRB (TOML: 'scoreboard stalled due to data dependency'), STALL_OPDS (TOML: register bank conflict) and per-unit dispatch stalls STALL_ALU, STALL_FPU, STALL_LSU, STALL_SFU, STALL_TCU. In the RTL, STALL_SCRB adds one per issue slice per cycle in which any warp's staged instruction is valid but not ready, readiness combining register hazards with the target unit's going-full credit state; the count does not depend on whether another warp issues that cycle.",
+     "source": "VX_types.toml:648-666; hw/rtl/core/VX_scoreboard.sv:65-80; hw/rtl/core/VX_scoreboard_table.sv:121-122,174-180; hw/rtl/core/VX_issue_slice.sv:60; hw/rtl/core/VX_csr_mpm.sv:73-76"
+    },
+    {
+     "eid": "V070",
+     "fact": "Workload-mix counters INSTR_ALU, INSTR_FPU, INSTR_LSU, INSTR_SFU and INSTR_TCU count instructions per unit type.",
+     "source": "VX_types.toml:674-684"
+    },
+    {
+     "eid": "W2-041",
+     "fact": "The report states SpMV is memory-bandwidth bound when the matrix is large, LBM has been memory-bandwidth bound, stencil is limited by global memory bandwidth on tested GPUs, optimized CUTCP is compute-bound and MRI-Q is fundamentally compute-bound.",
+     "source": "Sections III.C, III.H, III.I, III.J, III.K"
+    }
+   ]
+  },
+  {
+   "id": "7.4.1",
+   "question": "When is the outcome limited by something the scheduler cannot influence?",
+   "current_row": {
+    "id": "7.4.1",
+    "status": "partial",
+    "method_used": "SIM",
+    "answer": "In SimX (1 core, issue width 1) [M-011]: when the plateau is set by issue width (IPC 0.80-0.85 against 1.0; 7 issue-limited kernels) [M-014][M-015]; by the FPU in-flight cap (larger queue: madmax up to 2.43x at 32 warps) [M-016]; by too little work (sgemv, ocl_nw) [M-015][M-004]; or by memory (8 with cache/DRAM corroboration; 5 more show load latency rising with threads without being memory-bound), the FPU in-flight limit (5), divergence (4) or latency (1) [M-015][M-016]. mstress slows beyond 8 warps (0.86x) [M-013]. Reasoning: issue, FPU, work and divergence limits need hardware or input changes; memory contention like mstress's is partly in scheduler reach via throttling, bandwidth itself is not.",
+    "evidence_ids": [
+     "M-011",
+     "M-014",
+     "M-015",
+     "M-016",
+     "M-004",
+     "M-013"
+    ],
+    "gap": "5 kernels fit no rule; rules are heuristic; scheduler policies were not varied."
+   },
+   "evidence": [
+    {
+     "eid": "M-004",
+     "fact": "sgemv (-m256 -n256) average load latency at 4 warps rises from 16 cycles at 2 threads to 109 at 32 threads, with cycles 71k at 16 threads and 79k at 32; at 32 warps it reaches 132 cycles at 32 threads. Because sgemv has 256 rows of work, configurations with more than 256 hardware threads leave warps without work (occupancy 15.8 of 32 at 16 threads, 8.2 at 32).",
+     "source": "experiments/results.csv, E1, sgemv"
+    },
+    {
+     "eid": "M-011",
+     "fact": "Across 27 stock Vortex kernels in 8 classes (1 core, issue width 1, 4 threads per warp, fixed total work per kernel), the smallest warp count reaching 90% of the kernel's best speedup is: 4 warps for 1 kernels, 8 warps for 9 kernels, 16 warps for 17 kernels. Per kernel: arith 16; async_barrier 16; conv3 16; diverge 8; diverge_large 16; diverge_loop 16; dotproduct 16; dropout 16; jacobi 16; madmax 4; mixfu 8; mstress 8; ocl_bfs 16; ocl_cfd 8; ocl_hotspot 16; ocl_nw 16; ocl_pathfinder 16; ocl_srad 16; pathfinder 16; raycast 16; relu 16; sgemm 8; sgemmx 8; sgemv 8; sort 8; uniform_ld 8; vecadd 16.",
+     "source": "experiments/results.csv, exp E1, threads=4, warps 1-32"
+    },
+    {
+     "eid": "M-013",
+     "fact": "Cases where doubling resident warps increased cycles by more than 3% (speedup below 0.97x), fixed total work: arith 16->32 warps at 16 threads 0.93x; mstress 8->16 warps at 4 threads 0.86x; mstress 16->32 warps at 4 threads 0.89x; mstress 2->4 warps at 16 threads 0.86x; mstress 4->8 warps at 16 threads 0.89x; mstress 16->32 warps at 16 threads 0.90x; ocl_bfs 16->32 warps at 16 threads 0.95x; sgemv 4->8 warps at 16 threads 0.81x.",
+     "source": "experiments/results.csv, exp E1, threads 4 and 16"
+    },
+    {
+     "eid": "M-014",
+     "fact": "IPC (warp instructions per cycle; ceiling 1.0 at issue width 1) at 32 warps x 4 threads: arith 0.70; async_barrier 0.62; conv3 0.82; diverge 0.62; diverge_large 0.65; diverge_loop 0.80; dotproduct 0.74; dropout 0.73; jacobi 0.70; madmax 0.23; mixfu 0.53; mstress 0.42; ocl_bfs 0.83; ocl_cfd 0.38; ocl_hotspot 0.76; ocl_nw 0.70; ocl_pathfinder 0.70; ocl_srad 0.71; pathfinder 0.78; raycast 0.85; relu 0.83; sgemm 0.85; sgemmx 0.39; sgemv 0.58; sort 0.50; uniform_ld 0.57; vecadd 0.81.",
+     "source": "experiments/results.csv, exp E1, 32x4"
+    },
+    {
+     "eid": "M-015",
+     "fact": "Applying fixed counter rules to each kernel at its plateau (rules in report/simx_workloads.pdf section 5): memory-limited (corroborated) 8, issue-limited 7, load latency rises with T (not memory-bound by cache/DRAM counters) 5, FPU-in-flight-limited 5, dispatch-queue-limited 4, divergence-limited 4, none of the rules (plateau below IPC 0.8 with no single counter signature) 3, work-limited 2, latency-limited 1. Per kernel: arith: memory-limited (corroborated); async_barrier: FPU-in-flight-limited; conv3: issue-limited/load latency rises with T (not memory-bound by cache/DRAM counters); diverge: dispatch-queue-limited; diverge_large: divergence-limited/load latency rises with T (not memory-bound by cache/DRAM counters); diverge_loop: divergence-limited/issue-limited; dotproduct: none of the rules (plateau below IPC 0.8 with no single counter signature); dropout: none of the rules (plateau below IPC 0.8 with no single counter signature); jacobi: memory-limited (corroborated); madmax: FPU-in-flight-limited; mixfu: FPU-in-flight-limited; mstress: memory-limited (corroborated); ocl_bfs: issue-limited; ocl_cfd: divergence-limited/memory-limited (corroborated)/FPU-in-flight-limited; ocl_hotspot: none of the rules (plateau below IPC 0.8 with no single counter signature); ocl_nw: work-limited; ocl_pathfinder: load latency rises with T (not memory-bound by cache/DRAM counters); ocl_srad: memory-limited (corroborated)/dispatch-queue-limited; pathfinder: load latency rises with T (not memory-bound by cache/DRAM counters); raycast: divergence-limited/issue-limited/memory-limited (corroborated); relu: issue-limited/latency-limited; sgemm: issue-limited/load latency rises with T (not memory-bound by cache/DRAM counters); sgemmx: FPU-in-flight-limited; sgemv: work-limited/memory-limited (corroborated); sort: dispatch-queue-limited; uniform_ld: memory-limited (corroborated)/dispatch-queue-limited; vecadd: issue-limited.",
+     "source": "report/simx_workloads_summary.json (computed from results.csv)"
+    },
+    {
+     "eid": "M-016",
+     "fact": "Raising VX_CFG_FPU_QUEUE_SIZE from its default 2 to 8 (the FPU admits a new operation only while fewer results than this are in flight) changes cycles by: madmax at 4 warps 1.24x (IPC 0.226 -> 0.279); madmax at 16 warps 2.42x (IPC 0.226 -> 0.549); madmax at 32 warps 2.43x (IPC 0.226 -> 0.549); mixfu at 4 warps 1.00x (IPC 0.417 -> 0.418); mixfu at 16 warps 1.50x (IPC 0.526 -> 0.787); mixfu at 32 warps 1.50x (IPC 0.526 -> 0.787); sgemmx at 4 warps 1.08x (IPC 0.265 -> 0.288); sgemmx at 16 warps 1.48x (IPC 0.362 -> 0.537); sgemmx at 32 warps 1.53x (IPC 0.390 -> 0.597); async_barrier at 4 warps 1.04x (IPC 0.311 -> 0.325); async_barrier at 16 warps 1.25x (IPC 0.604 -> 0.753); async_barrier at 32 warps 1.25x (IPC 0.620 -> 0.774); sgemm at 4 warps 1.00x (IPC 0.425 -> 0.426); sgemm at 16 warps 0.99x (IPC 0.831 -> 0.822); sgemm at 32 warps 0.99x (IPC 0.847 -> 0.841); sort at 4 warps 1.00x (IPC 0.400 -> 0.400); sort at 16 warps 1.00x (IPC 0.502 -> 0.502); sort at 32 warps 1.00x (IPC 0.502 -> 0.502) (4 threads per warp). For all 27 kernels at 32 warps x 4 threads: arith 1.00x; async_barrier 1.25x; conv3 0.98x; diverge 1.00x; diverge_large 1.00x; diverge_loop 0.99x; dotproduct 1.00x; dropout 1.00x; jacobi 1.00x; madmax 2.43x; mixfu 1.50x; mstress 1.00x; ocl_bfs 1.00x; ocl_cfd 1.97x; ocl_hotspot 1.00x; ocl_nw 1.00x; ocl_pathfinder 1.00x; ocl_srad 1.00x; pathfinder 1.00x; raycast 1.02x; relu 1.00x; sgemm 0.99x; sgemmx 1.53x; sgemv 0.98x; sort 1.00x; uniform_ld 1.00x; vecadd 1.00x.",
+     "source": "experiments/results.csv, exp X5fq8 vs E1; sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158"
+    },
+    {
+     "eid": "M-034",
+     "fact": "Raising VX_CFG_DISPATCH_QUEUE_SIZE from 4 to 8 at 16 warps x 4 threads changes speed by: arith 0.99x; async_barrier 1.02x; conv3 1.01x; diverge 1.33x; diverge_large 1.09x; diverge_loop 1.04x; dotproduct 1.11x; dropout 1.14x; jacobi 1.07x; madmax 1.00x; mixfu 1.00x; mstress 0.99x; ocl_bfs 1.04x; ocl_cfd 1.00x; ocl_hotspot 1.17x; ocl_nw 1.11x; ocl_pathfinder 1.13x; ocl_srad 1.26x; pathfinder 0.99x; raycast 1.02x; relu 1.02x; sgemm 1.03x; sgemmx 0.94x; sgemv 1.01x; sort 1.57x; uniform_ld 1.44x; vecadd 1.00x. For diverge, IPC goes from 0.617 to 0.821 and idle from 38% to 18%; at 32 warps with a dispatch queue of 8 or 16, diverge aborts with a SimX issue timeout.",
+     "source": "experiments/results.csv, exps D2dq8, D2dq16 vs E1; sim/simx/core.cpp:906-911, 1033-1044"
+    },
+    {
+     "eid": "M-035",
+     "fact": "sgemv (-m256 -n256) at 16 warps x 4 threads: IPC 0.585 with 8, 16 and 32 warps alike. One-structure changes give: IBUF_SIZE 8 1.01x; DISPATCH_QUEUE_SIZE 8 1.01x; NUM_OPCS 2 1.00x; NUM_GPR_BANKS 8 1.01x; LSU_PENDING_LIMIT 128 1.00x; DCACHE_MSHR_SIZE 64 1.01x; DCACHE_WORD_SIZE 4 0.92x; FPU_QUEUE_SIZE 8 at 32 warps 0.98x. Issue width 2 gives 1.77x (IPC 1.036); its dcache requests per cycle rise from 0.82 to 1.33 (--perf=4). Setting NUM_LSU_BLOCKS=2 at issue width 1 makes SimX abort (port index error).",
+     "source": "experiments/results.csv, exps D1, D2*, D3iw2 vs E1; logs P4_sgemv_w16_t4_l0_iw1, D3iw2p4_sgemv_w16_t4_l0_iw2"
+    }
+   ]
+  },
+  {
+   "id": "4.3",
+   "question": "Does the work change its character while it runs?",
+   "current_row": {
+    "id": "4.3",
+    "status": "partial",
+    "method_used": "LIT+SRC",
+    "answer": "W1-056 defines phases at the instruction level (runs without long-latency dependences), not as program-wide change over time; with that definition RR suffers on short phases and GTO on long ones [W1-056]. The best TLP might differ between intervals (stated, not measured) [W2-051]. Equalizer monitors a kernel's resource requirements and adjusts concurrency and frequencies (abstract only) [W1-064]. Vortex has no adaptive mechanism that would act on such change [V105].",
+    "evidence_ids": [
+     "W1-056",
+     "W2-051",
+     "W1-064",
+     "V105"
+    ],
+    "gap": "No within-run interval traces of SimX kernels were taken (study item VERIFY not done); no GPU evidence of program-wide change over time."
+   },
+   "evidence": [
+    {
+     "eid": "M-031",
+     "fact": "Issue traces of 12 kernels at 8 warps x 4 threads (one line per issued instruction; trace instruction counts equal the PERF counts, and cycles equal the measured runs for the 8 at sweep size), split into 200 windows per run: coefficient of variation of windowed IPC sgemv 0.07 (p10-p90 0.54-0.64); vecadd 0.02 (p10-p90 0.61-0.63); diverge_loop 0.05 (p10-p90 0.57-0.61); sgemm 0.04 (p10-p90 0.77-0.81); mstress 0.02 (p10-p90 0.55-0.56); diverge_large 0.05 (p10-p90 0.56-0.57); ocl_bfs 0.06 (p10-p90 0.57-0.66); ocl_nw 0.13 (p10-p90 0.41-0.55); ocl_srad 0.08 (p10-p90 0.58-0.63); pathfinder 0.06 (p10-p90 0.53-0.61); dotproduct 0.03 (p10-p90 0.41-0.44); raycast 0.11 (p10-p90 0.56-0.58); windows whose IPC differs from the previous window by more than 0.25: sgemv 0, vecadd 0, diverge_loop 0, sgemm 1, mstress 0, diverge_large 0, ocl_bfs 0, ocl_nw 0, ocl_srad 0, pathfinder 0, dotproduct 0, raycast 1.",
+     "source": "experiments/traces/timeline_summary.csv (scripts/wl_timeline.py)"
+    },
+    {
+     "eid": "V105",
+     "fact": "No adaptive warp-scheduling or warp-throttling mechanism is present in the RTL, SimX or design documents.",
+     "source": "searched 'adaptiv|throttl' (case-insensitive) in hw/rtl, sim/simx, docs/designs: two unrelated hits (mlp_optimizations.md:141, firesim_integration.md:471)"
+    },
+    {
+     "eid": "W1-056",
+     "fact": "The paper defines a phase as a run of instructions in which none uses an operand produced by a long-latency instruction of the same phase, with phase length the sum of instruction latencies; it reports that RR suffers on kernels with short phases (warps reach long-latency operations together) and GTO on kernels with long phases (memory bandwidth under-used), on GPGPU-Sim v3.2 configured as a Tesla M2090.",
+     "source": "Sec. III-A, III-B; Table I"
+    },
+    {
+     "eid": "W1-064",
+     "fact": "The abstract describes a hardware runtime that monitors a kernel's resource requirements and adjusts on-chip concurrency, core frequency and memory frequency; across 27 kernels it reports 15% energy savings in energy mode and 22% speedup in performance mode.",
+     "source": "Abstract"
+    },
+    {
+     "eid": "W2-051",
+     "fact": "Section I states 'The optimal TLP might be different for each application, and determining it would be impractical'; Section IV states 'opt might be different for intervals showing different behaviors'.",
+     "source": "Section I; Section IV"
+    }
+   ]
+  },
+  {
+   "id": "4.3.1",
+   "question": "Does a program pass through distinct phases with different needs?",
+   "current_row": {
+    "id": "4.3.1",
+    "status": "partial",
+    "method_used": "LIT",
+    "answer": "Prior work: static warp limits suffer in programs with phased execution [W1-015]; W1-056 uses an instruction-level definition of phase (dependence runs), not program-wide phases [W1-056]; optimal parallelism might differ by interval (stated, not measured) [W2-051]. On CPUs (SPEC), gzip's IPC ranges 1.2-1.7 across intervals with cache misses varying nearly tenfold [W3-013]. Reasoning: this suggests phases exist, but nothing here shows them for bfs, srad, kmeans or backprop on Vortex.",
+    "evidence_ids": [
+     "W1-015",
+     "W1-056",
+     "W2-051",
+     "W3-013"
+    ],
+    "gap": "No Perfetto/interval counters measured for the named OpenCL apps."
+   },
+   "evidence": [
+    {
+     "eid": "M-031",
+     "fact": "Issue traces of 12 kernels at 8 warps x 4 threads (one line per issued instruction; trace instruction counts equal the PERF counts, and cycles equal the measured runs for the 8 at sweep size), split into 200 windows per run: coefficient of variation of windowed IPC sgemv 0.07 (p10-p90 0.54-0.64); vecadd 0.02 (p10-p90 0.61-0.63); diverge_loop 0.05 (p10-p90 0.57-0.61); sgemm 0.04 (p10-p90 0.77-0.81); mstress 0.02 (p10-p90 0.55-0.56); diverge_large 0.05 (p10-p90 0.56-0.57); ocl_bfs 0.06 (p10-p90 0.57-0.66); ocl_nw 0.13 (p10-p90 0.41-0.55); ocl_srad 0.08 (p10-p90 0.58-0.63); pathfinder 0.06 (p10-p90 0.53-0.61); dotproduct 0.03 (p10-p90 0.41-0.44); raycast 0.11 (p10-p90 0.56-0.58); windows whose IPC differs from the previous window by more than 0.25: sgemv 0, vecadd 0, diverge_loop 0, sgemm 1, mstress 0, diverge_large 0, ocl_bfs 0, ocl_nw 0, ocl_srad 0, pathfinder 0, dotproduct 0, raycast 1.",
+     "source": "experiments/traces/timeline_summary.csv (scripts/wl_timeline.py)"
+    },
+    {
+     "eid": "M-032",
+     "fact": "In the same traces, cycles before all 8 warps first issue within one 100-cycle window (ramp-up) and after they last do (end tail): sgemv 0 / 100 cycles of 116,502; vecadd 0 / 300 cycles of 179,550; diverge_loop 0 / 1,600 cycles of 209,275; sgemm 0 / 3,000 cycles of 426,724; mstress 0 / 8,400 cycles of 1,711,456; diverge_large 0 / 14,100 cycles of 1,947,429; ocl_bfs 0 / 0 cycles of 2,053,540; ocl_nw 20,600 / 20,400 cycles of 2,806,922; ocl_srad 0 / 35,800 cycles of 1,645,492; pathfinder 0 / 100 cycles of 335,133; dotproduct 0 / 200 cycles of 963,910; raycast 0 / 44,300 cycles of 2,698,394. Active lanes per issued instruction, 10th-90th percentile over windows: sgemv 4.00-4.00; vecadd 4.00-4.00; diverge_loop 2.55-3.22; sgemm 4.00-4.00; mstress 4.00-4.00; diverge_large 2.40-2.55; ocl_bfs 2.13-4.00; ocl_nw 3.78-3.84; ocl_srad 3.42-3.99; pathfinder 3.97-4.00; dotproduct 3.90-3.93; raycast 2.01-3.04 (of 4).",
+     "source": "experiments/traces/timeline_summary.csv"
+    },
+    {
+     "eid": "W1-015",
+     "fact": "Best static wavefront limiting (Best-SWL), using profiled per-benchmark limits (BFS 5, KMN 4, MEMC 7, GC 4, others 32), slightly outperforms CCWS on all benchmarks in Fig. 7; the paper attributes this to a start-up cost of detecting lost locality, a cool-down cost of backing off throttling, and the static scheme having oracle knowledge through profiling. In Sec. 5.6 it states that finding the optimal SWL limit would require profiling each instance, that SWL suffers in programs with phased execution, and that SWL is sub-optimal in a multi-programmed GPU.",
+     "source": "Sec. 5.1; Sec. 5.6; Table 3"
+    },
+    {
+     "eid": "W1-056",
+     "fact": "The paper defines a phase as a run of instructions in which none uses an operand produced by a long-latency instruction of the same phase, with phase length the sum of instruction latencies; it reports that RR suffers on kernels with short phases (warps reach long-latency operations together) and GTO on kernels with long phases (memory bandwidth under-used), on GPGPU-Sim v3.2 configured as a Tesla M2090.",
+     "source": "Sec. III-A, III-B; Table I"
+    },
+    {
+     "eid": "W2-051",
+     "fact": "Section I states 'The optimal TLP might be different for each application, and determining it would be impractical'; Section IV states 'opt might be different for intervals showing different behaviors'.",
+     "source": "Section I; Section IV"
+    },
+    {
+     "eid": "W3-013",
+     "fact": "The article states 'The program can exhibit stable behavior for billions of instructions and then suddenly change'; for gzip, IPC ranges from 1.2 to 1.7 across intervals and data-cache misses vary by nearly an order of magnitude; metrics tend to change 'in unison', and gzip's transition intervals coincide with large cache-miss spikes. Measurements are on CPU (SPEC) programs.",
+     "source": "Sections 'Phase behavior' (Fig. 1) and 'Clusters and phase behavior' (Fig. 3a)"
+    }
+   ]
+  },
+  {
+   "id": "4.3.2",
+   "question": "How abruptly does the work move from one phase to the next?",
+   "current_row": {
+    "id": "4.3.2",
+    "status": "partial",
+    "method_used": "LIT",
+    "answer": "Only CPU evidence: on CPU SPEC programs, behaviour can be stable for billions of instructions and then change suddenly; metrics tend to change in unison, and for gzip the transitions coincide with large cache-miss spikes [W3-013].",
+    "evidence_ids": [
+     "W3-013"
+    ],
+    "gap": "Evidence is CPU only; no GPU or SimX traces, so transition sharpness for Vortex kernels is unmeasured."
+   },
+   "evidence": [
+    {
+     "eid": "M-031",
+     "fact": "Issue traces of 12 kernels at 8 warps x 4 threads (one line per issued instruction; trace instruction counts equal the PERF counts, and cycles equal the measured runs for the 8 at sweep size), split into 200 windows per run: coefficient of variation of windowed IPC sgemv 0.07 (p10-p90 0.54-0.64); vecadd 0.02 (p10-p90 0.61-0.63); diverge_loop 0.05 (p10-p90 0.57-0.61); sgemm 0.04 (p10-p90 0.77-0.81); mstress 0.02 (p10-p90 0.55-0.56); diverge_large 0.05 (p10-p90 0.56-0.57); ocl_bfs 0.06 (p10-p90 0.57-0.66); ocl_nw 0.13 (p10-p90 0.41-0.55); ocl_srad 0.08 (p10-p90 0.58-0.63); pathfinder 0.06 (p10-p90 0.53-0.61); dotproduct 0.03 (p10-p90 0.41-0.44); raycast 0.11 (p10-p90 0.56-0.58); windows whose IPC differs from the previous window by more than 0.25: sgemv 0, vecadd 0, diverge_loop 0, sgemm 1, mstress 0, diverge_large 0, ocl_bfs 0, ocl_nw 0, ocl_srad 0, pathfinder 0, dotproduct 0, raycast 1.",
+     "source": "experiments/traces/timeline_summary.csv (scripts/wl_timeline.py)"
+    },
+    {
+     "eid": "W3-013",
+     "fact": "The article states 'The program can exhibit stable behavior for billions of instructions and then suddenly change'; for gzip, IPC ranges from 1.2 to 1.7 across intervals and data-cache misses vary by nearly an order of magnitude; metrics tend to change 'in unison', and gzip's transition intervals coincide with large cache-miss spikes. Measurements are on CPU (SPEC) programs.",
+     "source": "Sections 'Phase behavior' (Fig. 1) and 'Clusters and phase behavior' (Fig. 3a)"
+    }
+   ]
+  },
+  {
+   "id": "5.3.5",
+   "question": "How long does a choice stay valid before the conditions behind it change?",
+   "current_row": {
+    "id": "5.3.5",
+    "status": "partial",
+    "method_used": "LIT+SRC",
+    "answer": "Vortex keeps local-memory slots for the whole kernel [V125]. DYNCTA re-decides every 2048 cycles, a design parameter, not a measured validity time [W1-024][W2-049]; the optimal setting might differ between intervals [W2-051]. Reasoning: nothing here says how long ready or stall runs last on Vortex.",
+    "evidence_ids": [
+     "V125",
+     "W1-024",
+     "W2-049",
+     "W2-051"
+    ],
+    "gap": "Ready/stall run lengths from SimX traces not measured."
+   },
+   "evidence": [
+    {
+     "eid": "M-033",
+     "fact": "In the same traces, consecutive instructions issued by the same warp (median / 90th percentile run length): sgemv 1/3; vecadd 1/1; diverge_loop 1/1; sgemm 1/2; mstress 1/3; diverge_large 1/1; ocl_bfs 1/1; ocl_nw 1/2; ocl_srad 1/2; pathfinder 1/2; dotproduct 1/1; raycast 1/1. Gaps of more than 50 cycles with no instruction issued: sgemv 0; vecadd 0; diverge_loop 0; sgemm 0; mstress 0; diverge_large 0; ocl_bfs 16; ocl_nw 16; ocl_srad 5; pathfinder 126; dotproduct 0; raycast 2 (pathfinder here makes 127 kernel launches).",
+     "source": "experiments/traces/timeline_summary.csv"
+    },
+    {
+     "eid": "V125",
+     "fact": "Within one kernel LMEM is partitioned into equal slots of pitch stride (the kernel's aligned LMEM footprint), and slot i owns bytes [i*stride, (i+1)*stride) for the whole kernel.",
+     "source": "docs/designs/cta_dispatch_architecture.md:320-324"
+    },
+    {
+     "eid": "W1-024",
+     "fact": "DYNCTA counts C_idle (pipeline not stalled but no warp available) and C_mem (all warps waiting for memory) over 2048-cycle periods, with thresholds t_idle=16, t_mem_l=128, t_mem_h=384; each core starts with half the maximum CTAs and increments or decrements its CTA count by one per period, pausing the most recently assigned CTA by deprioritizing its warps.",
+     "source": "Sec. IV, Algorithm 1"
+    },
+    {
+     "eid": "W2-049",
+     "fact": "Section IV states DYNCTA monitors C_mem (core cycles during which all warps wait for data) and C_idle (cycles the pipeline is not stalled but has no threads to issue), assigns a new CTA when C_idle exceeds t_idle, uses parameter values 16, 128 and 384, and a sampling period of 2048 cycles.",
+     "source": "Section IV"
+    },
+    {
+     "eid": "W2-051",
+     "fact": "Section I states 'The optimal TLP might be different for each application, and determining it would be impractical'; Section IV states 'opt might be different for intervals showing different behaviors'.",
+     "source": "Section I; Section IV"
+    }
+   ]
+  },
+  {
+   "id": "8.3.1",
+   "question": "How quickly would the scheduler need to notice that its situation has changed?",
+   "current_row": {
+    "id": "8.3.1",
+    "status": "partial",
+    "method_used": "LIT+SRC",
+    "answer": "Vortex has no adaptive mechanism [V105]. DYNCTA samples every 2048 cycles [W1-024][W2-049]. On CPUs, phases can last billions of instructions [W3-013]. Reasoning: detection must be much shorter than a phase; no GPU phase length is in the evidence.",
+    "evidence_ids": [
+     "V105",
+     "W1-024",
+     "W2-049",
+     "W3-013"
+    ],
+    "gap": "Phase lengths from SimX traces not measured."
+   },
+   "evidence": [
+    {
+     "eid": "M-031",
+     "fact": "Issue traces of 12 kernels at 8 warps x 4 threads (one line per issued instruction; trace instruction counts equal the PERF counts, and cycles equal the measured runs for the 8 at sweep size), split into 200 windows per run: coefficient of variation of windowed IPC sgemv 0.07 (p10-p90 0.54-0.64); vecadd 0.02 (p10-p90 0.61-0.63); diverge_loop 0.05 (p10-p90 0.57-0.61); sgemm 0.04 (p10-p90 0.77-0.81); mstress 0.02 (p10-p90 0.55-0.56); diverge_large 0.05 (p10-p90 0.56-0.57); ocl_bfs 0.06 (p10-p90 0.57-0.66); ocl_nw 0.13 (p10-p90 0.41-0.55); ocl_srad 0.08 (p10-p90 0.58-0.63); pathfinder 0.06 (p10-p90 0.53-0.61); dotproduct 0.03 (p10-p90 0.41-0.44); raycast 0.11 (p10-p90 0.56-0.58); windows whose IPC differs from the previous window by more than 0.25: sgemv 0, vecadd 0, diverge_loop 0, sgemm 1, mstress 0, diverge_large 0, ocl_bfs 0, ocl_nw 0, ocl_srad 0, pathfinder 0, dotproduct 0, raycast 1.",
+     "source": "experiments/traces/timeline_summary.csv (scripts/wl_timeline.py)"
+    },
+    {
+     "eid": "M-033",
+     "fact": "In the same traces, consecutive instructions issued by the same warp (median / 90th percentile run length): sgemv 1/3; vecadd 1/1; diverge_loop 1/1; sgemm 1/2; mstress 1/3; diverge_large 1/1; ocl_bfs 1/1; ocl_nw 1/2; ocl_srad 1/2; pathfinder 1/2; dotproduct 1/1; raycast 1/1. Gaps of more than 50 cycles with no instruction issued: sgemv 0; vecadd 0; diverge_loop 0; sgemm 0; mstress 0; diverge_large 0; ocl_bfs 16; ocl_nw 16; ocl_srad 5; pathfinder 126; dotproduct 0; raycast 2 (pathfinder here makes 127 kernel launches).",
+     "source": "experiments/traces/timeline_summary.csv"
+    },
+    {
+     "eid": "V105",
+     "fact": "No adaptive warp-scheduling or warp-throttling mechanism is present in the RTL, SimX or design documents.",
+     "source": "searched 'adaptiv|throttl' (case-insensitive) in hw/rtl, sim/simx, docs/designs: two unrelated hits (mlp_optimizations.md:141, firesim_integration.md:471)"
+    },
+    {
+     "eid": "W1-024",
+     "fact": "DYNCTA counts C_idle (pipeline not stalled but no warp available) and C_mem (all warps waiting for memory) over 2048-cycle periods, with thresholds t_idle=16, t_mem_l=128, t_mem_h=384; each core starts with half the maximum CTAs and increments or decrements its CTA count by one per period, pausing the most recently assigned CTA by deprioritizing its warps.",
+     "source": "Sec. IV, Algorithm 1"
+    },
+    {
+     "eid": "W2-049",
+     "fact": "Section IV states DYNCTA monitors C_mem (core cycles during which all warps wait for data) and C_idle (cycles the pipeline is not stalled but has no threads to issue), assigns a new CTA when C_idle exceeds t_idle, uses parameter values 16, 128 and 384, and a sampling period of 2048 cycles.",
+     "source": "Section IV"
+    },
+    {
+     "eid": "W3-013",
+     "fact": "The article states 'The program can exhibit stable behavior for billions of instructions and then suddenly change'; for gzip, IPC ranges from 1.2 to 1.7 across intervals and data-cache misses vary by nearly an order of magnitude; metrics tend to change 'in unison', and gzip's transition intervals coincide with large cache-miss spikes. Measurements are on CPU (SPEC) programs.",
+     "source": "Sections 'Phase behavior' (Fig. 1) and 'Clusters and phase behavior' (Fig. 3a)"
+    }
+   ]
+  },
+  {
+   "id": "5.3.1",
+   "question": "Which choices are remade every cycle?",
+   "current_row": {
+    "id": "5.3.1",
+    "status": "partial",
+    "method_used": "SRC",
+    "answer": "Paper: 'In each cycle, the scheduler selects one wavefront from the visible wavefront mask'; when the visible mask is zero, the active mask is refilled [S051][S049]. The visible mask supports hierarchical policies [SA01]. Current source (cadence inferred, not stated): each frontend slice picks the lowest-index ready warp [V001]; each issue slice's arbiter stays on the last warp while it requests [V008]; a fetched warp waits for decode [V002]. Stated per cycle: one writeback per issue slice by fixed priority [V030]; at most one CTA from the KMU [V046]. Docs differ: one warp issued per cycle [V031] vs ISSUE_WIDTH instructions [VA02]. Reasoning: default issue width is 1 up to 16 warps [V020], so the docs agree there. Slice binding is not remade [V023].",
+    "evidence_ids": [
+     "S051",
+     "S049",
+     "SA01",
+     "V001",
+     "V008",
+     "V002",
+     "V030",
+     "V046",
+     "V031",
+     "VA02",
+     "V020",
+     "V023",
+     "V028",
+     "W1-001",
+     "W2-022"
+    ],
+    "gap": "The per-cycle cadence of current-source fetch and issue picks is inferred. Lane dispatch is round-robin [V028] but its cadence is not stated. The two design docs [V031][VA02] disagree above 16 warps, and which one is current is not stated. NVIDIA's greedy-then-youngest issue [W1-001] and the stall-cycles field [W2-022] are not compared with Vortex."
+   },
+   "evidence": [
+    {
+     "eid": "M-033",
+     "fact": "In the same traces, consecutive instructions issued by the same warp (median / 90th percentile run length): sgemv 1/3; vecadd 1/1; diverge_loop 1/1; sgemm 1/2; mstress 1/3; diverge_large 1/1; ocl_bfs 1/1; ocl_nw 1/2; ocl_srad 1/2; pathfinder 1/2; dotproduct 1/1; raycast 1/1. Gaps of more than 50 cycles with no instruction issued: sgemv 0; vecadd 0; diverge_loop 0; sgemm 0; mstress 0; diverge_large 0; ocl_bfs 16; ocl_nw 16; ocl_srad 5; pathfinder 126; dotproduct 0; raycast 2 (pathfinder here makes 127 kernel launches).",
+     "source": "experiments/traces/timeline_summary.csv"
+    },
+    {
+     "eid": "S049",
+     "fact": "Section 4.1.1 places the wavefront scheduler in the fetch stage, deciding what to fetch from the instruction cache, and describes two parts: wavefront masks used to choose the next wavefront and a wavefront table holding each wavefront's private state [paraphrase].",
+     "source": "paper: Section 4.1.1 (Wavefront Scheduler)"
+    },
+    {
+     "eid": "S051",
+     "fact": "Section 4.1.1 states: \"In each cycle, the scheduler selects one wavefront from the visible wavefront mask and invalidates that wavefront. When a visible wavefront mask is zero, the active mask is refilled by checking which wavefronts are currently active and not stalled.\" The text names the active mask as the one refilled.",
+     "source": "paper: Section 4.1.1 (Wavefront Scheduler)"
+    },
+    {
+     "eid": "SA01",
+     "fact": "Section 4.1.1 states the fourth mask is \"a visible wavefront mask to support hierarchical scheduling policy [51]\"; reference [51] is titled \"Improving GPU Performance via Large Warps and Two-level Warp Scheduling\".",
+     "source": "paper: Section 4.1.1 (Wavefront Scheduler); References [51]"
+    },
+    {
+     "eid": "V001",
+     "fact": "Each frontend slice picks the lowest-index warp from a priority encoder over ready_warps = active & ~stalled, restricted to warps whose ibuffer is not full; with an L1 present, once every ibuffer of the core is full any ready warp is a candidate; without an L1 only warps with ibuffer room are candidates.",
+     "source": "hw/rtl/core/VX_warp_sched.sv:213-235"
+    },
+    {
+     "eid": "V002",
+     "fact": "A warp's stalled bit is set when it is selected for fetch and cleared at decode when the decoded instruction is not a warp-stalling one; decode drives unlock = ~is_wstall.",
+     "source": "hw/rtl/core/VX_warp_sched_ctx.sv:173-175,246-252; hw/rtl/core/VX_decode.sv:1229,1243"
+    },
+    {
+     "eid": "V008",
+     "fact": "The issue arbiter in each issue slice is VX_generic_arbiter with TYPE \"M\" (matrix) when PER_ISSUE_WARPS > 8 and TYPE \"R\" (round-robin) otherwise, with STICKY = 1 commented 'Greedy'; with STICKY the grant stays on the previous grantee while it still requests; with one warp per issue slice the arbiter is a pass-through.",
+     "source": "hw/rtl/core/VX_scoreboard.sv:190-203; hw/rtl/libs/VX_rr_arbiter.sv:36-45,461-465; hw/rtl/libs/VX_matrix_arbiter.sv:57"
+    },
+    {
+     "eid": "V020",
+     "fact": "The default VX_CFG_ISSUE_WIDTH is derived as pow(2, clog2(up(NUM_WARPS/16))), giving one issue slice for up to 16 warps; core_partitioning.md states the default as up(NUM_WARPS / 16).",
+     "source": "VX_config.toml:66-67; docs/designs/core_partitioning.md:45"
+    },
+    {
+     "eid": "V023",
+     "fact": "Warps are bound to structures by warp id: issue slice wid mod ISSUE_WIDTH, execution-unit block wid mod B; the design document states a warp never changes slice.",
+     "source": "docs/designs/core_partitioning.md:29-43; hw/rtl/VX_gpu_pkg.sv:770-776"
+    },
+    {
+     "eid": "V028",
+     "fact": "When an execution unit has fewer blocks than issue slices, its lane dispatcher selects among issue-slice batches with a round-robin arbiter from the last granted batch.",
+     "source": "hw/rtl/core/VX_lane_dispatch.sv:126-139"
+    },
+    {
+     "eid": "V030",
+     "fact": "Commit grants one writeback beat per issue slice per cycle by fixed priority: FPU first, then ALU, LSU, SFU, TCU.",
+     "source": "hw/rtl/core/VX_commit_slice.sv:40-64; docs/designs/microarchitecture.md:77-79"
+    },
+    {
+     "eid": "V031",
+     "fact": "microarchitecture.md describes the execution model as 'a single warp issued per cycle' and warp execution as time-multiplexed (warp 0 at cycle 0, warp 1 at cycle 1).",
+     "source": "docs/designs/microarchitecture.md:5,15-16"
+    },
+    {
+     "eid": "V046",
+     "fact": "The design document states the KMU is a single serial walker for the whole device emitting at most one CTA per cycle, and the per-core launch rate is 1 CTA per ceil(block_size/NT) cycles.",
+     "source": "docs/designs/cta_dispatch_architecture.md:733-744"
+    },
+    {
+     "eid": "VA02",
+     "fact": "core_partitioning.md states that FETCH_WIDTH sets how many instructions the core can fetch per cycle, that ISSUE_WIDTH sets how many instructions issue per cycle, and that a unit with B < ISSUE_WIDTH blocks issues at most B instructions of that unit per cycle.",
+     "source": "docs/designs/core_partitioning.md:163-174"
+    },
+    {
+     "eid": "W1-001",
+     "fact": "The paper reports that the issue scheduler of the studied NVIDIA GPU (RTX A6000; model also applied to Turing) keeps issuing from the same warp while it is eligible and, when it switches, selects the youngest eligible warp; the authors name this Compiler Guided Greedy Then Youngest (CGGTY) and state it was confirmed only for warps of the same CTA.",
+     "source": "Sec. 5.1.2; Fig. 4"
+    },
+    {
+     "eid": "W2-022",
+     "fact": "The report describes the 4-bit stall-cycles field as how long the scheduler waits before issuing the next instruction, and the yield bit as making the scheduler prefer to issue the next instruction from the current warp.",
+     "source": "Section 2.1 p.13"
+    }
+   ]
+  },
+  {
+   "id": "5.3.2",
+   "question": "Which choices are made only when work arrives or finishes?",
+   "current_row": {
+    "id": "5.3.2",
+    "status": "partial",
+    "method_used": "SRC",
+    "answer": "Facts (Vortex): the command processor accepts a new command only when idle, strictly in order [V055]; for batched submission each launch fully drains before the next [W2-012]. An arriving CTA alone in its cluster goes to the lowest free slot and waits only for capacity [V042]; its warps are then assigned one per cycle to free warp slots [V043]. A barrier releases when all participants arrive and pending events reach zero [V063]. One prior study's Kepler-like baseline takes launches FCFS and runs them to completion [W1-059]. Reasoning: these are arrival/completion decisions; per-cycle warp issue is the continuous one.",
+    "evidence_ids": [
+     "V055",
+     "W2-012",
+     "V042",
+     "V043",
+     "V063",
+     "W1-059"
+    ],
+    "gap": "No evidence on wspawn or on warp/CTA exit handling (freeing slots)."
+   },
+   "evidence": [
+    {
+     "eid": "M-033",
+     "fact": "In the same traces, consecutive instructions issued by the same warp (median / 90th percentile run length): sgemv 1/3; vecadd 1/1; diverge_loop 1/1; sgemm 1/2; mstress 1/3; diverge_large 1/1; ocl_bfs 1/1; ocl_nw 1/2; ocl_srad 1/2; pathfinder 1/2; dotproduct 1/1; raycast 1/1. Gaps of more than 50 cycles with no instruction issued: sgemv 0; vecadd 0; diverge_loop 0; sgemm 0; mstress 0; diverge_large 0; ocl_bfs 16; ocl_nw 16; ocl_srad 5; pathfinder 126; dotproduct 0; raycast 2 (pathfinder here makes 127 kernel launches).",
+     "source": "experiments/traces/timeline_summary.csv"
+    },
+    {
+     "eid": "V042",
+     "fact": "A CTA alone in its cluster is admitted to the lowest free usable slot (priority encoder over usable & ~slot_valid) and waits only for capacity.",
+     "source": "hw/rtl/core/VX_cta_dispatch.sv:535-549; docs/designs/cta_dispatch_architecture.md:333-338"
+    },
+    {
+     "eid": "V043",
+     "fact": "The CTA dispatcher has two FSM states: IDLE accepts one CTA, DISPATCH emits one warp per cycle until the last warp, picking free warps with a priority encoder over ~(active_warps | dispatched_warps); a CTA of N threads expands over ceil(N/NUM_THREADS) cycles.",
+     "source": "docs/designs/cta_dispatch_architecture.md:518-533"
+    },
+    {
+     "eid": "V055",
+     "fact": "command_processor.md states that a CP engine accepts a new command only in S_IDLE, and that fetch, decode, execute and retire of successive commands in one queue are strictly serial.",
+     "source": "docs/designs/command_processor.md:282-286"
+    },
+    {
+     "eid": "V063",
+     "fact": "Barrier arrival increments a count; release occurs when the participating warps have all arrived and the pending event count (incremented by expect_tx, decremented by transaction completions) is zero; the release mask is the set of waiting warps and the phase bit toggles. VX_CFG_MAX_BAR_EVENTS = 32.",
+     "source": "hw/rtl/core/VX_bar_unit.sv:74-180; hw/rtl/core/VX_wctl_unit.sv:149-166; VX_config.toml:62"
+    },
+    {
+     "eid": "W1-059",
+     "fact": "The paper states a GPU core holds up to 256 KB of register file and 48 KB of scratchpad and that saving and restoring this context can take up to 44 us on GK110 at peak memory bandwidth; its Kepler-like baseline takes kernel launches in FCFS order, runs commands to completion without preemption, and lets one kernel's thread blocks fill all SMs.",
+     "source": "Sec. 1; Sec. 2.2-2.3; Table 2"
+    },
+    {
+     "eid": "W2-012",
+     "fact": "For batched submission, vortex2.h states the Command Processor retires commands in order and 'each launch fully drains before the next begins', described as the device-wide inter-stage barrier.",
+     "source": "sw/runtime/include/vortex2.h:353-366"
+    }
+   ]
+  },
+  {
+   "id": "4.3.3",
+   "question": "Does the amount of available parallel work grow and shrink over a program's life?",
+   "current_row": {
+    "id": "4.3.3",
+    "status": "partial",
+    "method_used": "LIT + ARG",
+    "answer": "Prior work on GPU breadth-first search: frontier size shows the concurrency each iteration exposes; for one graph the bulk of the work falls in 1-2 iterations, and real-world graphs often have long stretches of light work [W3-014]. Reasoning: so yes, at least for graph traversal, available parallel work rises and falls during a run.",
+    "evidence_ids": [
+     "W3-014"
+    ],
+    "gap": "The planned SimX measurement (active warps per interval for bfs, reduction tails) is not in the evidence; the item is prior GPU work, not Vortex."
+   },
+   "evidence": [
+    {
+     "eid": "M-032",
+     "fact": "In the same traces, cycles before all 8 warps first issue within one 100-cycle window (ramp-up) and after they last do (end tail): sgemv 0 / 100 cycles of 116,502; vecadd 0 / 300 cycles of 179,550; diverge_loop 0 / 1,600 cycles of 209,275; sgemm 0 / 3,000 cycles of 426,724; mstress 0 / 8,400 cycles of 1,711,456; diverge_large 0 / 14,100 cycles of 1,947,429; ocl_bfs 0 / 0 cycles of 2,053,540; ocl_nw 20,600 / 20,400 cycles of 2,806,922; ocl_srad 0 / 35,800 cycles of 1,645,492; pathfinder 0 / 100 cycles of 335,133; dotproduct 0 / 200 cycles of 963,910; raycast 0 / 44,300 cycles of 2,698,394. Active lanes per issued instruction, 10th-90th percentile over windows: sgemv 4.00-4.00; vecadd 4.00-4.00; diverge_loop 2.55-3.22; sgemm 4.00-4.00; mstress 4.00-4.00; diverge_large 2.40-2.55; ocl_bfs 2.13-4.00; ocl_nw 3.78-3.84; ocl_srad 3.42-3.99; pathfinder 3.97-4.00; dotproduct 3.90-3.93; raycast 2.01-3.04 (of 4).",
+     "source": "experiments/traces/timeline_summary.csv"
+    },
+    {
+     "eid": "W3-014",
+     "fact": "The paper states 'Frontier plots reveal the concurrency exposed by each iteration' and that for wikipedia-20070206 'the bulk of the work ... is performed in only 1-2 iterations', while 'real-world datasets often have long sections of light work'; average search depth ranges from 19,314 (europe.osm) to 6 (kron_g500-logn20, random, RMAT). Its hybrid strategy chooses per BFS iteration, using the two-phase method when the edge queue holds more vertex identifiers than resident threads.",
+     "source": "Sec. 3.1, Table 1; Sec. 3.2, Fig. 3; Sec. 4.3; Sec. 5.4"
+    }
+   ]
+  }
+ ],
+ "new_evidence": [
+  {
+   "eid": "M-031",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "url": "",
+   "access": "full",
+   "fact": "Issue traces of 12 kernels at 8 warps x 4 threads (one line per issued instruction; trace instruction counts equal the PERF counts, and cycles equal the measured runs for the 8 at sweep size), split into 200 windows per run: coefficient of variation of windowed IPC sgemv 0.07 (p10-p90 0.54-0.64); vecadd 0.02 (p10-p90 0.61-0.63); diverge_loop 0.05 (p10-p90 0.57-0.61); sgemm 0.04 (p10-p90 0.77-0.81); mstress 0.02 (p10-p90 0.55-0.56); diverge_large 0.05 (p10-p90 0.56-0.57); ocl_bfs 0.06 (p10-p90 0.57-0.66); ocl_nw 0.13 (p10-p90 0.41-0.55); ocl_srad 0.08 (p10-p90 0.58-0.63); pathfinder 0.06 (p10-p90 0.53-0.61); dotproduct 0.03 (p10-p90 0.41-0.44); raycast 0.11 (p10-p90 0.56-0.58); windows whose IPC differs from the previous window by more than 0.25: sgemv 0, vecadd 0, diverge_loop 0, sgemm 1, mstress 0, diverge_large 0, ocl_bfs 0, ocl_nw 0, ocl_srad 0, pathfinder 0, dotproduct 0, raycast 1.",
+   "source": "experiments/traces/timeline_summary.csv (scripts/wl_timeline.py)",
+   "bears_on": [
+    "4.3",
+    "4.3.1",
+    "4.3.2",
+    "8.3.1"
+   ],
+   "note": "how much a kernel's behaviour changes during a run"
+  },
+  {
+   "eid": "M-032",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "url": "",
+   "access": "full",
+   "fact": "In the same traces, cycles before all 8 warps first issue within one 100-cycle window (ramp-up) and after they last do (end tail): sgemv 0 / 100 cycles of 116,502; vecadd 0 / 300 cycles of 179,550; diverge_loop 0 / 1,600 cycles of 209,275; sgemm 0 / 3,000 cycles of 426,724; mstress 0 / 8,400 cycles of 1,711,456; diverge_large 0 / 14,100 cycles of 1,947,429; ocl_bfs 0 / 0 cycles of 2,053,540; ocl_nw 20,600 / 20,400 cycles of 2,806,922; ocl_srad 0 / 35,800 cycles of 1,645,492; pathfinder 0 / 100 cycles of 335,133; dotproduct 0 / 200 cycles of 963,910; raycast 0 / 44,300 cycles of 2,698,394. Active lanes per issued instruction, 10th-90th percentile over windows: sgemv 4.00-4.00; vecadd 4.00-4.00; diverge_loop 2.55-3.22; sgemm 4.00-4.00; mstress 4.00-4.00; diverge_large 2.40-2.55; ocl_bfs 2.13-4.00; ocl_nw 3.78-3.84; ocl_srad 3.42-3.99; pathfinder 3.97-4.00; dotproduct 3.90-3.93; raycast 2.01-3.04 (of 4).",
+   "source": "experiments/traces/timeline_summary.csv",
+   "bears_on": [
+    "4.3.3",
+    "4.3.1",
+    "1.3.2",
+    "4.1.2"
+   ],
+   "note": "parallelism and lane use over the run"
+  },
+  {
+   "eid": "M-033",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "url": "",
+   "access": "full",
+   "fact": "In the same traces, consecutive instructions issued by the same warp (median / 90th percentile run length): sgemv 1/3; vecadd 1/1; diverge_loop 1/1; sgemm 1/2; mstress 1/3; diverge_large 1/1; ocl_bfs 1/1; ocl_nw 1/2; ocl_srad 1/2; pathfinder 1/2; dotproduct 1/1; raycast 1/1. Gaps of more than 50 cycles with no instruction issued: sgemv 0; vecadd 0; diverge_loop 0; sgemm 0; mstress 0; diverge_large 0; ocl_bfs 16; ocl_nw 16; ocl_srad 5; pathfinder 126; dotproduct 0; raycast 2 (pathfinder here makes 127 kernel launches).",
+   "source": "experiments/traces/timeline_summary.csv",
+   "bears_on": [
+    "5.3.5",
+    "5.3.1",
+    "5.3.2",
+    "8.3.1"
+   ],
+   "note": "how long one scheduling choice lasts; cost of launch boundaries"
+  },
+  {
+   "eid": "M-034",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "url": "",
+   "access": "full",
+   "fact": "Raising VX_CFG_DISPATCH_QUEUE_SIZE from 4 to 8 at 16 warps x 4 threads changes speed by: arith 0.99x; async_barrier 1.02x; conv3 1.01x; diverge 1.33x; diverge_large 1.09x; diverge_loop 1.04x; dotproduct 1.11x; dropout 1.14x; jacobi 1.07x; madmax 1.00x; mixfu 1.00x; mstress 0.99x; ocl_bfs 1.04x; ocl_cfd 1.00x; ocl_hotspot 1.17x; ocl_nw 1.11x; ocl_pathfinder 1.13x; ocl_srad 1.26x; pathfinder 0.99x; raycast 1.02x; relu 1.02x; sgemm 1.03x; sgemmx 0.94x; sgemv 1.01x; sort 1.57x; uniform_ld 1.44x; vecadd 1.00x. For diverge, IPC goes from 0.617 to 0.821 and idle from 38% to 18%; at 32 warps with a dispatch queue of 8 or 16, diverge aborts with a SimX issue timeout.",
+   "source": "experiments/results.csv, exps D2dq8, D2dq16 vs E1; sim/simx/core.cpp:906-911, 1033-1044",
+   "bears_on": [
+    "7.4.1",
+    "1.2.1",
+    "3.3.2",
+    "4.5.1",
+    "8.1.3"
+   ],
+   "note": "issue held back by dispatch-queue credits"
+  },
+  {
+   "eid": "M-035",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "url": "",
+   "access": "full",
+   "fact": "sgemv (-m256 -n256) at 16 warps x 4 threads: IPC 0.585 with 8, 16 and 32 warps alike. One-structure changes give: IBUF_SIZE 8 1.01x; DISPATCH_QUEUE_SIZE 8 1.01x; NUM_OPCS 2 1.00x; NUM_GPR_BANKS 8 1.01x; LSU_PENDING_LIMIT 128 1.00x; DCACHE_MSHR_SIZE 64 1.01x; DCACHE_WORD_SIZE 4 0.92x; FPU_QUEUE_SIZE 8 at 32 warps 0.98x. Issue width 2 gives 1.77x (IPC 1.036); its dcache requests per cycle rise from 0.82 to 1.33 (--perf=4). Setting NUM_LSU_BLOCKS=2 at issue width 1 makes SimX abort (port index error).",
+   "source": "experiments/results.csv, exps D1, D2*, D3iw2 vs E1; logs P4_sgemv_w16_t4_l0_iw1, D3iw2p4_sgemv_w16_t4_l0_iw2",
+   "bears_on": [
+    "7.4.1",
+    "1.2.1",
+    "1.2.3",
+    "5.4.1",
+    "3.3.4"
+   ],
+   "note": "what caps a memory-bound GEMV"
+  }
+ ]
+}

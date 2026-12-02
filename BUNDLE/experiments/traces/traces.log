@@ -1,0 +1,12 @@
+sgemv W=8 T=4 args=-m256 -n256 rc=0 wall=129s
+vecadd W=8 T=4 args=-n16384 rc=0 wall=130s
+diverge_loop W=8 T=4 args=-n4096 rc=0 wall=132s
+pathfinder W=8 T=4 args=-n128 rc=0 wall=143s
+sgemm W=8 T=4 args=-n64 rc=0 wall=170s
+dotproduct W=8 T=4 args=-n16384 rc=0 wall=172s
+diverge_large W=8 T=4 args=-n4096 rc=0 wall=242s
+ocl_srad W=8 T=4 args=-r 32 -c 32 -n 2 -b 4 rc=0 wall=246s
+ocl_bfs W=8 T=4 args=DEFAULT rc=0 wall=296s
+mstress W=8 T=4 args=-n 2048 rc=0 wall=327s
+ocl_nw W=8 T=4 args=-n 256 -p 10 rc=0 wall=328s
+raycast W=8 T=4 args=-w 32 -h 32 rc=0 wall=326s

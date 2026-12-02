@@ -1,0 +1,12 @@
+sgemv	-m256 -n256
+vecadd	-n16384
+diverge_loop	-n4096
+sgemm	-n64
+mstress	-n 2048
+diverge_large	-n4096
+ocl_bfs	DEFAULT
+ocl_nw	-n 256 -p 10
+ocl_srad	-r 32 -c 32 -n 2 -b 4
+pathfinder	-n128
+dotproduct	-n16384
+raycast	-w 32 -h 32

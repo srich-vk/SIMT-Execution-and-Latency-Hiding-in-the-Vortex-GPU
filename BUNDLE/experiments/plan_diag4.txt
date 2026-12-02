@@ -1,0 +1,1 @@
+D4lsu2 16 4 0 1 sgemv,mstress,vecadd cfg=-DVX_CFG_NUM_LSU_BLOCKS=2

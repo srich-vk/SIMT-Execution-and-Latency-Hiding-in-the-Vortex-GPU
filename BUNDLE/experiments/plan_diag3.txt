@@ -1,0 +1,8 @@
+D2dq8 32 4 0 1 diverge,sgemv cfg=-DVX_CFG_DISPATCH_QUEUE_SIZE=8
+D2dq8 8 4 0 1 diverge cfg=-DVX_CFG_DISPATCH_QUEUE_SIZE=8
+D2dq16 16 4 0 1 diverge cfg=-DVX_CFG_DISPATCH_QUEUE_SIZE=16
+D2dq16 32 4 0 1 diverge cfg=-DVX_CFG_DISPATCH_QUEUE_SIZE=16
+D2dq8 16 4 0 1 vecadd,relu,sgemm,dropout,arith,sort,conv3,diverge_loop,dotproduct,ocl_srad,raycast,mstress,uniform_ld,jacobi,pathfinder,diverge_large cfg=-DVX_CFG_DISPATCH_QUEUE_SIZE=8
+D3iw2p4 16 4 0 2 sgemv perf=4
+D3iw2 16 4 0 2 sgemv
+D3iw2fq 16 4 0 2 sgemv cfg=-DVX_CFG_FPU_QUEUE_SIZE=2

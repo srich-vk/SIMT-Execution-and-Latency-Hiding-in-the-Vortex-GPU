@@ -79,6 +79,20 @@ chmod +x $p; done
 for p in gcc cc; do printf '#!/bin/sh\nexec %s "$@" -pthread\n' $V/bin/x86_64-conda-linux-gnu-gcc > $p; chmod +x $p; done
 for p in cpp ar nm ranlib ld strip objcopy objdump readelf; do ln -sf $V/bin/x86_64-conda-linux-gnu-$p $p; done
 
+# 6b. SimX debug builds (for time-resolved traces, exp X7): conda's glibc 2.17 <assert.h> re-declares __assert on
+#     every include and clashes with the __assert macro in vortex sw/common/util.h. A copy of that header with the
+#     modern _ASSERT_H_DECLS guard goes in an overlay dir, used (and pre-included) only for -DVX_DBG_DEBUG_LEVEL
+#     compiles; see the 'dbg_overlay' line in $S/vxbin/g++. A debug build gives the same cycles as a normal build.
+mkdir -p $S/dbg_overlay/include
+python3 - $V/x86_64-conda-linux-gnu/sysroot/usr/include/assert.h $S/dbg_overlay/include/assert.h <<'PY'
+import sys
+s=open(sys.argv[1]).read()
+a="__BEGIN_DECLS\n\n/* This prints an \"Assertion failed\" message and aborts.  */"
+i=s.index(a); j=s.index("__END_DECLS\n\n/* When possible, define assert")+len("__END_DECLS")
+open(sys.argv[2],"w").write(s[:i]+"#ifndef _ASSERT_H_DECLS\n#define _ASSERT_H_DECLS\n"+s[i:j]+"\n#endif"+s[j:])
+PY
+for p in g++ c++; do sed -i '/^case " \$\* " in$/i case " $* " in *" -DVX_DBG_DEBUG_LEVEL="*) set -- -isystem '"$S"'/dbg_overlay/include -include '"$S"'/dbg_overlay/include/assert.h "$@" ;; esac' $S/vxbin/$p; done
+
 # 7. Build. `make` (all) stops in hw/ ("cannot resolve the AFU memory port count"), RTL only; SimX needs
 #    third_party + software + sim/simx. Ramulator is pre-built offline first.
 source /home/sricharan.v/warpscope/BUNDLE/experiments/env_node04.sh

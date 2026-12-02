@@ -1,0 +1,188 @@
+[
+ {
+  "id": "1.2.1",
+  "status": "partial",
+  "method_used": "SIM",
+  "answer": "In SimX (1 core, issue width 1) [M-011], fixed counter rules label plateaus memory-limited (corroborated) 8, issue-limited 7, load latency rises with T 5, FPU-in-flight 5, dispatch-queue 4, divergence 4, work 2, latency 1, none 3; labels overlap [M-015]. At 16 warps x 4 threads, scoreboard stalls are 75-98% of cycles for four kernels [M-002], counted even when another warp issues [V069]. At 16 warps, FPU queue 2 to 8 speeds madmax 2.42x [M-016]; at 16 warps x 4 threads, dispatch queue 4 to 8 speeds sort 1.57x [M-034] and issue width 2 speeds sgemv 1.77x, other one-structure changes 0.92x-1.01x [M-035]. Reasoning: no single resource is scarcest; issue, memory and unit queues each cap some kernels.",
+  "evidence_ids": [
+   "M-011",
+   "M-015",
+   "M-002",
+   "V069",
+   "M-016",
+   "M-034",
+   "M-035"
+  ],
+  "gap": "Per-unit stall counters (STALL_LSU/FPU etc.) per kernel are not in the evidence; 3 kernels fit no rule [M-015]; labels come from heuristic counter rules on 1 core; the sgemv FPU-queue point is at 32 warps (0.98x) [M-035]; the issue-width-2 effect is in the evidence for sgemv only, and its dcache requests per cycle also rise (0.82 to 1.33) [M-035], so issue slots and dcache request rate are not separated."
+ },
+ {
+  "id": "3.3.2",
+  "status": "partial",
+  "method_used": "ARG+LIT+SIM",
+  "answer": "Only W2-057 bears directly on scheduling: two-level scheduling gave 9.9% with no extra storage cost [W2-057]. Hardware and warp-count effects: 1 to 16 warps sped diverge_loop 9.22x and diverge_large 7.99x (8 threads/warp) but active lanes stayed 5.9/8 and 4.8/8 [M-009]; madmax gained 1.00x from 8 to 16 warps [M-012] but 2.42x at 16 warps from FPU queue 2 to 8 [M-016]; dispatch queue 4 to 8 sped sort 1.57x at 16 warps x 4 threads [M-034]; the CHANGELOG reports per-partition fetch cut sgemm cycles 31.6% (16 warps x 16 threads, ISSUE_WIDTH 4, FETCH_WIDTH 2) [V026]. Reasoning: scheduling reorders work but adds no lanes, queue slots or in-flight capacity; its shown edge is cost.",
+  "evidence_ids": [
+   "W2-057",
+   "M-009",
+   "M-012",
+   "M-016",
+   "M-034",
+   "V026"
+  ],
+  "gap": "No alternative scheduling policy was run in SimX; M-009 varies warp count (occupancy), not scheduling policy."
+ },
+ {
+  "id": "4.5.1",
+  "status": "partial",
+  "method_used": "SIM",
+  "answer": "In SimX (1 core) [M-011], fixed counter rules label plateaus memory-limited (corroborated) 8, issue-limited 7, load latency rises with T 5, FPU-in-flight 5, dispatch-queue-limited 4, divergence 4, work 2, latency 1, none 3; labels overlap [M-015]. At 16 warps x 4 threads, a larger FPU queue changes speed by 2.42x for madmax and 1.00x for sort [M-016], a larger dispatch queue by 1.57x for sort and 1.00x for madmax [M-034]. On FPGA, Vortex IPC rose almost linearly with cores for compute-bound benchmarks, while memory-bound ones still saw some IPC increase [S075]; texture filtering hit memory-bandwidth limits [S079]. On other GPUs, Parboil kernels split between bandwidth-bound and compute-bound [W2-041]. Reasoning: evidence suggests yes.",
+  "evidence_ids": [
+   "M-011",
+   "M-015",
+   "M-016",
+   "M-034",
+   "S075",
+   "S079",
+   "W2-041",
+   "V069",
+   "V070"
+  ],
+  "gap": "Labels from heuristic counter rules on 1 core; 3 kernels fit no rule [M-015]; per-unit stall counters and INSTR_* mix [V069][V070] not in evidence."
+ },
+ {
+  "id": "7.4.1",
+  "status": "partial",
+  "method_used": "SIM",
+  "answer": "In SimX [M-011], fixed counter rules label 7 kernels issue-limited (IPC 0.80-0.85 at 32 warps [M-014]), 5 FPU-in-flight, 4 dispatch-queue, 8 memory (corroborated), 4 divergence, 2 work and 1 latency-limited; labels overlap [M-015]. At 16 warps x 4 threads, larger FPU and dispatch queues speed madmax 2.42x [M-016] and sort 1.57x [M-034]; sgemv did not rise with MSHR, LSU-pending or word-size changes but rose 1.77x with issue width 2, which raised dcache requests per cycle from 0.82 to 1.33 [M-035]. mstress (4 threads) slows 0.86x from 8 to 16 warps [M-013]. Reasoning: issue width, FPU/dispatch queue sizes and work size need hardware or input changes; memory contention such as mstress's may be partly in scheduler reach via throttling.",
+  "evidence_ids": [
+   "M-011",
+   "M-014",
+   "M-015",
+   "M-016",
+   "M-034",
+   "M-035",
+   "M-013"
+  ],
+  "gap": "3 kernels fit no rule and rules are heuristic [M-015]; scheduler policies were not varied; for sgemv, issue slots and dcache request rate are not separated [M-035]; diverge at 32 warps with a dispatch queue of 8 or 16 aborts in SimX [M-034] and NUM_LSU_BLOCKS=2 at issue width 1 aborts [M-035], so those limits are untested there."
+ },
+ {
+  "id": "4.3",
+  "status": "partial",
+  "method_used": "LIT+SRC+SIM",
+  "answer": "Measured in SimX (1 core, 8 warps x 4 threads, 12 kernels; 200 windows of 583-14,035 cycles per run): coefficient of variation of windowed IPC is 0.02-0.13, highest ocl_nw 0.13 and raycast (reduced input) 0.11; one window-to-window IPC jump above 0.25 occurs in sgemm and one in raycast [M-031]. One study [W1-056] defines phases at the instruction level, with RR suffering on short phases and GTO on long ones. The best TLP might differ between intervals (stated, not measured) [W2-051]. Vortex has no adaptive mechanism [V105]. Reasoning: at this configuration windowed IPC is mostly steady; lane-use variation over a run is covered in rows 4.3.1 and 4.3.3.",
+  "evidence_ids": [
+   "M-031",
+   "W1-056",
+   "W2-051",
+   "V105"
+  ],
+  "gap": "Only windowed IPC is in this row's evidence; per-window memory or stall mix is not reported; one configuration, with ocl_srad, pathfinder, dotproduct and raycast on reduced inputs [M-031]; no GPU hardware evidence of program-wide change over time."
+ },
+ {
+  "id": "4.3.1",
+  "status": "partial",
+  "method_used": "LIT+SIM",
+  "answer": "Measured in SimX (1 core, 8 warps x 4 threads, 12 kernels): coefficient of variation of windowed IPC is 0.02-0.13 [M-031]. Lane use spreads more widely across windows in some kernels (10th-90th percentile): ocl_bfs 2.13-4.00, raycast (reduced input) 2.01-3.04, ocl_srad (reduced input) 3.42-3.99 of 4 [M-032]. ocl_nw has a 20,600-cycle ramp-up and 20,400-cycle end tail of 2,806,922 cycles [M-032]. Static warp limits suffer in programs with phased execution (stated) [W1-015]; optimal parallelism might differ by interval (stated, not measured) [W2-051]; on CPUs, gzip's IPC ranges 1.2-1.7 across intervals [W3-013]. Reasoning: no strong IPC phases appear at this configuration; whether lane-use shifts change a kernel's needs is not shown.",
+  "evidence_ids": [
+   "M-031",
+   "M-032",
+   "W1-015",
+   "W2-051",
+   "W3-013"
+  ],
+  "gap": "One configuration; ocl_srad, pathfinder, dotproduct and raycast used reduced inputs [M-031]; kmeans and backprop not traced; per-window memory and stall counters not reported, so differing needs per phase are not measured."
+ },
+ {
+  "id": "4.3.2",
+  "status": "partial",
+  "method_used": "LIT+SIM",
+  "answer": "Measured in SimX (1 core, 8 warps x 4 threads; 200 windows of 583-14,035 cycles per run): windows whose IPC differs from the previous window by more than 0.25 number 1 in sgemm, 1 in raycast (reduced input) and 0 in the other 10 kernels [M-031]. On CPU SPEC programs, behaviour can be stable for billions of instructions and then change suddenly; metrics tend to change in unison, and gzip's transitions coincide with large cache-miss spikes [W3-013]. Reasoning: these 12 kernels show almost no window-to-window IPC jumps above 0.25; a change shorter than one window would be averaged out.",
+  "evidence_ids": [
+   "M-031",
+   "W3-013"
+  ],
+  "gap": "One configuration; ocl_srad, pathfinder, dotproduct and raycast used reduced inputs [M-031]; gradual transitions and steps below 0.25 IPC are not measured; other per-window metrics are not reported."
+ },
+ {
+  "id": "5.3.5",
+  "status": "partial",
+  "method_used": "LIT+SRC+SIM",
+  "answer": "Measured in SimX (1 core, 8 warps x 4 threads) [M-031]: the run of consecutive instructions issued by the same warp has median length 1 in all 12 kernels and 90th percentile 1 to 3 [M-033]. Vortex keeps local-memory slots for the whole kernel [V125]. DYNCTA re-decides every 2048 cycles, a design parameter, not a measured validity time [W1-024][W2-049]; the optimal setting might differ between intervals [W2-051]. Reasoning: in SimX at 8 warps x 4 threads (12 kernels), the issuing warp usually changes every instruction; this shows how long a pick persists, not how long the conditions behind it hold.",
+  "evidence_ids": [
+   "M-031",
+   "M-033",
+   "V125",
+   "W1-024",
+   "W2-049",
+   "W2-051"
+  ],
+  "gap": "Run lengths are in instructions, not cycles, and reflect the default policy's picks; per-warp ready/stall durations are not measured; one configuration, with ocl_srad, pathfinder, dotproduct and raycast on reduced inputs [M-031]."
+ },
+ {
+  "id": "8.3.1",
+  "status": "partial",
+  "method_used": "LIT+SRC+SIM",
+  "answer": "Vortex has no adaptive mechanism [V105]. DYNCTA samples every 2048 cycles [W1-024][W2-049]. In SimX (1 core, 8 warps x 4 threads; 200 windows of 583-14,035 cycles per run), coefficient of variation of windowed IPC is 0.02-0.13, with at most 1 window-to-window IPC jump above 0.25 per kernel [M-031]. Gaps of more than 50 cycles with no issue: pathfinder (reduced input) 126, with 127 kernel launches; ocl_bfs 16; ocl_nw 16 [M-033]. On CPUs, phases can last billions of instructions [W3-013]. Reasoning: detection at the timescale of a window may suffice for IPC-level decisions such as throttling; per-warp choices change far faster [M-033].",
+  "evidence_ids": [
+   "V105",
+   "W1-024",
+   "W2-049",
+   "M-031",
+   "M-033",
+   "W3-013"
+  ],
+  "gap": "One configuration; ocl_srad, pathfinder, dotproduct and raycast used reduced inputs [M-031]; phase lengths beyond these window statistics are not measured; whether pathfinder's gaps fall at launch boundaries is not checked."
+ },
+ {
+  "id": "5.3.1",
+  "status": "partial",
+  "method_used": "SRC+SIM",
+  "answer": "Paper: 'In each cycle, the scheduler selects one wavefront from the visible wavefront mask'; when it is zero the active mask is refilled [S051]. Current source (cadence inferred): each frontend slice picks the lowest-index ready warp [V001]; each issue slice's arbiter stays on the last warp while it requests [V008]; a fetched warp waits for decode [V002]. Stated per cycle: one writeback per issue slice [V030]; at most one CTA from the KMU [V046]. Docs differ: one warp per cycle [V031] vs ISSUE_WIDTH [VA02]. Slice binding is fixed [V023]. In SimX (8 warps x 4 threads), the median same-warp issue run is 1 in all 12 kernels [M-031][M-033].",
+  "evidence_ids": [
+   "S051",
+   "V001",
+   "V008",
+   "V002",
+   "V030",
+   "V046",
+   "V031",
+   "VA02",
+   "V023",
+   "M-031",
+   "M-033",
+   "V028",
+   "V020",
+   "W1-001",
+   "W2-022"
+  ],
+  "gap": "The per-cycle cadence of current-source fetch and issue picks is inferred. M-033 is SimX at one configuration [M-031]; whether the RTL's sticky arbiter [V008] gives similar runs is not measured. Lane dispatch is round-robin [V028] but its cadence is not stated. The two design docs [V031][VA02] disagree whenever ISSUE_WIDTH > 1, by default above 16 warps [V020]; which is current is not stated. NVIDIA's greedy-then-youngest issue [W1-001] and the stall-cycles field [W2-022] are not compared with Vortex."
+ },
+ {
+  "id": "5.3.2",
+  "status": "partial",
+  "method_used": "SRC+SIM",
+  "answer": "A Vortex CP engine accepts a new command only when idle, and commands in one queue are strictly serial [V055]; for batched submission each launch fully drains before the next [W2-012]. A CTA alone in its cluster takes the lowest free slot, waiting only for capacity [V042]; its warps then take free warp slots one per cycle [V043]. A barrier releases when all participants arrive and pending events reach zero [V063]. One study's Kepler-like baseline runs launches FCFS to completion [W1-059]. In SimX (8 warps x 4 threads), pathfinder (reduced input; 127 kernel launches) has 126 issue gaps over 50 cycles [M-031][M-033]. Reasoning: for pathfinder, the gaps suggest each launch boundary idles the core.",
+  "evidence_ids": [
+   "V055",
+   "W2-012",
+   "V042",
+   "V043",
+   "V063",
+   "W1-059",
+   "M-031",
+   "M-033"
+  ],
+  "gap": "No evidence on wspawn or on warp/CTA exit handling (freeing slots); gap positions vs launch boundaries not checked; gap durations beyond the 50-cycle threshold are not given; one SimX configuration [M-031]."
+ },
+ {
+  "id": "4.3.3",
+  "status": "partial",
+  "method_used": "LIT + ARG + SIM",
+  "answer": "Measured in SimX (1 core, 8 warps x 4 threads) [M-031]: all 8 warps first issue within the first 100-cycle window in every kernel but ocl_nw, which takes 20,600 cycles [M-032]. End tails, after the last such window, run from 0 cycles (ocl_bfs) to 44,300 of 2,698,394 (raycast, reduced input) [M-032]. Active lanes per issued instruction (10th-90th percentile over windows): ocl_bfs 2.13-4.00, raycast 2.01-3.04 of 4 [M-032]. Prior GPU BFS work: one graph's work falls mostly in 1-2 iterations; real-world graphs often have long stretches of light work [W3-014]. Reasoning: lane use shifts during ocl_bfs and raycast (reduced input); whether this reflects changing available work or branch divergence is not shown.",
+  "evidence_ids": [
+   "M-031",
+   "M-032",
+   "W3-014"
+  ],
+  "gap": "Ramp-up/tail marks only the first and last window where all 8 warps issue, so mid-run drops in active warps are not measured; one configuration, with ocl_srad, pathfinder, dotproduct and raycast on reduced inputs [M-031]; per-iteration BFS frontier sizes on Vortex not measured."
+ }
+]

@@ -1,0 +1,1 @@
+D2dq8 16 4 0 1 mixfu,madmax,sgemmx,ocl_bfs,ocl_cfd,ocl_pathfinder,ocl_hotspot,async_barrier,ocl_nw cfg=-DVX_CFG_DISPATCH_QUEUE_SIZE=8

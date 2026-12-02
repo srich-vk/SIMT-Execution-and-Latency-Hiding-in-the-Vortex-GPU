@@ -1,0 +1,11 @@
+D2w4 16 4 0 1 sgemv,diverge cfg=-DVX_CFG_DCACHE_WORD_SIZE=4
+D2n260 16 4 0 1 sgemv args.sgemv=-m256 -n260
+D2n260w4 16 4 0 1 sgemv cfg=-DVX_CFG_DCACHE_WORD_SIZE=4;args.sgemv=-m256 -n260
+D2n260 4 4 0 1 sgemv args.sgemv=-m256 -n260
+D2ib8 16 4 0 1 sgemv,diverge cfg=-DVX_CFG_IBUF_SIZE=8
+D2dq8 16 4 0 1 sgemv,diverge cfg=-DVX_CFG_DISPATCH_QUEUE_SIZE=8
+D2opc2 16 4 0 1 sgemv,diverge cfg=-DVX_CFG_NUM_OPCS=2
+D2gpr8 16 4 0 1 sgemv,diverge cfg=-DVX_CFG_NUM_GPR_BANKS=8
+D2lsu128 16 4 0 1 sgemv,diverge cfg=-DVX_CFG_LSU_PENDING_LIMIT=128
+D2mshr64 16 4 0 1 sgemv,diverge cfg=-DVX_CFG_DCACHE_MSHR_SIZE=64
+D2fq8 16 4 0 1 diverge cfg=-DVX_CFG_FPU_QUEUE_SIZE=8

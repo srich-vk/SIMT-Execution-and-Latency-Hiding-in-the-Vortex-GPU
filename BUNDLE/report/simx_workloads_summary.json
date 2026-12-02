@@ -54,6 +54,7 @@
    "dram_lat_32x16": 22.8,
    "dc_hit_r_16x4": 82,
    "fpuq8_speedup_32x4": 1.0008724340175954,
+   "dq8_speedup_16x4": 0.995477544136449,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 14.662715138742536,
@@ -127,6 +128,7 @@
    "dram_lat_32x16": 43.9,
    "dc_hit_r_16x4": 88,
    "fpuq8_speedup_32x4": 0.983323909429249,
+   "dq8_speedup_16x4": 1.008388532484918,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 4.545403079710145,
@@ -201,6 +203,7 @@
    "dram_lat_32x16": 21.8,
    "dc_hit_r_16x4": 84,
    "fpuq8_speedup_32x4": 1.0003202620307072,
+   "dq8_speedup_16x4": 1.0221945892206474,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.045463335582438,
@@ -275,6 +278,7 @@
    "dram_lat_32x16": 21.6,
    "dc_hit_r_16x4": 92,
    "fpuq8_speedup_32x4": 1.0010992632323763,
+   "dq8_speedup_16x4": 1.141225847429859,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 14.559057901025234,
@@ -348,6 +352,7 @@
    "dram_lat_32x16": 23.0,
    "dc_hit_r_16x4": 83,
    "fpuq8_speedup_32x4": 1.0,
+   "dq8_speedup_16x4": 0.9886241504541935,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 9.31750667345942,
@@ -421,6 +426,7 @@
    "dram_lat_32x16": 14.5,
    "dc_hit_r_16x4": 98,
    "fpuq8_speedup_32x4": 0.992980878859261,
+   "dq8_speedup_16x4": 1.0274923108677316,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.310516829850455,
@@ -495,6 +501,7 @@
    "dram_lat_32x16": 18.2,
    "dc_hit_r_16x4": 99,
    "fpuq8_speedup_32x4": 1.4969321565940588,
+   "dq8_speedup_16x4": 1.0007709225430539,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 16.01428882242836,
@@ -568,6 +575,7 @@
    "dram_lat_32x16": 20.0,
    "dc_hit_r_16x4": 100,
    "fpuq8_speedup_32x4": 2.426431357749394,
+   "dq8_speedup_16x4": 1.0000013718020042,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.999241900212947,
@@ -641,6 +649,7 @@
    "dram_lat_32x16": 17.4,
    "dc_hit_r_16x4": 100,
    "fpuq8_speedup_32x4": 1.0,
+   "dq8_speedup_16x4": 1.5659747290456143,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.848383580521023,
@@ -657,7 +666,7 @@
    "load_lat_t32_w16": 11.35,
    "lane_t32_w16": 1.0,
    "limits": [
-    "none of the rules (plateau below IPC 0.8 with no single counter signature)"
+    "dispatch-queue-limited"
    ]
   },
   "jacobi": {
@@ -714,6 +723,7 @@
    "dram_lat_32x16": 66.8,
    "dc_hit_r_16x4": 89,
    "fpuq8_speedup_32x4": 0.9997006366218623,
+   "dq8_speedup_16x4": 1.0663399524627248,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 14.173516200515063,
@@ -787,6 +797,7 @@
    "dram_lat_32x16": 23.3,
    "dc_hit_r_16x4": 78,
    "fpuq8_speedup_32x4": 1.5294722610756137,
+   "dq8_speedup_16x4": 0.9378141852143069,
    "occ_4x32": 4.0,
    "t_pts_w4": 4,
    "ts2_32_w4": null,
@@ -860,6 +871,7 @@
    "dram_lat_32x16": 33.0,
    "dc_hit_r_16x4": 73,
    "fpuq8_speedup_32x4": 1.0,
+   "dq8_speedup_16x4": 1.4364660046762674,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.96275517028222,
@@ -876,7 +888,8 @@
    "load_lat_t32_w16": 61.91,
    "lane_t32_w16": 0.71875,
    "limits": [
-    "memory-limited (corroborated)"
+    "memory-limited (corroborated)",
+    "dispatch-queue-limited"
    ]
   },
   "mstress": {
@@ -933,6 +946,7 @@
    "dram_lat_32x16": 101.0,
    "dc_hit_r_16x4": 31,
    "fpuq8_speedup_32x4": 1.0,
+   "dq8_speedup_16x4": 0.9920383489593991,
    "occ_4x32": 3.9,
    "t_pts_w4": 5,
    "ts2_32_w4": 2.0271477289539526,
@@ -1006,6 +1020,7 @@
    "dram_lat_32x16": 23.3,
    "dc_hit_r_16x4": 96,
    "fpuq8_speedup_32x4": 1.0,
+   "dq8_speedup_16x4": 1.0414518838121045,
    "occ_4x32": 4.0,
    "t_pts_w4": 4,
    "ts2_32_w4": null,
@@ -1079,6 +1094,7 @@
    "dram_lat_32x16": 36.4,
    "dc_hit_r_16x4": 71,
    "fpuq8_speedup_32x4": 1.972362284571548,
+   "dq8_speedup_16x4": 1.002537554979415,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 5.616350768090174,
@@ -1154,6 +1170,7 @@
    "dram_lat_32x16": 20.3,
    "dc_hit_r_16x4": 97,
    "fpuq8_speedup_32x4": 0.9810015478034586,
+   "dq8_speedup_16x4": 1.0149887051749509,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.534633241922947,
@@ -1228,6 +1245,7 @@
    "dram_lat_32x16": 15.5,
    "dc_hit_r_16x4": 90,
    "fpuq8_speedup_32x4": 1.0,
+   "dq8_speedup_16x4": 0.9936022775977952,
    "occ_4x32": 3.8,
    "t_pts_w4": 5,
    "ts2_32_w4": 14.009682516969622,
@@ -1301,6 +1319,7 @@
    "dram_lat_32x16": 22.7,
    "dc_hit_r_16x4": 96,
    "fpuq8_speedup_32x4": 1.0038778857800204,
+   "dq8_speedup_16x4": 1.2571453064018479,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 7.5649073560138165,
@@ -1317,7 +1336,8 @@
    "load_lat_t32_w16": 28.94,
    "lane_t32_w16": 0.475,
    "limits": [
-    "memory-limited (corroborated)"
+    "memory-limited (corroborated)",
+    "dispatch-queue-limited"
    ]
   },
   "ocl_pathfinder": {
@@ -1374,6 +1394,7 @@
    "dram_lat_32x16": 21.6,
    "dc_hit_r_16x4": 96,
    "fpuq8_speedup_32x4": 1.0,
+   "dq8_speedup_16x4": 1.1251070597781985,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 19.757785875321133,
@@ -1447,6 +1468,7 @@
    "dram_lat_32x16": 22.2,
    "dc_hit_r_16x4": 99,
    "fpuq8_speedup_32x4": 0.9989186725233001,
+   "dq8_speedup_16x4": 1.1726078551503716,
    "occ_4x32": 4.0,
    "t_pts_w4": 4,
    "ts2_32_w4": null,
@@ -1520,6 +1542,7 @@
    "dram_lat_32x16": 24.1,
    "dc_hit_r_16x4": 85,
    "fpuq8_speedup_32x4": 1.0016526033921067,
+   "dq8_speedup_16x4": 1.1101497830540414,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 9.294060472093674,
@@ -1593,6 +1616,7 @@
    "dram_lat_32x16": 18.5,
    "dc_hit_r_16x4": 100,
    "fpuq8_speedup_32x4": 1.0,
+   "dq8_speedup_16x4": 1.3296340636884245,
    "occ_4x32": 3.9,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.518097011731921,
@@ -1609,7 +1633,7 @@
    "load_lat_t32_w16": 11.76,
    "lane_t32_w16": 0.99375,
    "limits": [
-    "none of the rules (plateau below IPC 0.8 with no single counter signature)"
+    "dispatch-queue-limited"
    ]
   },
   "diverge_loop": {
@@ -1666,6 +1690,7 @@
    "dram_lat_32x16": 15.7,
    "dc_hit_r_16x4": 86,
    "fpuq8_speedup_32x4": 0.9933979272864054,
+   "dq8_speedup_16x4": 1.0368977340580736,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 13.188349398311681,
@@ -1740,6 +1765,7 @@
    "dram_lat_32x16": 24.9,
    "dc_hit_r_16x4": 98,
    "fpuq8_speedup_32x4": 1.0,
+   "dq8_speedup_16x4": 1.0919744918833458,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 14.083294552513662,
@@ -1814,6 +1840,7 @@
    "dram_lat_32x16": 25.6,
    "dc_hit_r_16x4": 80,
    "fpuq8_speedup_32x4": 1.02427918505676,
+   "dq8_speedup_16x4": 1.0190305800010173,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 5.487804210108518,
@@ -1889,6 +1916,7 @@
    "dram_lat_32x16": 19.9,
    "dc_hit_r_16x4": 93,
    "fpuq8_speedup_32x4": 1.2482412681642834,
+   "dq8_speedup_16x4": 1.018153177843093,
    "occ_4x32": 4.0,
    "t_pts_w4": 4,
    "ts2_32_w4": null,
@@ -1962,6 +1990,7 @@
    "dram_lat_32x16": 43.9,
    "dc_hit_r_16x4": 82,
    "fpuq8_speedup_32x4": 1.0,
+   "dq8_speedup_16x4": 1.1068721070806635,
    "occ_4x32": 3.4,
    "t_pts_w4": 4,
    "ts2_32_w4": null,
@@ -4612,8 +4641,13 @@
   "E1|async_barrier|FAIL": 3,
   "E1|ocl_nw|FAIL": 3,
   "E1|ocl_bfs|FAIL": 3,
-  "E1|ocl_hotspot|FAIL": 3
+  "E1|ocl_hotspot|FAIL": 3,
+  "D2dq16|diverge|FAIL": 1,
+  "D2dq8|diverge|FAIL": 1,
+  "D4lsu2|sgemv|FAIL": 1,
+  "D4lsu2|mstress|FAIL": 1,
+  "D4lsu2|vecadd|FAIL": 1
  },
- "npass": 1332,
- "ntot": 1347
+ "npass": 1389,
+ "ntot": 1409
 }

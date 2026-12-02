@@ -166,6 +166,7 @@ conf = dup_conflicts(db.dups)
 checks.append(("Duplicate runs of the same config (two drivers or reruns) disagree", f"{len(conf)} of {len(db.dups)} duplicate pairs"))
 # E4 (old) vs E1 rerun
 import csv as _csv
+import csv
 e4 = [r for r in _csv.DictReader(open(EXP / "results_e4.csv"))]
 same = diff = 0
 for r in e4:
@@ -326,6 +327,12 @@ P.append("<h2>Summary</h2><ul>")
 P.append(f"<li><b>Warp scaling saturates, but where depends on the workload.</b> Smallest warp count reaching 90% of the best speedup at 4 threads per warp: " + ", ".join(f"{k} warps: {v} app{'s' if v != 1 else ''}" for k, v in sorted(sat_hist.items(), key=lambda kv: kv[0] or 0)) + f". The earlier 4-kernel finding (near-linear to 8, little after 16) holds for {count('F1')[0]} of {count('F1')[0]+count('F1')[1]} testable apps (not tested: {', '.join(sorted(VARWORK)) or 'none'}, whose work changes with W×T).</li>")
 if deg: P.append("<li><b>More warps can make a kernel slower</b> (cycles rise when warps double): " + "; ".join(f"{a} ({', '.join(v)})" for a, v in deg.items()) + ".</li>")
 if fq_txt: P.append(f"<li><b>For {len(fq_apps)} FP-using kernels a functional-unit structure caps the plateau.</b> The FPU allows 2 results in flight by default; with 8, cycles at 32 warps × 4 threads fall by {fq_txt}. The plateau rises but remains a plateau (adding warps beyond 16 still gives about 1.0x).</li>")
+dq_apps = sorted([a for a in APPS if "dispatch-queue-limited" in M[a]["limits"]], key=lambda a: -(M[a]["dq8_speedup_16x4"] or 0))
+if dq_apps: P.append("<li><b>A second pipeline structure caps " + str(len(dq_apps)) + " more kernels:</b> issue holds back a warp once its unit's dispatch queue has 3 of 4 credits in use, seen two cycles late. A queue of 8 speeds up " + ", ".join(f"{a} {M[a]['dq8_speedup_16x4']:.2f}x" for a in dq_apps) + " at 16 warps × 4 threads. This explains the diverge plateau (IPC 0.62 → 0.82). The sgemv plateau is different: no single structure moves it, while issue width 2 (which also doubles the LSU block and the dcache request port) gives 1.77x and raises dcache requests from 0.82 to 1.33 per cycle, consistent with its single-bank dcache at 4 threads (section 7).</li>")
+TL = list(csv.DictReader(open(EXP / "traces/timeline_summary.csv"))) if (EXP / "traces/timeline_summary.csv").exists() else []
+if TL:
+    _f = lambda k: [float(r[k]) for r in TL]
+    P.append(f"<li><b>Behaviour over time</b> (12 traced apps at 8 warps × 4 threads): mostly one steady phase. IPC varies little across 200 windows per run (coefficient of variation {min(_f('ipc_cv')):.2f}–{max(_f('ipc_cv')):.2f}); start ramps and end tails take {100*min(_f('tail_share')):.1f}–{100*max(_f('tail_share')):.1f}% of cycles; kernel launch boundaries cost tens of cycles. The visible changes are steps in IPC and lane use in ocl_bfs, periodic dips in ocl_nw (one per launch), an irregular start in ocl_srad, and lane use that drifts in raycast and ocl_bfs. The issue arbiter changes warp almost every cycle (median run of the same warp: 1 instruction).</li>")
 tlim = [a for a in APPS if M[a]["ts2_32_w4"] is not None and M[a]["ts2_32_w4"] < 8]
 P.append(f"<li><b>Threads per warp, at 4 warps:</b> cycles fall nearly in proportion for most apps while idle stays within 10 points (F2 holds for {count('F2')[0]} of {count('F2')[0]+count('F2')[1]}; where it fails, idle rises). Apps gaining less than 8x from 2 to 32 threads at 4 warps: " + ", ".join(f"{a} ({fmt(M[a]['ts2_32_w4'], x=True)}{'; work-group capped at 16 threads' if a in cap16 else ''})" for a in tlim) + f". <b>At 16 warps</b> the picture differs: idle changes by more than 10 points from 2 to 32 threads for {len(idle16)} apps ({', '.join(idle16)}).</li>")
 P.append(f"<li><b>Divergence</b> keeps lane utilization at or below 75% at 16 warps × 4 threads for {', '.join(lane_div)}; the share stays flat as warps grow (F4 holds for {count('F4')[0]} of {count('F4')[0]+count('F4')[1]} testable).</li>")
@@ -349,7 +356,7 @@ P.append("<p class='note'>Saturation point: smallest warp count whose cycles are
          "IPC counts warp instructions per cycle; with issue width 1 the ceiling is 1.0. Lane utilization = simt_util / threads per warp. "
          "Divergent-branch share = SPLITs that split / all branch-type instructions (BR, JAL, JALR, SYS). ocl_pathfinder's speedups are inflated: its loads+stores shrink as W×T grows (halo work).</p>")
 P.append("<h2>5. What limits each app in its many-warp / wide-warp configurations</h2>")
-P.append("<p>Rules 1–5 are from the handoff; rule 6 (added after reading the P4/P7 counters) splits rule 5, which is therefore never emitted on its own; rule 7 (added after the FPU finding) rests on a rerun, not on counters. Each rule reads the configurations it names (32×4, 16×4, 16×2–32, 32×16), which are not all the same plateau. An app can get several labels:</p><ul>" + "".join(f"<li><b>{h(k)}</b>: {h(v)}</li>" for k, v in RULES) + "</ul>")
+P.append("<p>Rules 1–5 are from the handoff; rule 6 (added after reading the P4/P7 counters) splits rule 5, which is therefore never emitted on its own; rules 7 and 8 (dispatch queue, FPU in-flight; added after diagnosing plateaus) rest on reruns, not on counters. Each rule reads the configurations it names (32×4, 16×4, 16×2–32, 32×16), which are not all the same plateau. An app can get several labels:</p><ul>" + "".join(f"<li><b>{h(k)}</b>: {h(v)}</li>" for k, v in RULES) + "</ul>")
 P.append(tbl(["app", "class", "limiter labels"], cls_rows))
 P.append("<p>Label counts: " + ", ".join(f"{h(k)} {v}" for k, v in lim_count.most_common()) + ".</p>")
 P.append("<h2>6. Does the earlier 4-kernel story hold?</h2>")
@@ -381,6 +388,28 @@ P.append("<h3>Problem size (X8): cycles / occupancy at small, main and large siz
 P.append("<h3>Warm vs cold pointer chase</h3><p class='note'>Not like for like: the warm run (chase -b65536 -i32768) and the cold run (chase -b1048576 -i8192 -c) differ in footprint and step count; compare load latency, not cycles.</p>" + tbl(["exp", "warps", "result"], chase))
 if w64_fail or any(r for _, r in w64):
     P.append("<p>64 warps: " + "; ".join(f"{h(r['app'])} {h(r['status'])}" + (f" ({r['cycles']:,} cycles)" if r["cycles"] else "") for r in w64_fail) + ".</p>")
+diag_apps = ("sgemv", "diverge")
+diag_exps = [("D2ib8", "IBUF_SIZE 8"), ("D2dq8", "DISPATCH_QUEUE_SIZE 8"), ("D2dq16", "DISPATCH_QUEUE_SIZE 16"), ("D2opc2", "NUM_OPCS 2"), ("D2gpr8", "NUM_GPR_BANKS 8"),
+             ("D2lsu128", "LSU_PENDING_LIMIT 128"), ("D2mshr64", "DCACHE_MSHR_SIZE 64"), ("D2w4", "DCACHE_WORD_SIZE 4"), ("D2fq8", "FPU_QUEUE_SIZE 8")]
+drows = []
+for e, lab in diag_exps:
+    cells = []
+    for a in diag_apps:
+        b, r = db.e1(a, 16, 4), db.g(e, a, 16, 4)
+        cells.append(f"{b['cycles']/r['cycles']:.2f}x" if (b and r) else "–")
+    drows.append([h(lab)] + cells)
+for a in diag_apps:
+    b, r = db.e1(a, 16, 4), db.g("D3iw2", a, 16, 4, 0, "2")
+    if b and r: drows.append([h("issue width 2 (also 2 LSU blocks / dcache request ports, 2 ALU and FPU blocks)")] + [f"{b['cycles']/r['cycles']:.2f}x" if x == a else "–" for x in diag_apps])
+P.append("<h2>7b. Why sgemv and diverge plateau near IPC 0.6</h2><p>Each row changes one pipeline or memory structure at 16 warps × 4 threads (speed relative to the default; IPC and idle unchanged unless stated). sgemv: IPC 0.585, 41% idle, scoreboard stalls 98%, 49% loads/stores and 30% FP, load latency 29 cycles (18 at 4 warps). diverge: IPC 0.617, 38% idle, 79% integer ALU, 24% of instructions are branches.</p>" + tbl(["change (16 warps × 4 threads)", "sgemv", "diverge"], drows))
+P.append("<p class='note'>sgemv: no single structure moves it; its dcache handles 0.82 requests per cycle at issue width 1 and 1.33 at issue width 2 (P4 counters). At 4 threads the dcache word equals the LSU line, so DCACHE_CHANNELS and the number of dcache banks are 1 (sim/simx/constants.h:83-87; VX_config.toml:319), and each sgemv load instruction becomes 4 requests (one per lane, to 4 different matrix rows). Doubling only the LSU blocks at issue width 1 is not supported (SimX aborts with a port-index error), so this is the remaining explanation after elimination, not an isolated measurement. diverge: a dispatch queue of 8 or 16 lifts IPC to 0.82; at 32 warps those settings make SimX abort with an issue timeout (watchdog), so only 8 and 16 warps are reported.</p>")
+P.append("<h3>Dispatch queue 8 vs 4 at 16 warps × 4 threads, all apps</h3>" + vt(variant_table(["D2dq8"], [(16, 4)], ORDER, lambda a, w, t: db.e1(a, w, t)), ["DISPATCH_QUEUE_SIZE=8"]))
+if TL:
+    P.append("<h2>7c. Behaviour over time (X7)</h2><p>SimX debug build at trace level 3, one line per issued instruction (cycle, warp, thread mask, unit), streamed and filtered (<code>experiments/run_trace.sh</code>), analysed by <code>scripts/wl_timeline.py</code>. All 12 runs at 8 warps × 4 threads. Checks: issued instructions in the trace equal the PERF instruction count in every run; cycles equal the measured E1 row for the 8 runs at sweep size (the other 4 use smaller inputs to keep the trace short). A debug build gave the same cycle count as the normal build (relu, 99,913 both).</p><img src='figures_wl/wl_timeline.png'>")
+    P.append(tbl(["app", "input", "cycles", "= E1?", "IPC mean", "IPC p10–p90", "IPC CV", "jumps > 0.25", "ramp-up cycles", "end tail", "issue gaps > 50 cyc", "lanes p10–p90", "same-warp run p50 / p90"],
+        [[h(r["app"]), h(r["args"]), f"{int(r['cycles_perf']):,}", h(r["cycles_match_e1"]), f"{float(r['ipc_mean']):.2f}", f"{float(r['ipc_p10']):.2f}–{float(r['ipc_p90']):.2f}", f"{float(r['ipc_cv']):.2f}",
+          r["abrupt_changes"], f"{int(r['ramp_up_cycles']):,}", f"{100*float(r['tail_share']):.1f}%", r["gaps_over_50"], f"{float(r['lanes_p10']):.2f}–{float(r['lanes_p90']):.2f}", f"{r['same_warp_run_p50']} / {r['same_warp_run_p90']}"] for r in TL], "small"))
+    P.append("<p class='note'>Windows: 200 per run (window length shown in the figure). Ramp-up: cycles before the first 100-cycle window in which all 8 warps issued; end tail: cycles after the last such window. Same-warp run: consecutive issued instructions from one warp.</p>")
 P.append("<h2>8. Checks</h2>" + tbl(["check", "result"], [[h(a), h(b)] for a, b in checks]))
 if pc_list: P.append("<p>Perf-class cycle differences: " + h(pc_list[:10]) + "</p>")
 P.append("<h3>Runs that did not pass (recorded, excluded)</h3>" + tbl(["exp", "app", "status", "count"], fail_rows, "small"))
@@ -397,9 +426,9 @@ P.append(f"""<h2>10. Caveats</h2><ul>
 <li>Problem sizes were chosen to fill 512 hardware threads where the app allows (not sgemv: 256 rows; not ocl_nw; ocl_bfs has a fixed input) and to keep 1-warp runs to minutes (up to {max(db.e1(a,1,4)['cycles'] for a in APPS if db.e1(a,1,4))/1e6:.0f}M cycles); the X8 table shows how much results move with size.</li>
 <li>Several stock apps fix their CTA / work-group size at 16 threads (sgemmx, async_barrier, ocl_hotspot, ocl_nw, ocl_bfs), so they cannot run where W×T &lt; 16 and fill at most half a 32-thread warp; ocl_cfd and ocl_srad cap their work-group at 16 (min(T,16)), with the same effect at 32 threads.</li>
 <li>raycast prints PASSED without a reference check (its output image is not compared).</li>
-<li>Counters are end-of-run totals; behaviour over time (phases) is not measured (NOTES.md, X7).</li>
+<li>Counters are end-of-run totals. Behaviour over time comes from debug traces of 12 apps at one configuration (8 warps × 4 threads), four of them at reduced input size.</li>
 <li>Fixed total work, checked with load+store counts across the 18 E1 configs: within 1% for {wv_ok} apps; varies for {wv_lines}. ocl_pathfinder's halo loads grow as its work-group (set to W×T) shrinks, so its speedups are not like for like and it is left out of F1/F2. Not checkable for vecadd, sgemm, sgemv and diverge (rows reused from 2 Dec, no per-run counter text). mstress X3 multi-core rows did 2x/4x work (per-thread size divided by W×T only); the corrected rows are X3m1/X3m2/X3m4.</li>
-<li>Rule 6 (memory corroboration) and rule 7 (FPU in-flight) were added after looking at the data. The dcache hit rate is the integer percentage SimX prints.</li></ul>""")
+<li>Rule 6 (memory corroboration), rule 7 (dispatch queue) and rule 8 (FPU in-flight) were added after looking at the data. The dcache hit rate is the integer percentage SimX prints.</li></ul>""")
 
 iss = [a for a in APPS if "issue-limited" in M[a]["limits"]]
 P.append("""<h2>11. Mechanisms behind the measured results</h2>
@@ -409,6 +438,8 @@ P.append("""<h2>11. Mechanisms behind the measured results</h2>
 <tr><td>Idle falls as warps are added, until other limits bind</td><td>Idle counts cycles in which no fetch slice found a candidate warp (sim/simx/core.cpp:567-608, counter at :607). A warp is not a candidate while suspended after a branch, jump, CSR or warp-control instruction (decode.cpp:769-791, 923, 1112-1158), or while its instruction buffer is full (core.cpp:581-584), which happens when its head instruction waits at the scoreboard; with an L1 present and every buffer full, any unstalled warp counts (core.cpp:572-575).</td></tr>
 <tr><td>At 4 warps, wider warps cut cycles nearly in proportion and leave idle within 10 points for most apps</td><td>NUM_THREADS sets SIMD_WIDTH and the ALU, LSU and FPU lane counts (VX_config.toml:72, 124, 132, 156), so a wider warp does more work per issued instruction. It also widens the LSU line and dcache word (VX_config.toml:138, 281), and NUM_WARPS sizes the LSU pending pool (VX_config.toml:143), so neither sweep changes one thing only.</td></tr>
 <tr><td>Some FP-using kernels plateau at low IPC with all warps resident; FPU_QUEUE_SIZE=8 raises the plateau</td><td>The FPU admits an operation only while results in flight are below its output capacity, FPU_QUEUE_SIZE = 2 × (SIMD width / FPU lanes) = 2 (sim/simx/fpu_unit.cpp:51, 521-523; VX_config.toml:158), against an 8-cycle FMA (VX_config.toml:167).</td></tr>
+<tr><td>diverge, sort, uniform_ld and ocl_srad speed up by 1.26–1.57x with DISPATCH_QUEUE_SIZE 8</td><td>Issue skips a warp whose target unit's dispatch queue has credits ≥ DISPATCH_QUEUE_SIZE − 1; credits include ops still in operand collection, and the flag reaches issue two cycles late (sim/simx/core.cpp:906-911, 1033-1044).</td></tr>
+<tr><td>sgemv stays at IPC 0.58 from 8 to 32 warps; issue width 2 gives 1.77x</td><td>At 4 threads the dcache has one bank (DCACHE_NUM_BANKS from DCACHE_NUM_REQS = LSU blocks × channels = 1; sim/simx/constants.h:83-87, VX_config.toml:319); issue width 2 doubles LSU blocks and dcache request ports (VX_config.toml:133). Inferred by elimination (section 7b).</td></tr>
 <tr><td>Divergent kernels lose a fixed share of lanes that more warps do not recover</td><td>SPLIT pushes an IPDOM entry and runs the smaller side with a reduced thread mask; the first JOIN switches to the other side's mask and the second restores the original (sim/simx/wctl_unit.cpp:104-158). Lanes belong to one warp, and the warp is the smallest unit the scheduler picks.</td></tr>
 <tr><td>The stock diverge kernel shows near-zero divergence (""" + f"{min(r['divergent'] for r in db.ok if r['app']=='diverge' and r['exp']=='E1')}–{max(r['divergent'] for r in db.ok if r['app']=='diverge' and r['exp']=='E1')}" + """ divergent SPLITs per run)</td><td>The compiler if-converts its per-thread branches into Zicond czero operations (M-007); the few SPLITs that remain rarely split.</td></tr>
 <tr><td><i>Hypothesis:</i> above 8 warps per slice the scaling curve can change shape</td><td>The issue arbiter is GreedyRR up to 8 warps per slice and GreedyMatrix above (sim/simx/core.cpp:113). Not isolated by any run.</td></tr>

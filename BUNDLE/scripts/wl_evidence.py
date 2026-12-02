@@ -2,7 +2,7 @@
 """Write measurement evidence items M-011 onward (workload sweep) into evidence/evidence_measurements.jsonl,
 keeping M-001..M-010 (written by build_report.py). Facts are measured numbers only; every number is computed
 here from experiments/results.csv through wl_data.py. Usage: python scripts/wl_evidence.py"""
-import sys, json, pathlib, math, statistics, collections
+import sys, json, pathlib, math, statistics, collections, csv
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from wl_data import *
 
@@ -196,6 +196,41 @@ add(f"Determinism and observation checks: of the {len(e4)} divergence runs from 
     f"{sum(1 for r, b in pc if r['cycles'] == b['cycles'])} of {len(pc)} runs with the dcache (--perf=4) or memory (--perf=7) counter class gave the same cycles as the core class (--perf=1); "
     "29 older configurations (4x4 for 4 kernels, plus 32 warps, 16x16, 1x2, +200/+400 latency, default issue width, divergence kernels) also reproduced every counter exactly.",
     f"{SRC}, results_e4.csv, exps P4/P7; experiments/repro_node04/", ["3.4.5", "6.3.5", "7.4.3", "7.3", "7.3.5"], "SimX results are deterministic and counters do not disturb them")
+
+# 15. behaviour over time (X7) from issue traces
+TLp = EXP / "traces/timeline_summary.csv"
+if TLp.exists():
+    TL = list(csv.DictReader(open(TLp)))
+    red = [r["app"] for r in TL if not str(r["cycles_match_e1"]).startswith("True")]
+    add("Issue traces of 12 kernels in SimX, 1 core, 8 warps x 4 threads, issue width 1 (one line per issued instruction; trace instruction counts equal the PERF counts; cycles equal the measured runs for the 8 at sweep size; " + ", ".join(red) + " used reduced inputs), split into 200 windows per run (window length " +
+        f"{min(int(r['window_cycles']) for r in TL):,}-{max(int(r['window_cycles']) for r in TL):,} cycles): coefficient of variation of windowed IPC " +
+        "; ".join(f"{r['app']} {float(r['ipc_cv']):.2f} (p10-p90 {float(r['ipc_p10']):.2f}-{float(r['ipc_p90']):.2f})" for r in TL) +
+        "; windows whose IPC differs from the previous window by more than 0.25: " + ", ".join(f"{r['app']} {r['abrupt_changes']}" for r in TL) + ".",
+        "experiments/traces/timeline_summary.csv (scripts/wl_timeline.py)", ["4.3", "4.3.1", "4.3.2", "8.3.1"], "how much a kernel's behaviour changes during a run")
+    add("In the same traces, cycles before all 8 warps first issue within one 100-cycle window (ramp-up) and after they last do (end tail): " +
+        "; ".join(f"{r['app']} {int(r['ramp_up_cycles']):,} / {int(r['tail_cycles']):,} cycles of {int(r['cycles_perf']):,}" for r in TL) +
+        ". Active lanes per issued instruction, 10th-90th percentile over windows: " + "; ".join(f"{r['app']} {float(r['lanes_p10']):.2f}-{float(r['lanes_p90']):.2f}" for r in TL) + " (of 4).",
+        "experiments/traces/timeline_summary.csv", ["4.3.3", "4.3.1", "1.3.2", "4.1.2"], "parallelism and lane use over the run")
+    add("In the same traces, consecutive instructions issued by the same warp (median / 90th percentile run length): " +
+        "; ".join(f"{r['app']} {r['same_warp_run_p50']}/{r['same_warp_run_p90']}" for r in TL) +
+        ". Gaps of more than 50 cycles with no instruction issued: " + "; ".join(f"{r['app']} {r['gaps_over_50']}" for r in TL) + " (pathfinder here makes 127 kernel launches).",
+        "experiments/traces/timeline_summary.csv", ["5.3.5", "5.3.1", "5.3.2", "8.3.1"], "how long one scheduling choice lasts; cost of launch boundaries")
+# 16. dispatch queue
+dq = [(a, db.e1(a, 16, 4), db.g("D2dq8", a, 16, 4)) for a in sorted(APPS)]
+dq = [(a, b, r) for a, b, r in dq if b and r]
+if dq:
+    add("Raising VX_CFG_DISPATCH_QUEUE_SIZE from 4 to 8 at 16 warps x 4 threads changes speed by: " + "; ".join(f"{a} {b['cycles']/r['cycles']:.2f}x" for a, b, r in dq) +
+        ". For diverge, IPC goes from " + (lambda b, r: f"{b['ipc']:.3f} to {r['ipc']:.3f} and idle from {b['idle_pct']:.0f}% to {r['idle_pct']:.0f}%")(db.e1('diverge', 16, 4), db.g('D2dq8', 'diverge', 16, 4)) +
+        "; at 32 warps with a dispatch queue of 8 or 16, diverge aborts with a SimX issue timeout.",
+        f"{SRC}, exps D2dq8, D2dq16 vs E1; sim/simx/core.cpp:906-911, 1033-1044", ["7.4.1", "1.2.1", "3.3.2", "4.5.1", "8.1.3"], "issue held back by dispatch-queue credits")
+# 17. sgemv plateau diagnosis
+diag = [("D2ib8", "IBUF_SIZE 8"), ("D2dq8", "DISPATCH_QUEUE_SIZE 8"), ("D2opc2", "NUM_OPCS 2"), ("D2gpr8", "NUM_GPR_BANKS 8"), ("D2lsu128", "LSU_PENDING_LIMIT 128"), ("D2mshr64", "DCACHE_MSHR_SIZE 64"), ("D2w4", "DCACHE_WORD_SIZE 4")]
+b = db.e1("sgemv", 16, 4); r2 = db.g("D3iw2", "sgemv", 16, 4, 0, "2")
+parts = [f"{lab} {b['cycles']/db.g(e,'sgemv',16,4)['cycles']:.2f}x" for e, lab in diag if db.g(e, "sgemv", 16, 4)]
+if b and r2 and parts:
+    add("sgemv (-m256 -n256) at 16 warps x 4 threads: IPC " + f"{b['ipc']:.3f}" + " with 8, 16 and 32 warps alike. One-structure changes give: " + "; ".join(parts) +
+        f"; FPU_QUEUE_SIZE 8 at 32 warps 0.98x. Issue width 2 gives {b['cycles']/r2['cycles']:.2f}x (IPC {r2['ipc']:.3f}); its dcache requests per cycle rise from 0.82 to 1.33 (--perf=4). Setting NUM_LSU_BLOCKS=2 at issue width 1 makes SimX abort (port index error).",
+        f"{SRC}, exps D1, D2*, D3iw2 vs E1; logs P4_sgemv_w16_t4_l0_iw1, D3iw2p4_sgemv_w16_t4_l0_iw2", ["7.4.1", "1.2.1", "1.2.3", "5.4.1", "3.3.4"], "what caps a memory-bound GEMV")
 
 mp = ROOT / "evidence/evidence_measurements.jsonl"
 old = [json.loads(l) for l in open(mp) if l.strip()]

@@ -223,3 +223,29 @@ All plan lines PASS except the expected fixed-CTA failures (Phase 3 has no new f
   27 problems: wording too broad for the configs measured, wrong line numbers in citations, a stale build, a
   hard-coded app list, and issue width 2 also replicating fetch slices and ALU/LSU/FPU blocks. All were fixed in
   `scripts/wl_report.py`. Its 17 numeric spot checks all matched.
+
+## 3 Dec (late) — closing the two measurable gaps (user request)
+
+**Behaviour over time (X7), previously dropped.** Fixed the SimX debug build in the environment only: a copy of
+conda's glibc 2.17 `<assert.h>` with the modern `_ASSERT_H_DECLS` guard, pre-included for debug compiles
+(`setup_node04.sh` step 6b). A debug build gives identical cycles (relu -n4096 4×4: 99,913 both).
+`experiments/run_trace.sh` runs SimX at trace level 3 and streams the log through a filter that keeps one line per
+issued instruction (cycle, warp, thread mask, unit) — the full log (~2 KB/instruction) never touches disk.
+12 kernels at 8 warps × 4 threads; 8 at sweep size (cycles equal the E1 rows exactly), ocl_srad, pathfinder,
+dotproduct, raycast at reduced inputs. Trace instruction counts equal PERF counts in all 12.
+`scripts/wl_timeline.py` → `experiments/traces/timeline_summary.csv`, per-app window CSVs, `wl_timeline.png`.
+Result: mostly one steady phase (windowed IPC CV 0.02–0.13; ramps/tails ≤ 2.2% of cycles; launch boundaries cost
+tens of cycles); visible structure in ocl_bfs (IPC/lane steps), ocl_nw (dips per launch), ocl_srad (irregular start),
+raycast/ocl_bfs lane drift; median run of consecutive issues by one warp = 1 instruction. Evidence M-031..M-033.
+
+**The sgemv / diverge plateau near IPC 0.6.** One-structure-at-a-time reruns at 16×4 (exps D1, D2*, D3*; D1 equals E1
+exactly):
+- diverge: only `DISPATCH_QUEUE_SIZE` moves it (8 or 16: 1.33×, IPC 0.62→0.82, idle 38%→18%). Issue skips a warp
+  whose unit's dispatch queue has ≥ size−1 credits in use, seen two cycles late (sim/simx/core.cpp:906-911,
+  1033-1044). Run for all 27 apps: sort 1.57×, uniform_ld 1.44×, diverge 1.33×, ocl_srad 1.26× (new rule 7,
+  "dispatch-queue-limited"); at 32 warps, diverge with a queue of 8/16 aborts with a SimX issue timeout. Evidence M-034.
+- sgemv: no single structure moves it (IBUF, dispatch queue, operand collectors, GPR banks, LSU pending, MSHR,
+  FPU queue: 0.98–1.01×; DCACHE_WORD_SIZE 4: 0.92×). Issue width 2 gives 1.77× and raises dcache requests from
+  0.82 to 1.33 per cycle. At 4 threads the dcache has one bank (sim/simx/constants.h:83-87; VX_config.toml:319),
+  and each sgemv load becomes 4 row-strided requests. NUM_LSU_BLOCKS=2 at issue width 1 aborts SimX, so the dcache
+  port cannot be isolated from the rest of issue width 2: the conclusion is by elimination. Evidence M-035.
