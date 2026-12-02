@@ -1,0 +1,130 @@
+{"eid": "V001", "action": "KEEP"}
+{"eid": "V002", "action": "KEEP"}
+{"eid": "V003", "action": "RELINK", "bears_on": ["3.1.3", "6.2.3", "4.1.1"], "why": "4.1.2 is about path divergence; the per-warp control stall bears on latency cover (4.1.1)."}
+{"eid": "V004", "action": "REWRITE", "v30": "same (same search in v3.0 hw/rtl, sim/simx, docs: no matches)", "fact": "No branch predictor or branch target buffer is present in the RTL, SimX or design documents.", "why": "v30 verified: same search in v3.0 tree also has no matches."}
+{"eid": "V005", "action": "KEEP"}
+{"eid": "V006", "action": "REWRITE", "fact": "The inputs of VX_warp_sched are per-warp events (CTA launch, wspawn, barrier release, retire, decode, branch, warp control, CSR writes, issue, commit, ibuffer pop) plus every slice's all-ibuffers-full flag and the core trap vector; none of its ports carries cache, MSHR or DRAM state, or a description of CTAs not yet dispatched.", "source": "hw/rtl/core/VX_warp_sched.sv:21-57; hw/rtl/interfaces/VX_slice_sched_if.sv:25-65", "why": "Port list also carries every slice's ibuffer-full flag and mtvec; not only per-warp events."}
+{"eid": "V007", "action": "KEEP"}
+{"eid": "V008", "action": "RELINK", "bears_on": ["5.1.1", "5.3.1", "8.4.2", "7.4.2"], "why": "Fact says nothing about the gain of steps beyond the simplest scheduler (8.4.5)."}
+{"eid": "V009", "action": "REWRITE", "v30": "same (v3.0 CHANGELOG.md:91; v3.0 RTL issue arbiter is also TYPE R/M sticky, v3.0 VX_scoreboard.sv:312-315)", "fact": "The CHANGELOG [3.0] entry states that VX_scoreboard drives a dedicated VX_gto_arbiter (Greedy-Then-Oldest) with a suppress mask, replacing the v2.x round-robin VX_stream_arb.", "why": "v30 verified: v3.0 CHANGELOG carries the same GTO statement while its RTL also uses R/M."}
+{"eid": "V010", "action": "REWRITE+RELINK", "v30": "same (v3.0: '\"G\"' only in VX_generic_arbiter.sv:31,97)", "bears_on": ["5.1.1"], "fact": "No RTL instance selects VX_gto_arbiter: it is reachable only through VX_generic_arbiter TYPE \"G\", and no instantiation in hw/rtl passes TYPE \"G\".", "why": "Holds in v3.0 too; 8.4.5 (gain per step) not touched by an unused module."}
+{"eid": "V011", "action": "KEEP"}
+{"eid": "V012", "action": "KEEP"}
+{"eid": "V013", "action": "REWRITE+RELINK", "fact": "Each warp has a scoreboard table with one in-use bit per architectural register: the staged instruction's rd is reserved when it issues and released at the writeback end-of-packet; rs1, rs2, rs3 and rd are all checked. A second in-use plane of NUM_XREGS = 3 shadow slots tracks special registers the decoder maps onto it (the source comment names fflags, frm and future TCU metadata).", "source": "hw/rtl/core/VX_scoreboard_table.sv:65-119,135-151; hw/rtl/VX_gpu_pkg.sv:130-138", "v30": "same (v3.0 hw/rtl/core/VX_scoreboard.sv:118-149, inline per-warp tables; v3.0 NUM_XREGS = 2, VX_gpu_pkg.sv:68)", "bears_on": ["6.1.1", "6.4.1", "1.2.4"], "why": "XREGS plane is a generic 3-slot shadow namespace, not an FPU-only plane; 4.1.4 is inter-work waiting."}
+{"eid": "V014", "action": "KEEP"}
+{"eid": "V015", "action": "KEEP"}
+{"eid": "V016", "action": "KEEP"}
+{"eid": "V017", "action": "REWRITE", "fact": "When wide or matrix load/store extensions are enabled, a warp granted a yielding uop while another requesting warp also holds a yielding uop is masked from the issue arbiter for the next cycle; the source comment states this makes the greedy arbiter move on as it does between scalar instructions that arrive one per fetch.", "note": "one-cycle issue mask after a yielding uop", "why": "Note 'deliberate' interpretive; added the source comment stating the mask's stated purpose, attributed."}
+{"eid": "V018", "action": "REWRITE", "note": "decoded instructions buffered per warp", "fact": "VX_CFG_IBUF_SIZE (default 4) sets the depth of each warp's instruction buffer, an elastic buffer per warp between decode and the scoreboard.", "why": "Note 'lookahead' implies issue looks ahead; issue examines only the head."}
+{"eid": "V019", "action": "KEEP"}
+{"eid": "V020", "action": "KEEP"}
+{"eid": "V021", "action": "KEEP"}
+{"eid": "V022", "action": "REWRITE", "fact": "VX_frontend_xbar.sv, which VX_core.sv instantiates only when the core is not built from compute slices, static-asserts ISSUE_WIDTH a power of two, FETCH_WIDTH a power of two dividing ISSUE_WIDTH, and NUM_WARPS divisible by ISSUE_WIDTH; VX_cta_dispatch.sv asserts NUM_WARPS divisible by FETCH_WIDTH; VX_wctl_unit.sv asserts NUM_THREADS <= XLEN; VX_lsu_agu.sv asserts NUM_THREADS a power of two when LSU stack interleave is enabled (default) and NUM_THREADS > 1.", "source": "hw/rtl/core/VX_frontend_xbar.sv:80-81; hw/rtl/core/VX_core.sv:408,543; hw/rtl/core/VX_cta_dispatch.sv:50; hw/rtl/core/VX_wctl_unit.sv:35; hw/rtl/core/VX_lsu_agu.sv:62,75,86; VX_config.toml:136", "v30": "differs: v3.0 asserts NUM_THREADS power of two (VX_lsu_agu.sv:91) and ISSUE_WIDTH divisible by unit block size (VX_lane_dispatch.sv:31); no ISSUE_WIDTH power-of-two or NUM_THREADS <= XLEN assert; ISSUE_WIDTH <= NUM_WARPS (VX_issue.sv:33) is in both trees", "why": "Asserts are conditional: xbar exists only in non-compute-slice cores; NT pow2 only with stack interleave."}
+{"eid": "V023", "action": "KEEP"}
+{"eid": "V024", "action": "KEEP"}
+{"eid": "V025", "action": "REWRITE+RELINK", "fact": "The CHANGELOG reports, for one operand collector per issue slice instead of four at 64 warps, 4 issue slices and 32 threads (rtlsim, 8 SIMT kernels): 2.1% faster on geomean, worst case +0.8% (sgemv), and 2 per slice matching 4 to the cycle; on Beacon's core build (16 warps, 16 threads, 4 collectors to 1): LUTs -12.1%, flip-flops -13.3%, block RAM -70%, same logic depth.", "bears_on": ["3.3", "3.3.1", "3.2.5"], "why": "Omitted worst case and 2-vs-4 result; Beacon area figures are from a different (16x16) build."}
+{"eid": "V026", "action": "KEEP"}
+{"eid": "V027", "action": "KEEP"}
+{"eid": "V028", "action": "KEEP"}
+{"eid": "V029", "action": "KEEP"}
+{"eid": "V030", "action": "REWRITE", "v30": "differs: v3.0 commit uses fixed priority in EX enum order ALU, LSU, SFU, FPU, TCU (v3.0 hw/rtl/core/VX_commit.sv:46-57; v3.0 hw/rtl/VX_gpu_pkg.sv:238-242)", "fact": "Commit grants one writeback beat per issue slice per cycle by fixed priority: FPU first, then ALU, LSU, SFU, TCU.", "why": "v3.0 commit order omitted TCU (EX order ALU, LSU, SFU, FPU, TCU)."}
+{"eid": "V031", "action": "KEEP"}
+{"eid": "V032", "action": "KEEP"}
+{"eid": "V033", "action": "REWRITE", "fact": "On a divergent SPLIT the thread group with fewer active threads continues first (the then group when its count is <= the else count); the stack entry holds the union of both masks and the PC after the SPLIT; at the first JOIN the other group's threads resume at that PC, and at the second JOIN the stored union mask is restored.", "source": "hw/rtl/core/VX_wctl_unit.sv:125-141; hw/rtl/core/VX_split_join.sv:46-82; hw/rtl/core/VX_warp_sched_ctx.sv:207-215", "why": "Second JOIN restores the stored union mask, not necessarily the full warp mask."}
+{"eid": "V034", "action": "KEEP"}
+{"eid": "V035", "action": "KEEP"}
+{"eid": "V036", "action": "KEEP"}
+{"eid": "V037", "action": "KEEP"}
+{"eid": "V038", "action": "REWRITE", "fact": "The TOML comments describe VX_CSR_MPM_BRANCHES as 'total conditional branches' and VX_CSR_MPM_DIVERGENCE as 'total divergent branches'. In the RTL, BRANCHES adds the ALU branch-resolution events each cycle (br_enable for any ALU_TYPE_BRANCH op at end of packet; decode assigns that type to JAL, JALR and conditional branches), and DIVERGENCE adds SPLITs whose then and else masks are both non-empty.", "source": "VX_types.toml:668-672; hw/rtl/core/VX_alu_int.sv:68,320,361-362; hw/rtl/core/VX_decode.sv:454,467,482; hw/rtl/core/VX_warp_sched.sv:319-324; hw/rtl/core/VX_scheduler.sv:362-363,382-383", "note": "branch and divergence counters: TOML wording versus RTL definition", "why": "RTL BRANCHES counts all ALU branch-type resolutions incl. JAL/JALR, not only conditional branches."}
+{"eid": "V039", "action": "KEEP"}
+{"eid": "V040", "action": "KEEP"}
+{"eid": "V041", "action": "KEEP"}
+{"eid": "V042", "action": "KEEP"}
+{"eid": "V043", "action": "KEEP"}
+{"eid": "V044", "action": "KEEP"}
+{"eid": "V045", "action": "KEEP"}
+{"eid": "V046", "action": "KEEP"}
+{"eid": "V047", "action": "KEEP"}
+{"eid": "V048", "action": "KEEP"}
+{"eid": "V049", "action": "KEEP"}
+{"eid": "V050", "action": "KEEP"}
+{"eid": "V051", "action": "KEEP"}
+{"eid": "V052", "action": "KEEP"}
+{"eid": "V053", "action": "KEEP"}
+{"eid": "V054", "action": "KEEP"}
+{"eid": "V055", "action": "KEEP"}
+{"eid": "V056", "action": "KEEP"}
+{"eid": "V057", "action": "KEEP"}
+{"eid": "V058", "action": "KEEP"}
+{"eid": "V059", "action": "KEEP"}
+{"eid": "V060", "action": "REWRITE", "source": "searched 'deadline|qos|quality of service|real-time' (case-insensitive) in hw/rtl, sim/simx, sw/runtime, docs/designs: hits only in 7 hw/rtl files, all AXI QoS sideband ports or comments; hw/rtl/libs/VX_mem_to_axi.sv:336,371 drive awqos/arqos to 4'b0000", "v30": "not checked", "fact": "No deadline, QoS or real-time scheduling mechanism is present; the only QoS fields are the AXI sideband signals, driven to constant 0.", "why": "Search description wrong: hits are in 7 hw/rtl files, all AXI QoS sideband ports."}
+{"eid": "V061", "action": "KEEP"}
+{"eid": "V062", "action": "KEEP"}
+{"eid": "V063", "action": "KEEP"}
+{"eid": "V064", "action": "KEEP"}
+{"eid": "V065", "action": "KEEP"}
+{"eid": "V066", "action": "KEEP"}
+{"eid": "V067", "action": "RELINK", "bears_on": ["1.2.2", "1.3.2", "4.1.5", "6.3.1"], "why": "1.3.6 (scheduler activity as useful work) not touched; counters are run-time observation (6.3.1)."}
+{"eid": "V068", "action": "REWRITE", "fact": "The TOML comment for VX_CSR_MPM_STALLED_WARPS reads 'total warps stalled at barrier'; the RTL source of that CSR adds, each cycle, the popcount of every warp's stalled bit (set at fetch selection, cleared at decode or at control-instruction resolution), and SimX adds stalled_warps().count() each cycle.", "source": "VX_types.toml:641; hw/rtl/core/VX_csr_mpm.sv:70; hw/rtl/core/VX_scheduler.sv:359,379; hw/rtl/core/VX_warp_sched_ctx.sv:173-175,246-252; sim/simx/core.cpp:565", "why": "Strengthened: SimX defines the same counter; stalled bit semantics stated with sources."}
+{"eid": "V069", "action": "REWRITE", "fact": "Pipeline stall counters: STALL_FETCH, STALL_IBUF (TOML: ibuffer full), STALL_SCRB (TOML: 'scoreboard stalled due to data dependency'), STALL_OPDS (TOML: register bank conflict) and per-unit dispatch stalls STALL_ALU, STALL_FPU, STALL_LSU, STALL_SFU, STALL_TCU. In the RTL, STALL_SCRB adds one per issue slice per cycle in which any warp's staged instruction is valid but not ready, readiness combining register hazards with the target unit's going-full credit state; the count does not depend on whether another warp issues that cycle.", "source": "VX_types.toml:648-666; hw/rtl/core/VX_scoreboard.sv:65-80; hw/rtl/core/VX_scoreboard_table.sv:121-122,174-180; hw/rtl/core/VX_issue_slice.sv:60; hw/rtl/core/VX_csr_mpm.sv:73-76", "note": "issue-stage stall counters and the RTL definition of STALL_SCRB", "why": "STALL_SCRB in RTL also counts FU going-full, and any-warp-not-ready cycles; note was interpretive."}
+{"eid": "V070", "action": "KEEP"}
+{"eid": "V071", "action": "KEEP"}
+{"eid": "V072", "action": "KEEP"}
+{"eid": "V073", "action": "KEEP"}
+{"eid": "V074", "action": "KEEP"}
+{"eid": "V075", "action": "RELINK", "bears_on": ["1.3.3", "1.2.5", "5.1.4"], "why": "Activity counters do not bear on area budget competition (3.2.4)."}
+{"eid": "V076", "action": "KEEP"}
+{"eid": "V077", "action": "KEEP"}
+{"eid": "V078", "action": "KEEP"}
+{"eid": "V079", "action": "KEEP"}
+{"eid": "V080", "action": "KEEP"}
+{"eid": "V081", "action": "KEEP"}
+{"eid": "V082", "action": "KEEP"}
+{"eid": "V083", "action": "KEEP"}
+{"eid": "V084", "action": "KEEP"}
+{"eid": "V085", "action": "KEEP"}
+{"eid": "V086", "action": "REWRITE", "source": "VX_config.toml:327-330", "fact": "VX_CFG_DCACHE_READ_MERGE (default 1) serves same-word reads arriving together from one LSU block's coalescer channels with one bank access and returns the response to all of them.", "why": "Cited lines 323-326 are the bank/set hash keys; READ_MERGE is at 327-330."}
+{"eid": "V087", "action": "REWRITE", "note": "fixed operation and cache pipeline latencies", "fact": "Default latencies: FMA 8 cycles (12 with D) outside the Vivado/Quartus DSP builds, FDIV/FSQRT 17 (32 with D) for the STD FPU, dcache pipeline 2, L2 pipeline 4; L1 and L2 link latencies default to 0.", "why": "Note 'warps must cover' interprets latency as a hiding requirement."}
+{"eid": "V088", "action": "REWRITE", "kind": "DOC", "fact": "Each core has one DXA, one TEX and one RTU accelerator path reached through VX_sfu_shared, and WGMMA tile buffers are shared by a core's TCU blocks.", "why": "Fact is cited only to a design document; kind should be DOC."}
+{"eid": "V089", "action": "KEEP"}
+{"eid": "V090", "action": "KEEP"}
+{"eid": "V091", "action": "KEEP"}
+{"eid": "V092", "action": "KEEP"}
+{"eid": "V093", "action": "KEEP"}
+{"eid": "V094", "action": "REWRITE", "fact": "cta_dispatch_architecture.md states that no model_parity cell exercises clustered multi-core launch, that the RTL fan-out picks a ready core while SimX hands a cluster to the first core that asks, and that model_parity-copy-mcast and model_parity-wgmma-dxa-mcast are known_issue xfails with about a 9% cycle gap because SimX does not model the decoupled LSU pending pool.", "why": "Omitted the stated cause of the two xfails, which is itself a SimX fidelity fact."}
+{"eid": "V095", "action": "KEEP"}
+{"eid": "V096", "action": "KEEP"}
+{"eid": "V097", "action": "KEEP"}
+{"eid": "V098", "action": "KEEP"}
+{"eid": "V099", "action": "REWRITE", "note": "rule pairing RTL cycle changes with SimX timing updates", "fact": "docs/bug_fixes.md states SimX is the reference when SimX and RTL diverge; AGENTS.md states any change that moves RTL cycles must land with the matching SimX timing update.", "why": "Note 'design effort' interprets the rule."}
+{"eid": "V100", "action": "REWRITE", "note": "range of named machine configurations", "fact": "Hardware profiles in profiles/*.json name machines from tinygpu (1 core, 2 warps x 2 threads) to GPU shapes such as a100 (108 cores x 64 warps x 32 threads, ISSUE_WIDTH 4, FETCH_WIDTH 4); CONFIGS and blackbox flags override profile values.", "why": "Note 'edge-scale' not in source; tinygpu is described as FPGA bring-up sized."}
+{"eid": "V101", "action": "KEEP"}
+{"eid": "V102", "action": "KEEP"}
+{"eid": "V103", "action": "REWRITE", "fact": "ci/roofline.py runs a kernel through blackbox.sh, searches a 25-entry knob table (threads, warps, issue width, ALU/FPU/LSU block counts, cores, ibuffer size, LSU pending size, dcache/icache/L2 size, ways, banks, MSHRs and write-back, memory banks and data size) with --config=single|random|fast|best (fast = coordinate descent) to maximize IPC, and plots a FLOP/cycle roofline; no entry in the table selects a scheduling policy.", "source": "ci/roofline.py:9-31,59-85,146; AGENTS.md:129", "why": "Knob list taken from usage examples; actual KNOBS table has 25 entries. AGENTS line is 129."}
+{"eid": "V104", "action": "RELINK", "bears_on": ["8.3", "8.3.5", "5.3.3"], "why": "4.2 (what the scheduler can shape) is about workload properties, not config keys."}
+{"eid": "V105", "action": "KEEP"}
+{"eid": "V106", "action": "REWRITE", "source": "CHANGELOG.md:259; docs/codebase.md:66-77", "fact": "tests/opencl contains the Rodinia suite (backprop, bfs, b+tree, cfd, dwt2d, gaussian, heartwall, hotspot, hotspot3D, hybridsort, kmeans, lavaMD, lud, myocyte, nn, nw, pathfinder, srad, streamcluster) wired into CI; codebase.md lists further test trees: riscv, kernel, regression, unittest, vulkan, hip, graphics, raytracing, runtime and mpi.", "why": "CHANGELOG Rodinia entry is line 259, not 258."}
+{"eid": "V107", "action": "KEEP"}
+{"eid": "V108", "action": "KEEP"}
+{"eid": "V109", "action": "KEEP"}
+{"eid": "V110", "action": "KEEP"}
+{"eid": "V111", "action": "KEEP"}
+{"eid": "V112", "action": "KEEP"}
+{"eid": "V113", "action": "REWRITE", "v30": "same (v3.0 hw/rtl/VX_socket.sv:832-842, ungated clk at :850)", "fact": "In VX_socket.sv the per-core VX_clockgate instance (enable = reset or KMU launch valid or DCR request or core busy) is inside a comment block, and each VX_core receives the ungated clk.", "why": "v30 verified: v3.0 VX_socket.sv also has the clock gate inside a comment block."}
+{"eid": "V114", "action": "REWRITE", "v30": "same (v3.0 CHANGELOG.md:43)", "fact": "The CHANGELOG [3.0] entry for VX_clockgate states it is instantiated for per-core gating in VX_socket.sv.", "why": "v30 verified: v3.0 CHANGELOG carries the same clock-gating claim."}
+{"eid": "V115", "action": "KEEP"}
+{"eid": "V116", "action": "KEEP"}
+{"eid": "V117", "action": "KEEP"}
+{"eid": "V118", "action": "KEEP"}
+{"eid": "V119", "action": "DROP", "why": "FPU/multiplier retiming and clock closure; no scheduler input."}
+{"eid": "V120", "action": "REWRITE", "note": "per-workload cycle changes of both signs for one feature", "fact": "The CHANGELOG entry for the hashed dcache set index lists per-workload cycle changes of both signs: sgemv 512x512 -20.1% (4 threads) and -23.9% (16 threads), mxfp8 tensor -4.8%, perf_gate geomean -1.1%, and two TCU tile layouts +1.1% and +1.8%.", "why": "Note 'gains and losses' evaluative."}
+{"eid": "V121", "action": "KEEP"}
+{"eid": "V122", "action": "KEEP"}
+{"eid": "V123", "action": "KEEP"}
+{"eid": "V124", "action": "REWRITE", "note": "counters compiled in only under PERF_ENABLE; read by host via DCR", "fact": "Pipeline counters in the RTL (e.g. the scheduler and scoreboard counters) are compiled only under the PERF_ENABLE macro, which ci/blackbox.sh --perf adds to CONFIGS, while mcycle and instret are always present; the CHANGELOG [3.0] states the host reads counters on demand through DCR reads, with no device-side dump at kernel exit.", "why": "Note 'intrusiveness' interpretive."}
+{"eid": "V125", "action": "KEEP"}
+{"eid": "VA01", "action": "ADD", "kind": "PINS", "fact": "Each warp's ibuffer is a FIFO (VX_elastic_buffer of depth VX_CFG_IBUF_SIZE); the scoreboard holds one staged instruction per warp in a pipe buffer, and only that staged instruction is presented to the issue arbiter; readiness is computed from the staged instruction and the ibuffer head only.", "source": "hw/rtl/core/VX_ibuffer.sv:40-46; hw/rtl/core/VX_scoreboard.sv:82-95,161; hw/rtl/core/VX_scoreboard_table.sv:133-134,166-172", "v30": "same (v3.0 hw/rtl/core/VX_scoreboard.sv:85-98,282, one staging buffer per warp)", "bears_on": ["6.2.3", "4.1.1", "6.1.1", "5.1.1"], "note": "one issue candidate per warp, taken in FIFO order", "why": "Missing: per-warp in-order issue candidate, central to issue-stage choice."}
+{"eid": "VA02", "action": "ADD", "kind": "DOC", "fact": "core_partitioning.md states that FETCH_WIDTH sets how many instructions the core can fetch per cycle, that ISSUE_WIDTH sets how many instructions issue per cycle, and that a unit with B < ISSUE_WIDTH blocks issues at most B instructions of that unit per cycle.", "source": "docs/designs/core_partitioning.md:163-174", "v30": "differs: v3.0 has no core_partitioning.md; v3.0 microarchitecture.md:5 has the same 'single warp issued per cycle' text", "bears_on": ["5.3.1", "5.1.1", "3.2.5"], "note": "documented fetch and issue counts per cycle by width", "why": "Missing doc side of the issue-width conflict with microarchitecture.md (V031)."}
+{"eid": "VA03", "action": "ADD", "kind": "LIMIT", "fact": "SimX declares MAX_NUM_WARPS = 64 and WarpMask as std::bitset<MAX_NUM_WARPS>, and its Arbiter asserts at most 64 requesters; the RTL CP register file and the C++ CP model static-assert VX_CFG_NUM_WARPS < 128 with the message 'GPU_DEV_CAPS exact-count fields overflow'.", "source": "sim/simx/constants.h:70; sim/simx/types.h:96; sim/common/simobject_lib.h:54,67; hw/rtl/cp/VX_cp_axil_regfile.sv:140-142; sim/common/cmd_processor.cpp:30-32", "v30": "differs: v3.0 has the same SimX MAX_NUM_WARPS = 64 (v3.0 sim/simx/constants.h:47, types.h:85) but no NUM_WARPS < 128 assert in VX_cp_axil_regfile.sv or cmd_processor.cpp", "bears_on": ["5.1.2", "4.1.1", "7.3.5"], "note": "upper bounds on warps per core in SimX and the CP", "why": "Missing resident-warp configuration caps."}
+{"eid": "VA04", "action": "ADD", "kind": "KNOB", "fact": "simulation.md states that a profile's pointer-chase latencies calibrate, in order, VX_CFG_L1_LINK_LATENCY, VX_CFG_L2_LINK_LATENCY and VX_CFG_PLATFORM_MEMORY_LATENCY; profiles/a100.json sets VX_CFG_L2_LINK_LATENCY = 61 and VX_CFG_PLATFORM_MEMORY_LATENCY = 11, its sources entries stating they were calibrated in SimX to a 200-cycle L2 hit and a 290-cycle global memory latency; VX_config.toml defaults all three to 0.", "source": "docs/simulation.md:301-309; profiles/a100.json:45,54,87-88; VX_config.toml:111,311,348", "v30": "not checked", "bears_on": ["4.1.1", "7.3.5", "8.2.1"], "note": "memory latency settings of the default and a named machine", "why": "Missing memory-latency settings used by calibrated profiles."}
+{"eid": "VA05", "action": "ADD", "kind": "PINS", "fact": "Each operand collector's register banks hold NUM_REGS entries per SIMD slice for every warp it serves (BANK_SIZE = NUM_REGS x SIMD_COUNT x PER_OPC_WARPS / NUM_BANKS), with NUM_REGS = 32 integer plus 32 floating-point registers when F is enabled; microarchitecture.md states each thread has its own 32 int + 32 fp registers.", "source": "hw/rtl/core/VX_opc_unit.sv:40; hw/rtl/VX_gpu_pkg.sv:111,122,124,753; docs/designs/microarchitecture.md:9", "v30": "same (v3.0 hw/rtl/core/VX_opc_unit.sv:49; v3.0 hw/rtl/VX_gpu_pkg.sv:42,53,55)", "bears_on": ["5.1.2", "3.2.5"], "note": "register storage fixed per resident warp", "why": "Missing: register capacity per warp, an input to resident-warp count."}

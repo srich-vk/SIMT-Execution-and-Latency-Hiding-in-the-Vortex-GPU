@@ -1,0 +1,7 @@
+app	args	class	notes
+vecadd	-n16384	streaming	old app (bundle)
+sgemm	-n64	dense	old app (bundle)
+sgemv	-m256 -n256	streaming	old app (bundle); memory-bound
+diverge	-n{PER:1024} -d4	divergent	old app; if-converted, 0 divergence (M-007)
+diverge_loop	-n4096	divergent	old E4 app
+diverge_large	-n4096	divergent	old E4 app

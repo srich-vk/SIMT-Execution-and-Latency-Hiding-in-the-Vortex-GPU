@@ -1,0 +1,90 @@
+src,type,dst,reason
+5.1.2,SAME,4.2.1,both ask whether concurrency level is decided at run time or fixed by the program
+5.1.5,NEEDS,1.2.2,whether deliberate idling is a sensible option depends on what idleness costs
+5.1.5,NEEDS,2.3.1,how speed affects energy decides whether holding back issue can save anything
+5.2.2,TRADEOFF,3.2.1,per-thread independence needs scheduling state that competes with compute units for area
+5.2.3,TRADEOFF,4.1.3,grouping threads by path can scatter the addresses each group touches
+5.3.1,TRADEOFF,3.1.2,remaking more choices every cycle raises the energy each scheduling step spends
+5.3.3,NEEDS,4.3.1,phase changes within a program limit which choices can safely be fixed once
+5.3.4,TRADEOFF,3.1.3,more deliberation per choice lengthens the delay added to scheduled work
+5.3.5,NEEDS,4.3.2,how abruptly phases change bounds how long any choice stays valid
+5.4.1,NEEDS,4.2.2,the scheduler's effect on traffic hinges on whether reuse depends on run order
+5.4.3,SAME,7.4.4,both ask whether cross-level interaction erases gains made at one level
+5.4.4,NEEDS,8.1.2,whether to decide jointly hinges on whether each level has a separable ideal
+5.4.4,NEEDS,6.3.3,joint decisions require gathering information in one place so transport cost decides feasibility
+5.5,NEEDS,6.4.5,allocating choices among parties depends on whether the knower should be the decider
+5.5.1,NEEDS,4.4,what must be decided at run time depends on what is unknown beforehand
+5.5.2,NEEDS,6.4.2,the compiler can take only choices whose deciding information it can see
+5.5.3,NEEDS,6.4.3,leaving a choice to programmers pays off only if they hold unique knowledge
+5.5.3,TRADEOFF,3.4.3,more choices left to programmers raises how much they must understand the scheduler
+5.5.4,NEEDS,6.4.4,runtime software earns a role only where it observes something others cannot
+5.5.5,NEEDS,6.4.6,which party prevails depends on how far supplied hints can be trusted
+6.1.5,NEEDS,4.4.4,how regular arrivals are bounds what can be known about future work
+6.1.6,TRADEOFF,6.3.4,fresher information at decision time costs more to deliver
+6.2,NEEDS,2.4,what counts as deciding well depends on which measure is the objective
+6.2.1,NEEDS,2.2.4,deadlines make knowledge of remaining run time far more valuable
+6.2.2,NEEDS,4.2.2,knowing future data use matters only if reuse depends on run order
+6.2.3,NEEDS,5.3.5,the needed lookahead scales with how long a choice stays in force
+6.2.3,NEEDS,4.1.1,plentiful independent work reduces how much foresight a good choice requires
+6.2.4,NEEDS,4.1,the most decisive missing information concerns the work property that hurts most
+6.2.5,NEEDS,5.1,whether information matters depends on which options it would distinguish between
+6.3.2,NEEDS,4.4.5,repeated runs amortise the effort of supplying information in advance
+6.3.6,NEEDS,8.4.5,the worth of extra knowledge is bounded by what extra sophistication gains
+6.3.6,NEEDS,6.2.4,knowing more is worth only as much as it changes decisions
+6.4.1,NEEDS,4.3.4,whether behaviour depends on data met mid-run shapes the hardware's unique view
+6.4.1,NEEDS,4.3.5,co-runner effects on behaviour determine part of what only hardware observes
+6.4.2,NEEDS,4.4,what the compiler can see depends on how much work is fixed before running
+6.4.3,NEEDS,1.3.5,who defines usefulness affects whether the programmer holds undiscoverable knowledge
+6.4.4,NEEDS,4.4.5,repeated runs create history that only software spanning launches could keep
+6.4.5,NEEDS,6.3.3,separating knower from decider is viable only if moving information is cheap
+6.4.5,NEEDS,5.3,the timescale of a choice limits which parties can make it in time
+6.4.6,NEEDS,8.2.3,whether sources compete for the chip affects how far their information can be trusted
+7.1.3,SAME,3.3.1,both ask how to normalise comparisons between designs that spend resources differently
+7.1.5,NEEDS,4.5.3,choosing a program set depends on whether a typical workload exists
+7.1.5,NEEDS,4.5.4,whether workloads drift decides if today's programs can judge tomorrow's scheduler
+7.2.1,NEEDS,2.4,an optimum is defined only once objective and constraints are fixed
+7.2.2,NEEDS,6.1.5,reachability of the all-knowing result hinges on whether future work can be known
+7.2.3,NEEDS,6.2.4,the gap's main cause depends on which missing information matters most
+7.2.3,NEEDS,5.3.4,how much deliberation fits per choice bounds how close a real scheduler can get
+7.2.4,NEEDS,8.1.2,a per-level gap needs a per-level ideal to measure against
+7.2.5,NEEDS,6.1.6,how information staleness grows with chip size shapes how the gap scales
+7.2.5,NEEDS,3.1.6,how scheduler cost scales limits how much sophistication large chips can afford
+7.3.1,NEEDS,5.5,holding all else fixed requires knowing where the scheduler's choices end
+7.3.2,NEEDS,5.4.1,crediting memory effects depends on how strongly scheduling shapes memory traffic
+7.3.2,NEEDS,5.5.6,whether the memory system makes its own choices decides who earns the credit
+7.3.3,NEEDS,1.3,detecting inflated measures requires knowing what counts as useful work
+7.3.4,NEEDS,7.2.1,a computable optimum would replace exhaustive search with a direct comparison
+7.3.6,NEEDS,4.3,whether work changes character decides if small programs capture what matters
+7.4.1,NEEDS,4.2,what the scheduler can shape versus only react to bounds its influence on outcomes
+7.4.2,NEEDS,3.3.4,whether hardware can mask poor schedules identifies one condition of equal performance
+7.4.2,NEEDS,4.1.1,the amount of independent work can make scheduling choices irrelevant
+7.4.5,NEEDS,5.5.2,the scheduler's leftover value depends on which choices the compiler can absorb
+8.1,NEEDS,2.5,whether one design can be ideal across measures bears on one ideal versus many
+8.1.1,NEEDS,1.2.1,a resource that is always scarcest could anchor a single ideal
+8.1.1,NEEDS,2.5.1,measures that move together everywhere could provide shared ground for one ideal
+8.1.2,NEEDS,5.4.3,whether levels undo each other's choices decides if one level's ideal stands alone
+8.1.3,NEEDS,3.3.3,whether new hardware brings new scheduling problems determines if the ideal moves
+8.1.4,NEEDS,2.5.2,disagreement hinges on whether weighing conflicting measures has a determinate answer
+8.2.1,NEEDS,2.3.6,a change of the right unit between settings is a difference that matters
+8.2.1,NEEDS,3.2.7,different unit mixes give the scheduler different options to choose among
+8.2.3,NEEDS,2.1.5,what sharing changes depends on whether users must be isolated from each other
+8.2.3,NEEDS,4.3.5,how co-runners alter each program's character is part of what sharing changes
+8.2.4,NEEDS,2.4.5,a shifting objective mid-run would mean the context itself changes while running
+8.2.5,NEEDS,4.5.2,the cost of serving a broad mix sets when separate ideals pay off
+8.2.5,NEEDS,8.3.2,cheap adaptation lets one design span contexts that differ more
+8.3,NEEDS,4.3,whether the work changes while running decides the value of adapting
+8.3,NEEDS,8.2.4,whether contexts change at run time bears directly on adapt versus fix
+8.3.1,NEEDS,4.3.2,abrupt phase changes demand faster detection
+8.3.1,NEEDS,5.3.5,how long choices stay valid sets the deadline for noticing change
+8.3.2,NEEDS,6.3.1,adapting requires runtime observation so its cost includes that observation
+8.3.3,TRADEOFF,3.4.5,more adaptation reduces the predictability testers and debuggers rely on
+8.3.4,NEEDS,4.2.5,if reactions can worsen a property a misread can feed on itself
+8.3.5,SAME,5.3.3,both ask which choices are fixed per program versus remade during execution
+8.3.5,NEEDS,5.3.5,how quickly a choice goes stale decides whether it should adapt
+8.3.6,TRADEOFF,3.4.2,more adaptive behaviour enlarges the state space correctness checks must cover
+8.4.1,NEEDS,2.4,what badly wrong means depends on which measures are hard constraints
+8.4.1,NEEDS,2.2.2,a threshold for unacceptable waiting gives badly wrong a concrete meaning
+8.4.2,NEEDS,3.4,whose effort counts determines what simplicity means for a scheduler
+8.4.3,TRADEOFF,6.4.6,relying on outside hints ties worst-case behaviour to hint quality
+8.4.4,NEEDS,4.5.3,a typical workload would supply a default assumption when nothing is known
+8.4.5,TRADEOFF,3.4.1,each added step of sophistication buys gain at rising design effort

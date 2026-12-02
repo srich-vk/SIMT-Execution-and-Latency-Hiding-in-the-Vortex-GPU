@@ -1,1 +1,6 @@
 HANDOFF.md
+
+# sweep driver scratch files
+*.lock
+*.lock.q
+*.next.*

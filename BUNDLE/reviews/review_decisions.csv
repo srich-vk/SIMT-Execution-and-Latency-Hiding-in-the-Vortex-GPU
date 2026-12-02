@@ -1,0 +1,155 @@
+action,lid,src,type,dst,reason
+KEEP,L001,1.1.1,NEEDS,4.1.4,kept: passes the rule
+RETYPE,L002,1.1.2,NEEDS,5.5,who must take over depends on which choices other parties can hold
+RETYPE,L003,1.1.4,NEEDS,8.2.3,what sharing adds tells which part of the problem needs competition
+KEEP,L004,1.1.5,NEEDS,5.2.1,kept: passes the rule
+KEEP,L005,1.2.1,NEEDS,4.5.1,kept: passes the rule
+KEEP,L006,1.2.2,NEEDS,2.3,kept: passes the rule
+KEEP,L007,1.3.5,SAME,2.1,kept: passes the rule
+KEEP,L008,2.1.1,NEEDS,2.2.1,kept: passes the rule
+REVERSE,L009,8.2.3,NEEDS,2.1.4,what sharing changes depends partly on whether owner and user goals diverge
+KEEP,L010,2.1.5,TRADEOFF,2.2,kept: passes the rule
+KEEP,L011,2.2.1,NEEDS,4.1.5,kept: passes the rule
+KEEP,L012,2.2.1,NEEDS,4.5.1,kept: passes the rule
+KEEP,L013,2.2.5,NEEDS,4.5.1,kept: passes the rule
+KEEP,L014,2.3.3,NEEDS,5.1.3,kept: heat is a separate scheduler measure only if placement moves it
+KEEP,L015,2.4.3,NEEDS,2.1.2,kept: passes the rule
+KEEP,L016,2.4.5,NEEDS,8.2.4,conflict resolved: context change drives the objective split not vice versa
+KEEP,L017,2.5.1,NEEDS,2.3.1,kept: passes the rule
+KEEP,L018,2.5.2,NEEDS,2.3.5,kept: passes the rule
+KEEP,L019,2.5.2,NEEDS,2.1.2,kept: passes the rule
+KEEP,L020,3.1,NEEDS,6.3,kept: information cost is a component of scheduler cost
+KEEP,L021,3.1.1,NEEDS,5.2,kept: passes the rule
+DROP,L022,3.1.2,TRADEOFF,5.3.1,per-step energy does not depend on which choices recur each cycle
+RETYPE,L023,5.3.4,TRADEOFF,3.1.3,more deliberation per choice and less added delay pull against each other
+KEEP,L024,3.1.3,NEEDS,4.1.1,kept: passes the rule
+KEEP,L025,3.1.5,NEEDS,3.4.1,kept: design effort is part of what the chip costs to make
+KEEP,L026,3.1.6,NEEDS,5.4.4,kept: passes the rule
+KEEP,L027,3.1.6,NEEDS,6.3.3,kept: passes the rule
+KEEP,L028,3.2.1,NEEDS,4.1.5,kept: passes the rule
+KEEP,L029,3.2.1,NEEDS,1.2.1,kept: passes the rule
+KEEP,L030,3.2.2,NEEDS,4.1.6,kept: passes the rule
+KEEP,L031,3.2.2,NEEDS,4.2.2,kept: passes the rule
+KEEP,L032,3.2.3,NEEDS,2.3.1,kept: passes the rule
+KEEP,L033,3.2.3,NEEDS,2.3.2,kept: passes the rule
+KEEP,L034,3.2.5,NEEDS,4.4,kept: passes the rule
+KEEP,L035,3.2.5,NEEDS,4.1.1,kept: passes the rule
+KEEP,L036,3.2.7,NEEDS,2.3.6,kept: passes the rule
+KEEP,L037,3.3,NEEDS,7.4,kept: passes the rule
+KEEP,L038,3.3.1,SAME,7.1.3,kept: passes the rule
+KEEP,L039,3.3.1,NEEDS,2.3.5,kept: passes the rule
+KEEP,L040,3.3.2,NEEDS,4.2,kept: passes the rule
+KEEP,L041,3.3.3,NEEDS,4.1.5,kept: passes the rule
+KEEP,L042,3.3.5,NEEDS,3.1.2,kept: passes the rule
+KEEP,L043,3.4.1,TRADEOFF,8.4.5,kept: passes the rule
+KEEP,L044,3.4.2,NEEDS,1.1.1,kept: passes the rule
+KEEP,L045,3.4.3,NEEDS,4.2.2,kept: passes the rule
+KEEP,L046,3.4.4,NEEDS,5.5.3,kept: passes the rule
+KEEP,L047,3.4.5,TRADEOFF,8.3.5,kept: testers needing predictability pulls against adapting choices
+RETYPE,L048,3.4.6,NEEDS,7.4.5,effort shifts to programmers only if their arrangement substitutes for scheduler quality
+KEEP,L049,4.1.1,NEEDS,5.1.2,kept: passes the rule
+KEEP,L050,4.1.3,TRADEOFF,4.2.3,kept: regrouping by path trades against address locality
+KEEP,L051,4.1.6,NEEDS,5.1.2,kept: passes the rule
+KEEP,L052,4.2,NEEDS,5.1,kept: passes the rule
+KEEP,L053,4.2.1,NEEDS,5.1.2,conflict resolved: concurrency choice is one determinant not the same issue
+RETYPE,L054,5.4.1,NEEDS,4.2.2,how far scheduling shapes memory traffic depends on whether reuse follows run order
+KEEP,L055,4.2.3,NEEDS,5.2.3,kept: passes the rule
+KEEP,L056,4.2.4,NEEDS,6.3,kept: passes the rule
+KEEP,L057,4.2.4,NEEDS,4.3.2,kept: passes the rule
+KEEP,L058,4.2.4,NEEDS,4.4.5,kept: passes the rule
+RETYPE,L059,8.3.4,NEEDS,4.2.5,a misread compounds if reacting can worsen the property reacted to
+REVERSE,L060,8.3,NEEDS,4.5.2,the case for adapting depends on what breadth costs a fixed design
+KEEP,L061,5.1.5,NEEDS,1.2.2,kept: passes the rule
+KEEP,L062,5.1.5,NEEDS,2.3.1,kept: energy-speed relation decides whether holding back issue saves energy
+DROP,L063,5.2.2,TRADEOFF,3.2.1,generic area opportunity cost already carried by 3.1.1 to 5.2
+DROP,L064,5.2.3,TRADEOFF,4.1.3,regrouping tension belongs to 4.2.3 and is already L050
+KEEP,L065,5.3.3,NEEDS,4.3.1,kept: passes the rule
+KEEP,L066,5.3.5,NEEDS,4.3.2,kept: passes the rule
+RETYPE,L067,7.4.4,NEEDS,5.4.3,gains survive chip-wide only if other levels do not undo them
+KEEP,L068,5.4.4,NEEDS,8.1.2,kept: passes the rule
+KEEP,L069,5.4.4,NEEDS,6.3.3,kept: passes the rule
+KEEP,L070,5.5,NEEDS,6.4.5,kept: passes the rule
+KEEP,L071,5.5.1,NEEDS,4.4,kept: passes the rule
+KEEP,L072,5.5.2,NEEDS,6.4.2,kept: passes the rule
+KEEP,L073,5.5.3,NEEDS,6.4.3,kept: passes the rule
+KEEP,L074,5.5.3,TRADEOFF,3.4.3,kept: passes the rule
+KEEP,L075,5.5.4,NEEDS,6.4.4,kept: passes the rule
+KEEP,L076,5.5.5,NEEDS,6.4.6,kept: passes the rule
+KEEP,L077,6.1.5,NEEDS,4.4.4,kept: passes the rule
+KEEP,L078,6.1.6,TRADEOFF,6.3.4,kept: passes the rule
+KEEP,L079,6.2,NEEDS,2.4,kept: passes the rule
+KEEP,L080,6.2.1,NEEDS,2.2.4,kept: passes the rule
+KEEP,L081,6.2.2,NEEDS,4.2.2,kept: passes the rule
+KEEP,L082,6.2.3,NEEDS,5.3.5,kept: passes the rule
+KEEP,L083,6.2.3,NEEDS,4.1.1,kept: passes the rule
+KEEP,L084,6.2.4,NEEDS,4.1,kept: passes the rule
+KEEP,L085,6.2.5,NEEDS,5.1,kept: passes the rule
+KEEP,L086,6.3.2,NEEDS,4.4.5,kept: passes the rule
+KEEP,L087,6.3.6,NEEDS,8.4.5,kept: extra knowledge is worth only what the sophistication it enables gains
+KEEP,L088,6.3.6,NEEDS,6.2.4,kept: passes the rule
+KEEP,L089,6.4.1,NEEDS,4.3.4,kept: passes the rule
+KEEP,L090,6.4.1,NEEDS,4.3.5,kept: passes the rule
+KEEP,L091,6.4.2,NEEDS,4.4,kept: passes the rule
+KEEP,L092,6.4.3,NEEDS,1.3.5,kept: passes the rule
+KEEP,L093,6.4.4,NEEDS,4.4.5,kept: cross-launch history exists only if work repeats
+KEEP,L094,6.4.5,NEEDS,6.3.3,kept: passes the rule
+KEEP,L095,6.4.5,NEEDS,5.3,kept: passes the rule
+KEEP,L096,6.4.6,NEEDS,8.2.3,kept: passes the rule
+KEEP,L097,7.1.5,NEEDS,4.5.3,kept: passes the rule
+KEEP,L098,7.1.5,NEEDS,4.5.4,kept: passes the rule
+KEEP,L099,7.2.1,NEEDS,2.4,kept: passes the rule
+KEEP,L100,7.2.2,NEEDS,6.1.5,kept: passes the rule
+KEEP,L101,7.2.3,NEEDS,6.2.4,kept: passes the rule
+KEEP,L102,7.2.3,NEEDS,5.3.4,kept: passes the rule
+KEEP,L103,7.2.4,NEEDS,8.1.2,kept: passes the rule
+KEEP,L104,7.2.5,NEEDS,6.1.6,kept: passes the rule
+KEEP,L105,7.2.5,NEEDS,3.1.6,kept: passes the rule
+KEEP,L106,7.3.1,NEEDS,5.5,kept: passes the rule
+KEEP,L107,7.3.2,NEEDS,5.4.1,kept: passes the rule
+KEEP,L108,7.3.2,NEEDS,5.5.6,kept: passes the rule
+KEEP,L109,7.3.3,NEEDS,1.3,kept: passes the rule
+KEEP,L110,7.3.4,NEEDS,7.2.1,kept: passes the rule
+KEEP,L111,7.3.6,NEEDS,4.3,kept: passes the rule
+KEEP,L112,7.4.1,NEEDS,4.2,kept: passes the rule
+KEEP,L113,7.4.2,NEEDS,3.3.4,kept: passes the rule
+KEEP,L114,7.4.2,NEEDS,4.1.1,kept: passes the rule
+KEEP,L115,7.4.5,NEEDS,5.5.2,kept: passes the rule
+KEEP,L116,8.1,NEEDS,2.5,kept: passes the rule
+KEEP,L117,8.1.1,NEEDS,1.2.1,kept: passes the rule
+KEEP,L118,8.1.1,NEEDS,2.5.1,kept: passes the rule
+KEEP,L119,8.1.2,NEEDS,5.4.3,kept: passes the rule
+KEEP,L120,8.1.3,NEEDS,3.3.3,kept: passes the rule
+KEEP,L121,8.1.4,NEEDS,2.5.2,kept: passes the rule
+KEEP,L122,8.2.1,NEEDS,2.3.6,kept: passes the rule
+KEEP,L123,8.2.1,NEEDS,3.2.7,kept: passes the rule
+KEEP,L124,8.2.3,NEEDS,2.1.5,kept: passes the rule
+KEEP,L125,8.2.3,NEEDS,4.3.5,kept: passes the rule
+KEEP,L126,8.2.5,NEEDS,4.5.2,kept: passes the rule
+KEEP,L127,8.2.5,NEEDS,8.3.2,kept: passes the rule
+KEEP,L128,8.3,NEEDS,4.3,kept: passes the rule
+KEEP,L129,8.3,NEEDS,8.2.4,kept: passes the rule
+KEEP,L130,8.3.1,NEEDS,4.3.2,kept: passes the rule
+KEEP,L131,8.3.1,NEEDS,5.3.5,kept: passes the rule
+KEEP,L132,8.3.2,NEEDS,6.3.1,kept: passes the rule
+DROP,L133,8.3.3,TRADEOFF,3.4.5,links in one causal chain; neither answer changes the other
+DROP,L134,8.3.5,SAME,5.3.3,design-time fixing and per-program choice are different timescales
+KEEP,L135,8.3.5,NEEDS,5.3.5,kept: passes the rule
+RETYPE,L136,8.3.6,NEEDS,3.4.2,judging adaptive testability needs what makes any scheduler hard to verify
+KEEP,L137,8.4.1,NEEDS,2.4,kept: passes the rule
+KEEP,L138,8.4.1,NEEDS,2.2.2,kept: passes the rule
+KEEP,L139,8.4.2,NEEDS,3.4,kept: passes the rule
+KEEP,L140,8.4.3,TRADEOFF,6.4.6,kept: passes the rule
+KEEP,L141,8.4.4,NEEDS,4.5.3,kept: passes the rule
+ADD,,7.4.1,NEEDS,1.2.1,whether the binding resource is one scheduling can relieve sets the limit
+ADD,,5.3.2,NEEDS,2.2.2,if waiting for completion is too long choices must also happen mid-run
+ADD,,1.3.2,NEEDS,5.2.1,idle lanes are wasted only if the group must move in lockstep
+ADD,,3.3,NEEDS,8.4.5,the marginal gain of sophistication sets when hardware is the better buy
+ADD,,4.1.2,NEEDS,4.2.3,whether co-running threads share a path depends on whether the scheduler can regroup them
+ADD,,6.1.5,NEEDS,4.4.1,work that spawns work makes future work unknowable at launch
+ADD,,4.3.3,NEEDS,4.4.1,work that creates work makes available parallelism grow during the run
+ADD,,8.1,NEEDS,4.5,how varied the work is bears directly on one ideal versus many
+ADD,,4.2.4,NEEDS,8.3.2,the cost of reacting is largely the cost of being able to adapt
+ADD,,8.4.1,NEEDS,2.2.3,whether the worst wait matters decides if starvation counts as badly wrong
+ADD,,5.5.1,NEEDS,6.4.1,choices must wait for run time where only hardware sees the deciding facts
+ADD,,1.2.5,NEEDS,1.3.3,if moving data is useful work then memory paths are worth keeping busy
+ADD,,8.2.2,NEEDS,4.3.5,sharing memory with the CPU matters through how co-runners alter GPU behaviour

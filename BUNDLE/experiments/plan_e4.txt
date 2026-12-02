@@ -1,0 +1,10 @@
+# E4: kernels with real runtime divergence, fixed total work (-n4096), issue width 1
+E4 4 2 0 1 diverge_loop,diverge_large
+E4 4 4 0 1 diverge_loop,diverge_large
+E4 4 8 0 1 diverge_loop,diverge_large
+E4 4 16 0 1 diverge_loop,diverge_large
+E4 4 32 0 1 diverge_loop,diverge_large
+E4 1 8 0 1 diverge_loop,diverge_large
+E4 2 8 0 1 diverge_loop,diverge_large
+E4 8 8 0 1 diverge_loop,diverge_large
+E4 16 8 0 1 diverge_loop,diverge_large

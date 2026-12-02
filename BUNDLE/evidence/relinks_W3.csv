@@ -1,0 +1,6 @@
+eid,add_question,reason
+W1-014,4.2,CCWS changes a workload property (intra-wavefront locality) by throttling in reaction to detected lost locality: a property the scheduler shapes by reacting
+W1-016,6.2.5,For cache-insensitive and most moderately cache-sensitive workloads the paper reports scheduler choice makes little difference and throttling does not engage: locality information that does not change outcomes there
+W1-015,8.3.4,The paper attributes CCWS trailing Best-SWL to a start-up cost of detecting lost locality and a cool-down cost of backing off throttling: the cost of an adaptive scheduler's lag in reading a change
+W1-054,8.1.1,Little's law (concurrency = latency x throughput) is stated as holding for instructions in general: a relation that holds in every context
+W1-060,2.2.1,Preemption improves the high-priority process's turnaround while costing 1.08x-1.38x system throughput: the single-task versus total trade in the other direction

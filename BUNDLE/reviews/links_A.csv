@@ -1,0 +1,61 @@
+src,type,dst,reason
+1.1.1,NEEDS,4.1.4,order-independent correctness depends on whether pieces of work wait on one another
+1.1.2,SAME,5.5,both ask which parts of the system can carry the scheduler's choices
+1.1.4,SAME,8.2.3,both ask what part of the scheduling problem competition between programs creates
+1.1.5,NEEDS,5.2.1,how GPU scheduling differs depends on whether grouped threads must move in lockstep
+1.2.1,NEEDS,4.5.1,the scarcest resource depends on which parts of the chip the workload strains
+1.2.2,NEEDS,2.3,what idleness loses depends on whether time or energy or silicon is the measure
+1.3.5,SAME,2.1,both ask whose perspective decides what the scheduler should count as success
+2.1.1,NEEDS,2.2.1,user and operator goals collide only if raising total throughput slows single tasks
+2.1.4,NEEDS,8.2.3,payer-user divergence depends on whether users share a chip they do not own
+2.1.5,TRADEOFF,2.2,shielding users from each other limits how far total throughput can rise
+2.2.1,NEEDS,4.1.5,co-running slowdown depends on whether one task alone can fill the chip
+2.2.1,NEEDS,4.5.1,interference between co-runners depends on whether they strain the same chip resources
+2.2.5,NEEDS,4.5.1,the definition of a fair share depends on whether tasks strain different resources
+2.3.3,NEEDS,5.1.3,heat needs a separate measure only if placement can move heat without changing energy
+2.4.3,NEEDS,2.1.2,who sets thresholds depends on who has authority to settle party conflicts
+2.4.5,NEEDS,8.2.4,whether the split shifts at run time depends on whether the context can change mid-run
+2.5.1,NEEDS,2.3.1,whether time and energy move together depends on how speed changes energy cost
+2.5.2,NEEDS,2.3.5,a common money value would supply the weights between measures
+2.5.2,NEEDS,2.1.2,the weights depend on whose authority settles conflicts between parties
+3.1,NEEDS,6.3,the scheduler's cost includes what it pays to obtain its information
+3.1.1,NEEDS,5.2,a finer schedulable unit multiplies the state the scheduler must hold
+3.1.2,TRADEOFF,5.3.1,costlier scheduling steps limit how many choices can be remade every cycle
+3.1.3,NEEDS,5.3.4,delay is added when the deliberation wanted exceeds the time per choice
+3.1.3,NEEDS,4.1.1,whether scheduling delay is exposed depends on independent work available to cover it
+3.1.5,NEEDS,3.4.1,design effort is part of what scheduling machinery adds to chip price
+3.1.6,NEEDS,5.4.4,cost growth depends on whether interacting choices are made jointly or separately
+3.1.6,NEEDS,6.3.3,moving information across a larger chip is part of the scheduler's growing cost
+3.2.1,NEEDS,4.1.5,extra compute units pay off only if the work can fill them
+3.2.1,NEEDS,1.2.1,extra compute units pay off only if compute is the scarce resource
+3.2.2,NEEDS,4.1.6,extra nearby storage pays off only where work competes for it
+3.2.2,NEEDS,4.2.2,if reuse depends on run order then scheduling can stand in for added storage
+3.2.3,NEEDS,2.3.1,what saved energy can buy in speed depends on the energy-speed relation
+3.2.3,NEEDS,2.3.2,reallocating energy to speed depends on whether peak power or total energy binds
+3.2.5,NEEDS,4.4,work known ahead lets compilers take over what scheduling hardware would do
+3.2.5,NEEDS,4.1.1,the need for scheduling machinery depends on how much latency parallelism already covers
+3.2.7,NEEDS,2.3.6,the best unit mix follows from which measure each deployment optimises
+3.3,NEEDS,7.4,the value of a smarter scheduler depends on when its improvements stop mattering
+3.3.1,SAME,7.1.3,both ask for the cost basis on which designs are fairly compared
+3.3.1,NEEDS,2.3.5,money is the candidate common scale if time and energy and silicon convert
+3.3.2,NEEDS,4.2,what only scheduling can do depends on which work properties it can shape
+3.3.3,NEEDS,4.1.5,whether added hardware brings new problems depends on whether work can fill it
+3.3.5,NEEDS,3.1.2,under an energy budget the scheduler's per-step energy becomes the deciding cost
+3.4.1,TRADEOFF,8.4.5,steeply rising design effort caps how many steps beyond the simplest are worthwhile
+3.4.2,NEEDS,1.1.1,proof obligations widen if program correctness depends on how work is scheduled
+3.4.3,NEEDS,4.2.2,if reuse depends on run order then programmers must know that order
+3.4.4,NEEDS,5.5.3,programmers need visibility into whichever choices are left to them
+3.4.5,TRADEOFF,8.3.5,each choice made adaptive reduces the predictability testers rely on
+3.4.6,SAME,7.4.5,both ask how far programmer effort substitutes for scheduler sophistication
+4.1.1,NEEDS,5.1.2,the number of groups run at once sets how much independent work is exposed
+4.1.3,TRADEOFF,4.2.3,regrouping threads by path can scatter the data each group touches
+4.1.6,NEEDS,5.1.2,the number of groups run at once sets how many compete for nearby storage
+4.2,NEEDS,5.1,which properties are shapeable depends on what the scheduler can choose among
+4.2.1,NEEDS,5.1.2,whether parallelism is fixed depends on whether concurrent group count is a scheduling choice
+4.2.2,SAME,5.4.1,both ask whether scheduling order changes how much data must move
+4.2.3,NEEDS,5.2.3,influencing divergence requires being able to regroup threads that split
+4.2.4,NEEDS,6.3,the cost of reacting versus shaping depends on what each one's information costs
+4.2.4,NEEDS,4.3.2,abrupt phase changes raise the lag cost of reacting
+4.2.4,NEEDS,4.4.5,repeated runs let advance shaping amortise earlier observations
+4.2.5,SAME,8.3.4,both ask how reactive adaptation can harm the behaviour it targets
+4.5.2,NEEDS,8.3,run-time adaptation could remove the cost of serving a broad mix

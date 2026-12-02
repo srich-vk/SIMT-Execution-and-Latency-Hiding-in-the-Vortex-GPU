@@ -1,0 +1,6 @@
+lid_in_merged,merged_version,alternative_from_B
+L053,4.2.1 NEEDS 5.1.2 (whether parallelism is fixed depends on whether concurrent group count is a scheduling choice),5.1.2 SAME 4.2.1 (both ask whether concurrency level is decided at run time or fixed by the program)
+L023,3.1.3 NEEDS 5.3.4 (delay is added when the deliberation wanted exceeds the time per choice),5.3.4 TRADEOFF 3.1.3 (more deliberation per choice lengthens the delay added to scheduled work)
+L054,4.2.2 SAME 5.4.1 (both ask whether scheduling order changes how much data must move),5.4.1 NEEDS 4.2.2 (the scheduler's effect on traffic hinges on whether reuse depends on run order)
+L016,2.4.5 NEEDS 8.2.4 (whether the split shifts at run time depends on whether the context can change mid-run),8.2.4 NEEDS 2.4.5 (a shifting objective mid-run would mean the context itself changes while running)
+L059,4.2.5 SAME 8.3.4 (both ask how reactive adaptation can harm the behaviour it targets),8.3.4 NEEDS 4.2.5 (if reactions can worsen a property a misread can feed on itself)

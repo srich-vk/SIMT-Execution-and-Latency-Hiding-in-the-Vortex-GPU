@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scheduler Evidence Graph</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a research map for a two-person survey team
+   IDEA an atlas of questions; evidence is laid onto it one source at a time, like survey overlays on a base map
+   PICTURE the live network, stepped: questions alone, then latest-Vortex facts, then the project statement and its paper
+   COLOUR white ground, ink #121212, slate #2e6f8e for controls and Vortex evidence, eight validated cluster hues plus grey; night #10191e
+   TYPE Source Serif 4 600 titles + Inter text
+   LAYOUT title and step strip across the top; graph about two-thirds wide with the panel beside it; phone: title, steps, graph, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#56616a,#9fadb6);--rule:light-dark(#d6dee3,#2a3a43);--panel:light-dark(#eef3f6,#16242c);--ui:light-dark(#2e6f8e,#86bdd8);--edge:light-dark(#8d98a1,#61717b);
+--c0:light-dark(#257de0,#338ced);--c1:light-dark(#f47230,#e76624);--c2:light-dark(#00b894,#00a888);--c3:light-dark(#f2a600,#d28e05);--c4:light-dark(#ee7fac,#e24d8b);--c5:light-dark(#008a17,#0aac23);--c6:light-dark(#6a4ce2,#9887ef);--c7:light-dark(#ec4647,#eb6263);--c8:light-dark(#8f969c,#8a949b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.top{padding-bottom:8px;max-width:1320px;margin:0 auto}
+h1{font:600 clamp(28px,3.6vw,44px)/1.08 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;margin:0 0 10px;max-width:24em;text-wrap:balance}
+h2{font:600 24px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+.lede{margin:0;color:var(--mute);max-width:64em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:8px;margin:16px 0 0}
+.step{border:1px solid var(--rule);background:var(--bg);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;min-height:48px;font-size:13px;line-height:1.35;color:var(--mute)}
+.step b{display:block;font-size:15px;color:var(--ink);font-weight:600}
+.step[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.main{display:grid;gap:20px;padding-top:8px;max-width:1320px;margin:0 auto}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1fr) 380px}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--panel);padding:4px;border-radius:10px}
+button{font:inherit;color:inherit}
+.tab{border:0;background:none;padding:8px 14px;min-height:40px;border-radius:7px;cursor:pointer;font-weight:500;font-size:15px}
+.tab[aria-selected=true]{background:var(--bg);box-shadow:0 0 0 1px var(--rule)}
+.tab:focus-visible,.btn:focus-visible,.row:focus-visible,.step:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ui);outline-offset:2px}
+input[type=search]{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:9px 12px;width:min(260px,100%);min-height:42px}
+select{font:inherit;font-size:15px;color:inherit;background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:6px 8px;min-height:38px;max-width:100%}
+.opts{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:14px;color:var(--mute);min-height:30px;margin-bottom:6px}
+.opts[hidden]{display:none}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:5px 10px;cursor:pointer;font-size:14px;min-height:34px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.opts label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.crumb{font-size:14px;color:var(--mute);display:flex;gap:8px;align-items:center}
+.btn{border:1px solid var(--rule);background:var(--bg);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px;min-height:36px}
+.fig{position:relative;height:clamp(420px,64vh,640px);border:1px solid var(--rule);border-radius:12px;background:var(--bg);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--ink);font-family:Inter,system-ui,sans-serif}
+.lbl{font-size:13px;font-weight:600}
+.idl{font-size:11px;fill:var(--mute)}
+.cnt{font-size:14px;font-weight:600;stroke:none}
+.ed{stroke:var(--edge);stroke-width:1.3;fill:none}
+.t1{stroke-dasharray:6 4}
+.t2{stroke-dasharray:2 3}
+.tr{stroke:var(--rule);stroke-width:1}
+.ed.hl{stroke:var(--ink);stroke-width:2.2}
+.bv{stroke:var(--ui);opacity:.5}
+.bs{stroke:var(--ink);stroke-dasharray:1.5 4;stroke-linecap:round;opacity:.65}
+.dim{opacity:.16}
+.fade{opacity:.26}
+.are{fill:var(--edge)}
+.arh{fill:var(--ink)}
+.nd{fill:var(--f);stroke:var(--bg);stroke-width:1.5}
+.nd.ring{fill:var(--bg);stroke:var(--f);stroke-width:2}
+.nd.sel,.nd.hv{stroke:var(--ink);stroke-width:3}
+.halo{fill:none;stroke:var(--ink);stroke-width:1.8}
+.hit{fill:transparent;cursor:pointer}
+.cc{fill:color-mix(in srgb,var(--f) var(--m),var(--bg));stroke:var(--f);stroke-width:2;cursor:pointer}
+.cc:hover{stroke-width:3.5}
+.ci{stroke:var(--ink);stroke-width:2.5}
+.tip{position:absolute;pointer-events:none;max-width:280px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:8px;z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.panel{background:var(--panel);border-radius:12px;padding:18px;align-self:start}
+@media(min-width:900px){.panel{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.panel h3{font:600 20px/1.25 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.panel .q{font:600 21px/1.3 "Source Serif 4",Georgia,serif;margin:6px 0 10px}
+.small{font-size:13px;color:var(--mute);margin:0 0 10px}
+.note{font-size:13px;background:var(--bg);border-radius:8px;padding:10px 12px;margin:8px 0 12px;color:var(--mute)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--f);flex:none}
+.sw.ring{background:transparent;border:2px solid var(--f)}
+.row{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;padding:8px 6px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.4}
+.row:hover{background:var(--bg)}
+.row .id{color:var(--mute);font-variant-numeric:tabular-nums;flex:none;min-width:3.2em}
+.row .sw{margin-top:4px}
+.bx{display:inline-flex;gap:3px;margin-left:6px;vertical-align:1px}
+.b{font-size:11px;line-height:1.5;padding:0 5px;border-radius:4px;border:1px solid var(--rule);color:var(--mute);white-space:nowrap}
+.b.v{border-color:var(--ui);color:var(--ui)}
+.b.s{border-color:var(--ink);color:var(--ink)}
+.grp{font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 2px}
+.mix{display:grid;grid-template-columns:5.5em minmax(0,1fr) 2em;gap:4px 8px;align-items:center;font-size:13px;margin:8px 0 12px}
+.mix i{display:block;height:8px;border-radius:4px;background:var(--ui)}
+.mix b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.path{font-size:13px;color:var(--mute);margin:0 0 4px}
+.ev{padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px;line-height:1.45}
+.ev:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:5px;border:1px solid var(--rule);color:var(--mute);margin-right:6px;white-space:nowrap}
+.tag.V{border-color:var(--ui);color:var(--ui)}
+.tag.S{border-color:var(--ink);color:var(--ink)}
+.tag.M{border-color:var(--c7);color:var(--c7)}
+.src{font-size:12px;color:var(--mute);overflow-wrap:anywhere;margin-top:3px}
+.chips{margin-top:4px}
+.chip{border:1px solid var(--rule);background:var(--bg);border-radius:6px;padding:2px 7px;font-size:12px;cursor:pointer;margin:4px 4px 0 0;min-height:26px}
+.scroll{overflow-x:auto}
+.mx{border-collapse:collapse;width:100%;font-size:14px}
+.mx th,.mx td{padding:8px 6px;border-bottom:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left;white-space:normal;min-width:12em}
+.mx thead th{font-weight:600;font-size:13px;color:var(--mute);white-space:normal;vertical-align:bottom}
+.mx tbody tr{cursor:pointer}
+.mx tbody tr:hover td{outline:1px solid var(--rule)}
+.mx td.v{background:color-mix(in srgb,var(--ui) var(--p),transparent)}
+.mx td.top{font-weight:700}
+.wrapbox{border:1px solid var(--rule);border-radius:12px;padding:8px 14px}
+.wrapbox h3{font:600 18px/1.3 "Source Serif 4",Georgia,serif;margin:10px 0 6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 4px;font-size:14px;color:var(--mute)}
+.notes{max-width:1320px;margin:0 auto}
+.notes .cols{display:grid;gap:8px 40px}
+@media(min-width:800px){.notes .cols{grid-template-columns:1fr 1fr}}
+.notes p{margin:0 0 10px;max-width:68ch}
+@media(max-width:600px){.fig{height:440px}.mx{font-size:13px}.mx th,.mx td{padding:6px 4px}}
+@media(prefers-reduced-motion:no-preference){.nd,.cc{transition:stroke-width .15s}}
+</style>
+</head>
+<body>
+<header class="band top">
+<h1>Evidence now reaches 220 of the 221 scheduler questions, with our SimX runs attached</h1>
+<p class="lede">Step through the graph as each source is added: the questions alone, then cited facts from the latest Vortex source (master, 1 Dec 2026), then the assigned project statement and the 2021 paper it cites, retrieved prior work, and finally measurements from our own SimX runs. Evidence is attached to questions, not interpreted.</p>
+<div class="steps" id="steps">
+<button class="step" data-step="1"><b>1 · Questions</b><span id="st1"></span></button>
+<button class="step" data-step="2"><b>2 · + Latest Vortex</b><span id="st2"></span></button>
+<button class="step" data-step="3"><b>3 · + Project statement</b><span id="st3"></span></button>
+<button class="step" data-step="4"><b>4 · + Prior work</b><span id="st4"></span></button>
+<button class="step" data-step="5"><b>5 · + Our SimX runs</b><span id="st5"></span></button>
+</div>
+</header>
+<main class="band main">
+<div class="viz">
+<div class="bar">
+<div class="tabs" role="tablist" aria-label="View">
+<button class="tab" role="tab" id="t-map" data-v="map">Cluster map</button>
+<button class="tab" role="tab" id="t-all" data-v="all">All questions</button>
+<button class="tab" role="tab" id="t-evidence" data-v="evidence">Evidence</button>
+<button class="tab" role="tab" id="t-matrix" data-v="matrix">Coverage</button>
+</div>
+<input id="q" type="search" placeholder="Find a question" autocomplete="off" aria-label="Find a question">
+</div>
+<div class="opts" id="opts">
+<span class="crumb" id="crumb"></span>
+<span id="colorby">Colour by <span class="seg"><button id="by-c" data-by="cluster">Cluster</button><button id="by-b" data-by="branch">Branch</button></span></span>
+<label><input type="checkbox" id="tree"> Show tree edges</label>
+</div>
+<div class="fig" id="fig"><svg id="s" role="img" aria-label="Network of scheduler questions grouped into clusters"></svg><div id="tip" class="tip" hidden></div></div>
+<div class="wrapbox" id="evw" hidden>
+<div class="filters">
+<label>Source <select id="f-src"><option value="all">All shown at this step</option><option value="V">Latest Vortex</option><option value="S">Project statement</option><option value="P">2021 paper</option><option value="W">Prior work</option><option value="M">Our SimX runs</option></select></label>
+<label>Kind <select id="f-kind"><option value="all">All kinds</option></select></label>
+<label>Cluster <select id="f-cl"><option value="all">All clusters</option></select></label>
+</div>
+<div id="evlist"></div>
+</div>
+<div class="wrapbox scroll" id="mx" hidden></div>
+<div class="legend" id="lg"></div>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+<section class="band notes">
+<h2>How this was built</h2>
+<div class="cols">
+<div>
+<p><b>Questions and links.</b> 222 questions from the tree. Two agents proposed cross-links under one rule (answering one changes the answer to the other); a third reviewed every link. Result: 139 "needs" links, 8 trade-offs, 2 "same issue".</p>
+<p><b>Clusters.</b> Louvain community detection on the cross-links (weight 1) plus the tree's parent–child edges (weight 0.3). Resolution 0.4, best of 30 seeds, modularity 0.70. Cluster names are labels for their member questions. Clusters are held fixed across the three steps so the change is visible.</p>
+</div>
+<div>
+<p><b>Evidence from the latest Vortex.</b> One agent read master (commit 3fb83fd, 1 Dec 2026) and the v3.0 release (7fe1936, 7 Oct 2026); a second agent re-opened every citation, rewrote 27 items, dropped 1 and added 5. 129 items remain. Items marked "v3.0 differs" record where the release and master disagree.</p>
+<p><b>Evidence from the statement and paper.</b> One agent recorded what the statement names, prescribes and asks, and what the MICRO 2021 paper (arXiv 2110.10857) states; a second checked each item against the retrieved paper, rewrote 23, relinked 20 and added 7. Plotted figure values could not be retrieved and are not used. Prior works beyond this paper are not attached yet.</p>
+</div>
+</div>
+</section>
+<script>const D=__DATA__;</script>
+<script>
+{
+const $=q=>document.querySelector(q);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NB=D.nodes,byId=Object.fromEntries(NB.map(n=>[n.id,n])),EV=D.ev;
+const SHORT=['Objectives and workloads','Change and adaptation','Levels and evaluation','Memory, budget, programmer','Purpose and unit of execution','Sharing and worst cases','Static vs run-time knowledge','Latency, divergence, returns','Weighing goals'];
+const KN={PINS:'Design choice',KNOB:'Setting',COUNTER:'Counter',LIMIT:'Limit',ABSENT:'Not found',DOC:'Docs',SCOPE:'Names',METHOD:'Prescribes',ASK:'Asks',PAPER:'Paper',PRIOR:'Prior work',MEASURE:'Measured'};
+const SRC={V:'Latest Vortex',S:'Project statement',P:'2021 paper',W:'Prior work',M:'Our SimX runs'};
+const STEPOF={V:2,S:3,P:3,W:4,M:5};
+const CODE=new Set(['PINS','KNOB','COUNTER','LIMIT']);
+const br=id=>+id.split('.')[0]-1;
+const col=i=>`var(--c${i})`;
+const st={view:"map",step:5,cl:null,sel:null,by:'cluster',treeC:true,treeA:false,hits:null,hv:null,fs:'all',fk:'all',fc:'all'};
+const treeOn=()=>st.view==='cluster'?st.treeC:st.treeA;
+const out={},inn={},kids={},par={},evQ={};
+D.links.forEach(([a,b,y])=>{(out[a]=out[a]||[]).push([b,y]);(inn[b]=inn[b]||[]).push([a,y]);});
+D.tree.forEach(([p,c])=>{par[c]=p;(kids[p]=kids[p]||[]).push(c);});
+EV.forEach((e,i)=>e.q.forEach(q=>{(evQ[q]=evQ[q]||[]).push(i);}));
+const shown=e=>st.step>=STEPOF[e.s];
+const evOf=id=>st.step<2?[]:(evQ[id]||[]).map(i=>EV[i]).filter(shown);
+const has=(id,s)=>(evQ[id]||[]).some(i=>EV[i].s===s);
+const hasAny=id=>(evQ[id]||[]).some(i=>shown(EV[i]));
+const faded=id=>st.step>=2&&!hasAny(id);
+const named=id=>st.step>=3&&has(id,'S');
+const cov=i=>NB.filter(x=>x.c===i&&hasAny(x.id)).length;
+function pairs(test){const P={};EV.forEach(e=>{if(!test(e))return;const cs=[...new Set(e.q.map(q=>byId[q].c))].sort((a,b)=>a-b);for(let a=0;a<cs.length;a++)for(let b=a+1;b<cs.length;b++){const k=cs[a]+'-'+cs[b];P[k]=(P[k]||0)+1;}});return Object.entries(P).map(([k,w])=>[...k.split('-').map(Number),w]);}
+const PV=pairs(e=>e.s==='V'),PS=pairs(e=>e.s==='S'||e.s==='P');
+const fig=$('#fig'),s=$('#s'),tip=$('#tip'),panel=$('#panel');
+const ncol=n=>st.view==='all'&&st.by==='branch'?col(br(n.id)):col(n.c);
+const seg=(a,b)=>{const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;return[a.x+dx/L*a.r,a.y+dy/L*a.r,b.x-dx/L*(b.r+2),b.y-dy/L*(b.r+2)];};
+const f1=v=>v.toFixed(1);
+const line=(a,b,cls,mk)=>{const[x1,y1,x2,y2]=seg(a,b);return`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" class="${cls}"${mk?` marker-end="url(#${mk})"`:''}/>`;};
+const wrap=(t,n)=>{const w=t.split(' '),L=[];let c='';w.forEach(x=>{if((c+' '+x).trim().length>n&&c){L.push(c);c=x;}else c=(c+' '+x).trim();});if(c)L.push(c);return L;};
+const linked=id=>{const S=new Set();(out[id]||[]).forEach(([b])=>S.add(b));(inn[id]||[]).forEach(([a])=>S.add(a));return S;};
+
+function mapSVG(W,H){
+ const nar=W<520,k=Math.min(W,H)/(nar?85:64),R=D.clusters.map(c=>Math.max(15,Math.sqrt(c.n)*k)),rm=Math.max(...R);
+ const lw=nar?80:152,rx=Math.max(60,(W/2-rm-8-lw)/0.98),ry=Math.max(60,H/2-rm-(nar?64:52));
+ const P=D.clusters.map((c,i)=>({x:W/2+rx*Math.cos(c.a),y:H/2+ry*Math.sin(c.a),r:R[i],ca:Math.cos(c.a),sa:Math.sin(c.a)}));
+ const L2=(a,b,cls,w,t)=>`<line x1="${f1(P[a].x)}" y1="${f1(P[a].y)}" x2="${f1(P[b].x)}" y2="${f1(P[b].y)}" class="${cls}" style="stroke-width:${w.toFixed(1)}"><title>${t}</title></line>`;
+ let h='';
+ D.treeInter.forEach(([a,b,w])=>{h+=L2(a,b,'tr',0.8+w*0.55,`${w} parent–child edge${w>1?'s':''} between these clusters`);});
+ if(st.step>=2)PV.forEach(([a,b,w])=>{h+=L2(a,b,'bv',0.8+w*0.35,`${w} latest-Vortex fact${w>1?'s':''} bear on questions in both clusters`);});
+ if(st.step>=3)PS.forEach(([a,b,w])=>{h+=L2(a,b,'bs',1+w*0.3,`${w} statement or paper item${w>1?'s':''} bear on questions in both clusters`);});
+ D.inter.forEach(([a,b,w])=>{h+=L2(a,b,'ci',2.5,`${w} cross-link between these clusters`);});
+ D.clusters.forEach((c,i)=>{const p=P[i],cv=cov(i),m=st.step<2?22:8+62*cv/c.n;
+  h+=`<circle class="cc" data-cl="${i}" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.r)}" style="--f:${col(i)};--m:${m.toFixed(0)}%"><title>${esc(c.name)}: ${c.n} questions${st.step>=2?`, ${cv} with evidence`:''}</title></circle>`;
+  h+=`<text class="cnt" x="${f1(p.x)}" y="${f1(p.y+5)}" text-anchor="middle" pointer-events="none">${st.step<2?c.n:cv+'/'+c.n}</text>`;
+  const L=wrap(nar?SHORT[i]:c.name,nar?11:20),an=p.ca>0.3?'start':p.ca<-0.3?'end':'middle';
+  const lx=p.x+(p.r+8)*p.ca,ly=p.y+(p.r+8)*p.sa;
+  L.forEach((t,j)=>{const y=an!=='middle'?ly+5-(L.length-1)*7.5+j*15:p.sa<0?ly-4-(L.length-1-j)*15:ly+12+j*15;
+   h+=`<text class="lbl" x="${f1(lx)}" y="${f1(y)}" text-anchor="${an}" pointer-events="none">${esc(t)}</text>`;});
+ });
+ return h;
+}
+function nodeLayer(list,pos,showId){
+ const sel=st.sel,nb=sel?linked(sel):null;let e='',n='';
+ const inSet=new Set(list.map(x=>x.id));
+ if(treeOn())D.tree.forEach(([a,b])=>{if(inSet.has(a)&&inSet.has(b))e+=line(pos[a],pos[b],'tr','');});
+ D.links.forEach(([a,b,y])=>{if(!inSet.has(a)||!inSet.has(b))return;const hl=sel&&(a===sel||b===sel);
+  e+=line(pos[a],pos[b],`ed t${y}${hl?' hl':''}${sel&&!hl?' dim':''}`,y===0?(hl?'ah':'ae'):'');});
+ list.forEach(x=>{const p=pos[x.id],dim=sel&&x.id!==sel&&!nb.has(x.id),fd=!dim&&faded(x.id)&&x.id!==sel;
+  const cls=`${dim?' dim':''}${fd?' fade':''}`;
+  if(named(x.id))n+=`<circle class="halo${cls}" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.r+3.5)}" pointer-events="none"/>`;
+  n+=`<circle class="nd${x.k?'':' ring'}${x.id===sel?' sel':''}${x.id===st.hv?' hv':''}${cls}" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.r)}" style="--f:${ncol(x)}" pointer-events="none"/>`;
+  n+=`<circle class="hit" data-id="${x.id}" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(p.r+6)}"/>`;
+  if(showId)n+=`<text class="idl${cls}" x="${f1(p.x+p.r+5)}" y="${f1(p.y+4)}" pointer-events="none">${x.id}</text>`;});
+ return e+n;
+}
+function clusterSVG(W,H){
+ const list=NB.filter(x=>x.c===st.cl),m=W<520?26:40,pos={};
+ list.forEach(x=>{pos[x.id]={x:W/2+x.zx*(W/2-m-14),y:H/2+x.zy*(H/2-m),r:(W<520?5:6)+Math.min(x.k,6)*1.6};});
+ return nodeLayer(list,pos,true);
+}
+function allSVG(W,H){
+ const mx=W<520?14:30,mt=34,mb=16,pos={};
+ NB.forEach(x=>{pos[x.id]={x:mx+x.fx*(W-2*mx),y:mt+x.fy*(H-mt-mb),r:(W<520?2.6:3.4)+Math.min(x.k,6)*0.8};});
+ let h=nodeLayer(NB,pos,false);
+ D.clusters.forEach((c,i)=>{const ms=NB.filter(x=>x.c===i),cx=ms.reduce((a,x)=>a+pos[x.id].x,0)/ms.length,ty=Math.min(...ms.map(x=>pos[x.id].y))-10;
+  const t=W<520?SHORT[i].split(' ')[0]:SHORT[i],hw=t.length*3.6;
+  h+=`<text class="lbl" x="${f1(Math.min(Math.max(cx,hw+6),W-hw-6))}" y="${f1(Math.max(ty,16))}" text-anchor="middle" pointer-events="none">${esc(t)}</text>`;});
+ return h;
+}
+function draw(){
+ const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const defs=`<defs>${['e','h'].map(k=>`<marker id="a${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${k==='h'?6:7}" markerHeight="${k==='h'?6:7}" orient="auto"><path d="M0,1L10,5L0,9z" class="ar${k}"/></marker>`).join('')}</defs>`;
+ s.innerHTML=defs+(st.view==='map'?mapSVG(W,H):st.view==='cluster'?clusterSVG(W,H):allSVG(W,H));
+}
+const badges=id=>{if(st.step<2)return'';const L=(evQ[id]||[]).map(i=>EV[i]),v=L.filter(e=>e.s==='V').length,sN=L.filter(e=>e.s==='S').length,p=L.filter(e=>e.s==='P').length;
+ let b='';if(v)b+=`<span class="b v">V ${v}</span>`;if(st.step>=3&&sN)b+=`<span class="b s">S ${sN}</span>`;if(st.step>=3&&p)b+=`<span class="b">P ${p}</span>`;const w=L.filter(e=>e.s==="W").length;if(st.step>=4&&w)b+=`<span class="b">W ${w}</span>`;const m=L.filter(e=>e.s==="M").length;if(st.step>=5&&m)b+=`<span class="b v">M ${m}</span>`;return b?`<span class="bx">${b}</span>`:'';};
+const qrow=(id,extra)=>{const x=byId[id];return`<button class="row" data-go="${id}" data-hv="${id}"><span class="sw${x.k?'':' ring'}" style="--f:${col(x.c)}"></span><span class="id">${id}</span><span>${esc(x.t)}${badges(id)}${extra||''}</span></button>`;};
+const crow=i=>{const c=D.clusters[i],top=D.matrix[i].map((v,j)=>[v,j]).sort((a,b)=>b[0]-a[0]).slice(0,2).filter(a=>a[0]>0).map(a=>D.branches[a[1]]).join(', ');
+ return`<button class="row" data-cl="${i}"><span class="sw" style="--f:${col(i)}"></span><span><b>${esc(c.name)}</b><br><span class="small">${c.n} questions · ${D.internal[i]} links inside · mostly ${esc(top)}${st.step>=2?` · ${cov(i)} with evidence`:''}</span></span></button>`;};
+const evHTML=(e,chips)=>`<div class="ev"><span class="tag ${e.s}">${KN[e.k]||e.k}</span>${esc(e.f)}<div class="src">${esc(e.i)} · ${esc(e.src)}${e.v30&&e.v30.startsWith('differs')?` · v3.0 ${esc(e.v30)}`:''}</div>${chips?`<div class="chips">${e.q.map(q=>`<button class="chip" data-go="${q}" title="${esc(byId[q]?byId[q].t:'')}">${q}</button>`).join('')}</div>`:''}</div>`;
+function renderPanel(){
+ let h='';
+ if(st.hits){h+=`<h3>${st.hits.length} match${st.hits.length===1?'':'es'}</h3>`+(st.hits.length?st.hits.slice(0,40).map(x=>qrow(x.id)).join(''):`<p class="small">No question contains that text.</p>`);}
+ else if(st.sel){const x=byId[st.sel],c=D.clusters[x.c],ch=[];let p=par[x.id];while(p){ch.unshift(p);p=par[p];}
+  h+=`<button class="btn" data-back="1">← ${st.view==='cluster'?'Back to cluster':'Clear selection'}</button>`;
+  h+=`<p class="path" style="margin-top:12px">${ch.map(a=>esc(byId[a]?byId[a].t:'')).join(' › ')||'Branch heading'}</p><p class="q">${esc(x.t)}</p>`;
+  h+=`<button class="row" data-cl="${x.c}" style="padding-left:0"><span class="sw" style="--f:${col(x.c)}"></span><span>${esc(c.name)} · branch: ${D.branches[br(x.id)]} · id ${x.id}</span></button>`;
+  if(st.step>=2){const L=evOf(x.id);
+   ['S','V','P','W','M'].forEach(sk=>{const l=L.filter(e=>e.s===sk);if(l.length)h+=`<p class="grp">Evidence · ${SRC[sk]} (${l.length})</p>`+l.map(e=>evHTML(e,false)).join('');});
+   if(!L.length)h+=`<p class="note">No evidence from ${st.step===2?'the latest Vortex':'these sources'} is attached to this question.</p>`;}
+  const G=[['Needs the answer to',(out[x.id]||[]).filter(a=>a[1]===0).map(a=>a[0])],['Needed by',(inn[x.id]||[]).filter(a=>a[1]===0).map(a=>a[0])],
+   ['Trades off against',[...(out[x.id]||[]),...(inn[x.id]||[])].filter(a=>a[1]===1).map(a=>a[0])],['Same issue as',[...(out[x.id]||[]),...(inn[x.id]||[])].filter(a=>a[1]===2).map(a=>a[0])]];
+  const any=G.some(g=>g[1].length);
+  G.forEach(([t,l])=>{if(l.length)h+=`<p class="grp">${t}</p>`+l.map(id=>qrow(id,byId[id].c!==x.c?' <span class="small">(other cluster)</span>':'')).join('');});
+  if(!any)h+=`<p class="small">No cross-links. The tree alone holds this question in place.</p>`;
+  if(kids[x.id])h+=`<p class="grp">Sub-questions in the tree</p>`+kids[x.id].map(id=>qrow(id)).join('');}
+ else if(st.view==='cluster'){const i=st.cl,c=D.clusters[i],mx=Math.max(...D.matrix[i]);
+  h+=`<h3><span class="sw" style="--f:${col(i)};margin-right:8px"></span>${esc(c.name)}</h3><p class="small">${c.n} questions · ${D.internal[i]} cross-links inside${st.step>=2?` · ${cov(i)} with evidence at this step`:''} · hollow dots have no cross-link</p>`;
+  if(st.step>=3&&D.clNote[i])h+=`<div class="note"><b>Project statement and this cluster.</b> ${esc(D.clNote[i].replace(/^Cluster C\d \([^)]*\): /,''))}</div>`;
+  h+=`<div class="mix">${D.matrix[i].map((v,j)=>v?`<span>${D.branches[j]}</span><i style="width:${(v/mx*100).toFixed(0)}%"></i><b>${v}</b>`:'').join('')}</div>`;
+  h+=NB.filter(x=>x.c===i).map(x=>qrow(x.id)).join('');}
+ else if(st.view==='evidence'){h+=`<h3>Evidence items</h3><p class="small">Each item is a cited fact. Tags say what kind: a design choice, setting, counter, limit or doc line in Vortex; what the statement names, prescribes or asks; a statement in the 2021 paper or in prior work; or a measurement from our SimX runs. Click a question id to open it.</p>`+[['V'],['S'],['P'],['W'],['M']].map(([k])=>`<p class="small"><span class="tag ${k}">${SRC[k]}</span>${EV.filter(e=>e.s===k).length} items${st.step<STEPOF[k]?' · not added at this step':''}</p>`).join('');}
+ else{h+=`<h3>Nine clusters</h3><p class="small">Pick a cluster to open it.${st.step>=2?' Circle fill and the count show how many of its questions carry evidence at this step.':''}</p>`+D.clusters.map((c,i)=>crow(i)).join('');}
+ panel.innerHTML=h;
+}
+function renderEvidence(){
+ const L=EV.filter(e=>shown(e)&&(st.fs==='all'||e.s===st.fs)&&(st.fk==='all'||e.k===st.fk)&&(st.fc==='all'||e.q.some(q=>byId[q].c===+st.fc)));
+ $('#evlist').innerHTML=st.step<2?`<p class="small" style="padding:10px 0">Step 1 has no evidence. Choose a later step above.</p>`:`<p class="small" style="margin:6px 0 0">${L.length} items</p>`+L.map(e=>evHTML(e,true)).join('');
+}
+function renderMatrix(){
+ const mxv=Math.max(...D.matrix.flat());
+ let h=`<h3>Questions per cluster, by original branch</h3><table class="mx"><thead><tr><th>Cluster</th>${D.branches.map(b=>`<th>${b}</th>`).join('')}<th>Total</th></tr></thead><tbody>`;
+ D.matrix.forEach((r,i)=>{const top=Math.max(...r);
+  h+=`<tr data-cl="${i}"><td><span class="sw" style="--f:${col(i)};margin-right:8px;vertical-align:-1px"></span>${esc(D.clusters[i].name)}</td>${r.map(v=>v?`<td class="v${v===top?' top':''}" style="--p:${(10+60*v/mxv).toFixed(0)}%">${v}</td>`:'<td></td>').join('')}<td>${D.clusters[i].n}</td></tr>`;});
+ h+=`</tbody></table><p class="small" style="margin:10px 0 14px">Bold marks each cluster's largest branch. No cluster sits inside a single branch.</p>`;
+ const C=D.clusters.map((c,i)=>{const ms=NB.filter(x=>x.c===i).map(x=>x.id),E=id=>(evQ[id]||[]).map(j=>EV[j]);
+  const v=ms.filter(id=>E(id).some(e=>e.s==='V')).length,vc=ms.filter(id=>E(id).some(e=>e.s==='V'&&CODE.has(e.k))).length,sn=ms.filter(id=>E(id).some(e=>e.s==='S')).length,
+   p=ms.filter(id=>E(id).some(e=>e.s==='P')).length,w=ms.filter(id=>E(id).some(e=>e.s==='W')).length,mm=ms.filter(id=>E(id).some(e=>e.s==='M')).length,both=ms.filter(id=>E(id).some(e=>e.s==='S')&&E(id).some(e=>e.s==='V'&&CODE.has(e.k))).length,none=ms.filter(id=>!E(id).length).length;
+  return[c.n,v,vc,sn,p,w,mm,both,none];});
+ const heads=['Questions','Any latest-Vortex fact','Vortex code fact (choice, setting, counter, limit)','Named by statement','2021 paper fact','Prior work','Our SimX runs','Named and Vortex code fact','No evidence'];
+ const tot=heads.map((_,j)=>C.reduce((a,r)=>a+r[j],0));
+ h+=`<h3>Evidence coverage per cluster (all five steps)</h3><table class="mx"><thead><tr><th>Cluster</th>${heads.map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>`;
+ C.forEach((r,i)=>{h+=`<tr data-cl="${i}"><td><span class="sw" style="--f:${col(i)};margin-right:8px;vertical-align:-1px"></span>${esc(D.clusters[i].name)}</td>${r.map((v,j)=>`<td${j>0&&v?` class="v" style="--p:${(6+50*v/r[0]).toFixed(0)}%"`:''}>${v||''}</td>`).join('')}</tr>`;});
+ h+=`<tr><td><b>All clusters</b></td>${tot.map(v=>`<td><b>${v}</b></td>`).join('')}</tr></tbody></table><p class="small" style="margin:10px 0 4px">Counts are questions, not items. A question counts once per column however many items touch it. Shading is the share of the cluster's questions.</p>`;
+ $('#mx').innerHTML=h;
+}
+function legend(){
+ const base=st.view==='map'?
+  `<span><svg width="30" height="10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--ink)" stroke-width="2.5"/></svg>cross-link between clusters</span><span><svg width="30" height="10"><line x1="0" y1="5" x2="30" y2="5" stroke="var(--rule)" stroke-width="3"/></svg>parent–child edges between clusters</span>`+
+  (st.step>=2?`<span><svg width="30" height="10"><line x1="0" y1="5" x2="30" y2="5" class="bv" stroke-width="2.5"/></svg>latest-Vortex facts shared by both clusters</span>`:'')+
+  (st.step>=3?`<span><svg width="30" height="10"><line x1="1" y1="5" x2="30" y2="5" class="bs" stroke-width="2.5"/></svg>statement or paper items shared by both</span>`:'')+
+  (st.step>=2?`<span>fill and count = questions with evidence</span>`:`<span>circle size = number of questions</span>`)
+  :st.view==='matrix'||st.view==='evidence'?'':
+  `<span><svg width="34" height="10"><line x1="0" y1="5" x2="26" y2="5" class="ed"/><path d="M25,1L33,5L25,9z" class="are"/></svg>needs the answer to</span><span><svg width="30" height="10"><line x1="0" y1="5" x2="30" y2="5" class="ed t1"/></svg>trades off against</span><span><svg width="30" height="10"><line x1="0" y1="5" x2="30" y2="5" class="ed t2"/></svg>same issue</span><span><span class="sw ring" style="--f:var(--mute)"></span>no cross-link</span>`+
+  (st.step>=2?`<span><span class="sw fade" style="--f:var(--mute)"></span>faded = no evidence yet</span>`:'')+
+  (st.step>=3?`<span><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="var(--mute)"/><circle cx="8" cy="8" r="6.5" class="halo"/></svg>named by the statement</span>`:'')+
+  (st.view==='all'&&st.by==='branch'?D.branches.map((b,i)=>`<span><span class="sw" style="--f:${col(i)}"></span>${b}</span>`).join(''):'');
+ $('#lg').innerHTML=base;
+}
+function render(){
+ const v=st.view==='cluster'?'map':st.view;
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
+ document.querySelectorAll('.step').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.step===st.step));
+ const graph=st.view==='map'||st.view==='cluster'||st.view==='all';
+ $('#fig').hidden=!graph;$('#mx').hidden=st.view!=='matrix';$('#evw').hidden=st.view!=='evidence';
+ $('#opts').hidden=!(st.view==='cluster'||st.view==='all');
+ $('#colorby').hidden=st.view!=='all';
+ $('#crumb').innerHTML=st.view==='cluster'?`<button class="btn" data-up="1">← All clusters</button><span>${esc(D.clusters[st.cl].name)}</span>`:'';
+ $('#tree').checked=treeOn();
+ $('#by-c').setAttribute('aria-pressed',st.by==='cluster');$('#by-b').setAttribute('aria-pressed',st.by==='branch');
+ if(st.view==='matrix')renderMatrix();else if(st.view==='evidence')renderEvidence();else draw();
+ legend();renderPanel();
+}
+{const nv=EV.filter(e=>e.s==='V'),ns=EV.filter(e=>e.s==='S'||e.s==='P'),nw=EV.filter(e=>e.s==='W'),reach=f=>new Set(EV.filter(f).flatMap(e=>e.q)).size;
+ $('#st1').textContent=`${NB.length} questions, ${D.links.length} cross-links, 9 clusters`;
+ $('#st2').textContent=`${nv.length} cited facts from the source; ${reach(e=>e.s==='V')} questions reached`;
+ $('#st3').textContent=`${ns.length} statement and paper items; ${reach(e=>e.s==='S')} questions named, ${reach(e=>e.s==='P')} reached by the paper`;
+ $('#st4').textContent=`${nw.length} items from retrieved prior work; ${reach(e=>e.s!=='M')} questions now have evidence`;
+ $('#st5').textContent=`${EV.filter(e=>e.s==='M').length} measured results from our runs; ${reach(e=>e.s==='M')} questions reached`;
+ const kinds=[...new Set(EV.map(e=>e.k))];$('#f-kind').innerHTML+=kinds.map(k=>`<option value="${k}">${KN[k]||k}</option>`).join('');
+ $('#f-cl').innerHTML+=D.clusters.map((c,i)=>`<option value="${i}">${esc(c.name)}</option>`).join('');}
+const openCl=i=>{st.view='cluster';st.cl=+i;st.sel=null;st.hits=null;render();};
+const select=id=>{const x=byId[id];if(!x)return;st.hits=null;st.sel=id;if(st.view!=='all'){st.view='cluster';st.cl=x.c;}render();};
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{st.view=t.dataset.v;st.sel=null;st.hits=null;$('#q').value='';render();}));
+document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>{st.step=+b.dataset.step;render();}));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{st.by=b.dataset.by;render();}));
+$('#tree').addEventListener('change',e=>{if(st.view==='cluster')st.treeC=e.target.checked;else st.treeA=e.target.checked;draw();});
+['f-src','f-kind','f-cl'].forEach(id=>$('#'+id).addEventListener('change',e=>{st[{'f-src':'fs','f-kind':'fk','f-cl':'fc'}[id]]=e.target.value;renderEvidence();}));
+s.addEventListener('click',e=>{const t=e.target.closest('[data-id],[data-cl]');if(!t){if(st.sel){st.sel=null;render();}return;}
+ if(t.dataset.cl!==undefined)openCl(t.dataset.cl);else select(t.dataset.id);});
+s.addEventListener('pointermove',e=>{const t=e.target.closest('[data-id]');if(!t){tip.hidden=true;return;}
+ const x=byId[t.dataset.id],r=fig.getBoundingClientRect(),ne=evOf(x.id).length;tip.textContent=`${x.id}  ${x.t}${st.step>=2?`  (${ne} evidence item${ne===1?'':'s'})`:''}`;tip.hidden=false;
+ const left=Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-8),top=e.clientY-r.top+14;
+ tip.style.left=Math.max(8,left)+'px';tip.style.top=(top+tip.offsetHeight>r.height?e.clientY-r.top-tip.offsetHeight-10:top)+'px';});
+s.addEventListener('pointerleave',()=>{tip.hidden=true;});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g&&!s.contains(g)){if(st.view==='evidence')st.view='map';select(g.dataset.go);return;}
+ const c=e.target.closest('.panel [data-cl],.mx [data-cl]');if(c){openCl(c.dataset.cl);return;}
+ if(e.target.closest('[data-back]')){st.sel=null;render();return;}
+ if(e.target.closest('[data-up]')){st.view='map';st.sel=null;render();}});
+panel.addEventListener('pointerover',e=>{const r=e.target.closest('[data-hv]');const id=r?r.dataset.hv:null;if(id!==st.hv&&(st.view==='cluster'||st.view==='all')){st.hv=id;draw();}});
+panel.addEventListener('pointerleave',()=>{if(st.hv){st.hv=null;if(st.view==='cluster'||st.view==='all')draw();}});
+$('#q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();st.hits=v.length<2?null:NB.filter(x=>x.t.toLowerCase().includes(v)||x.id===v);renderPanel();});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';st.hits=null;renderPanel();}});
+const ro=new ResizeObserver(()=>{if(st.view==='map'||st.view==='cluster'||st.view==='all')draw();});ro.observe(fig);
+render();
+}
+</script>
+</body>
+</html>

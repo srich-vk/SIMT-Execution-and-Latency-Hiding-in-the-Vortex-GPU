@@ -1,0 +1,312 @@
+#!/bin/bash
+
+# Copyright © 2019-2023
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# exit when any command fails
+set -e
+
+TOOLCHAIN_REV=${TOOLCHAIN_REV:=v3.0.3}
+TOOLDIR=${TOOLDIR:=/root/tools}
+OSVERSION=${OSVERSION:=ubuntu/focal}
+
+REPOSITORY=https://raw.githubusercontent.com/vortexgpgpu/vortex-toolchain-prebuilt/${TOOLCHAIN_REV}
+
+# Download <name>.tar.bz2 from <dir>, published whole or as the parts
+# ci/toolchain_prebuilt.sh's `split -b 50M` wrote (.partaa, .partab, ... .partzz),
+# and leave it whole in the current directory. Parts are fetched in order
+# until the server answers 404 (wget exit 8), so the count follows the
+# release instead of being hard-coded here. A missing first part, or any
+# other wget failure, is an error.
+fetch_parts()
+{
+    local name=$1 dir=$2 x rc
+    rm -f $name.tar.bz2 $name.tar.bz2.part*
+    for x in {a..z}{a..z}; do
+        rc=0
+        wget $REPOSITORY/$dir/$name.tar.bz2.part$x || rc=$?
+        if [ $rc -ne 0 ]; then
+            rm -f $name.tar.bz2.part$x
+            if [ $rc -eq 8 ] && [ $x != aa ]; then
+                break
+            fi
+            echo "error: $name: cannot fetch $REPOSITORY/$dir/$name.tar.bz2.part$x (wget exit $rc)"
+            exit 1
+        fi
+    done
+    cat $name.tar.bz2.part* > $name.tar.bz2
+    rm -f $name.tar.bz2.part*
+}
+
+riscv32()
+{
+    # The focal build only needs glibc 2.14, so EL9 reuses it (the centos/7
+    # bundle is GCC 13, whose newlib no longer defines HAVE_INITFINI_ARRAY).
+    osdir=$OSVERSION
+    case $OSVERSION in
+    "rhel/9")   osdir=ubuntu/focal ;;
+    esac
+    fetch_parts riscv32-gnu-toolchain riscv32-gnu-toolchain/$osdir
+    tar -xvf riscv32-gnu-toolchain.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/riscv32-gnu-toolchain && mv riscv32-gnu-toolchain $TOOLDIR
+    rm -rf riscv32-gnu-toolchain.tar.bz2*
+}
+
+riscv64()
+{
+    # See riscv32: EL9 reuses the focal build.
+    osdir=$OSVERSION
+    case $OSVERSION in
+    "rhel/9")   osdir=ubuntu/focal ;;
+    esac
+    fetch_parts riscv64-gnu-toolchain riscv64-gnu-toolchain/$osdir
+    tar -xvf riscv64-gnu-toolchain.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/riscv64-gnu-toolchain && mv riscv64-gnu-toolchain $TOOLDIR
+    rm -rf riscv64-gnu-toolchain riscv64-gnu-toolchain.tar.bz2*
+}
+
+llvm()
+{
+    fetch_parts llvm-vortex llvm-vortex/$OSVERSION
+    tar -xvf llvm-vortex.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/llvm-vortex && mv llvm-vortex $TOOLDIR
+    rm -rf llvm-vortex llvm-vortex.tar.bz2*
+}
+
+libcrt32()
+{
+    wget $REPOSITORY/libcrt32/libcrt32.tar.bz2
+    tar -xvf libcrt32.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/libcrt32 && mv libcrt32 $TOOLDIR
+    rm -rf libcrt32 libcrt32.tar.bz2
+}
+
+libcrt64()
+{
+    wget $REPOSITORY/libcrt64/libcrt64.tar.bz2
+    tar -xvf libcrt64.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/libcrt64 && mv libcrt64 $TOOLDIR
+    rm -rf libcrt64 libcrt64.tar.bz2
+}
+
+libc32()
+{
+    wget $REPOSITORY/libc32/libc32.tar.bz2
+    tar -xvf libc32.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/libc32 && mv libc32 $TOOLDIR
+    rm -rf libc32 libc32.tar.bz2
+}
+
+libc64()
+{
+    wget $REPOSITORY/libc64/libc64.tar.bz2
+    tar -xvf libc64.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/libc64 && mv libc64 $TOOLDIR
+    rm -rf libc64 libc64.tar.bz2
+}
+
+pocl()
+{
+    wget $REPOSITORY/pocl/$OSVERSION/pocl.tar.bz2
+    tar -xvf pocl.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/pocl && mv pocl $TOOLDIR
+    rm -rf pocl.tar.bz2
+    # PoCL is built ICD-only; the OpenCL loader (ocl-icd) discovers the Vortex
+    # platform via this vendor .icd. Regenerate it to point at the relocated
+    # libpocl so the install works under any $TOOLDIR (the bundled .icd carries
+    # the build-time path).
+    icd_dir="$TOOLDIR/pocl/etc/OpenCL/vendors"
+    if [ -d "$icd_dir" ]; then
+        libpocl=$(ls "$TOOLDIR"/pocl/lib/libpocl.so.*.* 2>/dev/null | head -1)
+        [ -n "$libpocl" ] && echo "$libpocl" > "$icd_dir/pocl.icd"
+    fi
+}
+
+chipstar()
+{
+    wget $REPOSITORY/chipstar/$OSVERSION/chipstar.tar.bz2
+    tar -xvf chipstar.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/chipstar && mv chipstar $TOOLDIR
+    rm -rf chipstar.tar.bz2
+}
+
+mesa()
+{
+    wget $REPOSITORY/mesa-vortex/$OSVERSION/mesa-vortex.tar.bz2
+    tar -xvf mesa-vortex.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/mesa-vortex && mv mesa-vortex $TOOLDIR
+    rm -rf mesa-vortex.tar.bz2
+}
+
+verilator()
+{
+    fetch_parts verilator verilator/$OSVERSION
+    tar -xvf verilator.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/verilator && mv verilator $TOOLDIR
+    rm -rf verilator verilator.tar.bz2*
+}
+# CIRCT: the SystemVerilog frontend of the synthesis flows (circt-verilog,
+# circt-opt, firtool), packaged in parts as verilator is.
+circt()
+{
+    fetch_parts circt circt/$OSVERSION
+    tar -xvf circt.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/circt && mv circt $TOOLDIR
+    rm -rf circt circt.tar.bz2*
+}
+# Foldsim: the FAME-5 simulator compiler of hw/syn/foldsim (the Foldsim
+# driver and foldsim-opt), built on CIRCT.
+foldsim()
+{
+    rm -f foldsim.tar.bz2
+    wget $REPOSITORY/foldsim/$OSVERSION/foldsim.tar.bz2
+    tar -xvf foldsim.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/foldsim && mv foldsim $TOOLDIR
+    rm -rf foldsim foldsim.tar.bz2
+}
+# Beacon (orcaslab/beacon): the logic-level and area screen ci/logic_gate.py
+# and the `<dut>-beacon` targets run (the `beacon` driver and beacon-opt).
+beacon()
+{
+    rm -f beacon.tar.bz2
+    wget $REPOSITORY/beacon/$OSVERSION/beacon.tar.bz2
+    tar -xvf beacon.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/beacon && mv beacon $TOOLDIR
+    rm -rf beacon beacon.tar.bz2
+}
+
+yosys()
+{
+    fetch_parts yosys yosys/$OSVERSION
+    tar -xvf yosys.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/yosys && mv yosys $TOOLDIR
+    rm -rf yosys yosys.tar.bz2*
+}
+
+sta()
+{
+    wget $REPOSITORY/sta/$OSVERSION/sta.tar.bz2
+    tar -xvf sta.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/sta && mv sta $TOOLDIR
+    rm -rf sta sta.tar.bz2
+}
+
+# gem5 — slim runtime (build/{X86,ARM}/gem5.opt + configs/), ~50 MB
+# uncompressed. Produced by ci/gem5_install.sh; consumed via $GEM5_HOME
+# by ci/gem5_run_app.py / ci/gem5_run_hostless_app.py.
+gem5()
+{
+    # The prebuilt gem5.opt is linked against tcmalloc (gem5_install.sh builds
+    # it with libgoogle-perftools-dev present), so the consuming host needs the
+    # perftools runtime lib (libtcmalloc_minimal.so.4). Hosted CI runners don't
+    # ship it by default; install it so gem5.opt can load. Best-effort: don't
+    # abort the toolchain install if the package name differs on this distro.
+    if command -v apt-get >/dev/null 2>&1; then
+        DEBIAN_FRONTEND=noninteractive sudo apt-get install -y libgoogle-perftools4 \
+            || DEBIAN_FRONTEND=noninteractive sudo apt-get install -y google-perftools \
+            || echo "WARNING: could not install perftools runtime; gem5.opt may fail to load libtcmalloc"
+    fi
+    wget $REPOSITORY/gem5/$OSVERSION/gem5.tar.bz2
+    tar -xvf gem5.tar.bz2
+    mkdir -p $TOOLDIR && rm -rf $TOOLDIR/gem5 && mv gem5 $TOOLDIR
+    rm -rf gem5 gem5.tar.bz2
+}
+
+# Every component but the optional ones, Foldsim and gem5 — the default when
+# the script is run with no arguments, and the shared body of --all.
+install_base()
+{
+    pocl
+    chipstar
+    verilator
+    llvm
+    libcrt32
+    libcrt64
+    libc32
+    libc64
+    riscv32
+    riscv64
+    circt
+    yosys
+    sta
+    mesa
+}
+
+# SST is built from source by ci/sst_install.sh — see the matching
+# comment in toolchain_prebuilt.sh.in.
+
+show_usage()
+{
+    echo "Install Pre-built Vortex Toolchain"
+    echo "Usage: $0 [--pocl] [--chipstar] [--mesa] [--verilator] [--riscv32] [--riscv64] [--llvm] [--libcrt32] [--libcrt64] [--libc32] [--libc64] [--circt] [--foldsim] [--beacon] [--yosys] [--sta] [--gem5] [--all] [-h|--help]"
+    echo "  (no arguments: install all components except Foldsim, Beacon and gem5)"
+    echo "  Foldsim, Beacon and gem5 are opt-in: Foldsim serves only the Foldsim flow,"
+    echo "  Beacon only the logic gate, and gem5 is a large source build. --all"
+    echo "  installs them too."
+}
+
+# Default with no arguments: install every component except the opt-in ones.
+if [ "$#" -eq 0 ]; then
+    install_base
+    exit 0
+fi
+
+while [ "$1" != "" ]; do
+    case $1 in
+        --pocl ) pocl
+                ;;
+        --chipstar ) chipstar
+                ;;
+        --mesa ) mesa
+                ;;
+        --verilator ) verilator
+                ;;
+        --riscv32 ) riscv32
+                ;;
+        --riscv64 ) riscv64
+                ;;
+        --llvm ) llvm
+                ;;
+        --libcrt32 ) libcrt32
+                ;;
+        --libcrt64 ) libcrt64
+                ;;
+        --libc32 ) libc32
+                ;;
+        --libc64 ) libc64
+                ;;
+        --circt ) circt
+                ;;
+        --foldsim ) foldsim
+                ;;
+        --beacon ) beacon
+                ;;
+        --yosys ) yosys
+                ;;
+        --sta ) sta
+                ;;
+        --gem5 ) gem5
+                ;;
+        --all ) install_base
+                foldsim
+                beacon
+                gem5
+                ;;
+        -h | --help ) show_usage
+                exit
+                ;;
+        * ) show_usage
+                exit 1
+    esac
+    shift
+done

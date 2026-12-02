@@ -1,0 +1,3118 @@
+{
+ "nodes": [
+  {
+   "id": "0",
+   "text": "What should an ideal GPU scheduler look like?",
+   "depth": 0,
+   "parent": null
+  },
+  {
+   "id": "1",
+   "text": "What is a scheduler for?",
+   "depth": 1,
+   "parent": "0"
+  },
+  {
+   "id": "1.1",
+   "text": "What problem would exist if there were no scheduler?",
+   "depth": 2,
+   "parent": "1"
+  },
+  {
+   "id": "1.1.1",
+   "text": "Would programs still produce correct results without one?",
+   "depth": 3,
+   "parent": "1.1"
+  },
+  {
+   "id": "1.1.2",
+   "text": "Would some other part of the system have to take over its job?",
+   "depth": 3,
+   "parent": "1.1"
+  },
+  {
+   "id": "1.1.3",
+   "text": "In what form would the cost of having no scheduler show up?",
+   "depth": 3,
+   "parent": "1.1"
+  },
+  {
+   "id": "1.1.4",
+   "text": "Would the problem appear with a single program running alone, or only when several compete?",
+   "depth": 3,
+   "parent": "1.1"
+  },
+  {
+   "id": "1.1.5",
+   "text": "Is the problem different on a GPU than on an ordinary processor?",
+   "depth": 3,
+   "parent": "1.1"
+  },
+  {
+   "id": "1.2",
+   "text": "What resource is it trying to keep busy?",
+   "depth": 2,
+   "parent": "1"
+  },
+  {
+   "id": "1.2.1",
+   "text": "Which resource on the chip is scarcest?",
+   "depth": 3,
+   "parent": "1.2"
+  },
+  {
+   "id": "1.2.2",
+   "text": "What is lost when that resource sits idle?",
+   "depth": 3,
+   "parent": "1.2"
+  },
+  {
+   "id": "1.2.3",
+   "text": "Can keeping one resource busy leave another one idle?",
+   "depth": 3,
+   "parent": "1.2"
+  },
+  {
+   "id": "1.2.4",
+   "text": "Is a resource that is waiting on data busy or idle?",
+   "depth": 3,
+   "parent": "1.2"
+  },
+  {
+   "id": "1.2.5",
+   "text": "Are the compute units the only thing worth keeping busy?",
+   "depth": 3,
+   "parent": "1.2"
+  },
+  {
+   "id": "1.2.6",
+   "text": "Does anything off the chip count as a resource to keep busy?",
+   "depth": 3,
+   "parent": "1.2"
+  },
+  {
+   "id": "1.3",
+   "text": "What counts as useful work, as opposed to just work?",
+   "depth": 2,
+   "parent": "1"
+  },
+  {
+   "id": "1.3.1",
+   "text": "Does work that is later thrown away count as useful?",
+   "depth": 3,
+   "parent": "1.3"
+  },
+  {
+   "id": "1.3.2",
+   "text": "Is a group doing useful work when only some of its threads are active?",
+   "depth": 3,
+   "parent": "1.3"
+  },
+  {
+   "id": "1.3.3",
+   "text": "Does moving data count as useful work?",
+   "depth": 3,
+   "parent": "1.3"
+  },
+  {
+   "id": "1.3.4",
+   "text": "Does work that duplicates other work count as useful?",
+   "depth": 3,
+   "parent": "1.3"
+  },
+  {
+   "id": "1.3.5",
+   "text": "Who gets to define what counts as useful?",
+   "depth": 3,
+   "parent": "1.3"
+  },
+  {
+   "id": "1.3.6",
+   "text": "Can the scheduler's own activity count as useful work?",
+   "depth": 3,
+   "parent": "1.3"
+  },
+  {
+   "id": "2",
+   "text": "Ideal by what measure?",
+   "depth": 1,
+   "parent": "0"
+  },
+  {
+   "id": "2.1",
+   "text": "Whose goal is it: the user's, the designer's, the operator's?",
+   "depth": 2,
+   "parent": "2"
+  },
+  {
+   "id": "2.1.1",
+   "text": "Do these parties ever want conflicting things?",
+   "depth": 3,
+   "parent": "2.1"
+  },
+  {
+   "id": "2.1.2",
+   "text": "When their goals conflict, who settles the conflict?",
+   "depth": 3,
+   "parent": "2.1"
+  },
+  {
+   "id": "2.1.3",
+   "text": "Are there parties this list leaves out?",
+   "depth": 3,
+   "parent": "2.1"
+  },
+  {
+   "id": "2.1.4",
+   "text": "Does whoever pays for the hardware have a goal distinct from whoever uses it?",
+   "depth": 3,
+   "parent": "2.1"
+  },
+  {
+   "id": "2.1.5",
+   "text": "Should one user's work be able to slow down another's?",
+   "depth": 3,
+   "parent": "2.1"
+  },
+  {
+   "id": "2.2",
+   "text": "Finish one task fast, or finish many tasks in total?",
+   "depth": 2,
+   "parent": "2"
+  },
+  {
+   "id": "2.2.1",
+   "text": "Does speeding up the total ever slow down the single task?",
+   "depth": 3,
+   "parent": "2.2"
+  },
+  {
+   "id": "2.2.2",
+   "text": "How long is too long to wait for one task?",
+   "depth": 3,
+   "parent": "2.2"
+  },
+  {
+   "id": "2.2.3",
+   "text": "Does the average wait matter more, or the worst wait?",
+   "depth": 3,
+   "parent": "2.2"
+  },
+  {
+   "id": "2.2.4",
+   "text": "Do some tasks come with deadlines that others lack?",
+   "depth": 3,
+   "parent": "2.2"
+  },
+  {
+   "id": "2.2.5",
+   "text": "What does a fair share mean when tasks differ in size?",
+   "depth": 3,
+   "parent": "2.2"
+  },
+  {
+   "id": "2.3",
+   "text": "Per unit time, per unit energy, or per unit silicon?",
+   "depth": 2,
+   "parent": "2"
+  },
+  {
+   "id": "2.3.1",
+   "text": "How does doing work faster change the energy it costs?",
+   "depth": 3,
+   "parent": "2.3"
+  },
+  {
+   "id": "2.3.2",
+   "text": "Is the measure total energy spent, or power drawn at any one moment?",
+   "depth": 3,
+   "parent": "2.3"
+  },
+  {
+   "id": "2.3.3",
+   "text": "Does heat deserve a measure of its own, apart from energy?",
+   "depth": 3,
+   "parent": "2.3"
+  },
+  {
+   "id": "2.3.4",
+   "text": "What measures do time, energy, and silicon leave out?",
+   "depth": 3,
+   "parent": "2.3"
+  },
+  {
+   "id": "2.3.5",
+   "text": "Can time, energy, and silicon all be converted into money?",
+   "depth": 3,
+   "parent": "2.3"
+  },
+  {
+   "id": "2.3.6",
+   "text": "Does the right unit change with where the chip will be used?",
+   "depth": 3,
+   "parent": "2.3"
+  },
+  {
+   "id": "2.4",
+   "text": "Which measure is the objective, and which are only constraints?",
+   "depth": 2,
+   "parent": "2"
+  },
+  {
+   "id": "2.4.1",
+   "text": "What makes a measure something to push as far as possible, rather than merely satisfy?",
+   "depth": 3,
+   "parent": "2.4"
+  },
+  {
+   "id": "2.4.2",
+   "text": "Once a constraint is met, does doing better on it count for anything?",
+   "depth": 3,
+   "parent": "2.4"
+  },
+  {
+   "id": "2.4.3",
+   "text": "Who sets the threshold for each constraint?",
+   "depth": 3,
+   "parent": "2.4"
+  },
+  {
+   "id": "2.4.4",
+   "text": "Can a constraint become the objective when it grows tight?",
+   "depth": 3,
+   "parent": "2.4"
+  },
+  {
+   "id": "2.4.5",
+   "text": "Does the split between objective and constraints stay fixed while a program runs?",
+   "depth": 3,
+   "parent": "2.4"
+  },
+  {
+   "id": "2.5",
+   "text": "Can one scheduler be ideal for more than one measure at once?",
+   "depth": 2,
+   "parent": "2"
+  },
+  {
+   "id": "2.5.1",
+   "text": "Do any of the measures naturally move together?",
+   "depth": 3,
+   "parent": "2.5"
+  },
+  {
+   "id": "2.5.2",
+   "text": "Where two measures pull apart, how should they be weighed against each other?",
+   "depth": 3,
+   "parent": "2.5"
+  },
+  {
+   "id": "2.5.3",
+   "text": "Does folding several measures into one score hide anything?",
+   "depth": 3,
+   "parent": "2.5"
+  },
+  {
+   "id": "2.5.4",
+   "text": "Is being nearly best on several measures worth more than being best on one?",
+   "depth": 3,
+   "parent": "2.5"
+  },
+  {
+   "id": "3",
+   "text": "Ideal under what limits?",
+   "depth": 1,
+   "parent": "0"
+  },
+  {
+   "id": "3.1",
+   "text": "What does the scheduler itself cost?",
+   "depth": 2,
+   "parent": "3"
+  },
+  {
+   "id": "3.1.1",
+   "text": "How much of the chip's area does the scheduling machinery take up?",
+   "depth": 3,
+   "parent": "3.1"
+  },
+  {
+   "id": "3.1.2",
+   "text": "How much energy does each scheduling step spend?",
+   "depth": 3,
+   "parent": "3.1"
+  },
+  {
+   "id": "3.1.3",
+   "text": "Does scheduling add delay to the work it schedules?",
+   "depth": 3,
+   "parent": "3.1"
+  },
+  {
+   "id": "3.1.4",
+   "text": "How much does the scheduling machinery add to the heat the chip must shed?",
+   "depth": 3,
+   "parent": "3.1"
+  },
+  {
+   "id": "3.1.5",
+   "text": "How much does it add to the price of making the chip?",
+   "depth": 3,
+   "parent": "3.1"
+  },
+  {
+   "id": "3.1.6",
+   "text": "How does its cost grow as the chip grows?",
+   "depth": 3,
+   "parent": "3.1"
+  },
+  {
+   "id": "3.2",
+   "text": "What else could that cost have bought instead?",
+   "depth": 2,
+   "parent": "3"
+  },
+  {
+   "id": "3.2.1",
+   "text": "Could the same area be spent on more compute units instead?",
+   "depth": 3,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.2.2",
+   "text": "Could the same area hold more storage close to the compute units?",
+   "depth": 3,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.2.3",
+   "text": "Could the same energy let the compute units run faster?",
+   "depth": 3,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.2.4",
+   "text": "Do specialised units on the chip compete for the same budget?",
+   "depth": 3,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.2.5",
+   "text": "What balance between scheduling machinery and compute units does the work call for?",
+   "depth": 3,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.2.6",
+   "text": "What else could the same design effort have produced?",
+   "depth": 3,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.2.7",
+   "text": "Does the right mix of unit types change between edge and cloud chips?",
+   "depth": 3,
+   "parent": "3.2"
+  },
+  {
+   "id": "3.3",
+   "text": "When is a smarter scheduler worth less than more hardware?",
+   "depth": 2,
+   "parent": "3"
+  },
+  {
+   "id": "3.3.1",
+   "text": "On what common scale can a smarter scheduler and extra hardware be compared?",
+   "depth": 3,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.3.2",
+   "text": "Can smarter scheduling do anything extra hardware cannot?",
+   "depth": 3,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.3.3",
+   "text": "Does extra hardware create new scheduling problems of its own?",
+   "depth": 3,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.3.4",
+   "text": "Can extra hardware hide the effects of a poor schedule?",
+   "depth": 3,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.3.5",
+   "text": "Does the answer change when energy, rather than area, is the scarce budget?",
+   "depth": 3,
+   "parent": "3.3"
+  },
+  {
+   "id": "3.4",
+   "text": "Who has to build it, verify it, and program for it?",
+   "depth": 2,
+   "parent": "3"
+  },
+  {
+   "id": "3.4.1",
+   "text": "How does design effort grow as the scheduler grows more complex?",
+   "depth": 3,
+   "parent": "3.4"
+  },
+  {
+   "id": "3.4.2",
+   "text": "How hard is it to show that the scheduler always behaves correctly?",
+   "depth": 3,
+   "parent": "3.4"
+  },
+  {
+   "id": "3.4.3",
+   "text": "Does a programmer need to understand the scheduler to write fast code?",
+   "depth": 3,
+   "parent": "3.4"
+  },
+  {
+   "id": "3.4.4",
+   "text": "How much of the scheduler's behaviour should a programmer be able to see?",
+   "depth": 3,
+   "parent": "3.4"
+  },
+  {
+   "id": "3.4.5",
+   "text": "How does the scheduler's predictability affect those who test and debug programs?",
+   "depth": 3,
+   "parent": "3.4"
+  },
+  {
+   "id": "3.4.6",
+   "text": "Does making the scheduler simpler to build shift effort onto the programmer?",
+   "depth": 3,
+   "parent": "3.4"
+  },
+  {
+   "id": "4",
+   "text": "Ideal against what work?",
+   "depth": 1,
+   "parent": "0"
+  },
+  {
+   "id": "4.1",
+   "text": "What properties of the work make scheduling hard?",
+   "depth": 2,
+   "parent": "4"
+  },
+  {
+   "id": "4.1.1",
+   "text": "Is there enough independent work to cover the time each operation takes?",
+   "depth": 3,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.2",
+   "text": "Do threads that run together follow the same path through the program?",
+   "depth": 3,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.3",
+   "text": "Do threads that run together touch data that lies close together?",
+   "depth": 3,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.4",
+   "text": "How often must pieces of work wait for one another?",
+   "depth": 3,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.5",
+   "text": "Is the work large enough to fill the whole chip?",
+   "depth": 3,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.1.6",
+   "text": "Do pieces of work compete for the same storage near the compute units?",
+   "depth": 3,
+   "parent": "4.1"
+  },
+  {
+   "id": "4.2",
+   "text": "Which of those can the scheduler shape, and which can it only react to?",
+   "depth": 2,
+   "parent": "4"
+  },
+  {
+   "id": "4.2.1",
+   "text": "Is the amount of available parallel work a property of the program, or of how the program is run?",
+   "depth": 3,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.2",
+   "text": "Is data reuse fixed by the program, or does it depend on the order work runs?",
+   "depth": 3,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.3",
+   "text": "Can the scheduler influence whether threads in a group take different paths?",
+   "depth": 3,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.4",
+   "text": "What does reacting cost compared with shaping in advance?",
+   "depth": 3,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.2.5",
+   "text": "Can reacting to a property ever make it worse?",
+   "depth": 3,
+   "parent": "4.2"
+  },
+  {
+   "id": "4.3",
+   "text": "Does the work change its character while it runs?",
+   "depth": 2,
+   "parent": "4"
+  },
+  {
+   "id": "4.3.1",
+   "text": "Does a program pass through distinct phases with different needs?",
+   "depth": 3,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.2",
+   "text": "How abruptly does the work move from one phase to the next?",
+   "depth": 3,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.3",
+   "text": "Does the amount of available parallel work grow and shrink over a program's life?",
+   "depth": 3,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.4",
+   "text": "Can the data a program meets partway through change how it behaves?",
+   "depth": 3,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.3.5",
+   "text": "Does a program's character change when other programs share the chip with it?",
+   "depth": 3,
+   "parent": "4.3"
+  },
+  {
+   "id": "4.4",
+   "text": "Is the work known ahead of time, or discovered only at run time?",
+   "depth": 2,
+   "parent": "4"
+  },
+  {
+   "id": "4.4.1",
+   "text": "Does the work create new work as it runs?",
+   "depth": 3,
+   "parent": "4.4"
+  },
+  {
+   "id": "4.4.2",
+   "text": "Is the size of the work fixed before it starts?",
+   "depth": 3,
+   "parent": "4.4"
+  },
+  {
+   "id": "4.4.3",
+   "text": "Are the dependencies between pieces of work fixed before they start?",
+   "depth": 3,
+   "parent": "4.4"
+  },
+  {
+   "id": "4.4.4",
+   "text": "Does work arrive in a steady stream, or in unpredictable bursts?",
+   "depth": 3,
+   "parent": "4.4"
+  },
+  {
+   "id": "4.4.5",
+   "text": "Is the same work run many times, or only once?",
+   "depth": 3,
+   "parent": "4.4"
+  },
+  {
+   "id": "4.5",
+   "text": "How varied is the work one scheduler must serve?",
+   "depth": 2,
+   "parent": "4"
+  },
+  {
+   "id": "4.5.1",
+   "text": "Do different workloads strain different parts of the chip?",
+   "depth": 3,
+   "parent": "4.5"
+  },
+  {
+   "id": "4.5.2",
+   "text": "Does serving a broad mix change how well any one workload is served?",
+   "depth": 3,
+   "parent": "4.5"
+  },
+  {
+   "id": "4.5.3",
+   "text": "Does a typical workload exist at all?",
+   "depth": 3,
+   "parent": "4.5"
+  },
+  {
+   "id": "4.5.4",
+   "text": "Will tomorrow's workloads resemble today's?",
+   "depth": 3,
+   "parent": "4.5"
+  },
+  {
+   "id": "5",
+   "text": "What can a scheduler actually decide?",
+   "depth": 1,
+   "parent": "0"
+  },
+  {
+   "id": "5.1",
+   "text": "What does it choose among?",
+   "depth": 2,
+   "parent": "5"
+  },
+  {
+   "id": "5.1.1",
+   "text": "What does it choose among across the groups of threads that share one core?",
+   "depth": 3,
+   "parent": "5.1"
+  },
+  {
+   "id": "5.1.2",
+   "text": "Is deciding how many groups run at once one of its choices?",
+   "depth": 3,
+   "parent": "5.1"
+  },
+  {
+   "id": "5.1.3",
+   "text": "What does it choose among when placing work across all the cores of the chip?",
+   "depth": 3,
+   "parent": "5.1"
+  },
+  {
+   "id": "5.1.4",
+   "text": "What does it choose among when the chip has different kinds of units?",
+   "depth": 3,
+   "parent": "5.1"
+  },
+  {
+   "id": "5.1.5",
+   "text": "Is waiting, rather than issuing anything, one of its options?",
+   "depth": 3,
+   "parent": "5.1"
+  },
+  {
+   "id": "5.2",
+   "text": "What is the finest unit the scheduler can choose to run?",
+   "depth": 2,
+   "parent": "5"
+  },
+  {
+   "id": "5.2.1",
+   "text": "Must every thread in a group run the same instruction at the same time?",
+   "depth": 3,
+   "parent": "5.2"
+  },
+  {
+   "id": "5.2.2",
+   "text": "What changes for the scheduler if each thread can be scheduled more independently of its group?",
+   "depth": 3,
+   "parent": "5.2"
+  },
+  {
+   "id": "5.2.3",
+   "text": "When threads in a group split onto different paths, does the unit of choice split with them?",
+   "depth": 3,
+   "parent": "5.2"
+  },
+  {
+   "id": "5.2.4",
+   "text": "Must the finest unit be the same at every level of scheduling?",
+   "depth": 3,
+   "parent": "5.2"
+  },
+  {
+   "id": "5.3",
+   "text": "At what timescale is each choice made?",
+   "depth": 2,
+   "parent": "5"
+  },
+  {
+   "id": "5.3.1",
+   "text": "Which choices are remade every cycle?",
+   "depth": 3,
+   "parent": "5.3"
+  },
+  {
+   "id": "5.3.2",
+   "text": "Which choices are made only when work arrives or finishes?",
+   "depth": 3,
+   "parent": "5.3"
+  },
+  {
+   "id": "5.3.3",
+   "text": "Which choices are made once for a whole program?",
+   "depth": 3,
+   "parent": "5.3"
+  },
+  {
+   "id": "5.3.4",
+   "text": "How much deliberation can fit inside the time available for each choice?",
+   "depth": 3,
+   "parent": "5.3"
+  },
+  {
+   "id": "5.3.5",
+   "text": "How long does a choice stay valid before the conditions behind it change?",
+   "depth": 3,
+   "parent": "5.3"
+  },
+  {
+   "id": "5.4",
+   "text": "Which choices interact with each other?",
+   "depth": 2,
+   "parent": "5"
+  },
+  {
+   "id": "5.4.1",
+   "text": "How do the scheduler's choices shape the traffic the memory system must carry?",
+   "depth": 3,
+   "parent": "5.4"
+  },
+  {
+   "id": "5.4.2",
+   "text": "How does a choice made across the whole chip limit the choices left to each core?",
+   "depth": 3,
+   "parent": "5.4"
+  },
+  {
+   "id": "5.4.3",
+   "text": "Can a good choice at one level be undone by a poor choice at another?",
+   "depth": 3,
+   "parent": "5.4"
+  },
+  {
+   "id": "5.4.4",
+   "text": "Should interacting choices be made jointly or one at a time?",
+   "depth": 3,
+   "parent": "5.4"
+  },
+  {
+   "id": "5.5",
+   "text": "Which choices belong to the scheduler, and which to the compiler, programmer, or memory system?",
+   "depth": 2,
+   "parent": "5"
+  },
+  {
+   "id": "5.5.1",
+   "text": "Which choices can only be made while the program is running?",
+   "depth": 3,
+   "parent": "5.5"
+  },
+  {
+   "id": "5.5.2",
+   "text": "Which choices could the compiler make instead?",
+   "depth": 3,
+   "parent": "5.5"
+  },
+  {
+   "id": "5.5.3",
+   "text": "Which choices should be left to the programmer?",
+   "depth": 3,
+   "parent": "5.5"
+  },
+  {
+   "id": "5.5.4",
+   "text": "What role does runtime software play in these choices?",
+   "depth": 3,
+   "parent": "5.5"
+  },
+  {
+   "id": "5.5.5",
+   "text": "When the compiler and the hardware both shape the same choice, whose decision prevails?",
+   "depth": 3,
+   "parent": "5.5"
+  },
+  {
+   "id": "5.5.6",
+   "text": "Does the memory system make scheduling choices of its own?",
+   "depth": 3,
+   "parent": "5.5"
+  },
+  {
+   "id": "6",
+   "text": "What does the scheduler know?",
+   "depth": 1,
+   "parent": "0"
+  },
+  {
+   "id": "6.1",
+   "text": "What information does it have at the moment it decides?",
+   "depth": 2,
+   "parent": "6"
+  },
+  {
+   "id": "6.1.1",
+   "text": "What does it know about each group of threads waiting to run?",
+   "depth": 3,
+   "parent": "6.1"
+  },
+  {
+   "id": "6.1.2",
+   "text": "What does it know about the state of the memory system?",
+   "depth": 3,
+   "parent": "6.1"
+  },
+  {
+   "id": "6.1.3",
+   "text": "What does it know about what the rest of the chip is doing?",
+   "depth": 3,
+   "parent": "6.1"
+  },
+  {
+   "id": "6.1.4",
+   "text": "When several users share the chip, what does it know about each of them?",
+   "depth": 3,
+   "parent": "6.1"
+  },
+  {
+   "id": "6.1.5",
+   "text": "What does it know about work that has not yet arrived?",
+   "depth": 3,
+   "parent": "6.1"
+  },
+  {
+   "id": "6.1.6",
+   "text": "How old is its information by the time it is used?",
+   "depth": 3,
+   "parent": "6.1"
+  },
+  {
+   "id": "6.2",
+   "text": "What information would it need to decide well?",
+   "depth": 2,
+   "parent": "6"
+  },
+  {
+   "id": "6.2.1",
+   "text": "What would it need to know about how long each group of threads will run?",
+   "depth": 3,
+   "parent": "6.2"
+  },
+  {
+   "id": "6.2.2",
+   "text": "What would it need to know about which data each group will touch next?",
+   "depth": 3,
+   "parent": "6.2"
+  },
+  {
+   "id": "6.2.3",
+   "text": "How far ahead would it need to see?",
+   "depth": 3,
+   "parent": "6.2"
+  },
+  {
+   "id": "6.2.4",
+   "text": "Which missing piece of information would change its decisions the most?",
+   "depth": 3,
+   "parent": "6.2"
+  },
+  {
+   "id": "6.2.5",
+   "text": "Is there information that would not change its decisions at all?",
+   "depth": 3,
+   "parent": "6.2"
+  },
+  {
+   "id": "6.3",
+   "text": "What does it cost to get the missing information?",
+   "depth": 2,
+   "parent": "6"
+  },
+  {
+   "id": "6.3.1",
+   "text": "What does it cost to observe behaviour while the program runs?",
+   "depth": 3,
+   "parent": "6.3"
+  },
+  {
+   "id": "6.3.2",
+   "text": "What does it cost to have the compiler or programmer supply information in advance?",
+   "depth": 3,
+   "parent": "6.3"
+  },
+  {
+   "id": "6.3.3",
+   "text": "What does it cost to carry information to the place where the decision is made?",
+   "depth": 3,
+   "parent": "6.3"
+  },
+  {
+   "id": "6.3.4",
+   "text": "How does that cost grow as the information must be more precise or more current?",
+   "depth": 3,
+   "parent": "6.3"
+  },
+  {
+   "id": "6.3.5",
+   "text": "Does gathering information disturb the behaviour it is meant to observe?",
+   "depth": 3,
+   "parent": "6.3"
+  },
+  {
+   "id": "6.3.6",
+   "text": "Is there a point at which knowing more is no longer worth what it costs?",
+   "depth": 3,
+   "parent": "6.3"
+  },
+  {
+   "id": "6.4",
+   "text": "Who is best placed to know it: hardware, compiler, or software?",
+   "depth": 2,
+   "parent": "6"
+  },
+  {
+   "id": "6.4.1",
+   "text": "What can the hardware see that the compiler cannot?",
+   "depth": 3,
+   "parent": "6.4"
+  },
+  {
+   "id": "6.4.2",
+   "text": "What can the compiler see that the hardware cannot?",
+   "depth": 3,
+   "parent": "6.4"
+  },
+  {
+   "id": "6.4.3",
+   "text": "Is there anything the programmer knows that neither the compiler nor the hardware can discover?",
+   "depth": 3,
+   "parent": "6.4"
+  },
+  {
+   "id": "6.4.4",
+   "text": "Is there anything runtime software can observe that neither the compiler nor the hardware can?",
+   "depth": 3,
+   "parent": "6.4"
+  },
+  {
+   "id": "6.4.5",
+   "text": "Should the party that knows also be the party that decides?",
+   "depth": 3,
+   "parent": "6.4"
+  },
+  {
+   "id": "6.4.6",
+   "text": "How far should the scheduler trust information supplied by others?",
+   "depth": 3,
+   "parent": "6.4"
+  },
+  {
+   "id": "7",
+   "text": "How would we know a scheduler is ideal?",
+   "depth": 1,
+   "parent": "0"
+  },
+  {
+   "id": "7.1",
+   "text": "Ideal compared with what baseline?",
+   "depth": 2,
+   "parent": "7"
+  },
+  {
+   "id": "7.1.1",
+   "text": "What makes a baseline a fair point of comparison?",
+   "depth": 3,
+   "parent": "7.1"
+  },
+  {
+   "id": "7.1.2",
+   "text": "Should the baseline be the simplest reasonable scheduler or the best known one?",
+   "depth": 3,
+   "parent": "7.1"
+  },
+  {
+   "id": "7.1.3",
+   "text": "Should schedulers be compared on the same hardware resources or on the same cost budget?",
+   "depth": 3,
+   "parent": "7.1"
+  },
+  {
+   "id": "7.1.4",
+   "text": "How much tuning effort should the baseline receive?",
+   "depth": 3,
+   "parent": "7.1"
+  },
+  {
+   "id": "7.1.5",
+   "text": "On what set of programs should the comparison be made?",
+   "depth": 3,
+   "parent": "7.1"
+  },
+  {
+   "id": "7.2",
+   "text": "What would an all-knowing scheduler do, and how far are we from it?",
+   "depth": 2,
+   "parent": "7"
+  },
+  {
+   "id": "7.2.1",
+   "text": "Can an all-knowing scheduler be defined precisely enough to compute what it would do?",
+   "depth": 3,
+   "parent": "7.2"
+  },
+  {
+   "id": "7.2.2",
+   "text": "Is its result a target that can be reached or only a limit to measure against?",
+   "depth": 3,
+   "parent": "7.2"
+  },
+  {
+   "id": "7.2.3",
+   "text": "What keeps a real scheduler from matching the all-knowing one?",
+   "depth": 3,
+   "parent": "7.2"
+  },
+  {
+   "id": "7.2.4",
+   "text": "Is the gap the same at every level at which scheduling happens?",
+   "depth": 3,
+   "parent": "7.2"
+  },
+  {
+   "id": "7.2.5",
+   "text": "Does the gap shrink or grow as chips get larger?",
+   "depth": 3,
+   "parent": "7.2"
+  },
+  {
+   "id": "7.3",
+   "text": "What experiment separates the scheduler's effect from everything else?",
+   "depth": 2,
+   "parent": "7"
+  },
+  {
+   "id": "7.3.1",
+   "text": "What must be held fixed when only the scheduler is changed?",
+   "depth": 3,
+   "parent": "7.3"
+  },
+  {
+   "id": "7.3.2",
+   "text": "Should effects that reach through the memory system be credited to the scheduler?",
+   "depth": 3,
+   "parent": "7.3"
+  },
+  {
+   "id": "7.3.3",
+   "text": "Can a scheduler look better on a measure without doing more useful work?",
+   "depth": 3,
+   "parent": "7.3"
+  },
+  {
+   "id": "7.3.4",
+   "text": "How many alternative designs must be tried before one can be called ideal?",
+   "depth": 3,
+   "parent": "7.3"
+  },
+  {
+   "id": "7.3.5",
+   "text": "Which conclusions drawn in simulation still hold on real hardware?",
+   "depth": 3,
+   "parent": "7.3"
+  },
+  {
+   "id": "7.3.6",
+   "text": "Can small, focused test programs stand in for whole applications?",
+   "depth": 3,
+   "parent": "7.3"
+  },
+  {
+   "id": "7.4",
+   "text": "When does improving the scheduler stop mattering?",
+   "depth": 2,
+   "parent": "7"
+  },
+  {
+   "id": "7.4.1",
+   "text": "When is the outcome limited by something the scheduler cannot influence?",
+   "depth": 3,
+   "parent": "7.4"
+  },
+  {
+   "id": "7.4.2",
+   "text": "Are there conditions under which every scheduler performs about the same?",
+   "depth": 3,
+   "parent": "7.4"
+  },
+  {
+   "id": "7.4.3",
+   "text": "Does a gain still matter if it is smaller than the variation between runs?",
+   "depth": 3,
+   "parent": "7.4"
+  },
+  {
+   "id": "7.4.4",
+   "text": "Do gains at one level survive when measured across the whole chip?",
+   "depth": 3,
+   "parent": "7.4"
+  },
+  {
+   "id": "7.4.5",
+   "text": "How much does a better scheduler matter once the compiler or programmer has already arranged the work carefully?",
+   "depth": 3,
+   "parent": "7.4"
+  },
+  {
+   "id": "8",
+   "text": "Does \"ideal\" even exist?",
+   "depth": 1,
+   "parent": "0"
+  },
+  {
+   "id": "8.1",
+   "text": "Is there one ideal, or one per context?",
+   "depth": 2,
+   "parent": "8"
+  },
+  {
+   "id": "8.1.1",
+   "text": "Is there anything every context has in common that a single ideal could rest on?",
+   "depth": 3,
+   "parent": "8.1"
+  },
+  {
+   "id": "8.1.2",
+   "text": "Can there be an ideal for one level of scheduling apart from the others?",
+   "depth": 3,
+   "parent": "8.1"
+  },
+  {
+   "id": "8.1.3",
+   "text": "Does the ideal shift as the hardware around the scheduler changes?",
+   "depth": 3,
+   "parent": "8.1"
+  },
+  {
+   "id": "8.1.4",
+   "text": "Could two careful designers disagree about the ideal for the same context?",
+   "depth": 3,
+   "parent": "8.1"
+  },
+  {
+   "id": "8.2",
+   "text": "If one per context, what defines a context?",
+   "depth": 2,
+   "parent": "8"
+  },
+  {
+   "id": "8.2.1",
+   "text": "Which differences between an edge device and a cloud chip matter to the scheduler?",
+   "depth": 3,
+   "parent": "8.2"
+  },
+  {
+   "id": "8.2.2",
+   "text": "What changes when the GPU shares its chip and memory with the CPU?",
+   "depth": 3,
+   "parent": "8.2"
+  },
+  {
+   "id": "8.2.3",
+   "text": "What changes when many users share one chip instead of one owning it?",
+   "depth": 3,
+   "parent": "8.2"
+  },
+  {
+   "id": "8.2.4",
+   "text": "Is a context fixed for the life of a device, or can it change while the device runs?",
+   "depth": 3,
+   "parent": "8.2"
+  },
+  {
+   "id": "8.2.5",
+   "text": "How different must two contexts be before they deserve different ideals?",
+   "depth": 3,
+   "parent": "8.2"
+  },
+  {
+   "id": "8.3",
+   "text": "Should the scheduler adapt, or should the designer choose?",
+   "depth": 2,
+   "parent": "8"
+  },
+  {
+   "id": "8.3.1",
+   "text": "How quickly would the scheduler need to notice that its situation has changed?",
+   "depth": 3,
+   "parent": "8.3"
+  },
+  {
+   "id": "8.3.2",
+   "text": "What does the ability to adapt cost?",
+   "depth": 3,
+   "parent": "8.3"
+  },
+  {
+   "id": "8.3.3",
+   "text": "How does adapting affect how predictable the scheduler's behaviour is?",
+   "depth": 3,
+   "parent": "8.3"
+  },
+  {
+   "id": "8.3.4",
+   "text": "What happens when an adaptive scheduler misreads a change in its situation?",
+   "depth": 3,
+   "parent": "8.3"
+  },
+  {
+   "id": "8.3.5",
+   "text": "Which choices should adapt, and which should be fixed in advance?",
+   "depth": 3,
+   "parent": "8.3"
+  },
+  {
+   "id": "8.3.6",
+   "text": "Can an adaptive scheduler be tested as thoroughly as a fixed one?",
+   "depth": 3,
+   "parent": "8.3"
+  },
+  {
+   "id": "8.4",
+   "text": "What is the simplest scheduler that is never badly wrong?",
+   "depth": 2,
+   "parent": "8"
+  },
+  {
+   "id": "8.4.1",
+   "text": "What counts as badly wrong?",
+   "depth": 3,
+   "parent": "8.4"
+  },
+  {
+   "id": "8.4.2",
+   "text": "What makes a scheduler simple?",
+   "depth": 3,
+   "parent": "8.4"
+  },
+  {
+   "id": "8.4.3",
+   "text": "Can its worst-case behaviour be known in advance?",
+   "depth": 3,
+   "parent": "8.4"
+  },
+  {
+   "id": "8.4.4",
+   "text": "How should it behave when it knows nothing about the work in front of it?",
+   "depth": 3,
+   "parent": "8.4"
+  },
+  {
+   "id": "8.4.5",
+   "text": "How much does each step beyond the simplest scheduler gain?",
+   "depth": 3,
+   "parent": "8.4"
+  }
+ ],
+ "tree_edges": [
+  {
+   "parent": "0",
+   "child": "1"
+  },
+  {
+   "parent": "0",
+   "child": "2"
+  },
+  {
+   "parent": "0",
+   "child": "3"
+  },
+  {
+   "parent": "0",
+   "child": "4"
+  },
+  {
+   "parent": "0",
+   "child": "5"
+  },
+  {
+   "parent": "0",
+   "child": "6"
+  },
+  {
+   "parent": "0",
+   "child": "7"
+  },
+  {
+   "parent": "0",
+   "child": "8"
+  },
+  {
+   "parent": "1",
+   "child": "1.1"
+  },
+  {
+   "parent": "1",
+   "child": "1.2"
+  },
+  {
+   "parent": "1",
+   "child": "1.3"
+  },
+  {
+   "parent": "1.1",
+   "child": "1.1.1"
+  },
+  {
+   "parent": "1.1",
+   "child": "1.1.2"
+  },
+  {
+   "parent": "1.1",
+   "child": "1.1.3"
+  },
+  {
+   "parent": "1.1",
+   "child": "1.1.4"
+  },
+  {
+   "parent": "1.1",
+   "child": "1.1.5"
+  },
+  {
+   "parent": "1.2",
+   "child": "1.2.1"
+  },
+  {
+   "parent": "1.2",
+   "child": "1.2.2"
+  },
+  {
+   "parent": "1.2",
+   "child": "1.2.3"
+  },
+  {
+   "parent": "1.2",
+   "child": "1.2.4"
+  },
+  {
+   "parent": "1.2",
+   "child": "1.2.5"
+  },
+  {
+   "parent": "1.2",
+   "child": "1.2.6"
+  },
+  {
+   "parent": "1.3",
+   "child": "1.3.1"
+  },
+  {
+   "parent": "1.3",
+   "child": "1.3.2"
+  },
+  {
+   "parent": "1.3",
+   "child": "1.3.3"
+  },
+  {
+   "parent": "1.3",
+   "child": "1.3.4"
+  },
+  {
+   "parent": "1.3",
+   "child": "1.3.5"
+  },
+  {
+   "parent": "1.3",
+   "child": "1.3.6"
+  },
+  {
+   "parent": "2",
+   "child": "2.1"
+  },
+  {
+   "parent": "2",
+   "child": "2.2"
+  },
+  {
+   "parent": "2",
+   "child": "2.3"
+  },
+  {
+   "parent": "2",
+   "child": "2.4"
+  },
+  {
+   "parent": "2",
+   "child": "2.5"
+  },
+  {
+   "parent": "2.1",
+   "child": "2.1.1"
+  },
+  {
+   "parent": "2.1",
+   "child": "2.1.2"
+  },
+  {
+   "parent": "2.1",
+   "child": "2.1.3"
+  },
+  {
+   "parent": "2.1",
+   "child": "2.1.4"
+  },
+  {
+   "parent": "2.1",
+   "child": "2.1.5"
+  },
+  {
+   "parent": "2.2",
+   "child": "2.2.1"
+  },
+  {
+   "parent": "2.2",
+   "child": "2.2.2"
+  },
+  {
+   "parent": "2.2",
+   "child": "2.2.3"
+  },
+  {
+   "parent": "2.2",
+   "child": "2.2.4"
+  },
+  {
+   "parent": "2.2",
+   "child": "2.2.5"
+  },
+  {
+   "parent": "2.3",
+   "child": "2.3.1"
+  },
+  {
+   "parent": "2.3",
+   "child": "2.3.2"
+  },
+  {
+   "parent": "2.3",
+   "child": "2.3.3"
+  },
+  {
+   "parent": "2.3",
+   "child": "2.3.4"
+  },
+  {
+   "parent": "2.3",
+   "child": "2.3.5"
+  },
+  {
+   "parent": "2.3",
+   "child": "2.3.6"
+  },
+  {
+   "parent": "2.4",
+   "child": "2.4.1"
+  },
+  {
+   "parent": "2.4",
+   "child": "2.4.2"
+  },
+  {
+   "parent": "2.4",
+   "child": "2.4.3"
+  },
+  {
+   "parent": "2.4",
+   "child": "2.4.4"
+  },
+  {
+   "parent": "2.4",
+   "child": "2.4.5"
+  },
+  {
+   "parent": "2.5",
+   "child": "2.5.1"
+  },
+  {
+   "parent": "2.5",
+   "child": "2.5.2"
+  },
+  {
+   "parent": "2.5",
+   "child": "2.5.3"
+  },
+  {
+   "parent": "2.5",
+   "child": "2.5.4"
+  },
+  {
+   "parent": "3",
+   "child": "3.1"
+  },
+  {
+   "parent": "3",
+   "child": "3.2"
+  },
+  {
+   "parent": "3",
+   "child": "3.3"
+  },
+  {
+   "parent": "3",
+   "child": "3.4"
+  },
+  {
+   "parent": "3.1",
+   "child": "3.1.1"
+  },
+  {
+   "parent": "3.1",
+   "child": "3.1.2"
+  },
+  {
+   "parent": "3.1",
+   "child": "3.1.3"
+  },
+  {
+   "parent": "3.1",
+   "child": "3.1.4"
+  },
+  {
+   "parent": "3.1",
+   "child": "3.1.5"
+  },
+  {
+   "parent": "3.1",
+   "child": "3.1.6"
+  },
+  {
+   "parent": "3.2",
+   "child": "3.2.1"
+  },
+  {
+   "parent": "3.2",
+   "child": "3.2.2"
+  },
+  {
+   "parent": "3.2",
+   "child": "3.2.3"
+  },
+  {
+   "parent": "3.2",
+   "child": "3.2.4"
+  },
+  {
+   "parent": "3.2",
+   "child": "3.2.5"
+  },
+  {
+   "parent": "3.2",
+   "child": "3.2.6"
+  },
+  {
+   "parent": "3.2",
+   "child": "3.2.7"
+  },
+  {
+   "parent": "3.3",
+   "child": "3.3.1"
+  },
+  {
+   "parent": "3.3",
+   "child": "3.3.2"
+  },
+  {
+   "parent": "3.3",
+   "child": "3.3.3"
+  },
+  {
+   "parent": "3.3",
+   "child": "3.3.4"
+  },
+  {
+   "parent": "3.3",
+   "child": "3.3.5"
+  },
+  {
+   "parent": "3.4",
+   "child": "3.4.1"
+  },
+  {
+   "parent": "3.4",
+   "child": "3.4.2"
+  },
+  {
+   "parent": "3.4",
+   "child": "3.4.3"
+  },
+  {
+   "parent": "3.4",
+   "child": "3.4.4"
+  },
+  {
+   "parent": "3.4",
+   "child": "3.4.5"
+  },
+  {
+   "parent": "3.4",
+   "child": "3.4.6"
+  },
+  {
+   "parent": "4",
+   "child": "4.1"
+  },
+  {
+   "parent": "4",
+   "child": "4.2"
+  },
+  {
+   "parent": "4",
+   "child": "4.3"
+  },
+  {
+   "parent": "4",
+   "child": "4.4"
+  },
+  {
+   "parent": "4",
+   "child": "4.5"
+  },
+  {
+   "parent": "4.1",
+   "child": "4.1.1"
+  },
+  {
+   "parent": "4.1",
+   "child": "4.1.2"
+  },
+  {
+   "parent": "4.1",
+   "child": "4.1.3"
+  },
+  {
+   "parent": "4.1",
+   "child": "4.1.4"
+  },
+  {
+   "parent": "4.1",
+   "child": "4.1.5"
+  },
+  {
+   "parent": "4.1",
+   "child": "4.1.6"
+  },
+  {
+   "parent": "4.2",
+   "child": "4.2.1"
+  },
+  {
+   "parent": "4.2",
+   "child": "4.2.2"
+  },
+  {
+   "parent": "4.2",
+   "child": "4.2.3"
+  },
+  {
+   "parent": "4.2",
+   "child": "4.2.4"
+  },
+  {
+   "parent": "4.2",
+   "child": "4.2.5"
+  },
+  {
+   "parent": "4.3",
+   "child": "4.3.1"
+  },
+  {
+   "parent": "4.3",
+   "child": "4.3.2"
+  },
+  {
+   "parent": "4.3",
+   "child": "4.3.3"
+  },
+  {
+   "parent": "4.3",
+   "child": "4.3.4"
+  },
+  {
+   "parent": "4.3",
+   "child": "4.3.5"
+  },
+  {
+   "parent": "4.4",
+   "child": "4.4.1"
+  },
+  {
+   "parent": "4.4",
+   "child": "4.4.2"
+  },
+  {
+   "parent": "4.4",
+   "child": "4.4.3"
+  },
+  {
+   "parent": "4.4",
+   "child": "4.4.4"
+  },
+  {
+   "parent": "4.4",
+   "child": "4.4.5"
+  },
+  {
+   "parent": "4.5",
+   "child": "4.5.1"
+  },
+  {
+   "parent": "4.5",
+   "child": "4.5.2"
+  },
+  {
+   "parent": "4.5",
+   "child": "4.5.3"
+  },
+  {
+   "parent": "4.5",
+   "child": "4.5.4"
+  },
+  {
+   "parent": "5",
+   "child": "5.1"
+  },
+  {
+   "parent": "5",
+   "child": "5.2"
+  },
+  {
+   "parent": "5",
+   "child": "5.3"
+  },
+  {
+   "parent": "5",
+   "child": "5.4"
+  },
+  {
+   "parent": "5",
+   "child": "5.5"
+  },
+  {
+   "parent": "5.1",
+   "child": "5.1.1"
+  },
+  {
+   "parent": "5.1",
+   "child": "5.1.2"
+  },
+  {
+   "parent": "5.1",
+   "child": "5.1.3"
+  },
+  {
+   "parent": "5.1",
+   "child": "5.1.4"
+  },
+  {
+   "parent": "5.1",
+   "child": "5.1.5"
+  },
+  {
+   "parent": "5.2",
+   "child": "5.2.1"
+  },
+  {
+   "parent": "5.2",
+   "child": "5.2.2"
+  },
+  {
+   "parent": "5.2",
+   "child": "5.2.3"
+  },
+  {
+   "parent": "5.2",
+   "child": "5.2.4"
+  },
+  {
+   "parent": "5.3",
+   "child": "5.3.1"
+  },
+  {
+   "parent": "5.3",
+   "child": "5.3.2"
+  },
+  {
+   "parent": "5.3",
+   "child": "5.3.3"
+  },
+  {
+   "parent": "5.3",
+   "child": "5.3.4"
+  },
+  {
+   "parent": "5.3",
+   "child": "5.3.5"
+  },
+  {
+   "parent": "5.4",
+   "child": "5.4.1"
+  },
+  {
+   "parent": "5.4",
+   "child": "5.4.2"
+  },
+  {
+   "parent": "5.4",
+   "child": "5.4.3"
+  },
+  {
+   "parent": "5.4",
+   "child": "5.4.4"
+  },
+  {
+   "parent": "5.5",
+   "child": "5.5.1"
+  },
+  {
+   "parent": "5.5",
+   "child": "5.5.2"
+  },
+  {
+   "parent": "5.5",
+   "child": "5.5.3"
+  },
+  {
+   "parent": "5.5",
+   "child": "5.5.4"
+  },
+  {
+   "parent": "5.5",
+   "child": "5.5.5"
+  },
+  {
+   "parent": "5.5",
+   "child": "5.5.6"
+  },
+  {
+   "parent": "6",
+   "child": "6.1"
+  },
+  {
+   "parent": "6",
+   "child": "6.2"
+  },
+  {
+   "parent": "6",
+   "child": "6.3"
+  },
+  {
+   "parent": "6",
+   "child": "6.4"
+  },
+  {
+   "parent": "6.1",
+   "child": "6.1.1"
+  },
+  {
+   "parent": "6.1",
+   "child": "6.1.2"
+  },
+  {
+   "parent": "6.1",
+   "child": "6.1.3"
+  },
+  {
+   "parent": "6.1",
+   "child": "6.1.4"
+  },
+  {
+   "parent": "6.1",
+   "child": "6.1.5"
+  },
+  {
+   "parent": "6.1",
+   "child": "6.1.6"
+  },
+  {
+   "parent": "6.2",
+   "child": "6.2.1"
+  },
+  {
+   "parent": "6.2",
+   "child": "6.2.2"
+  },
+  {
+   "parent": "6.2",
+   "child": "6.2.3"
+  },
+  {
+   "parent": "6.2",
+   "child": "6.2.4"
+  },
+  {
+   "parent": "6.2",
+   "child": "6.2.5"
+  },
+  {
+   "parent": "6.3",
+   "child": "6.3.1"
+  },
+  {
+   "parent": "6.3",
+   "child": "6.3.2"
+  },
+  {
+   "parent": "6.3",
+   "child": "6.3.3"
+  },
+  {
+   "parent": "6.3",
+   "child": "6.3.4"
+  },
+  {
+   "parent": "6.3",
+   "child": "6.3.5"
+  },
+  {
+   "parent": "6.3",
+   "child": "6.3.6"
+  },
+  {
+   "parent": "6.4",
+   "child": "6.4.1"
+  },
+  {
+   "parent": "6.4",
+   "child": "6.4.2"
+  },
+  {
+   "parent": "6.4",
+   "child": "6.4.3"
+  },
+  {
+   "parent": "6.4",
+   "child": "6.4.4"
+  },
+  {
+   "parent": "6.4",
+   "child": "6.4.5"
+  },
+  {
+   "parent": "6.4",
+   "child": "6.4.6"
+  },
+  {
+   "parent": "7",
+   "child": "7.1"
+  },
+  {
+   "parent": "7",
+   "child": "7.2"
+  },
+  {
+   "parent": "7",
+   "child": "7.3"
+  },
+  {
+   "parent": "7",
+   "child": "7.4"
+  },
+  {
+   "parent": "7.1",
+   "child": "7.1.1"
+  },
+  {
+   "parent": "7.1",
+   "child": "7.1.2"
+  },
+  {
+   "parent": "7.1",
+   "child": "7.1.3"
+  },
+  {
+   "parent": "7.1",
+   "child": "7.1.4"
+  },
+  {
+   "parent": "7.1",
+   "child": "7.1.5"
+  },
+  {
+   "parent": "7.2",
+   "child": "7.2.1"
+  },
+  {
+   "parent": "7.2",
+   "child": "7.2.2"
+  },
+  {
+   "parent": "7.2",
+   "child": "7.2.3"
+  },
+  {
+   "parent": "7.2",
+   "child": "7.2.4"
+  },
+  {
+   "parent": "7.2",
+   "child": "7.2.5"
+  },
+  {
+   "parent": "7.3",
+   "child": "7.3.1"
+  },
+  {
+   "parent": "7.3",
+   "child": "7.3.2"
+  },
+  {
+   "parent": "7.3",
+   "child": "7.3.3"
+  },
+  {
+   "parent": "7.3",
+   "child": "7.3.4"
+  },
+  {
+   "parent": "7.3",
+   "child": "7.3.5"
+  },
+  {
+   "parent": "7.3",
+   "child": "7.3.6"
+  },
+  {
+   "parent": "7.4",
+   "child": "7.4.1"
+  },
+  {
+   "parent": "7.4",
+   "child": "7.4.2"
+  },
+  {
+   "parent": "7.4",
+   "child": "7.4.3"
+  },
+  {
+   "parent": "7.4",
+   "child": "7.4.4"
+  },
+  {
+   "parent": "7.4",
+   "child": "7.4.5"
+  },
+  {
+   "parent": "8",
+   "child": "8.1"
+  },
+  {
+   "parent": "8",
+   "child": "8.2"
+  },
+  {
+   "parent": "8",
+   "child": "8.3"
+  },
+  {
+   "parent": "8",
+   "child": "8.4"
+  },
+  {
+   "parent": "8.1",
+   "child": "8.1.1"
+  },
+  {
+   "parent": "8.1",
+   "child": "8.1.2"
+  },
+  {
+   "parent": "8.1",
+   "child": "8.1.3"
+  },
+  {
+   "parent": "8.1",
+   "child": "8.1.4"
+  },
+  {
+   "parent": "8.2",
+   "child": "8.2.1"
+  },
+  {
+   "parent": "8.2",
+   "child": "8.2.2"
+  },
+  {
+   "parent": "8.2",
+   "child": "8.2.3"
+  },
+  {
+   "parent": "8.2",
+   "child": "8.2.4"
+  },
+  {
+   "parent": "8.2",
+   "child": "8.2.5"
+  },
+  {
+   "parent": "8.3",
+   "child": "8.3.1"
+  },
+  {
+   "parent": "8.3",
+   "child": "8.3.2"
+  },
+  {
+   "parent": "8.3",
+   "child": "8.3.3"
+  },
+  {
+   "parent": "8.3",
+   "child": "8.3.4"
+  },
+  {
+   "parent": "8.3",
+   "child": "8.3.5"
+  },
+  {
+   "parent": "8.3",
+   "child": "8.3.6"
+  },
+  {
+   "parent": "8.4",
+   "child": "8.4.1"
+  },
+  {
+   "parent": "8.4",
+   "child": "8.4.2"
+  },
+  {
+   "parent": "8.4",
+   "child": "8.4.3"
+  },
+  {
+   "parent": "8.4",
+   "child": "8.4.4"
+  },
+  {
+   "parent": "8.4",
+   "child": "8.4.5"
+  }
+ ],
+ "links": [
+  {
+   "src": "1.1.1",
+   "type": "NEEDS",
+   "dst": "4.1.4",
+   "reason": "order-independent correctness depends on whether pieces of work wait on one another"
+  },
+  {
+   "src": "1.1.2",
+   "type": "NEEDS",
+   "dst": "5.5",
+   "reason": "who must take over depends on which choices other parties can hold"
+  },
+  {
+   "src": "1.1.4",
+   "type": "NEEDS",
+   "dst": "8.2.3",
+   "reason": "what sharing adds tells which part of the problem needs competition"
+  },
+  {
+   "src": "1.1.5",
+   "type": "NEEDS",
+   "dst": "5.2.1",
+   "reason": "how GPU scheduling differs depends on whether grouped threads must move in lockstep"
+  },
+  {
+   "src": "1.2.1",
+   "type": "NEEDS",
+   "dst": "4.5.1",
+   "reason": "the scarcest resource depends on which parts of the chip the workload strains"
+  },
+  {
+   "src": "1.2.2",
+   "type": "NEEDS",
+   "dst": "2.3",
+   "reason": "what idleness loses depends on whether time or energy or silicon is the measure"
+  },
+  {
+   "src": "1.3.5",
+   "type": "SAME",
+   "dst": "2.1",
+   "reason": "both ask whose perspective decides what the scheduler should count as success"
+  },
+  {
+   "src": "2.1.1",
+   "type": "NEEDS",
+   "dst": "2.2.1",
+   "reason": "user and operator goals collide only if raising total throughput slows single tasks"
+  },
+  {
+   "src": "8.2.3",
+   "type": "NEEDS",
+   "dst": "2.1.4",
+   "reason": "what sharing changes depends partly on whether owner and user goals diverge"
+  },
+  {
+   "src": "2.1.5",
+   "type": "TRADEOFF",
+   "dst": "2.2",
+   "reason": "shielding users from each other limits how far total throughput can rise"
+  },
+  {
+   "src": "2.2.1",
+   "type": "NEEDS",
+   "dst": "4.1.5",
+   "reason": "co-running slowdown depends on whether one task alone can fill the chip"
+  },
+  {
+   "src": "2.2.1",
+   "type": "NEEDS",
+   "dst": "4.5.1",
+   "reason": "interference between co-runners depends on whether they strain the same chip resources"
+  },
+  {
+   "src": "2.2.5",
+   "type": "NEEDS",
+   "dst": "4.5.1",
+   "reason": "the definition of a fair share depends on whether tasks strain different resources"
+  },
+  {
+   "src": "2.3.3",
+   "type": "NEEDS",
+   "dst": "5.1.3",
+   "reason": "heat needs a separate measure only if placement can move heat without changing energy"
+  },
+  {
+   "src": "2.4.3",
+   "type": "NEEDS",
+   "dst": "2.1.2",
+   "reason": "who sets thresholds depends on who has authority to settle party conflicts"
+  },
+  {
+   "src": "2.4.5",
+   "type": "NEEDS",
+   "dst": "8.2.4",
+   "reason": "whether the split shifts at run time depends on whether the context can change mid-run"
+  },
+  {
+   "src": "2.5.1",
+   "type": "NEEDS",
+   "dst": "2.3.1",
+   "reason": "whether time and energy move together depends on how speed changes energy cost"
+  },
+  {
+   "src": "2.5.2",
+   "type": "NEEDS",
+   "dst": "2.3.5",
+   "reason": "a common money value would supply the weights between measures"
+  },
+  {
+   "src": "2.5.2",
+   "type": "NEEDS",
+   "dst": "2.1.2",
+   "reason": "the weights depend on whose authority settles conflicts between parties"
+  },
+  {
+   "src": "3.1",
+   "type": "NEEDS",
+   "dst": "6.3",
+   "reason": "the scheduler's cost includes what it pays to obtain its information"
+  },
+  {
+   "src": "3.1.1",
+   "type": "NEEDS",
+   "dst": "5.2",
+   "reason": "a finer schedulable unit multiplies the state the scheduler must hold"
+  },
+  {
+   "src": "5.3.4",
+   "type": "TRADEOFF",
+   "dst": "3.1.3",
+   "reason": "more deliberation per choice and less added delay pull against each other"
+  },
+  {
+   "src": "3.1.3",
+   "type": "NEEDS",
+   "dst": "4.1.1",
+   "reason": "whether scheduling delay is exposed depends on independent work available to cover it"
+  },
+  {
+   "src": "3.1.5",
+   "type": "NEEDS",
+   "dst": "3.4.1",
+   "reason": "design effort is part of what scheduling machinery adds to chip price"
+  },
+  {
+   "src": "3.1.6",
+   "type": "NEEDS",
+   "dst": "5.4.4",
+   "reason": "cost growth depends on whether interacting choices are made jointly or separately"
+  },
+  {
+   "src": "3.1.6",
+   "type": "NEEDS",
+   "dst": "6.3.3",
+   "reason": "moving information across a larger chip is part of the scheduler's growing cost"
+  },
+  {
+   "src": "3.2.1",
+   "type": "NEEDS",
+   "dst": "4.1.5",
+   "reason": "extra compute units pay off only if the work can fill them"
+  },
+  {
+   "src": "3.2.1",
+   "type": "NEEDS",
+   "dst": "1.2.1",
+   "reason": "extra compute units pay off only if compute is the scarce resource"
+  },
+  {
+   "src": "3.2.2",
+   "type": "NEEDS",
+   "dst": "4.1.6",
+   "reason": "extra nearby storage pays off only where work competes for it"
+  },
+  {
+   "src": "3.2.2",
+   "type": "NEEDS",
+   "dst": "4.2.2",
+   "reason": "if reuse depends on run order then scheduling can stand in for added storage"
+  },
+  {
+   "src": "3.2.3",
+   "type": "NEEDS",
+   "dst": "2.3.1",
+   "reason": "what saved energy can buy in speed depends on the energy-speed relation"
+  },
+  {
+   "src": "3.2.3",
+   "type": "NEEDS",
+   "dst": "2.3.2",
+   "reason": "reallocating energy to speed depends on whether peak power or total energy binds"
+  },
+  {
+   "src": "3.2.5",
+   "type": "NEEDS",
+   "dst": "4.4",
+   "reason": "work known ahead lets compilers take over what scheduling hardware would do"
+  },
+  {
+   "src": "3.2.5",
+   "type": "NEEDS",
+   "dst": "4.1.1",
+   "reason": "the need for scheduling machinery depends on how much latency parallelism already covers"
+  },
+  {
+   "src": "3.2.7",
+   "type": "NEEDS",
+   "dst": "2.3.6",
+   "reason": "the best unit mix follows from which measure each deployment optimises"
+  },
+  {
+   "src": "3.3",
+   "type": "NEEDS",
+   "dst": "7.4",
+   "reason": "the value of a smarter scheduler depends on when its improvements stop mattering"
+  },
+  {
+   "src": "3.3.1",
+   "type": "SAME",
+   "dst": "7.1.3",
+   "reason": "both ask for the cost basis on which designs are fairly compared"
+  },
+  {
+   "src": "3.3.1",
+   "type": "NEEDS",
+   "dst": "2.3.5",
+   "reason": "money is the candidate common scale if time and energy and silicon convert"
+  },
+  {
+   "src": "3.3.2",
+   "type": "NEEDS",
+   "dst": "4.2",
+   "reason": "what only scheduling can do depends on which work properties it can shape"
+  },
+  {
+   "src": "3.3.3",
+   "type": "NEEDS",
+   "dst": "4.1.5",
+   "reason": "whether added hardware brings new problems depends on whether work can fill it"
+  },
+  {
+   "src": "3.3.5",
+   "type": "NEEDS",
+   "dst": "3.1.2",
+   "reason": "under an energy budget the scheduler's per-step energy becomes the deciding cost"
+  },
+  {
+   "src": "3.4.1",
+   "type": "TRADEOFF",
+   "dst": "8.4.5",
+   "reason": "steeply rising design effort caps how many steps beyond the simplest are worthwhile"
+  },
+  {
+   "src": "3.4.2",
+   "type": "NEEDS",
+   "dst": "1.1.1",
+   "reason": "proof obligations widen if program correctness depends on how work is scheduled"
+  },
+  {
+   "src": "3.4.3",
+   "type": "NEEDS",
+   "dst": "4.2.2",
+   "reason": "if reuse depends on run order then programmers must know that order"
+  },
+  {
+   "src": "3.4.4",
+   "type": "NEEDS",
+   "dst": "5.5.3",
+   "reason": "programmers need visibility into whichever choices are left to them"
+  },
+  {
+   "src": "3.4.5",
+   "type": "TRADEOFF",
+   "dst": "8.3.5",
+   "reason": "each choice made adaptive reduces the predictability testers rely on"
+  },
+  {
+   "src": "3.4.6",
+   "type": "NEEDS",
+   "dst": "7.4.5",
+   "reason": "effort shifts to programmers only if their arrangement substitutes for scheduler quality"
+  },
+  {
+   "src": "4.1.1",
+   "type": "NEEDS",
+   "dst": "5.1.2",
+   "reason": "the number of groups run at once sets how much independent work is exposed"
+  },
+  {
+   "src": "4.1.3",
+   "type": "TRADEOFF",
+   "dst": "4.2.3",
+   "reason": "regrouping threads by path can scatter the data each group touches"
+  },
+  {
+   "src": "4.1.6",
+   "type": "NEEDS",
+   "dst": "5.1.2",
+   "reason": "the number of groups run at once sets how many compete for nearby storage"
+  },
+  {
+   "src": "4.2",
+   "type": "NEEDS",
+   "dst": "5.1",
+   "reason": "which properties are shapeable depends on what the scheduler can choose among"
+  },
+  {
+   "src": "4.2.1",
+   "type": "NEEDS",
+   "dst": "5.1.2",
+   "reason": "whether parallelism is fixed depends on whether concurrent group count is a scheduling choice"
+  },
+  {
+   "src": "5.4.1",
+   "type": "NEEDS",
+   "dst": "4.2.2",
+   "reason": "how far scheduling shapes memory traffic depends on whether reuse follows run order"
+  },
+  {
+   "src": "4.2.3",
+   "type": "NEEDS",
+   "dst": "5.2.3",
+   "reason": "influencing divergence requires being able to regroup threads that split"
+  },
+  {
+   "src": "4.2.4",
+   "type": "NEEDS",
+   "dst": "6.3",
+   "reason": "the cost of reacting versus shaping depends on what each one's information costs"
+  },
+  {
+   "src": "4.2.4",
+   "type": "NEEDS",
+   "dst": "4.3.2",
+   "reason": "abrupt phase changes raise the lag cost of reacting"
+  },
+  {
+   "src": "4.2.4",
+   "type": "NEEDS",
+   "dst": "4.4.5",
+   "reason": "repeated runs let advance shaping amortise earlier observations"
+  },
+  {
+   "src": "8.3.4",
+   "type": "NEEDS",
+   "dst": "4.2.5",
+   "reason": "a misread compounds if reacting can worsen the property reacted to"
+  },
+  {
+   "src": "8.3",
+   "type": "NEEDS",
+   "dst": "4.5.2",
+   "reason": "the case for adapting depends on what breadth costs a fixed design"
+  },
+  {
+   "src": "5.1.5",
+   "type": "NEEDS",
+   "dst": "1.2.2",
+   "reason": "whether deliberate idling is a sensible option depends on what idleness costs"
+  },
+  {
+   "src": "5.1.5",
+   "type": "NEEDS",
+   "dst": "2.3.1",
+   "reason": "how speed affects energy decides whether holding back issue can save anything"
+  },
+  {
+   "src": "5.3.3",
+   "type": "NEEDS",
+   "dst": "4.3.1",
+   "reason": "phase changes within a program limit which choices can safely be fixed once"
+  },
+  {
+   "src": "5.3.5",
+   "type": "NEEDS",
+   "dst": "4.3.2",
+   "reason": "how abruptly phases change bounds how long any choice stays valid"
+  },
+  {
+   "src": "7.4.4",
+   "type": "NEEDS",
+   "dst": "5.4.3",
+   "reason": "gains survive chip-wide only if other levels do not undo them"
+  },
+  {
+   "src": "5.4.4",
+   "type": "NEEDS",
+   "dst": "8.1.2",
+   "reason": "whether to decide jointly hinges on whether each level has a separable ideal"
+  },
+  {
+   "src": "5.4.4",
+   "type": "NEEDS",
+   "dst": "6.3.3",
+   "reason": "joint decisions require gathering information in one place so transport cost decides feasibility"
+  },
+  {
+   "src": "5.5",
+   "type": "NEEDS",
+   "dst": "6.4.5",
+   "reason": "allocating choices among parties depends on whether the knower should be the decider"
+  },
+  {
+   "src": "5.5.1",
+   "type": "NEEDS",
+   "dst": "4.4",
+   "reason": "what must be decided at run time depends on what is unknown beforehand"
+  },
+  {
+   "src": "5.5.2",
+   "type": "NEEDS",
+   "dst": "6.4.2",
+   "reason": "the compiler can take only choices whose deciding information it can see"
+  },
+  {
+   "src": "5.5.3",
+   "type": "NEEDS",
+   "dst": "6.4.3",
+   "reason": "leaving a choice to programmers pays off only if they hold unique knowledge"
+  },
+  {
+   "src": "5.5.3",
+   "type": "TRADEOFF",
+   "dst": "3.4.3",
+   "reason": "more choices left to programmers raises how much they must understand the scheduler"
+  },
+  {
+   "src": "5.5.4",
+   "type": "NEEDS",
+   "dst": "6.4.4",
+   "reason": "runtime software earns a role only where it observes something others cannot"
+  },
+  {
+   "src": "5.5.5",
+   "type": "NEEDS",
+   "dst": "6.4.6",
+   "reason": "which party prevails depends on how far supplied hints can be trusted"
+  },
+  {
+   "src": "6.1.5",
+   "type": "NEEDS",
+   "dst": "4.4.4",
+   "reason": "how regular arrivals are bounds what can be known about future work"
+  },
+  {
+   "src": "6.1.6",
+   "type": "TRADEOFF",
+   "dst": "6.3.4",
+   "reason": "fresher information at decision time costs more to deliver"
+  },
+  {
+   "src": "6.2",
+   "type": "NEEDS",
+   "dst": "2.4",
+   "reason": "what counts as deciding well depends on which measure is the objective"
+  },
+  {
+   "src": "6.2.1",
+   "type": "NEEDS",
+   "dst": "2.2.4",
+   "reason": "deadlines make knowledge of remaining run time far more valuable"
+  },
+  {
+   "src": "6.2.2",
+   "type": "NEEDS",
+   "dst": "4.2.2",
+   "reason": "knowing future data use matters only if reuse depends on run order"
+  },
+  {
+   "src": "6.2.3",
+   "type": "NEEDS",
+   "dst": "5.3.5",
+   "reason": "the needed lookahead scales with how long a choice stays in force"
+  },
+  {
+   "src": "6.2.3",
+   "type": "NEEDS",
+   "dst": "4.1.1",
+   "reason": "plentiful independent work reduces how much foresight a good choice requires"
+  },
+  {
+   "src": "6.2.4",
+   "type": "NEEDS",
+   "dst": "4.1",
+   "reason": "the most decisive missing information concerns the work property that hurts most"
+  },
+  {
+   "src": "6.2.5",
+   "type": "NEEDS",
+   "dst": "5.1",
+   "reason": "whether information matters depends on which options it would distinguish between"
+  },
+  {
+   "src": "6.3.2",
+   "type": "NEEDS",
+   "dst": "4.4.5",
+   "reason": "repeated runs amortise the effort of supplying information in advance"
+  },
+  {
+   "src": "6.3.6",
+   "type": "NEEDS",
+   "dst": "8.4.5",
+   "reason": "the worth of extra knowledge is bounded by what extra sophistication gains"
+  },
+  {
+   "src": "6.3.6",
+   "type": "NEEDS",
+   "dst": "6.2.4",
+   "reason": "knowing more is worth only as much as it changes decisions"
+  },
+  {
+   "src": "6.4.1",
+   "type": "NEEDS",
+   "dst": "4.3.4",
+   "reason": "whether behaviour depends on data met mid-run shapes the hardware's unique view"
+  },
+  {
+   "src": "6.4.1",
+   "type": "NEEDS",
+   "dst": "4.3.5",
+   "reason": "co-runner effects on behaviour determine part of what only hardware observes"
+  },
+  {
+   "src": "6.4.2",
+   "type": "NEEDS",
+   "dst": "4.4",
+   "reason": "what the compiler can see depends on how much work is fixed before running"
+  },
+  {
+   "src": "6.4.3",
+   "type": "NEEDS",
+   "dst": "1.3.5",
+   "reason": "who defines usefulness affects whether the programmer holds undiscoverable knowledge"
+  },
+  {
+   "src": "6.4.4",
+   "type": "NEEDS",
+   "dst": "4.4.5",
+   "reason": "repeated runs create history that only software spanning launches could keep"
+  },
+  {
+   "src": "6.4.5",
+   "type": "NEEDS",
+   "dst": "6.3.3",
+   "reason": "separating knower from decider is viable only if moving information is cheap"
+  },
+  {
+   "src": "6.4.5",
+   "type": "NEEDS",
+   "dst": "5.3",
+   "reason": "the timescale of a choice limits which parties can make it in time"
+  },
+  {
+   "src": "6.4.6",
+   "type": "NEEDS",
+   "dst": "8.2.3",
+   "reason": "whether sources compete for the chip affects how far their information can be trusted"
+  },
+  {
+   "src": "7.1.5",
+   "type": "NEEDS",
+   "dst": "4.5.3",
+   "reason": "choosing a program set depends on whether a typical workload exists"
+  },
+  {
+   "src": "7.1.5",
+   "type": "NEEDS",
+   "dst": "4.5.4",
+   "reason": "whether workloads drift decides if today's programs can judge tomorrow's scheduler"
+  },
+  {
+   "src": "7.2.1",
+   "type": "NEEDS",
+   "dst": "2.4",
+   "reason": "an optimum is defined only once objective and constraints are fixed"
+  },
+  {
+   "src": "7.2.2",
+   "type": "NEEDS",
+   "dst": "6.1.5",
+   "reason": "reachability of the all-knowing result hinges on whether future work can be known"
+  },
+  {
+   "src": "7.2.3",
+   "type": "NEEDS",
+   "dst": "6.2.4",
+   "reason": "the gap's main cause depends on which missing information matters most"
+  },
+  {
+   "src": "7.2.3",
+   "type": "NEEDS",
+   "dst": "5.3.4",
+   "reason": "how much deliberation fits per choice bounds how close a real scheduler can get"
+  },
+  {
+   "src": "7.2.4",
+   "type": "NEEDS",
+   "dst": "8.1.2",
+   "reason": "a per-level gap needs a per-level ideal to measure against"
+  },
+  {
+   "src": "7.2.5",
+   "type": "NEEDS",
+   "dst": "6.1.6",
+   "reason": "how information staleness grows with chip size shapes how the gap scales"
+  },
+  {
+   "src": "7.2.5",
+   "type": "NEEDS",
+   "dst": "3.1.6",
+   "reason": "how scheduler cost scales limits how much sophistication large chips can afford"
+  },
+  {
+   "src": "7.3.1",
+   "type": "NEEDS",
+   "dst": "5.5",
+   "reason": "holding all else fixed requires knowing where the scheduler's choices end"
+  },
+  {
+   "src": "7.3.2",
+   "type": "NEEDS",
+   "dst": "5.4.1",
+   "reason": "crediting memory effects depends on how strongly scheduling shapes memory traffic"
+  },
+  {
+   "src": "7.3.2",
+   "type": "NEEDS",
+   "dst": "5.5.6",
+   "reason": "whether the memory system makes its own choices decides who earns the credit"
+  },
+  {
+   "src": "7.3.3",
+   "type": "NEEDS",
+   "dst": "1.3",
+   "reason": "detecting inflated measures requires knowing what counts as useful work"
+  },
+  {
+   "src": "7.3.4",
+   "type": "NEEDS",
+   "dst": "7.2.1",
+   "reason": "a computable optimum would replace exhaustive search with a direct comparison"
+  },
+  {
+   "src": "7.3.6",
+   "type": "NEEDS",
+   "dst": "4.3",
+   "reason": "whether work changes character decides if small programs capture what matters"
+  },
+  {
+   "src": "7.4.1",
+   "type": "NEEDS",
+   "dst": "4.2",
+   "reason": "what the scheduler can shape versus only react to bounds its influence on outcomes"
+  },
+  {
+   "src": "7.4.2",
+   "type": "NEEDS",
+   "dst": "3.3.4",
+   "reason": "whether hardware can mask poor schedules identifies one condition of equal performance"
+  },
+  {
+   "src": "7.4.2",
+   "type": "NEEDS",
+   "dst": "4.1.1",
+   "reason": "the amount of independent work can make scheduling choices irrelevant"
+  },
+  {
+   "src": "7.4.5",
+   "type": "NEEDS",
+   "dst": "5.5.2",
+   "reason": "the scheduler's leftover value depends on which choices the compiler can absorb"
+  },
+  {
+   "src": "8.1",
+   "type": "NEEDS",
+   "dst": "2.5",
+   "reason": "whether one design can be ideal across measures bears on one ideal versus many"
+  },
+  {
+   "src": "8.1.1",
+   "type": "NEEDS",
+   "dst": "1.2.1",
+   "reason": "a resource that is always scarcest could anchor a single ideal"
+  },
+  {
+   "src": "8.1.1",
+   "type": "NEEDS",
+   "dst": "2.5.1",
+   "reason": "measures that move together everywhere could provide shared ground for one ideal"
+  },
+  {
+   "src": "8.1.2",
+   "type": "NEEDS",
+   "dst": "5.4.3",
+   "reason": "whether levels undo each other's choices decides if one level's ideal stands alone"
+  },
+  {
+   "src": "8.1.3",
+   "type": "NEEDS",
+   "dst": "3.3.3",
+   "reason": "whether new hardware brings new scheduling problems determines if the ideal moves"
+  },
+  {
+   "src": "8.1.4",
+   "type": "NEEDS",
+   "dst": "2.5.2",
+   "reason": "disagreement hinges on whether weighing conflicting measures has a determinate answer"
+  },
+  {
+   "src": "8.2.1",
+   "type": "NEEDS",
+   "dst": "2.3.6",
+   "reason": "a change of the right unit between settings is a difference that matters"
+  },
+  {
+   "src": "8.2.1",
+   "type": "NEEDS",
+   "dst": "3.2.7",
+   "reason": "different unit mixes give the scheduler different options to choose among"
+  },
+  {
+   "src": "8.2.3",
+   "type": "NEEDS",
+   "dst": "2.1.5",
+   "reason": "what sharing changes depends on whether users must be isolated from each other"
+  },
+  {
+   "src": "8.2.3",
+   "type": "NEEDS",
+   "dst": "4.3.5",
+   "reason": "how co-runners alter each program's character is part of what sharing changes"
+  },
+  {
+   "src": "8.2.5",
+   "type": "NEEDS",
+   "dst": "4.5.2",
+   "reason": "the cost of serving a broad mix sets when separate ideals pay off"
+  },
+  {
+   "src": "8.2.5",
+   "type": "NEEDS",
+   "dst": "8.3.2",
+   "reason": "cheap adaptation lets one design span contexts that differ more"
+  },
+  {
+   "src": "8.3",
+   "type": "NEEDS",
+   "dst": "4.3",
+   "reason": "whether the work changes while running decides the value of adapting"
+  },
+  {
+   "src": "8.3",
+   "type": "NEEDS",
+   "dst": "8.2.4",
+   "reason": "whether contexts change at run time bears directly on adapt versus fix"
+  },
+  {
+   "src": "8.3.1",
+   "type": "NEEDS",
+   "dst": "4.3.2",
+   "reason": "abrupt phase changes demand faster detection"
+  },
+  {
+   "src": "8.3.1",
+   "type": "NEEDS",
+   "dst": "5.3.5",
+   "reason": "how long choices stay valid sets the deadline for noticing change"
+  },
+  {
+   "src": "8.3.2",
+   "type": "NEEDS",
+   "dst": "6.3.1",
+   "reason": "adapting requires runtime observation so its cost includes that observation"
+  },
+  {
+   "src": "8.3.5",
+   "type": "NEEDS",
+   "dst": "5.3.5",
+   "reason": "how quickly a choice goes stale decides whether it should adapt"
+  },
+  {
+   "src": "8.3.6",
+   "type": "NEEDS",
+   "dst": "3.4.2",
+   "reason": "judging adaptive testability needs what makes any scheduler hard to verify"
+  },
+  {
+   "src": "8.4.1",
+   "type": "NEEDS",
+   "dst": "2.4",
+   "reason": "what badly wrong means depends on which measures are hard constraints"
+  },
+  {
+   "src": "8.4.1",
+   "type": "NEEDS",
+   "dst": "2.2.2",
+   "reason": "a threshold for unacceptable waiting gives badly wrong a concrete meaning"
+  },
+  {
+   "src": "8.4.2",
+   "type": "NEEDS",
+   "dst": "3.4",
+   "reason": "whose effort counts determines what simplicity means for a scheduler"
+  },
+  {
+   "src": "8.4.3",
+   "type": "TRADEOFF",
+   "dst": "6.4.6",
+   "reason": "relying on outside hints ties worst-case behaviour to hint quality"
+  },
+  {
+   "src": "8.4.4",
+   "type": "NEEDS",
+   "dst": "4.5.3",
+   "reason": "a typical workload would supply a default assumption when nothing is known"
+  },
+  {
+   "src": "7.4.1",
+   "type": "NEEDS",
+   "dst": "1.2.1",
+   "reason": "whether the binding resource is one scheduling can relieve sets the limit"
+  },
+  {
+   "src": "5.3.2",
+   "type": "NEEDS",
+   "dst": "2.2.2",
+   "reason": "if waiting for completion is too long choices must also happen mid-run"
+  },
+  {
+   "src": "1.3.2",
+   "type": "NEEDS",
+   "dst": "5.2.1",
+   "reason": "idle lanes are wasted only if the group must move in lockstep"
+  },
+  {
+   "src": "3.3",
+   "type": "NEEDS",
+   "dst": "8.4.5",
+   "reason": "the marginal gain of sophistication sets when hardware is the better buy"
+  },
+  {
+   "src": "4.1.2",
+   "type": "NEEDS",
+   "dst": "4.2.3",
+   "reason": "whether co-running threads share a path depends on whether the scheduler can regroup them"
+  },
+  {
+   "src": "6.1.5",
+   "type": "NEEDS",
+   "dst": "4.4.1",
+   "reason": "work that spawns work makes future work unknowable at launch"
+  },
+  {
+   "src": "4.3.3",
+   "type": "NEEDS",
+   "dst": "4.4.1",
+   "reason": "work that creates work makes available parallelism grow during the run"
+  },
+  {
+   "src": "8.1",
+   "type": "NEEDS",
+   "dst": "4.5",
+   "reason": "how varied the work is bears directly on one ideal versus many"
+  },
+  {
+   "src": "4.2.4",
+   "type": "NEEDS",
+   "dst": "8.3.2",
+   "reason": "the cost of reacting is largely the cost of being able to adapt"
+  },
+  {
+   "src": "8.4.1",
+   "type": "NEEDS",
+   "dst": "2.2.3",
+   "reason": "whether the worst wait matters decides if starvation counts as badly wrong"
+  },
+  {
+   "src": "5.5.1",
+   "type": "NEEDS",
+   "dst": "6.4.1",
+   "reason": "choices must wait for run time where only hardware sees the deciding facts"
+  },
+  {
+   "src": "1.2.5",
+   "type": "NEEDS",
+   "dst": "1.3.3",
+   "reason": "if moving data is useful work then memory paths are worth keeping busy"
+  },
+  {
+   "src": "8.2.2",
+   "type": "NEEDS",
+   "dst": "4.3.5",
+   "reason": "sharing memory with the CPU matters through how co-runners alter GPU behaviour"
+  }
+ ]
+}

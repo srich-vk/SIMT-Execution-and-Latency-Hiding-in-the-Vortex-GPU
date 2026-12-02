@@ -1,0 +1,142 @@
+lid,src,type,dst,reason,by
+L001,1.1.1,NEEDS,4.1.4,order-independent correctness depends on whether pieces of work wait on one another,A
+L002,1.1.2,SAME,5.5,both ask which parts of the system can carry the scheduler's choices,A
+L003,1.1.4,SAME,8.2.3,both ask what part of the scheduling problem competition between programs creates,A
+L004,1.1.5,NEEDS,5.2.1,how GPU scheduling differs depends on whether grouped threads must move in lockstep,A
+L005,1.2.1,NEEDS,4.5.1,the scarcest resource depends on which parts of the chip the workload strains,A
+L006,1.2.2,NEEDS,2.3,what idleness loses depends on whether time or energy or silicon is the measure,A
+L007,1.3.5,SAME,2.1,both ask whose perspective decides what the scheduler should count as success,A
+L008,2.1.1,NEEDS,2.2.1,user and operator goals collide only if raising total throughput slows single tasks,A
+L009,2.1.4,NEEDS,8.2.3,payer-user divergence depends on whether users share a chip they do not own,A
+L010,2.1.5,TRADEOFF,2.2,shielding users from each other limits how far total throughput can rise,A
+L011,2.2.1,NEEDS,4.1.5,co-running slowdown depends on whether one task alone can fill the chip,A
+L012,2.2.1,NEEDS,4.5.1,interference between co-runners depends on whether they strain the same chip resources,A
+L013,2.2.5,NEEDS,4.5.1,the definition of a fair share depends on whether tasks strain different resources,A
+L014,2.3.3,NEEDS,5.1.3,heat needs a separate measure only if placement can move heat without changing energy,A
+L015,2.4.3,NEEDS,2.1.2,who sets thresholds depends on who has authority to settle party conflicts,A
+L016,2.4.5,NEEDS,8.2.4,whether the split shifts at run time depends on whether the context can change mid-run,A
+L017,2.5.1,NEEDS,2.3.1,whether time and energy move together depends on how speed changes energy cost,A
+L018,2.5.2,NEEDS,2.3.5,a common money value would supply the weights between measures,A
+L019,2.5.2,NEEDS,2.1.2,the weights depend on whose authority settles conflicts between parties,A
+L020,3.1,NEEDS,6.3,the scheduler's cost includes what it pays to obtain its information,A
+L021,3.1.1,NEEDS,5.2,a finer schedulable unit multiplies the state the scheduler must hold,A
+L022,3.1.2,TRADEOFF,5.3.1,costlier scheduling steps limit how many choices can be remade every cycle,A
+L023,3.1.3,NEEDS,5.3.4,delay is added when the deliberation wanted exceeds the time per choice,A
+L024,3.1.3,NEEDS,4.1.1,whether scheduling delay is exposed depends on independent work available to cover it,A
+L025,3.1.5,NEEDS,3.4.1,design effort is part of what scheduling machinery adds to chip price,A
+L026,3.1.6,NEEDS,5.4.4,cost growth depends on whether interacting choices are made jointly or separately,A
+L027,3.1.6,NEEDS,6.3.3,moving information across a larger chip is part of the scheduler's growing cost,A
+L028,3.2.1,NEEDS,4.1.5,extra compute units pay off only if the work can fill them,A
+L029,3.2.1,NEEDS,1.2.1,extra compute units pay off only if compute is the scarce resource,A
+L030,3.2.2,NEEDS,4.1.6,extra nearby storage pays off only where work competes for it,A
+L031,3.2.2,NEEDS,4.2.2,if reuse depends on run order then scheduling can stand in for added storage,A
+L032,3.2.3,NEEDS,2.3.1,what saved energy can buy in speed depends on the energy-speed relation,A
+L033,3.2.3,NEEDS,2.3.2,reallocating energy to speed depends on whether peak power or total energy binds,A
+L034,3.2.5,NEEDS,4.4,work known ahead lets compilers take over what scheduling hardware would do,A
+L035,3.2.5,NEEDS,4.1.1,the need for scheduling machinery depends on how much latency parallelism already covers,A
+L036,3.2.7,NEEDS,2.3.6,the best unit mix follows from which measure each deployment optimises,A
+L037,3.3,NEEDS,7.4,the value of a smarter scheduler depends on when its improvements stop mattering,A
+L038,3.3.1,SAME,7.1.3,both ask for the cost basis on which designs are fairly compared,A
+L039,3.3.1,NEEDS,2.3.5,money is the candidate common scale if time and energy and silicon convert,A
+L040,3.3.2,NEEDS,4.2,what only scheduling can do depends on which work properties it can shape,A
+L041,3.3.3,NEEDS,4.1.5,whether added hardware brings new problems depends on whether work can fill it,A
+L042,3.3.5,NEEDS,3.1.2,under an energy budget the scheduler's per-step energy becomes the deciding cost,A
+L043,3.4.1,TRADEOFF,8.4.5,steeply rising design effort caps how many steps beyond the simplest are worthwhile,A
+L044,3.4.2,NEEDS,1.1.1,proof obligations widen if program correctness depends on how work is scheduled,A
+L045,3.4.3,NEEDS,4.2.2,if reuse depends on run order then programmers must know that order,A
+L046,3.4.4,NEEDS,5.5.3,programmers need visibility into whichever choices are left to them,A
+L047,3.4.5,TRADEOFF,8.3.5,each choice made adaptive reduces the predictability testers rely on,A
+L048,3.4.6,SAME,7.4.5,both ask how far programmer effort substitutes for scheduler sophistication,A
+L049,4.1.1,NEEDS,5.1.2,the number of groups run at once sets how much independent work is exposed,A
+L050,4.1.3,TRADEOFF,4.2.3,regrouping threads by path can scatter the data each group touches,A
+L051,4.1.6,NEEDS,5.1.2,the number of groups run at once sets how many compete for nearby storage,A
+L052,4.2,NEEDS,5.1,which properties are shapeable depends on what the scheduler can choose among,A
+L053,4.2.1,NEEDS,5.1.2,whether parallelism is fixed depends on whether concurrent group count is a scheduling choice,A
+L054,4.2.2,SAME,5.4.1,both ask whether scheduling order changes how much data must move,A
+L055,4.2.3,NEEDS,5.2.3,influencing divergence requires being able to regroup threads that split,A
+L056,4.2.4,NEEDS,6.3,the cost of reacting versus shaping depends on what each one's information costs,A
+L057,4.2.4,NEEDS,4.3.2,abrupt phase changes raise the lag cost of reacting,A
+L058,4.2.4,NEEDS,4.4.5,repeated runs let advance shaping amortise earlier observations,A
+L059,4.2.5,SAME,8.3.4,both ask how reactive adaptation can harm the behaviour it targets,A
+L060,4.5.2,NEEDS,8.3,run-time adaptation could remove the cost of serving a broad mix,A
+L061,5.1.5,NEEDS,1.2.2,whether deliberate idling is a sensible option depends on what idleness costs,B
+L062,5.1.5,NEEDS,2.3.1,how speed affects energy decides whether holding back issue can save anything,B
+L063,5.2.2,TRADEOFF,3.2.1,per-thread independence needs scheduling state that competes with compute units for area,B
+L064,5.2.3,TRADEOFF,4.1.3,grouping threads by path can scatter the addresses each group touches,B
+L065,5.3.3,NEEDS,4.3.1,phase changes within a program limit which choices can safely be fixed once,B
+L066,5.3.5,NEEDS,4.3.2,how abruptly phases change bounds how long any choice stays valid,B
+L067,5.4.3,SAME,7.4.4,both ask whether cross-level interaction erases gains made at one level,B
+L068,5.4.4,NEEDS,8.1.2,whether to decide jointly hinges on whether each level has a separable ideal,B
+L069,5.4.4,NEEDS,6.3.3,joint decisions require gathering information in one place so transport cost decides feasibility,B
+L070,5.5,NEEDS,6.4.5,allocating choices among parties depends on whether the knower should be the decider,B
+L071,5.5.1,NEEDS,4.4,what must be decided at run time depends on what is unknown beforehand,B
+L072,5.5.2,NEEDS,6.4.2,the compiler can take only choices whose deciding information it can see,B
+L073,5.5.3,NEEDS,6.4.3,leaving a choice to programmers pays off only if they hold unique knowledge,B
+L074,5.5.3,TRADEOFF,3.4.3,more choices left to programmers raises how much they must understand the scheduler,B
+L075,5.5.4,NEEDS,6.4.4,runtime software earns a role only where it observes something others cannot,B
+L076,5.5.5,NEEDS,6.4.6,which party prevails depends on how far supplied hints can be trusted,B
+L077,6.1.5,NEEDS,4.4.4,how regular arrivals are bounds what can be known about future work,B
+L078,6.1.6,TRADEOFF,6.3.4,fresher information at decision time costs more to deliver,B
+L079,6.2,NEEDS,2.4,what counts as deciding well depends on which measure is the objective,B
+L080,6.2.1,NEEDS,2.2.4,deadlines make knowledge of remaining run time far more valuable,B
+L081,6.2.2,NEEDS,4.2.2,knowing future data use matters only if reuse depends on run order,B
+L082,6.2.3,NEEDS,5.3.5,the needed lookahead scales with how long a choice stays in force,B
+L083,6.2.3,NEEDS,4.1.1,plentiful independent work reduces how much foresight a good choice requires,B
+L084,6.2.4,NEEDS,4.1,the most decisive missing information concerns the work property that hurts most,B
+L085,6.2.5,NEEDS,5.1,whether information matters depends on which options it would distinguish between,B
+L086,6.3.2,NEEDS,4.4.5,repeated runs amortise the effort of supplying information in advance,B
+L087,6.3.6,NEEDS,8.4.5,the worth of extra knowledge is bounded by what extra sophistication gains,B
+L088,6.3.6,NEEDS,6.2.4,knowing more is worth only as much as it changes decisions,B
+L089,6.4.1,NEEDS,4.3.4,whether behaviour depends on data met mid-run shapes the hardware's unique view,B
+L090,6.4.1,NEEDS,4.3.5,co-runner effects on behaviour determine part of what only hardware observes,B
+L091,6.4.2,NEEDS,4.4,what the compiler can see depends on how much work is fixed before running,B
+L092,6.4.3,NEEDS,1.3.5,who defines usefulness affects whether the programmer holds undiscoverable knowledge,B
+L093,6.4.4,NEEDS,4.4.5,repeated runs create history that only software spanning launches could keep,B
+L094,6.4.5,NEEDS,6.3.3,separating knower from decider is viable only if moving information is cheap,B
+L095,6.4.5,NEEDS,5.3,the timescale of a choice limits which parties can make it in time,B
+L096,6.4.6,NEEDS,8.2.3,whether sources compete for the chip affects how far their information can be trusted,B
+L097,7.1.5,NEEDS,4.5.3,choosing a program set depends on whether a typical workload exists,B
+L098,7.1.5,NEEDS,4.5.4,whether workloads drift decides if today's programs can judge tomorrow's scheduler,B
+L099,7.2.1,NEEDS,2.4,an optimum is defined only once objective and constraints are fixed,B
+L100,7.2.2,NEEDS,6.1.5,reachability of the all-knowing result hinges on whether future work can be known,B
+L101,7.2.3,NEEDS,6.2.4,the gap's main cause depends on which missing information matters most,B
+L102,7.2.3,NEEDS,5.3.4,how much deliberation fits per choice bounds how close a real scheduler can get,B
+L103,7.2.4,NEEDS,8.1.2,a per-level gap needs a per-level ideal to measure against,B
+L104,7.2.5,NEEDS,6.1.6,how information staleness grows with chip size shapes how the gap scales,B
+L105,7.2.5,NEEDS,3.1.6,how scheduler cost scales limits how much sophistication large chips can afford,B
+L106,7.3.1,NEEDS,5.5,holding all else fixed requires knowing where the scheduler's choices end,B
+L107,7.3.2,NEEDS,5.4.1,crediting memory effects depends on how strongly scheduling shapes memory traffic,B
+L108,7.3.2,NEEDS,5.5.6,whether the memory system makes its own choices decides who earns the credit,B
+L109,7.3.3,NEEDS,1.3,detecting inflated measures requires knowing what counts as useful work,B
+L110,7.3.4,NEEDS,7.2.1,a computable optimum would replace exhaustive search with a direct comparison,B
+L111,7.3.6,NEEDS,4.3,whether work changes character decides if small programs capture what matters,B
+L112,7.4.1,NEEDS,4.2,what the scheduler can shape versus only react to bounds its influence on outcomes,B
+L113,7.4.2,NEEDS,3.3.4,whether hardware can mask poor schedules identifies one condition of equal performance,B
+L114,7.4.2,NEEDS,4.1.1,the amount of independent work can make scheduling choices irrelevant,B
+L115,7.4.5,NEEDS,5.5.2,the scheduler's leftover value depends on which choices the compiler can absorb,B
+L116,8.1,NEEDS,2.5,whether one design can be ideal across measures bears on one ideal versus many,B
+L117,8.1.1,NEEDS,1.2.1,a resource that is always scarcest could anchor a single ideal,B
+L118,8.1.1,NEEDS,2.5.1,measures that move together everywhere could provide shared ground for one ideal,B
+L119,8.1.2,NEEDS,5.4.3,whether levels undo each other's choices decides if one level's ideal stands alone,B
+L120,8.1.3,NEEDS,3.3.3,whether new hardware brings new scheduling problems determines if the ideal moves,B
+L121,8.1.4,NEEDS,2.5.2,disagreement hinges on whether weighing conflicting measures has a determinate answer,B
+L122,8.2.1,NEEDS,2.3.6,a change of the right unit between settings is a difference that matters,B
+L123,8.2.1,NEEDS,3.2.7,different unit mixes give the scheduler different options to choose among,B
+L124,8.2.3,NEEDS,2.1.5,what sharing changes depends on whether users must be isolated from each other,B
+L125,8.2.3,NEEDS,4.3.5,how co-runners alter each program's character is part of what sharing changes,B
+L126,8.2.5,NEEDS,4.5.2,the cost of serving a broad mix sets when separate ideals pay off,B
+L127,8.2.5,NEEDS,8.3.2,cheap adaptation lets one design span contexts that differ more,B
+L128,8.3,NEEDS,4.3,whether the work changes while running decides the value of adapting,B
+L129,8.3,NEEDS,8.2.4,whether contexts change at run time bears directly on adapt versus fix,B
+L130,8.3.1,NEEDS,4.3.2,abrupt phase changes demand faster detection,B
+L131,8.3.1,NEEDS,5.3.5,how long choices stay valid sets the deadline for noticing change,B
+L132,8.3.2,NEEDS,6.3.1,adapting requires runtime observation so its cost includes that observation,B
+L133,8.3.3,TRADEOFF,3.4.5,more adaptation reduces the predictability testers and debuggers rely on,B
+L134,8.3.5,SAME,5.3.3,both ask which choices are fixed per program versus remade during execution,B
+L135,8.3.5,NEEDS,5.3.5,how quickly a choice goes stale decides whether it should adapt,B
+L136,8.3.6,TRADEOFF,3.4.2,more adaptive behaviour enlarges the state space correctness checks must cover,B
+L137,8.4.1,NEEDS,2.4,what badly wrong means depends on which measures are hard constraints,B
+L138,8.4.1,NEEDS,2.2.2,a threshold for unacceptable waiting gives badly wrong a concrete meaning,B
+L139,8.4.2,NEEDS,3.4,whose effort counts determines what simplicity means for a scheduler,B
+L140,8.4.3,TRADEOFF,6.4.6,relying on outside hints ties worst-case behaviour to hint quality,B
+L141,8.4.4,NEEDS,4.5.3,a typical workload would supply a default assumption when nothing is known,B
