@@ -1,0 +1,3 @@
+X5fq8 16 4 0 1 madmax,mixfu,sgemmx,async_barrier,sgemm,sort cfg=-DVX_CFG_FPU_QUEUE_SIZE=8
+X5fq8 32 4 0 1 madmax,mixfu,sgemmx,async_barrier,sgemm,sort cfg=-DVX_CFG_FPU_QUEUE_SIZE=8
+X5fq8 4 4 0 1 madmax,mixfu,sgemmx,async_barrier,sgemm,sort cfg=-DVX_CFG_FPU_QUEUE_SIZE=8

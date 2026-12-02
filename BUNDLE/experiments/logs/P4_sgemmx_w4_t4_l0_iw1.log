@@ -41,3 +41,10 @@ wait for completion
 [VXDRV]   RING_BASE=0x000055b5801c1a00 HEAD_ADDR=0x000055b5801d1ac0 CMPL_ADDR=0x000055b5801d1bc0
 [VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000700
 [VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+Elapsed time: 41694 ms
+verify result
+cleanup
+PERF: core0: dcache: reqs=2041230, miss_r=435692 (hit=76%), miss_w=4254 (hit=98%), evicts=9331, bank_st=23731 (utility=99%)
+PERF: instrs=8299536, cycles=31267704, IPC=0.265
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_p06/tests/regression/sgemmx'

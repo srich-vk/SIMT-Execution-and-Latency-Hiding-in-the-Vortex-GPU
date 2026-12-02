@@ -120,6 +120,8 @@ def app_metrics(db, app):
         lanes[t] = (r["simt_util"] / t) if r and r["simt_util"] is not None else None
     m["lane_util_w4"] = lanes
     m["occ_32x16"] = r3216["occupancy"] if r3216 else None
+    r32, rq = db.e1(app, 32, 4), db.g("X5fq8", app, 32, 4)
+    m["fpuq8_speedup_32x4"] = (r32["cycles"] / rq["cycles"]) if r32 and rq else None
     m["occ_4x32"] = r432["occupancy"] if r432 else None
     # thread sweep: speedup over 2 threads at 4 and 16 warps; idle change
     for w in (4, 16):
@@ -141,6 +143,7 @@ RULES = [
     ("issue-limited", "IPC at 32 warps x 4 threads at least 0.80 (issue width is 1, so 1.0 is the ceiling)"),
     ("latency-limited", "idle still falling at the end of the warp sweep: idle(32w) at least 5 points below idle(16w) at 4 threads, and 16->32 warps gives at least 1.10x"),
     ("memory-limited", "at 16 warps, load latency at least doubles from 2 to 32 threads while idle at 32 threads is not more than 5 points below idle at 2 threads"),
+    ("FPU-in-flight-limited", "added after the sweep (not in the handoff): rerunning at 32 warps x 4 threads with VX_CFG_FPU_QUEUE_SIZE=8 instead of the default 2 cuts cycles by at least 1.2x (exp X5fq8; run only for the FP-heavy apps and two controls)"),
 ]
 
 
@@ -156,7 +159,8 @@ def classify(m):
         labels.append("latency-limited")
     l2, l32, d2, d32 = m["load_lat_t2_w16"], m["load_lat_t32_w16"], m["idle_t2_w16"], m["idle_t32_w16"]
     if None not in (l2, l32, d2, d32) and l32 >= 2 * l2 and d32 >= d2 - 5: labels.append("memory-limited")
-    return labels or ["none of the five (plateau below IPC 0.8 with no single counter signature)"]
+    if (m.get("fpuq8_speedup_32x4") or 0) >= 1.2: labels.append("FPU-in-flight-limited")
+    return labels or ["none of the rules (plateau below IPC 0.8 with no single counter signature)"]
 
 
 def fmt(v, nd=2, pct=False, x=False):

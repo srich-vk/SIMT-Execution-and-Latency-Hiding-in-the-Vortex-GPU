@@ -1,0 +1,45 @@
+DRIVER: exp=X8l app=conv3 W=32 T=16 lat=0 iw=1 opts=args.vecadd=-n262144;args.relu=-n4194304;args.dotproduct=-n1048576;args.conv3=-n1024 args=-n1024 build=/scratch/sricharan.v/vortex/build_p01
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE" make -C "./ci/../tests/regression/conv3" runtime-simx > /dev/null
+Running: OPTS="-n1024" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE" make -C "./ci/../tests/regression/conv3" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_p01/tests/regression/conv3'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_p01/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_p01/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p01/sw/runtime/stub'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p01/sw/runtime/stub'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_p01/sw/runtime/simx DESTDIR=/scratch/sricharan.v/vortex/build_p01/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p01/sw/runtime/simx'
+DESTDIR=/scratch/sricharan.v/vortex/build_p01/sw/runtime make -C /scratch/sricharan.v/vortex/build_p01/sim/simx /scratch/sricharan.v/vortex/build_p01/sw/runtime/libsimx.so
+make[2]: Entering directory '/scratch/sricharan.v/vortex/build_p01/sim/simx'
+make[2]: Leaving directory '/scratch/sricharan.v/vortex/build_p01/sim/simx'
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p01/sw/runtime/simx'
+LD_LIBRARY_PATH=/scratch/sricharan.v/vortex/build_p01/sw/runtime:/scratch/sricharan.v/mamba/envs/vx/lib VORTEX_DRIVER=simx ./conv3 -n1024
+open device connection
+data type: float
+matrix size: 1024x1024
+allocate device memory
+dev_argI=0x30000
+dev_argW=0x434040
+dev_argO=0x435000
+upload source buffer
+upload weight buffer
+load kernel module
+start device
+download destination buffer
+wait for completion
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=26 target=27 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000556f4efab600 HEAD_ADDR=0x0000556f4efbb680 CMPL_ADDR=0x0000556f4efbb740
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x00000000000006c0
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+Elapsed time: 40126 ms
+verify result
+cleanup
+PERF: scheduler: idle=38%, occupancy=31.9 (100%), simt_util=16.0 (100%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=98%, opds=5%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=44%, lsu=30%, sfu=13%, fpu=13%
+PERF: branches: total=262144, divergent=0 (rate=0%)
+PERF: memory: ifetch_lat=6.02, load_lat=40.61, loads=24117248, stores=1048576
+PERF: instrs=5177472, cycles=8410379, IPC=0.616
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_p01/tests/regression/conv3'

@@ -1,0 +1,25 @@
+DRIVER: exp=X8l app=vecadd W=4 T=4 lat=0 iw=1 opts=args.vecadd=-n262144;args.relu=-n4194304;args.dotproduct=-n1048576;args.conv3=-n1024 args=-n262144 build=/scratch/sricharan.v/vortex/build_p14
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=4 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=4 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/regression/vecadd" runtime-simx > /dev/null
+Running: OPTS="-n262144" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=4 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/regression/vecadd" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_p14/tests/regression/vecadd'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=4 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_p14/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_p14/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p14/sw/runtime/stub'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p14/sw/runtime/stub'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=4 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_p14/sw/runtime/simx DESTDIR=/scratch/sricharan.v/vortex/build_p14/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p14/sw/runtime/simx'
+DESTDIR=/scratch/sricharan.v/vortex/build_p14/sw/runtime make -C /scratch/sricharan.v/vortex/build_p14/sim/simx /scratch/sricharan.v/vortex/build_p14/sw/runtime/libsimx.so
+make[2]: Entering directory '/scratch/sricharan.v/vortex/build_p14/sim/simx'
+make[2]: Leaving directory '/scratch/sricharan.v/vortex/build_p14/sim/simx'
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p14/sw/runtime/simx'
+LD_LIBRARY_PATH=/scratch/sricharan.v/vortex/build_p14/sw/runtime:/scratch/sricharan.v/mamba/envs/vx/lib VORTEX_DRIVER=simx ./vecadd -n262144
+vecadd vortex2: n=262144 buf=1048576B
+PERF: scheduler: idle=69%, occupancy=4.0 (99%), simt_util=4.0 (100%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=26%, opds=0%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=37%, lsu=26%, sfu=33%, fpu=4%
+PERF: branches: total=196608, divergent=0 (rate=0%)
+PERF: memory: ifetch_lat=6.00, load_lat=20.80, loads=1572864, stores=262144
+PERF: instrs=1769488, cycles=5617505, IPC=0.315
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_p14/tests/regression/vecadd'

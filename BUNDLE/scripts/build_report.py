@@ -100,8 +100,10 @@ M.append(meas("M-010",
   "Re-running E1 at 4 warps x 4 threads on a second machine (same commit and toolchain v3.0.3) reproduced the cycle and instruction counts of all four kernels exactly; configurations run by both sweep drivers in this session also matched exactly.",
   "experiments/results.csv vs the earlier results_partial.csv", ["7.4.3", "7.3.5"], "SimX runs are deterministic, so run-to-run variation is zero here"))
 
+_later = [l for l in open(ROOT / "evidence/evidence_measurements.jsonl") if l.strip() and int(json.loads(l)["eid"].split("-")[1]) > 10] if (ROOT / "evidence/evidence_measurements.jsonl").exists() else []
 with open(ROOT / "evidence/evidence_measurements.jsonl", "w") as f:
     for m in M: f.write(json.dumps(m, ensure_ascii=False) + "\n")
+    for l in _later: f.write(l if l.endswith("\n") else l + "\n")   # keep M-011+ (scripts/wl_evidence.py)
 
 # ---------------- report HTML ----------------
 def svg(name):

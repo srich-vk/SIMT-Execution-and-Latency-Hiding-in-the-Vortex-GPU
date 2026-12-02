@@ -22,3 +22,16 @@ make[2]: Leaving directory '/scratch/sricharan.v/vortex/build_p13/sim/simx'
 make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p13/sw/runtime/simx'
 LD_LIBRARY_PATH=/scratch/sricharan.v/vortex/build_p13/sw/runtime:/scratch/sricharan.v/mamba/envs/vx/lib VORTEX_DRIVER=simx ./raycast -w 64 -h 64
 Begin rendering to 64x64 framebuffer.
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=31 target=32 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x000055a582eeca40 HEAD_ADDR=0x000055a582efcb00 CMPL_ADDR=0x000055a582efcc00
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000800
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+Image saved to: output.ppm
+Execution time: 13 s
+PASSED!
+PERF: core0: lmem: reqs=0, bank_stalls=0 (utility=0%)
+PERF: core0: coalescer: misses=157073
+PERF: memory: reqs=228098 (r=178590, w=49508), lat=25.6 cyc, bank_st=5498 (utility=98%)
+PERF: instrs=2235031, cycles=2953285, IPC=0.757
+make: Leaving directory '/scratch/sricharan.v/vortex/build_p13/tests/regression/raycast'

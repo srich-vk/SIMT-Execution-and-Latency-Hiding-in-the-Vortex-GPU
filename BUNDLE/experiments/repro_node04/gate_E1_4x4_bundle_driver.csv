@@ -1,0 +1,5 @@
+exp,app,warps,threads,latency,issue_width,status,wall_s,cycles,instrs,ipc,idle_pct,occupancy,simt_util,stall_scrb_pct,stall_ibuf_pct,stall_opds_pct,stall_lsu_pct,load_lat,branches,divergent
+E1,vecadd,4,4,0,1,PASS,111,350980,110608,0.315,68,4.0,4.0,26,0,0,0,20.74,12288,0
+E1,sgemm,4,4,0,1,PASS,3,787621,334864,0.425,57,4.0,4.0,18,0,3,0,12.62,13312,0
+E1,sgemv,4,4,0,1,PASS,2,185813,67856,0.365,63,4.0,4.0,77,0,4,0,17.91,4352,0
+E1,diverge,4,4,0,1,PASS,12,11340968,3836729,0.338,66,4.0,4.0,59,0,1,0,10.57,922382,8

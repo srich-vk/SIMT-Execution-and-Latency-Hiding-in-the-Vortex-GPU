@@ -48,12 +48,12 @@ def small_multiples(name, xs, series_fn, ideal_fn, title, xlabel, ylabel, ys):
     for ax in axs[-1]: ax.set_xlabel(xlabel)
     for ax in axs[:, 0]: ax.set_ylabel(ylabel)
     fig.suptitle(title, fontsize=10, color=INK, x=0.01, ha="left")
-    fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(FIG / name); plt.close(fig)
+    fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(FIG / name); fig.savefig(FIG / name.replace(".svg", ".png"), dpi=150); plt.close(fig)
 
 
 def warp_series(a):
     out = []
-    for t, style in ((4, "-o"), (16, "-s")):
+    for t, style in ((4, "-o"), (16, "--s")):
         rows = {w: db.e1(a, w, t) for w in WARPS}
         base = rows[1]["cycles"] if rows[1] else None
         if base is None:  # apps that cannot run 1 warp at this T: no speedup-over-1-warp curve
@@ -64,7 +64,7 @@ def warp_series(a):
 
 def thread_series(a):
     out = []
-    for w, style in ((4, "-o"), (16, "-s")):
+    for w, style in ((4, "-o"), (16, "--s")):
         rows = {t: db.e1(a, w, t) for t in THREADS}
         base = rows[2]["cycles"] if rows[2] else None
         if base is None: continue
@@ -73,16 +73,16 @@ def thread_series(a):
 
 
 small_multiples("wl_warps.svg", list(WARPS), warp_series, lambda x: x,
-                "Speedup over 1 warp vs resident warps (circles: 4 threads/warp, squares: 16; dashed: linear). Issue width 1.",
+                "Speedup over 1 warp vs resident warps (solid/circles: 4 threads per warp; dashed/squares: 16; grey dashed: linear). Issue width 1.",
                 "warps", "speedup", [1, 2, 4, 8, 16, 32])
 small_multiples("wl_threads.svg", list(THREADS), thread_series, lambda x: x / 2,
-                "Speedup over 2 threads vs threads per warp (circles: 4 warps, squares: 16 warps; dashed: linear). Fixed total work.",
+                "Speedup over 2 threads vs threads per warp (solid/circles: 4 warps; dashed/squares: 16 warps; grey dashed: linear). Fixed total work.",
                 "threads per warp", "speedup", [0.5, 1, 2, 4, 8, 16])
 
 # idle vs warps, small multiples
 def idle_series(a):
     out = []
-    for t, style in ((4, "-o"), (16, "-s")):
+    for t, style in ((4, "-o"), (16, "--s")):
         pts = [(w, db.e1(a, w, t)["idle_pct"]) for w in WARPS if db.e1(a, w, t)]
         out.append((f"t={t}", pts, style))
     return out
@@ -96,8 +96,8 @@ for i, ax in enumerate(axs.flat):
     logax(ax, list(WARPS)); ax.set_ylim(0, 100); ax.set_title(a, fontsize=8, loc="left", pad=2)
 for ax in axs[-1]: ax.set_xlabel("warps")
 for ax in axs[:, 0]: ax.set_ylabel("idle %")
-fig.suptitle("Scheduler idle (% of cycles with no ready warp) vs warps (circles: 4 threads, squares: 16)", fontsize=10, x=0.01, ha="left")
-fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(FIG / "wl_idle.svg"); plt.close(fig)
+fig.suptitle("Scheduler idle (% of cycles with no ready warp) vs warps (solid: 4 threads per warp; dashed: 16)", fontsize=10, x=0.01, ha="left")
+fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(FIG / "wl_idle.svg"); fig.savefig(FIG / "wl_idle.svg".replace(".svg", ".png"), dpi=150); plt.close(fig)
 
 # ---------------- Phase 3: latency (L1, L1p) ----------------
 L1APPS = ["chase.cold", "vecadd", "sgemm", "sgemv", "conv3", "mstress"]
@@ -122,7 +122,7 @@ for ax, a in zip(axs, L1APPS):
     ax.set_title(a, fontsize=9, loc="left"); ax.set_xlabel("warps")
 axs[0].set_ylabel("speedup over 1 warp"); axs[0].legend(fontsize=6.5, frameon=False, title="added DRAM latency", title_fontsize=6.5)
 fig.suptitle("Warp scaling under added memory latency (4 threads/warp; dotted: MSHR/LSU-pending pinned to latency-0 sizes)", fontsize=10, x=0.01, ha="left")
-fig.tight_layout(rect=(0, 0, 1, 0.92)); fig.savefig(FIG / "wl_latency.svg"); plt.close(fig)
+fig.tight_layout(rect=(0, 0, 1, 0.92)); fig.savefig(FIG / "wl_latency.svg"); fig.savefig(FIG / "wl_latency.svg".replace(".svg", ".png"), dpi=150); plt.close(fig)
 
 # ---------------- issue width (I1) ----------------
 iw_rows = []
@@ -142,7 +142,7 @@ if iw_rows:
     ax.axhline(1, color=MUTE, lw=0.8); ax.set_xticks(list(xs)); ax.set_xticklabels(ORDER, rotation=60, ha="right", fontsize=7)
     ax.set_ylabel("speedup over issue width 1"); ax.legend(fontsize=6.5, ncol=6, frameon=False, loc="upper left")
     ax.set_title("Issue width 2 and 4 vs 1 at the same warp count (4 threads/warp)", fontsize=10, loc="left")
-    fig.tight_layout(); fig.savefig(FIG / "wl_issue_width.svg"); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIG / "wl_issue_width.svg"); fig.savefig(FIG / "wl_issue_width.svg".replace(".svg", ".png"), dpi=150); plt.close(fig)
 
 # ---------------- simple helpers for tables of variant runs ----------------
 def variant_table(exps, configs, apps, base_fn):
@@ -283,7 +283,7 @@ body{font-family:'DejaVu Sans',Arial,sans-serif;font-size:10pt;color:#191919;max
 h1{font-size:19pt;margin-bottom:2px} h2{font-size:13.5pt;border-bottom:1px solid #ddd;padding-bottom:3px;margin-top:26px} h3{font-size:11pt}
 table{border-collapse:collapse;font-size:8.2pt;margin:8px 0} th,td{border:1px solid #d9d9d9;padding:2px 5px;text-align:right} th{background:#f3f5f7}
 td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} img{max-width:100%} .small td{font-size:7.6pt}
-@page{size:A4 landscape;margin:12mm}
+@page{size:A4 landscape;margin:12mm} h2,h3{break-after:avoid} img,table{break-inside:avoid}
 """
 P = []
 P.append(f"<h1>SimX workload sweep: warps, threads and latency across {len(APPS)} stock Vortex kernels</h1>")
@@ -296,10 +296,10 @@ P.append(f"<p>{len(APPS)} apps in {len(cls_count)} classes ({', '.join(f'{k} {v}
          f"{sum(1 for a in APPS if M[a]['opencl'])} are OpenCL (Rodinia-style, through PoCL). Each app has a fixed total amount of work across all "
          "configurations. Core sweep (exp E1): warps 1–32 at 4 and 16 threads, threads 2–32 at 4 and 16 warps (19 configs). "
          "Classes were set by reading each kernel's source and disassembly, not by name (see NOTES.md for corrections).</p>")
-P.append("<h2>2. Warp scaling, per app</h2><img src='figures_wl/wl_warps.svg'>")
+P.append("<h2>2. Warp scaling, per app</h2><img src='figures_wl/wl_warps.png'>")
 P.append("<p class='note'>Apps whose stock host code fixes a 16-thread CTA (sgemmx, async_barrier, ocl_hotspot, ocl_nw, ocl_bfs) cannot run at 1×4 or 2×4; they have no 4-thread curve from 1 warp. Their 16-thread curve is complete.</p>")
-P.append("<img src='figures_wl/wl_idle.svg'>")
-P.append("<h2>3. Thread scaling, per app</h2><img src='figures_wl/wl_threads.svg'>")
+P.append("<img src='figures_wl/wl_idle.png'>")
+P.append("<h2>3. Thread scaling, per app</h2><img src='figures_wl/wl_threads.png'>")
 P.append("<h2>4. Per-app table</h2>")
 P.append(tbl(["app", "class", "sat. warps t=4", "sat. warps t=16", "1→8 warps (t=4)", "8→16 warps (t=4)", "IPC at sat. (t=4)", "IPC 32w×4t",
               "idle% 1w", "idle% 16w", "load lat 16×4", "divergent-branch share 16×4", "lane util 16×4", "lane util 4×32", "occupancy 32×16", "occupancy 4×32"], per_app, "small"))
@@ -307,7 +307,7 @@ P.append("<p class='note'>Saturation point: smallest warp count whose cycles are
          "IPC counts warp instructions per cycle; with issue width 1 the ceiling is 1.0. Lane utilization = simt_util / threads per warp. "
          "Divergent-branch share = SPLITs that split / all branch instructions.</p>")
 P.append("<h2>5. What limits each app at the plateau (counter evidence only)</h2>")
-P.append("<p>Rules, applied in this order; an app can get several labels:</p><ul>" + "".join(f"<li><b>{h(k)}</b>: {h(v)}</li>" for k, v in RULES) + "</ul>")
+P.append("<p>Rules (the first five are from the handoff; the sixth was added after the FPU finding). An app can get several labels:</p><ul>" + "".join(f"<li><b>{h(k)}</b>: {h(v)}</li>" for k, v in RULES) + "</ul>")
 P.append(tbl(["app", "class", "limiter labels"], cls_rows))
 P.append("<p>Label counts: " + ", ".join(f"{h(k)} {v}" for k, v in lim_count.most_common()) + ".</p>")
 P.append("<h2>6. Does the earlier 4-kernel story hold?</h2>")
@@ -318,14 +318,17 @@ P.append(f"""<ul>
 <li><b>F4. Divergence costs a fixed share of lanes that warps do not recover.</b> Test, for apps whose lane utilization at 4 threads drops below 90% somewhere: lane utilization varies by at most 10 points across 1–32 warps. Holds for {c4[0]}, does not hold for {c4[1]}; {c4[2]} apps are not divergent enough to test.</li></ul>""")
 P.append(tbl(["app", "F1", "F2", "F4"], find_rows))
 P.append("<h3>F3: saturation warp count by added latency</h3>" + tbl(["app", "+0", "+100", "+200", "+400", "+400 pinned", "F3"], f3_rows))
-P.append("<img src='figures_wl/wl_latency.svg'>")
+P.append("<img src='figures_wl/wl_latency.png'>")
 P.append("<p class='note'>Pinned: DCACHE_MSHR_SIZE=16 and LSU_PENDING_LIMIT=32, their values at latency 0. Without pinning, Vortex enlarges both when the latency knob is raised (VX_config.toml:146, :294).</p>")
 P.append("<h3>chase.cold (one thread, cold misses): a direct read of memory latency</h3>" + tbl(["added latency", "load latency (cycles)", "cycles at 1 warp"], lat_chase))
 P.append("<h2>7. Confounds and memory system (Phase 3)</h2>")
 if iw_rows:
-    P.append("<h3>Issue width (I1)</h3><img src='figures_wl/wl_issue_width.svg'>")
+    P.append("<h3>Issue width (I1)</h3><img src='figures_wl/wl_issue_width.png'>")
     P.append("<p class='note'>At issue width 2, 16 warps are 8 per issue slice, so the slice arbiter is GreedyRR (≤ 8 warps per slice) instead of GreedyMatrix: comparing 16 warps at iw 1 and iw 2 changes both the issue width and the arbiter; 8 warps at iw 1 vs 2 changes only the issue width (both GreedyRR).</p>")
     P.append(tbl(["app", "warps", "issue width", "speedup vs iw 1", "IPC iw 1", "IPC iw n"], iw_tbl, "small"))
+fq = variant_table(["X5fq8"], [(4, 4), (16, 4), (32, 4)], ["madmax", "mixfu", "sgemmx", "async_barrier", "sgemm", "sort"], lambda a, w, t: db.e1(a, w, t))
+if fq:
+    P.append("<h3>FPU in-flight limit (X5fq8)</h3><p>The SimX FPU accepts a new operation only while the number of results in flight is below its output capacity, VX_CFG_FPU_QUEUE_SIZE = 2 x (SIMD width / FPU lanes) = 2 by default (sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158). With FMA latency 8 (VX_config.toml:167) that allows about 2 FP operations per 8 cycles per FPU block, whatever the warp count. Rerun with FPU_QUEUE_SIZE=8 (cycles relative to the default; below 1 = faster):</p>" + vt(fq, ["FPU_QUEUE_SIZE=8"]))
 if l2: P.append("<h3>L2 on vs off (1 core)</h3>" + vt(l2, ["L2 on / off (cycles ratio)"]))
 if x3: P.append("<h3>Cores (L2 on): cycles relative to 1 core, same warps per core, same total work</h3>" + vt(x3, ["2 cores", "4 cores"]))
 if x4: P.append("<h3>Data cache size: cycles relative to the 16 KB default</h3>" + vt(x4, ["8 KB", "64 KB"]))

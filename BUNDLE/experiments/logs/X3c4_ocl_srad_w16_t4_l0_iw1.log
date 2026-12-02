@@ -1,0 +1,58 @@
+DRIVER: exp=X3c4 app=ocl_srad W=16 T=4 lat=0 iw=1 opts=cores=4;l2=1 args=-r 64 -c 64 -n 8 -b 4 build=/scratch/sricharan.v/vortex/build_p06
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE" make -C "./ci/../tests/opencl/srad" runtime-simx > /dev/null
+Running: OPTS="-r 64 -c 64 -n 8 -b 4" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE" make -C "./ci/../tests/opencl/srad" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_p06/tests/opencl/srad'
+g++ -std=c++17 -Wall -Wextra -Wfatal-errors -Werror -pthread -I/scratch/sricharan.v/tools/pocl/include -DCL_TARGET_OPENCL_VERSION=120 -DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE -O2 -DNDEBUG -c /scratch/sricharan.v/vortex/tests/opencl/srad/main.cc -o main.cc.o
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE"    make -C /scratch/sricharan.v/vortex/build_p06/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_p06/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p06/sw/runtime/stub'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p06/sw/runtime/stub'
+g++ -std=c++17 -Wall -Wextra -Wfatal-errors -Werror -pthread -I/scratch/sricharan.v/tools/pocl/include -DCL_TARGET_OPENCL_VERSION=120 -DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE -O2 -DNDEBUG main.cc.o -Wl,-rpath,/scratch/sricharan.v/tools/llvm-vortex/lib -L/scratch/sricharan.v/vortex/build_p06/sw/runtime -lvortex -L/scratch/sricharan.v/mamba/envs/vx/lib -lOpenCL -o srad
+cp /scratch/sricharan.v/vortex/tests/opencl/srad/kernel.cl kernel.cl
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE"    make -C /scratch/sricharan.v/vortex/build_p06/sw/runtime/simx DESTDIR=/scratch/sricharan.v/vortex/build_p06/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p06/sw/runtime/simx'
+DESTDIR=/scratch/sricharan.v/vortex/build_p06/sw/runtime make -C /scratch/sricharan.v/vortex/build_p06/sim/simx /scratch/sricharan.v/vortex/build_p06/sw/runtime/libsimx.so
+make[2]: Entering directory '/scratch/sricharan.v/vortex/build_p06/sim/simx'
+make[2]: Leaving directory '/scratch/sricharan.v/vortex/build_p06/sim/simx'
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p06/sw/runtime/simx'
+LD_LIBRARY_PATH=/scratch/sricharan.v/mamba/envs/vx/lib:/scratch/sricharan.v/tools/pocl/lib:/scratch/sricharan.v/vortex/build_p06/sw/runtime:/scratch/sricharan.v/tools/llvm-vortex/lib:/scratch/sricharan.v/mamba/envs/vx/lib POCL_VORTEX_XLEN=32 LLVM_PREFIX=/scratch/sricharan.v/tools/llvm-vortex POCL_VORTEX_BINTOOL="OBJCOPY=/scratch/sricharan.v/tools/llvm-vortex/bin/llvm-objcopy /scratch/sricharan.v/vortex/sw/kernel/scripts/vxbin.py" POCL_VORTEX_CFLAGS="-march=rv32imaf -mabi=ilp32f --target=riscv32-unknown-elf -O3 -mcmodel=medany --sysroot=/scratch/sricharan.v/tools/riscv32-gnu-toolchain/riscv32-unknown-elf --gcc-toolchain=/scratch/sricharan.v/tools/riscv32-gnu-toolchain -fno-rtti -fno-exceptions -nostartfiles -nostdlib -fdata-sections -ffunction-sections -I/scratch/sricharan.v/vortex/build_p06/sw -I/scratch/sricharan.v/vortex/build_p06/hw -I/scratch/sricharan.v/vortex/sw/kernel/include -DVX_CFG_XLEN=32 -DVX_CFG_XLEN_32 -DNDEBUG -DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE -D__VORTEX__ -Xclang -target-feature -Xclang +xvortex -Xclang -target-feature -Xclang +zicond -mllvm -disable-loop-idiom-all	 -Wall -Wextra -Wfatal-errors -Werror" POCL_VORTEX_LDFLAGS="-fuse-ld=lld -Wl,-z,norelro -Wl,-Bstatic,--gc-sections,-T/scratch/sricharan.v/vortex/sw/kernel/scripts/link32.ld,--defsym=STARTUP_ADDR=0x80000000 /scratch/sricharan.v/vortex/build_p06/sw/kernel/libvortex2.a -L/scratch/sricharan.v/tools/libc32/lib -lm -lc /scratch/sricharan.v/tools/libcrt32/lib/baremetal/libclang_rt.builtins-riscv32.a" OCL_ICD_VENDORS=/scratch/sricharan.v/tools/pocl/etc/OpenCL/vendors VORTEX_DRIVER=simx ./srad -r 64 -c 64 -n 8 -b 4
+SRAD: Nr=64 Nc=64 Ne=4096 niter=8 lambda=0.5 local_size=4
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=463 target=464 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x0000560e96f09380 HEAD_ADDR=0x0000560e96f19440 CMPL_ADDR=0x0000560e96f19540
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000007400
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+Elapsed time: 22537 ms
+PERF: core0: scheduler: idle=32%, occupancy=15.8 (99%), simt_util=3.9 (97%)
+PERF: core0: stalls: fetch=0%, ibuf=0%, scrb=80%, opds=3%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core0: inst_mix: alu=63%, lsu=19%, sfu=11%, fpu=7%
+PERF: core0: branches: total=114258, divergent=4022 (rate=4%)
+PERF: core0: memory: ifetch_lat=6.05, load_lat=14.98, loads=747564, stores=355112
+PERF: core0: instrs=1421429, cycles=2061681, IPC=0.689
+PERF: core1: scheduler: idle=32%, occupancy=15.7 (98%), simt_util=3.9 (97%)
+PERF: core1: stalls: fetch=0%, ibuf=0%, scrb=80%, opds=3%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core1: inst_mix: alu=63%, lsu=20%, sfu=11%, fpu=7%
+PERF: core1: branches: total=114630, divergent=3991 (rate=3%)
+PERF: core1: memory: ifetch_lat=6.02, load_lat=15.10, loads=753681, stores=356981
+PERF: core1: instrs=1426910, cycles=2060571, IPC=0.692
+PERF: core2: scheduler: idle=32%, occupancy=15.7 (98%), simt_util=3.9 (97%)
+PERF: core2: stalls: fetch=0%, ibuf=0%, scrb=79%, opds=3%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core2: inst_mix: alu=63%, lsu=20%, sfu=11%, fpu=7%
+PERF: core2: branches: total=114974, divergent=4002 (rate=3%)
+PERF: core2: memory: ifetch_lat=6.04, load_lat=14.94, loads=754251, stores=357702
+PERF: core2: instrs=1430777, cycles=2074255, IPC=0.690
+PERF: core3: scheduler: idle=32%, occupancy=15.8 (99%), simt_util=3.9 (97%)
+PERF: core3: stalls: fetch=0%, ibuf=0%, scrb=79%, opds=3%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core3: inst_mix: alu=63%, lsu=20%, sfu=11%, fpu=7%
+PERF: core3: branches: total=114356, divergent=3996 (rate=3%)
+PERF: core3: memory: ifetch_lat=6.04, load_lat=15.46, loads=752386, stores=355907
+PERF: core3: instrs=1423290, cycles=2054047, IPC=0.693
+PERF: scheduler: idle=32%, occupancy=15.7 (98%), simt_util=3.9 (97%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=79%, opds=3%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=63%, lsu=20%, sfu=11%, fpu=7%
+PERF: branches: total=458218, divergent=16011 (rate=3%)
+PERF: memory: ifetch_lat=6.04, load_lat=15.12, loads=3007882, stores=1425702
+PERF: instrs=5702406, cycles=2074255, IPC=2.749
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_p06/tests/opencl/srad'

@@ -36,3 +36,17 @@ load kernel module
 launch kernel
 download destination buffer
 wait for completion
+[VXDRV] Warning: CP has not retired a command in 10s.
+[VXDRV]   Q_SEQNUM=27 target=28 CP_CTRL=0x00000001 CP_STATUS=0x00000001 Q_ERROR=0x00000000
+[VXDRV]   RING_BASE=0x000055aabf0a9600 HEAD_ADDR=0x000055aabf0b9680 CMPL_ADDR=0x000055aabf0b9740
+[VXDRV]   RING_SIZE_LOG2=16 Q_CONTROL=0x00000001 Q_TAIL=0x0000000000000700
+[VXDRV]   The ring was accepted but nothing is executing. Set VORTEX_CP_POLL_TIMEOUT_S=<sec> to abort instead of spinning.
+Elapsed time: 26113 ms
+verify result
+cleanup
+PERF: core0: lmem: reqs=10485760, bank_stalls=1179648 (utility=90%)
+PERF: core0: coalescer: misses=221184
+PERF: memory: reqs=71024 (r=56982, w=14042), lat=23.3 cyc, bank_st=20720 (utility=77%)
+PERF: instrs=2075008, cycles=5357360, IPC=0.387
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_p08/tests/regression/sgemmx'

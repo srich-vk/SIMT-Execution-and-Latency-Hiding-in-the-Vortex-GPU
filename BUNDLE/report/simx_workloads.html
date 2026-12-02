@@ -3,8 +3,8 @@ body{font-family:'DejaVu Sans',Arial,sans-serif;font-size:10pt;color:#191919;max
 h1{font-size:19pt;margin-bottom:2px} h2{font-size:13.5pt;border-bottom:1px solid #ddd;padding-bottom:3px;margin-top:26px} h3{font-size:11pt}
 table{border-collapse:collapse;font-size:8.2pt;margin:8px 0} th,td{border:1px solid #d9d9d9;padding:2px 5px;text-align:right} th{background:#f3f5f7}
 td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} img{max-width:100%} .small td{font-size:7.6pt}
-@page{size:A4 landscape;margin:12mm}
-</style></head><body><h1>SimX workload sweep: warps, threads and latency across 27 stock Vortex kernels</h1><p class="note">Vortex 3fb83fda, SimX, 1 core, issue width pinned to 1 unless stated, RV32. 571 passing runs of 586 recorded (487 E1 rows used for the warp/thread sweep). Every number below is computed by <code>scripts/wl_report.py</code> from <code>experiments/results.csv</code>; every row has a log in <code>experiments/logs/</code>. Apps, sizes and classes: <code>experiments/apps.tsv</code>; decisions and failures: <code>NOTES.md</code>.</p><h2>1. What was run</h2><p>27 apps in 8 classes (dense 6, divergent 4, irregular 3, memlat 1, reduction 1, stencil 5, streaming 5, sync 2); 6 are OpenCL (Rodinia-style, through PoCL). Each app has a fixed total amount of work across all configurations. Core sweep (exp E1): warps 1–32 at 4 and 16 threads, threads 2–32 at 4 and 16 warps (19 configs). Classes were set by reading each kernel's source and disassembly, not by name (see NOTES.md for corrections).</p><h2>2. Warp scaling, per app</h2><img src='figures_wl/wl_warps.svg'><p class='note'>Apps whose stock host code fixes a 16-thread CTA (sgemmx, async_barrier, ocl_hotspot, ocl_nw, ocl_bfs) cannot run at 1×4 or 2×4; they have no 4-thread curve from 1 warp. Their 16-thread curve is complete.</p><img src='figures_wl/wl_idle.svg'><h2>3. Thread scaling, per app</h2><img src='figures_wl/wl_threads.svg'><h2>4. Per-app table</h2><table class="small"><thead><tr><th>app</th><th>class</th><th>sat. warps t=4</th><th>sat. warps t=16</th><th>1→8 warps (t=4)</th><th>8→16 warps (t=4)</th><th>IPC at sat. (t=4)</th><th>IPC 32w×4t</th><th>idle% 1w</th><th>idle% 16w</th><th>load lat 16×4</th><th>divergent-branch share 16×4</th><th>lane util 16×4</th><th>lane util 4×32</th><th>occupancy 32×16</th><th>occupancy 4×32</th></tr></thead><tbody>
+@page{size:A4 landscape;margin:12mm} h2,h3{break-after:avoid} img,table{break-inside:avoid}
+</style></head><body><h1>SimX workload sweep: warps, threads and latency across 27 stock Vortex kernels</h1><p class="note">Vortex 3fb83fda, SimX, 1 core, issue width pinned to 1 unless stated, RV32. 1247 passing runs of 1262 recorded (527 E1 rows used for the warp/thread sweep). Every number below is computed by <code>scripts/wl_report.py</code> from <code>experiments/results.csv</code>; every row has a log in <code>experiments/logs/</code>. Apps, sizes and classes: <code>experiments/apps.tsv</code>; decisions and failures: <code>NOTES.md</code>.</p><h2>1. What was run</h2><p>27 apps in 8 classes (dense 6, divergent 4, irregular 3, memlat 1, reduction 1, stencil 5, streaming 5, sync 2); 6 are OpenCL (Rodinia-style, through PoCL). Each app has a fixed total amount of work across all configurations. Core sweep (exp E1): warps 1–32 at 4 and 16 threads, threads 2–32 at 4 and 16 warps (19 configs). Classes were set by reading each kernel's source and disassembly, not by name (see NOTES.md for corrections).</p><h2>2. Warp scaling, per app</h2><img src='figures_wl/wl_warps.png'><p class='note'>Apps whose stock host code fixes a 16-thread CTA (sgemmx, async_barrier, ocl_hotspot, ocl_nw, ocl_bfs) cannot run at 1×4 or 2×4; they have no 4-thread curve from 1 warp. Their 16-thread curve is complete.</p><img src='figures_wl/wl_idle.png'><h2>3. Thread scaling, per app</h2><img src='figures_wl/wl_threads.png'><h2>4. Per-app table</h2><table class="small"><thead><tr><th>app</th><th>class</th><th>sat. warps t=4</th><th>sat. warps t=16</th><th>1→8 warps (t=4)</th><th>8→16 warps (t=4)</th><th>IPC at sat. (t=4)</th><th>IPC 32w×4t</th><th>idle% 1w</th><th>idle% 16w</th><th>load lat 16×4</th><th>divergent-branch share 16×4</th><th>lane util 16×4</th><th>lane util 4×32</th><th>occupancy 32×16</th><th>occupancy 4×32</th></tr></thead><tbody>
 <tr><td><b>arith</b></td><td>streaming</td><td>16</td><td>8</td><td>6.54x</td><td>1.12x</td><td>0.70</td><td>0.70</td><td>90</td><td>30</td><td>27.6</td><td>0%</td><td>100%</td><td>100%</td><td>31.9</td><td>4.0</td></tr>
 <tr><td><b>dropout</b></td><td>streaming</td><td>16</td><td>16</td><td>6.73x</td><td>1.13x</td><td>0.68</td><td>0.73</td><td>91</td><td>31</td><td>13.2</td><td>13%</td><td>95%</td><td>95%</td><td>29.6</td><td>4.0</td></tr>
 <tr><td><b>relu</b></td><td>streaming</td><td>16</td><td>16</td><td>7.45x</td><td>1.24x</td><td>0.76</td><td>0.83</td><td>92</td><td>24</td><td>15.2</td><td>0%</td><td>100%</td><td>100%</td><td>28.4</td><td>4.0</td></tr>
@@ -14,52 +14,52 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td><b>madmax</b></td><td>dense</td><td>4</td><td>4</td><td>3.24x</td><td>1.00x</td><td>0.23</td><td>0.23</td><td>93</td><td>77</td><td>10.7</td><td>0%</td><td>100%</td><td>100%</td><td>32.0</td><td>4.0</td></tr>
 <tr><td><b>mixfu</b></td><td>dense</td><td>8</td><td>8</td><td>5.02x</td><td>1.00x</td><td>0.53</td><td>0.53</td><td>90</td><td>47</td><td>12.2</td><td>0%</td><td>100%</td><td>100%</td><td>32.0</td><td>4.0</td></tr>
 <tr><td><b>sgemm</b></td><td>dense</td><td>8</td><td>8</td><td>7.37x</td><td>1.06x</td><td>0.79</td><td>0.85</td><td>89</td><td>17</td><td>15.4</td><td>0%</td><td>100%</td><td>100%</td><td>30.5</td><td>4.0</td></tr>
-<tr><td><b>sgemmx</b></td><td>dense</td><td>8</td><td>8</td><td>–</td><td>0.99x</td><td>0.37</td><td>–</td><td>–</td><td>61</td><td>24.8</td><td>0%</td><td>100%</td><td>50%</td><td>32.0</td><td>4.0</td></tr>
+<tr><td><b>sgemmx</b></td><td>dense</td><td>8</td><td>8</td><td>–</td><td>0.99x</td><td>0.37</td><td>0.39</td><td>–</td><td>61</td><td>24.8</td><td>0%</td><td>100%</td><td>50%</td><td>32.0</td><td>4.0</td></tr>
 <tr><td><b>sort</b></td><td>dense</td><td>8</td><td>8</td><td>4.86x</td><td>1.01x</td><td>0.50</td><td>0.50</td><td>90</td><td>50</td><td>10.6</td><td>0%</td><td>100%</td><td>100%</td><td>32.0</td><td>4.0</td></tr>
-<tr><td><b>uniform_ld</b></td><td>memlat</td><td>8</td><td>8</td><td>5.84x</td><td>1.01x</td><td>0.56</td><td>–</td><td>90</td><td>43</td><td>20.1</td><td>33%</td><td>75%</td><td>72%</td><td>32.0</td><td>4.0</td></tr>
-<tr><td><b>mstress</b></td><td>irregular</td><td>8</td><td>2</td><td>5.07x</td><td>0.86x</td><td>0.56</td><td>–</td><td>89</td><td>52</td><td>80.0</td><td>0%</td><td>100%</td><td>100%</td><td>31.7</td><td>3.9</td></tr>
-<tr><td><b>ocl_bfs</b></td><td>irregular</td><td>8</td><td>16</td><td>–</td><td>–</td><td>0.61</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>32%</td><td>30.9</td><td>4.0</td></tr>
-<tr><td><b>ocl_cfd</b></td><td>irregular</td><td>8</td><td>8</td><td>4.79x</td><td>1.02x</td><td>0.37</td><td>–</td><td>92</td><td>61</td><td>20.0</td><td>11%</td><td>70%</td><td>32%</td><td>31.7</td><td>4.0</td></tr>
-<tr><td><b>conv3</b></td><td>stencil</td><td>16</td><td>16</td><td>7.19x</td><td>1.13x</td><td>0.81</td><td>–</td><td>90</td><td>19</td><td>17.2</td><td>0%</td><td>100%</td><td>100%</td><td>31.9</td><td>4.0</td></tr>
-<tr><td><b>ocl_hotspot</b></td><td>stencil</td><td>16</td><td>16</td><td>–</td><td>1.29x</td><td>0.73</td><td>–</td><td>–</td><td>27</td><td>12.3</td><td>8%</td><td>92%</td><td>44%</td><td>–</td><td>4.0</td></tr>
-<tr><td><b>ocl_pathfinder</b></td><td>stencil</td><td>16</td><td>8</td><td>11.92x</td><td>1.17x</td><td>0.66</td><td>–</td><td>91</td><td>34</td><td>13.3</td><td>1%</td><td>100%</td><td>99%</td><td>–</td><td>4.0</td></tr>
-<tr><td><b>ocl_srad</b></td><td>stencil</td><td>16</td><td>8</td><td>6.67x</td><td>1.13x</td><td>0.70</td><td>–</td><td>91</td><td>30</td><td>14.9</td><td>4%</td><td>98%</td><td>48%</td><td>31.5</td><td>4.0</td></tr>
-<tr><td><b>pathfinder</b></td><td>stencil</td><td>16</td><td>16</td><td>6.93x</td><td>1.24x</td><td>0.73</td><td>–</td><td>92</td><td>27</td><td>15.1</td><td>0%</td><td>100%</td><td>99%</td><td>28.2</td><td>3.8</td></tr>
-<tr><td><b>dotproduct</b></td><td>reduction</td><td>16</td><td>16</td><td>4.81x</td><td>1.41x</td><td>0.65</td><td>–</td><td>92</td><td>35</td><td>13.9</td><td>1%</td><td>100%</td><td>91%</td><td>–</td><td>4.0</td></tr>
+<tr><td><b>uniform_ld</b></td><td>memlat</td><td>8</td><td>8</td><td>5.84x</td><td>1.01x</td><td>0.56</td><td>0.57</td><td>90</td><td>43</td><td>20.1</td><td>33%</td><td>75%</td><td>72%</td><td>32.0</td><td>4.0</td></tr>
+<tr><td><b>mstress</b></td><td>irregular</td><td>8</td><td>2</td><td>5.07x</td><td>0.86x</td><td>0.56</td><td>0.42</td><td>89</td><td>52</td><td>80.0</td><td>0%</td><td>100%</td><td>100%</td><td>31.7</td><td>3.9</td></tr>
+<tr><td><b>ocl_bfs</b></td><td>irregular</td><td>16</td><td>16</td><td>–</td><td>1.33x</td><td>0.82</td><td>0.83</td><td>–</td><td>18</td><td>13.0</td><td>4%</td><td>82%</td><td>32%</td><td>30.9</td><td>4.0</td></tr>
+<tr><td><b>ocl_cfd</b></td><td>irregular</td><td>8</td><td>8</td><td>4.79x</td><td>1.02x</td><td>0.37</td><td>0.38</td><td>92</td><td>61</td><td>20.0</td><td>11%</td><td>70%</td><td>32%</td><td>31.7</td><td>4.0</td></tr>
+<tr><td><b>conv3</b></td><td>stencil</td><td>16</td><td>16</td><td>7.19x</td><td>1.13x</td><td>0.81</td><td>0.82</td><td>90</td><td>19</td><td>17.2</td><td>0%</td><td>100%</td><td>100%</td><td>31.9</td><td>4.0</td></tr>
+<tr><td><b>ocl_hotspot</b></td><td>stencil</td><td>16</td><td>16</td><td>–</td><td>1.29x</td><td>0.73</td><td>0.76</td><td>–</td><td>27</td><td>12.3</td><td>8%</td><td>92%</td><td>44%</td><td>31.8</td><td>4.0</td></tr>
+<tr><td><b>ocl_pathfinder</b></td><td>stencil</td><td>16</td><td>8</td><td>11.92x</td><td>1.17x</td><td>0.66</td><td>0.70</td><td>91</td><td>34</td><td>13.3</td><td>1%</td><td>100%</td><td>99%</td><td>32.0</td><td>4.0</td></tr>
+<tr><td><b>ocl_srad</b></td><td>stencil</td><td>16</td><td>8</td><td>6.67x</td><td>1.13x</td><td>0.70</td><td>0.71</td><td>91</td><td>30</td><td>14.9</td><td>4%</td><td>98%</td><td>48%</td><td>31.5</td><td>4.0</td></tr>
+<tr><td><b>pathfinder</b></td><td>stencil</td><td>16</td><td>16</td><td>6.93x</td><td>1.24x</td><td>0.73</td><td>0.78</td><td>92</td><td>27</td><td>15.1</td><td>0%</td><td>100%</td><td>99%</td><td>28.2</td><td>3.8</td></tr>
+<tr><td><b>dotproduct</b></td><td>reduction</td><td>16</td><td>16</td><td>4.81x</td><td>1.41x</td><td>0.65</td><td>0.74</td><td>92</td><td>35</td><td>13.9</td><td>1%</td><td>100%</td><td>91%</td><td>32.0</td><td>4.0</td></tr>
 <tr><td><b>diverge</b></td><td>divergent</td><td>8</td><td>8</td><td>6.73x</td><td>1.07x</td><td>0.58</td><td>0.62</td><td>91</td><td>38</td><td>10.8</td><td>0%</td><td>100%</td><td>99%</td><td>30.6</td><td>3.9</td></tr>
-<tr><td><b>diverge_large</b></td><td>divergent</td><td>16</td><td>16</td><td>7.03x</td><td>1.14x</td><td>0.64</td><td>–</td><td>92</td><td>36</td><td>11.1</td><td>23%</td><td>62%</td><td>59%</td><td>–</td><td>4.0</td></tr>
-<tr><td><b>diverge_loop</b></td><td>divergent</td><td>16</td><td>16</td><td>7.31x</td><td>1.24x</td><td>0.73</td><td>–</td><td>92</td><td>27</td><td>14.1</td><td>9%</td><td>72%</td><td>73%</td><td>–</td><td>4.0</td></tr>
-<tr><td><b>raycast</b></td><td>divergent</td><td>16</td><td>16</td><td>7.38x</td><td>1.41x</td><td>0.81</td><td>–</td><td>92</td><td>19</td><td>18.3</td><td>13%</td><td>68%</td><td>30%</td><td>–</td><td>4.0</td></tr>
-<tr><td><b>async_barrier</b></td><td>sync</td><td>16</td><td>8</td><td>–</td><td>1.14x</td><td>0.60</td><td>–</td><td>–</td><td>40</td><td>17.4</td><td>0%</td><td>100%</td><td>49%</td><td>–</td><td>4.0</td></tr>
-<tr><td><b>ocl_nw</b></td><td>sync</td><td>16</td><td>8</td><td>–</td><td>1.25x</td><td>0.65</td><td>–</td><td>–</td><td>35</td><td>17.5</td><td>3%</td><td>95%</td><td>40%</td><td>–</td><td>3.4</td></tr></tbody></table><p class='note'>Saturation point: smallest warp count whose cycles are within 90% of the best speedup (best cycles / cycles ≥ 0.9). IPC counts warp instructions per cycle; with issue width 1 the ceiling is 1.0. Lane utilization = simt_util / threads per warp. Divergent-branch share = SPLITs that split / all branch instructions.</p><h2>5. What limits each app at the plateau (counter evidence only)</h2><p>Rules, applied in this order; an app can get several labels:</p><ul><li><b>work-limited</b>: occupancy at 32 warps x 16 threads below 80% of 32 (the app cannot keep the warps busy; launch tails alone give about 85-95%)</li><li><b>divergence-limited</b>: lane utilization (simt_util / T) at 16 warps x 4 threads below 75%</li><li><b>issue-limited</b>: IPC at 32 warps x 4 threads at least 0.80 (issue width is 1, so 1.0 is the ceiling)</li><li><b>latency-limited</b>: idle still falling at the end of the warp sweep: idle(32w) at least 5 points below idle(16w) at 4 threads, and 16-&gt;32 warps gives at least 1.10x</li><li><b>memory-limited</b>: at 16 warps, load latency at least doubles from 2 to 32 threads while idle at 32 threads is not more than 5 points below idle at 2 threads</li></ul><table class=""><thead><tr><th>app</th><th>class</th><th>limiter labels</th></tr></thead><tbody>
+<tr><td><b>diverge_large</b></td><td>divergent</td><td>16</td><td>16</td><td>7.03x</td><td>1.14x</td><td>0.64</td><td>0.65</td><td>92</td><td>36</td><td>11.1</td><td>23%</td><td>62%</td><td>59%</td><td>31.8</td><td>4.0</td></tr>
+<tr><td><b>diverge_loop</b></td><td>divergent</td><td>16</td><td>16</td><td>7.31x</td><td>1.24x</td><td>0.73</td><td>0.80</td><td>92</td><td>27</td><td>14.1</td><td>9%</td><td>72%</td><td>73%</td><td>30.5</td><td>4.0</td></tr>
+<tr><td><b>raycast</b></td><td>divergent</td><td>16</td><td>16</td><td>7.38x</td><td>1.41x</td><td>0.81</td><td>0.85</td><td>92</td><td>19</td><td>18.3</td><td>13%</td><td>68%</td><td>30%</td><td>29.6</td><td>4.0</td></tr>
+<tr><td><b>async_barrier</b></td><td>sync</td><td>16</td><td>16</td><td>–</td><td>1.14x</td><td>0.60</td><td>0.62</td><td>–</td><td>40</td><td>17.4</td><td>0%</td><td>100%</td><td>49%</td><td>31.9</td><td>4.0</td></tr>
+<tr><td><b>ocl_nw</b></td><td>sync</td><td>16</td><td>8</td><td>–</td><td>1.25x</td><td>0.65</td><td>0.70</td><td>–</td><td>35</td><td>17.5</td><td>3%</td><td>95%</td><td>40%</td><td>8.7</td><td>3.4</td></tr></tbody></table><p class='note'>Saturation point: smallest warp count whose cycles are within 90% of the best speedup (best cycles / cycles ≥ 0.9). IPC counts warp instructions per cycle; with issue width 1 the ceiling is 1.0. Lane utilization = simt_util / threads per warp. Divergent-branch share = SPLITs that split / all branch instructions.</p><h2>5. What limits each app at the plateau (counter evidence only)</h2><p>Rules (the first five are from the handoff; the sixth was added after the FPU finding). An app can get several labels:</p><ul><li><b>work-limited</b>: occupancy at 32 warps x 16 threads below 80% of 32 (the app cannot keep the warps busy; launch tails alone give about 85-95%)</li><li><b>divergence-limited</b>: lane utilization (simt_util / T) at 16 warps x 4 threads below 75%</li><li><b>issue-limited</b>: IPC at 32 warps x 4 threads at least 0.80 (issue width is 1, so 1.0 is the ceiling)</li><li><b>latency-limited</b>: idle still falling at the end of the warp sweep: idle(32w) at least 5 points below idle(16w) at 4 threads, and 16-&gt;32 warps gives at least 1.10x</li><li><b>memory-limited</b>: at 16 warps, load latency at least doubles from 2 to 32 threads while idle at 32 threads is not more than 5 points below idle at 2 threads</li><li><b>FPU-in-flight-limited</b>: added after the sweep (not in the handoff): rerunning at 32 warps x 4 threads with VX_CFG_FPU_QUEUE_SIZE=8 instead of the default 2 cuts cycles by at least 1.2x (exp X5fq8; run only for the FP-heavy apps and two controls)</li></ul><table class=""><thead><tr><th>app</th><th>class</th><th>limiter labels</th></tr></thead><tbody>
 <tr><td><b>arith</b></td><td>streaming</td><td>memory-limited</td></tr>
-<tr><td><b>dropout</b></td><td>streaming</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
+<tr><td><b>dropout</b></td><td>streaming</td><td>none of the rules (plateau below IPC 0.8 with no single counter signature)</td></tr>
 <tr><td><b>relu</b></td><td>streaming</td><td>issue-limited, latency-limited</td></tr>
 <tr><td><b>sgemv</b></td><td>streaming</td><td>work-limited, memory-limited</td></tr>
 <tr><td><b>vecadd</b></td><td>streaming</td><td>issue-limited</td></tr>
 <tr><td><b>jacobi</b></td><td>dense</td><td>memory-limited</td></tr>
-<tr><td><b>madmax</b></td><td>dense</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
-<tr><td><b>mixfu</b></td><td>dense</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
+<tr><td><b>madmax</b></td><td>dense</td><td>FPU-in-flight-limited</td></tr>
+<tr><td><b>mixfu</b></td><td>dense</td><td>FPU-in-flight-limited</td></tr>
 <tr><td><b>sgemm</b></td><td>dense</td><td>issue-limited, memory-limited</td></tr>
-<tr><td><b>sgemmx</b></td><td>dense</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
-<tr><td><b>sort</b></td><td>dense</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
+<tr><td><b>sgemmx</b></td><td>dense</td><td>FPU-in-flight-limited</td></tr>
+<tr><td><b>sort</b></td><td>dense</td><td>none of the rules (plateau below IPC 0.8 with no single counter signature)</td></tr>
 <tr><td><b>uniform_ld</b></td><td>memlat</td><td>memory-limited</td></tr>
 <tr><td><b>mstress</b></td><td>irregular</td><td>memory-limited</td></tr>
-<tr><td><b>ocl_bfs</b></td><td>irregular</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
+<tr><td><b>ocl_bfs</b></td><td>irregular</td><td>issue-limited</td></tr>
 <tr><td><b>ocl_cfd</b></td><td>irregular</td><td>divergence-limited, memory-limited</td></tr>
-<tr><td><b>conv3</b></td><td>stencil</td><td>memory-limited</td></tr>
-<tr><td><b>ocl_hotspot</b></td><td>stencil</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
+<tr><td><b>conv3</b></td><td>stencil</td><td>issue-limited, memory-limited</td></tr>
+<tr><td><b>ocl_hotspot</b></td><td>stencil</td><td>none of the rules (plateau below IPC 0.8 with no single counter signature)</td></tr>
 <tr><td><b>ocl_pathfinder</b></td><td>stencil</td><td>memory-limited</td></tr>
-<tr><td><b>ocl_srad</b></td><td>stencil</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
-<tr><td><b>pathfinder</b></td><td>stencil</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
-<tr><td><b>dotproduct</b></td><td>reduction</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
-<tr><td><b>diverge</b></td><td>divergent</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
+<tr><td><b>ocl_srad</b></td><td>stencil</td><td>memory-limited</td></tr>
+<tr><td><b>pathfinder</b></td><td>stencil</td><td>memory-limited</td></tr>
+<tr><td><b>dotproduct</b></td><td>reduction</td><td>none of the rules (plateau below IPC 0.8 with no single counter signature)</td></tr>
+<tr><td><b>diverge</b></td><td>divergent</td><td>none of the rules (plateau below IPC 0.8 with no single counter signature)</td></tr>
 <tr><td><b>diverge_large</b></td><td>divergent</td><td>divergence-limited, memory-limited</td></tr>
-<tr><td><b>diverge_loop</b></td><td>divergent</td><td>divergence-limited</td></tr>
-<tr><td><b>raycast</b></td><td>divergent</td><td>divergence-limited, memory-limited</td></tr>
-<tr><td><b>async_barrier</b></td><td>sync</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr>
-<tr><td><b>ocl_nw</b></td><td>sync</td><td>none of the five (plateau below IPC 0.8 with no single counter signature)</td></tr></tbody></table><p>Label counts: none of the five (plateau below IPC 0.8 with no single counter signature) 13, memory-limited 11, divergence-limited 4, issue-limited 3, work-limited 1, latency-limited 1.</p><h2>6. Does the earlier 4-kernel story hold?</h2><ul>
-<li><b>F1. Warps help almost linearly until 8–16, then stop.</b> Test: 1→8 warps gives at least 0.7×8 = 5.6x and 16→32 warps gives less than 1.15x (4 threads; 16 threads where 4 cannot start at 1 warp). Holds for 13, does not hold for 6, not testable for 8.</li>
+<tr><td><b>diverge_loop</b></td><td>divergent</td><td>divergence-limited, issue-limited</td></tr>
+<tr><td><b>raycast</b></td><td>divergent</td><td>divergence-limited, issue-limited, memory-limited</td></tr>
+<tr><td><b>async_barrier</b></td><td>sync</td><td>FPU-in-flight-limited</td></tr>
+<tr><td><b>ocl_nw</b></td><td>sync</td><td>work-limited</td></tr></tbody></table><p>Label counts: memory-limited 13, issue-limited 7, none of the rules (plateau below IPC 0.8 with no single counter signature) 5, FPU-in-flight-limited 4, divergence-limited 4, work-limited 2, latency-limited 1.</p><h2>6. Does the earlier 4-kernel story hold?</h2><ul>
+<li><b>F1. Warps help almost linearly until 8–16, then stop.</b> Test: 1→8 warps gives at least 0.7×8 = 5.6x and 16→32 warps gives less than 1.15x (4 threads; 16 threads where 4 cannot start at 1 warp). Holds for 19, does not hold for 8, not testable for 0.</li>
 <li><b>F2. Threads per warp add work per instruction but do not reduce idle time.</b> Test: at 4 warps, idle at 32 threads within 10 points of idle at 2 threads. Holds for 19, does not hold for 3, not testable for 5.</li>
 <li><b>F3. Longer latency moves the saturation point to more warps.</b> Test: saturation warp count at +400 cycles larger than at +0 (4 threads, warps 1–32). Holds for 4 of 6 latency apps; does not hold for 2.</li>
 <li><b>F4. Divergence costs a fixed share of lanes that warps do not recover.</b> Test, for apps whose lane utilization at 4 threads drops below 90% somewhere: lane utilization varies by at most 10 points across 1–32 warps. Holds for 6, does not hold for 1; 20 apps are not divergent enough to test.</li></ul><table class=""><thead><tr><th>app</th><th>F1</th><th>F2</th><th>F4</th></tr></thead><tbody>
@@ -79,48 +79,328 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td><b>ocl_bfs</b></td><td>holds</td><td>–</td><td>holds</td></tr>
 <tr><td><b>ocl_cfd</b></td><td><b>does not hold</b></td><td>holds</td><td>holds</td></tr>
 <tr><td><b>conv3</b></td><td>holds</td><td>holds</td><td>–</td></tr>
-<tr><td><b>ocl_hotspot</b></td><td>–</td><td>–</td><td>–</td></tr>
-<tr><td><b>ocl_pathfinder</b></td><td>–</td><td>holds</td><td>–</td></tr>
+<tr><td><b>ocl_hotspot</b></td><td>holds</td><td>–</td><td>–</td></tr>
+<tr><td><b>ocl_pathfinder</b></td><td>holds</td><td>holds</td><td>–</td></tr>
 <tr><td><b>ocl_srad</b></td><td>holds</td><td>holds</td><td>–</td></tr>
 <tr><td><b>pathfinder</b></td><td>holds</td><td>holds</td><td>–</td></tr>
-<tr><td><b>dotproduct</b></td><td>–</td><td>holds</td><td><b>does not hold</b></td></tr>
+<tr><td><b>dotproduct</b></td><td><b>does not hold</b></td><td>holds</td><td><b>does not hold</b></td></tr>
 <tr><td><b>diverge</b></td><td>holds</td><td>holds</td><td>–</td></tr>
-<tr><td><b>diverge_large</b></td><td>–</td><td>holds</td><td>holds</td></tr>
-<tr><td><b>diverge_loop</b></td><td>–</td><td>holds</td><td>holds</td></tr>
-<tr><td><b>raycast</b></td><td>–</td><td>holds</td><td>holds</td></tr>
-<tr><td><b>async_barrier</b></td><td>–</td><td>–</td><td>–</td></tr>
-<tr><td><b>ocl_nw</b></td><td>–</td><td>–</td><td>–</td></tr></tbody></table><h3>F3: saturation warp count by added latency</h3><table class=""><thead><tr><th>app</th><th>+0</th><th>+100</th><th>+200</th><th>+400</th><th>+400 pinned</th><th>F3</th></tr></thead><tbody>
-<tr><td>chase.cold</td><td>1</td><td>–</td><td>1</td><td>1</td><td>–</td><td><b>does not hold</b></td></tr>
-<tr><td>vecadd</td><td>16</td><td>16</td><td>16</td><td>32</td><td>–</td><td>holds</td></tr>
-<tr><td>sgemm</td><td>8</td><td>16</td><td>16</td><td>16</td><td>–</td><td>holds</td></tr>
-<tr><td>sgemv</td><td>8</td><td>16</td><td>16</td><td>16</td><td>–</td><td>holds</td></tr>
-<tr><td>conv3</td><td>16</td><td>–</td><td>8</td><td>16</td><td>–</td><td><b>does not hold</b></td></tr>
-<tr><td>mstress</td><td>8</td><td>–</td><td>4</td><td>32</td><td>–</td><td>holds</td></tr></tbody></table><img src='figures_wl/wl_latency.svg'><p class='note'>Pinned: DCACHE_MSHR_SIZE=16 and LSU_PENDING_LIMIT=32, their values at latency 0. Without pinning, Vortex enlarges both when the latency knob is raised (VX_config.toml:146, :294).</p><h3>chase.cold (one thread, cold misses): a direct read of memory latency</h3><table class=""><thead><tr><th>added latency</th><th>load latency (cycles)</th><th>cycles at 1 warp</th></tr></thead><tbody>
+<tr><td><b>diverge_large</b></td><td>holds</td><td>holds</td><td>holds</td></tr>
+<tr><td><b>diverge_loop</b></td><td>holds</td><td>holds</td><td>holds</td></tr>
+<tr><td><b>raycast</b></td><td>holds</td><td>holds</td><td>holds</td></tr>
+<tr><td><b>async_barrier</b></td><td>holds</td><td>–</td><td>–</td></tr>
+<tr><td><b>ocl_nw</b></td><td><b>does not hold</b></td><td>–</td><td>–</td></tr></tbody></table><h3>F3: saturation warp count by added latency</h3><table class=""><thead><tr><th>app</th><th>+0</th><th>+100</th><th>+200</th><th>+400</th><th>+400 pinned</th><th>F3</th></tr></thead><tbody>
+<tr><td>chase.cold</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b>does not hold</b></td></tr>
+<tr><td>vecadd</td><td>16</td><td>32</td><td>16</td><td>32</td><td>32</td><td>holds</td></tr>
+<tr><td>sgemm</td><td>8</td><td>16</td><td>16</td><td>16</td><td>16</td><td>holds</td></tr>
+<tr><td>sgemv</td><td>8</td><td>16</td><td>16</td><td>16</td><td>16</td><td>holds</td></tr>
+<tr><td>conv3</td><td>16</td><td>16</td><td>16</td><td>16</td><td>32</td><td><b>does not hold</b></td></tr>
+<tr><td>mstress</td><td>8</td><td>32</td><td>32</td><td>32</td><td>4</td><td>holds</td></tr></tbody></table><img src='figures_wl/wl_latency.png'><p class='note'>Pinned: DCACHE_MSHR_SIZE=16 and LSU_PENDING_LIMIT=32, their values at latency 0. Without pinning, Vortex enlarges both when the latency knob is raised (VX_config.toml:146, :294).</p><h3>chase.cold (one thread, cold misses): a direct read of memory latency</h3><table class=""><thead><tr><th>added latency</th><th>load latency (cycles)</th><th>cycles at 1 warp</th></tr></thead><tbody>
 <tr><td>+0</td><td>47.5</td><td>689,419</td></tr>
-<tr><td>+100</td><td>–</td><td>–</td></tr>
+<tr><td>+100</td><td>147.4</td><td>1,475,640</td></tr>
 <tr><td>+200</td><td>247.4</td><td>2,295,340</td></tr>
-<tr><td>+400</td><td>447.3</td><td>3,934,740</td></tr></tbody></table><h2>7. Confounds and memory system (Phase 3)</h2><h3>Problem size (X8): cycles / occupancy at small, main and large sizes</h3><table class=""><thead><tr><th>app</th><th>W×T</th><th>small</th><th>main (apps.tsv)</th><th>large</th></tr></thead><tbody>
-<tr><td>vecadd</td><td>32×16</td><td>–</td><td>36,753 / occ 28.5</td><td>–</td></tr>
-<tr><td>vecadd</td><td>4×4</td><td>–</td><td>350,980 / occ 4.0</td><td>–</td></tr>
-<tr><td>relu</td><td>32×16</td><td>–</td><td>2,511,441 / occ 28.4</td><td>–</td></tr>
-<tr><td>relu</td><td>4×4</td><td>–</td><td>25,757,065 / occ 4.0</td><td>–</td></tr>
-<tr><td>dotproduct</td><td>32×16</td><td>–</td><td>–</td><td>–</td></tr>
-<tr><td>dotproduct</td><td>4×4</td><td>–</td><td>24,932,838 / occ 4.0</td><td>–</td></tr>
-<tr><td>conv3</td><td>32×16</td><td>–</td><td>2,041,198 / occ 31.9</td><td>–</td></tr>
-<tr><td>conv3</td><td>4×4</td><td>–</td><td>13,035,352 / occ 4.0</td><td>–</td></tr></tbody></table><h3>Warm vs cold pointer chase</h3><table class=""><thead><tr><th>exp</th><th>warps</th><th>result</th></tr></thead><tbody>
-<tr><td>X8w</td><td>1</td><td>–</td></tr>
-<tr><td>X8w</td><td>4</td><td>–</td></tr>
+<tr><td>+400</td><td>447.3</td><td>3,934,740</td></tr></tbody></table><h2>7. Confounds and memory system (Phase 3)</h2><h3>Issue width (I1)</h3><img src='figures_wl/wl_issue_width.png'><p class='note'>At issue width 2, 16 warps are 8 per issue slice, so the slice arbiter is GreedyRR (≤ 8 warps per slice) instead of GreedyMatrix: comparing 16 warps at iw 1 and iw 2 changes both the issue width and the arbiter; 8 warps at iw 1 vs 2 changes only the issue width (both GreedyRR).</p><table class="small"><thead><tr><th>app</th><th>warps</th><th>issue width</th><th>speedup vs iw 1</th><th>IPC iw 1</th><th>IPC iw n</th></tr></thead><tbody>
+<tr><td>arith</td><td>8</td><td>2</td><td>1.15x</td><td>0.63</td><td>0.72</td></tr>
+<tr><td>arith</td><td>8</td><td>4</td><td>1.10x</td><td>0.63</td><td>0.69</td></tr>
+<tr><td>arith</td><td>16</td><td>2</td><td>1.72x</td><td>0.70</td><td>1.21</td></tr>
+<tr><td>arith</td><td>16</td><td>4</td><td>1.90x</td><td>0.70</td><td>1.33</td></tr>
+<tr><td>arith</td><td>32</td><td>2</td><td>1.85x</td><td>0.70</td><td>1.29</td></tr>
+<tr><td>arith</td><td>32</td><td>4</td><td>3.21x</td><td>0.70</td><td>2.24</td></tr>
+<tr><td>dropout</td><td>8</td><td>2</td><td>1.15x</td><td>0.60</td><td>0.69</td></tr>
+<tr><td>dropout</td><td>8</td><td>4</td><td>1.11x</td><td>0.60</td><td>0.67</td></tr>
+<tr><td>dropout</td><td>16</td><td>2</td><td>1.81x</td><td>0.68</td><td>1.23</td></tr>
+<tr><td>dropout</td><td>16</td><td>4</td><td>1.85x</td><td>0.68</td><td>1.25</td></tr>
+<tr><td>dropout</td><td>32</td><td>2</td><td>1.76x</td><td>0.73</td><td>1.28</td></tr>
+<tr><td>dropout</td><td>32</td><td>4</td><td>3.26x</td><td>0.73</td><td>2.37</td></tr>
+<tr><td>relu</td><td>8</td><td>2</td><td>1.03x</td><td>0.61</td><td>0.63</td></tr>
+<tr><td>relu</td><td>8</td><td>4</td><td>1.00x</td><td>0.61</td><td>0.61</td></tr>
+<tr><td>relu</td><td>16</td><td>2</td><td>1.55x</td><td>0.76</td><td>1.17</td></tr>
+<tr><td>relu</td><td>16</td><td>4</td><td>1.48x</td><td>0.76</td><td>1.12</td></tr>
+<tr><td>relu</td><td>32</td><td>2</td><td>1.56x</td><td>0.83</td><td>1.30</td></tr>
+<tr><td>relu</td><td>32</td><td>4</td><td>2.26x</td><td>0.83</td><td>1.88</td></tr>
+<tr><td>sgemv</td><td>8</td><td>2</td><td>1.29x</td><td>0.58</td><td>0.75</td></tr>
+<tr><td>sgemv</td><td>8</td><td>4</td><td>1.21x</td><td>0.58</td><td>0.71</td></tr>
+<tr><td>sgemv</td><td>16</td><td>2</td><td>1.77x</td><td>0.58</td><td>1.04</td></tr>
+<tr><td>sgemv</td><td>16</td><td>4</td><td>2.06x</td><td>0.58</td><td>1.20</td></tr>
+<tr><td>sgemv</td><td>32</td><td>2</td><td>1.58x</td><td>0.58</td><td>0.92</td></tr>
+<tr><td>sgemv</td><td>32</td><td>4</td><td>2.26x</td><td>0.58</td><td>1.32</td></tr>
+<tr><td>vecadd</td><td>8</td><td>2</td><td>1.06x</td><td>0.62</td><td>0.65</td></tr>
+<tr><td>vecadd</td><td>8</td><td>4</td><td>1.00x</td><td>0.62</td><td>0.62</td></tr>
+<tr><td>vecadd</td><td>16</td><td>2</td><td>1.63x</td><td>0.76</td><td>1.24</td></tr>
+<tr><td>vecadd</td><td>16</td><td>4</td><td>1.58x</td><td>0.76</td><td>1.20</td></tr>
+<tr><td>vecadd</td><td>32</td><td>2</td><td>1.59x</td><td>0.81</td><td>1.29</td></tr>
+<tr><td>vecadd</td><td>32</td><td>4</td><td>2.28x</td><td>0.81</td><td>1.85</td></tr>
+<tr><td>jacobi</td><td>8</td><td>2</td><td>1.12x</td><td>0.61</td><td>0.68</td></tr>
+<tr><td>jacobi</td><td>8</td><td>4</td><td>1.04x</td><td>0.61</td><td>0.64</td></tr>
+<tr><td>jacobi</td><td>16</td><td>2</td><td>1.70x</td><td>0.69</td><td>1.18</td></tr>
+<tr><td>jacobi</td><td>16</td><td>4</td><td>1.80x</td><td>0.69</td><td>1.25</td></tr>
+<tr><td>jacobi</td><td>32</td><td>2</td><td>1.91x</td><td>0.70</td><td>1.34</td></tr>
+<tr><td>jacobi</td><td>32</td><td>4</td><td>3.00x</td><td>0.70</td><td>2.11</td></tr>
+<tr><td>madmax</td><td>8</td><td>2</td><td>2.00x</td><td>0.23</td><td>0.45</td></tr>
+<tr><td>madmax</td><td>8</td><td>4</td><td>2.46x</td><td>0.23</td><td>0.56</td></tr>
+<tr><td>madmax</td><td>16</td><td>2</td><td>2.00x</td><td>0.23</td><td>0.45</td></tr>
+<tr><td>madmax</td><td>16</td><td>4</td><td>3.99x</td><td>0.23</td><td>0.90</td></tr>
+<tr><td>madmax</td><td>32</td><td>2</td><td>2.00x</td><td>0.23</td><td>0.45</td></tr>
+<tr><td>madmax</td><td>32</td><td>4</td><td>4.00x</td><td>0.23</td><td>0.91</td></tr>
+<tr><td>mixfu</td><td>8</td><td>2</td><td>1.66x</td><td>0.53</td><td>0.87</td></tr>
+<tr><td>mixfu</td><td>8</td><td>4</td><td>1.55x</td><td>0.53</td><td>0.81</td></tr>
+<tr><td>mixfu</td><td>16</td><td>2</td><td>2.00x</td><td>0.53</td><td>1.05</td></tr>
+<tr><td>mixfu</td><td>16</td><td>4</td><td>3.06x</td><td>0.53</td><td>1.61</td></tr>
+<tr><td>mixfu</td><td>32</td><td>2</td><td>2.00x</td><td>0.53</td><td>1.05</td></tr>
+<tr><td>mixfu</td><td>32</td><td>4</td><td>3.99x</td><td>0.53</td><td>2.10</td></tr>
+<tr><td>sgemm</td><td>8</td><td>2</td><td>1.07x</td><td>0.79</td><td>0.84</td></tr>
+<tr><td>sgemm</td><td>8</td><td>4</td><td>0.98x</td><td>0.79</td><td>0.77</td></tr>
+<tr><td>sgemm</td><td>16</td><td>2</td><td>1.66x</td><td>0.83</td><td>1.38</td></tr>
+<tr><td>sgemm</td><td>16</td><td>4</td><td>1.84x</td><td>0.83</td><td>1.53</td></tr>
+<tr><td>sgemm</td><td>32</td><td>2</td><td>1.64x</td><td>0.85</td><td>1.39</td></tr>
+<tr><td>sgemm</td><td>32</td><td>4</td><td>3.07x</td><td>0.85</td><td>2.60</td></tr>
+<tr><td>sgemmx</td><td>8</td><td>2</td><td>1.34x</td><td>0.37</td><td>0.49</td></tr>
+<tr><td>sgemmx</td><td>8</td><td>4</td><td>1.47x</td><td>0.37</td><td>0.54</td></tr>
+<tr><td>sgemmx</td><td>16</td><td>2</td><td>1.77x</td><td>0.36</td><td>0.64</td></tr>
+<tr><td>sgemmx</td><td>16</td><td>4</td><td>2.19x</td><td>0.36</td><td>0.79</td></tr>
+<tr><td>sgemmx</td><td>32</td><td>2</td><td>1.74x</td><td>0.39</td><td>0.68</td></tr>
+<tr><td>sgemmx</td><td>32</td><td>4</td><td>2.25x</td><td>0.39</td><td>0.88</td></tr>
+<tr><td>sort</td><td>8</td><td>2</td><td>1.61x</td><td>0.50</td><td>0.80</td></tr>
+<tr><td>sort</td><td>8</td><td>4</td><td>1.49x</td><td>0.50</td><td>0.75</td></tr>
+<tr><td>sort</td><td>16</td><td>2</td><td>1.98x</td><td>0.50</td><td>0.99</td></tr>
+<tr><td>sort</td><td>16</td><td>4</td><td>2.97x</td><td>0.50</td><td>1.49</td></tr>
+<tr><td>sort</td><td>32</td><td>2</td><td>2.00x</td><td>0.50</td><td>1.00</td></tr>
+<tr><td>sort</td><td>32</td><td>4</td><td>3.97x</td><td>0.50</td><td>1.99</td></tr>
+<tr><td>uniform_ld</td><td>8</td><td>2</td><td>1.33x</td><td>0.56</td><td>0.75</td></tr>
+<tr><td>uniform_ld</td><td>8</td><td>4</td><td>1.24x</td><td>0.56</td><td>0.70</td></tr>
+<tr><td>uniform_ld</td><td>16</td><td>2</td><td>1.97x</td><td>0.57</td><td>1.12</td></tr>
+<tr><td>uniform_ld</td><td>16</td><td>4</td><td>2.43x</td><td>0.57</td><td>1.38</td></tr>
+<tr><td>uniform_ld</td><td>32</td><td>2</td><td>2.00x</td><td>0.57</td><td>1.14</td></tr>
+<tr><td>uniform_ld</td><td>32</td><td>4</td><td>3.93x</td><td>0.57</td><td>2.24</td></tr>
+<tr><td>mstress</td><td>8</td><td>2</td><td>1.41x</td><td>0.56</td><td>0.78</td></tr>
+<tr><td>mstress</td><td>8</td><td>4</td><td>1.35x</td><td>0.56</td><td>0.75</td></tr>
+<tr><td>mstress</td><td>16</td><td>2</td><td>1.45x</td><td>0.48</td><td>0.69</td></tr>
+<tr><td>mstress</td><td>16</td><td>4</td><td>1.62x</td><td>0.48</td><td>0.78</td></tr>
+<tr><td>mstress</td><td>32</td><td>2</td><td>1.40x</td><td>0.42</td><td>0.59</td></tr>
+<tr><td>mstress</td><td>32</td><td>4</td><td>1.47x</td><td>0.42</td><td>0.62</td></tr>
+<tr><td>ocl_bfs</td><td>8</td><td>2</td><td>1.08x</td><td>0.61</td><td>0.66</td></tr>
+<tr><td>ocl_bfs</td><td>8</td><td>4</td><td>1.03x</td><td>0.61</td><td>0.63</td></tr>
+<tr><td>ocl_bfs</td><td>16</td><td>2</td><td>1.47x</td><td>0.82</td><td>1.20</td></tr>
+<tr><td>ocl_bfs</td><td>16</td><td>4</td><td>1.49x</td><td>0.82</td><td>1.22</td></tr>
+<tr><td>ocl_bfs</td><td>32</td><td>2</td><td>1.89x</td><td>0.83</td><td>1.56</td></tr>
+<tr><td>ocl_bfs</td><td>32</td><td>4</td><td>2.66x</td><td>0.83</td><td>2.20</td></tr>
+<tr><td>ocl_cfd</td><td>8</td><td>2</td><td>1.54x</td><td>0.37</td><td>0.57</td></tr>
+<tr><td>ocl_cfd</td><td>8</td><td>4</td><td>1.61x</td><td>0.37</td><td>0.60</td></tr>
+<tr><td>ocl_cfd</td><td>16</td><td>2</td><td>1.96x</td><td>0.38</td><td>0.74</td></tr>
+<tr><td>ocl_cfd</td><td>16</td><td>4</td><td>2.91x</td><td>0.38</td><td>1.10</td></tr>
+<tr><td>ocl_cfd</td><td>32</td><td>2</td><td>1.99x</td><td>0.38</td><td>0.75</td></tr>
+<tr><td>ocl_cfd</td><td>32</td><td>4</td><td>3.85x</td><td>0.38</td><td>1.46</td></tr>
+<tr><td>conv3</td><td>8</td><td>2</td><td>1.13x</td><td>0.72</td><td>0.81</td></tr>
+<tr><td>conv3</td><td>8</td><td>4</td><td>1.08x</td><td>0.72</td><td>0.78</td></tr>
+<tr><td>conv3</td><td>16</td><td>2</td><td>1.70x</td><td>0.81</td><td>1.37</td></tr>
+<tr><td>conv3</td><td>16</td><td>4</td><td>1.89x</td><td>0.81</td><td>1.53</td></tr>
+<tr><td>conv3</td><td>32</td><td>2</td><td>1.77x</td><td>0.82</td><td>1.45</td></tr>
+<tr><td>conv3</td><td>32</td><td>4</td><td>3.16x</td><td>0.82</td><td>2.60</td></tr>
+<tr><td>ocl_hotspot</td><td>8</td><td>2</td><td>1.19x</td><td>0.57</td><td>0.68</td></tr>
+<tr><td>ocl_hotspot</td><td>8</td><td>4</td><td>1.17x</td><td>0.57</td><td>0.67</td></tr>
+<tr><td>ocl_hotspot</td><td>16</td><td>2</td><td>1.56x</td><td>0.73</td><td>1.14</td></tr>
+<tr><td>ocl_hotspot</td><td>16</td><td>4</td><td>1.66x</td><td>0.73</td><td>1.22</td></tr>
+<tr><td>ocl_hotspot</td><td>32</td><td>2</td><td>1.79x</td><td>0.76</td><td>1.36</td></tr>
+<tr><td>ocl_hotspot</td><td>32</td><td>4</td><td>2.22x</td><td>0.76</td><td>1.68</td></tr>
+<tr><td>ocl_pathfinder</td><td>8</td><td>2</td><td>1.25x</td><td>0.58</td><td>0.72</td></tr>
+<tr><td>ocl_pathfinder</td><td>8</td><td>4</td><td>1.17x</td><td>0.58</td><td>0.67</td></tr>
+<tr><td>ocl_pathfinder</td><td>16</td><td>2</td><td>1.71x</td><td>0.66</td><td>1.12</td></tr>
+<tr><td>ocl_pathfinder</td><td>16</td><td>4</td><td>1.97x</td><td>0.66</td><td>1.30</td></tr>
+<tr><td>ocl_pathfinder</td><td>32</td><td>2</td><td>1.84x</td><td>0.70</td><td>1.29</td></tr>
+<tr><td>ocl_pathfinder</td><td>32</td><td>4</td><td>2.72x</td><td>0.70</td><td>1.91</td></tr>
+<tr><td>ocl_srad</td><td>8</td><td>2</td><td>1.20x</td><td>0.62</td><td>0.74</td></tr>
+<tr><td>ocl_srad</td><td>8</td><td>4</td><td>1.15x</td><td>0.62</td><td>0.71</td></tr>
+<tr><td>ocl_srad</td><td>16</td><td>2</td><td>1.75x</td><td>0.70</td><td>1.23</td></tr>
+<tr><td>ocl_srad</td><td>16</td><td>4</td><td>1.96x</td><td>0.70</td><td>1.39</td></tr>
+<tr><td>ocl_srad</td><td>32</td><td>2</td><td>1.95x</td><td>0.71</td><td>1.39</td></tr>
+<tr><td>ocl_srad</td><td>32</td><td>4</td><td>3.30x</td><td>0.71</td><td>2.35</td></tr>
+<tr><td>pathfinder</td><td>8</td><td>2</td><td>1.09x</td><td>0.59</td><td>0.64</td></tr>
+<tr><td>pathfinder</td><td>8</td><td>4</td><td>1.04x</td><td>0.59</td><td>0.61</td></tr>
+<tr><td>pathfinder</td><td>16</td><td>2</td><td>1.54x</td><td>0.73</td><td>1.13</td></tr>
+<tr><td>pathfinder</td><td>16</td><td>4</td><td>1.57x</td><td>0.73</td><td>1.15</td></tr>
+<tr><td>pathfinder</td><td>32</td><td>2</td><td>1.71x</td><td>0.78</td><td>1.33</td></tr>
+<tr><td>pathfinder</td><td>32</td><td>4</td><td>2.28x</td><td>0.78</td><td>1.77</td></tr>
+<tr><td>dotproduct</td><td>8</td><td>2</td><td>1.13x</td><td>0.43</td><td>0.49</td></tr>
+<tr><td>dotproduct</td><td>8</td><td>4</td><td>1.06x</td><td>0.43</td><td>0.46</td></tr>
+<tr><td>dotproduct</td><td>16</td><td>2</td><td>1.28x</td><td>0.65</td><td>0.83</td></tr>
+<tr><td>dotproduct</td><td>16</td><td>4</td><td>1.29x</td><td>0.65</td><td>0.84</td></tr>
+<tr><td>dotproduct</td><td>32</td><td>2</td><td>1.64x</td><td>0.74</td><td>1.22</td></tr>
+<tr><td>dotproduct</td><td>32</td><td>4</td><td>1.89x</td><td>0.74</td><td>1.40</td></tr>
+<tr><td>diverge</td><td>8</td><td>2</td><td>1.15x</td><td>0.58</td><td>0.67</td></tr>
+<tr><td>diverge</td><td>8</td><td>4</td><td>1.10x</td><td>0.58</td><td>0.64</td></tr>
+<tr><td>diverge</td><td>16</td><td>2</td><td>1.85x</td><td>0.62</td><td>1.14</td></tr>
+<tr><td>diverge</td><td>16</td><td>4</td><td>2.01x</td><td>0.62</td><td>1.24</td></tr>
+<tr><td>diverge</td><td>32</td><td>2</td><td>1.98x</td><td>0.62</td><td>1.23</td></tr>
+<tr><td>diverge</td><td>32</td><td>4</td><td>3.53x</td><td>0.62</td><td>2.19</td></tr>
+<tr><td>diverge_large</td><td>8</td><td>2</td><td>1.11x</td><td>0.56</td><td>0.62</td></tr>
+<tr><td>diverge_large</td><td>8</td><td>4</td><td>1.04x</td><td>0.56</td><td>0.58</td></tr>
+<tr><td>diverge_large</td><td>16</td><td>2</td><td>1.73x</td><td>0.64</td><td>1.10</td></tr>
+<tr><td>diverge_large</td><td>16</td><td>4</td><td>1.80x</td><td>0.64</td><td>1.15</td></tr>
+<tr><td>diverge_large</td><td>32</td><td>2</td><td>1.98x</td><td>0.65</td><td>1.28</td></tr>
+<tr><td>diverge_large</td><td>32</td><td>4</td><td>3.25x</td><td>0.65</td><td>2.10</td></tr>
+<tr><td>diverge_loop</td><td>8</td><td>2</td><td>1.06x</td><td>0.59</td><td>0.62</td></tr>
+<tr><td>diverge_loop</td><td>8</td><td>4</td><td>1.00x</td><td>0.59</td><td>0.59</td></tr>
+<tr><td>diverge_loop</td><td>16</td><td>2</td><td>1.59x</td><td>0.73</td><td>1.16</td></tr>
+<tr><td>diverge_loop</td><td>16</td><td>4</td><td>1.58x</td><td>0.73</td><td>1.15</td></tr>
+<tr><td>diverge_loop</td><td>32</td><td>2</td><td>1.77x</td><td>0.80</td><td>1.42</td></tr>
+<tr><td>diverge_loop</td><td>32</td><td>4</td><td>2.71x</td><td>0.80</td><td>2.18</td></tr>
+<tr><td>raycast</td><td>8</td><td>2</td><td>1.07x</td><td>0.57</td><td>0.61</td></tr>
+<tr><td>raycast</td><td>8</td><td>4</td><td>1.04x</td><td>0.57</td><td>0.60</td></tr>
+<tr><td>raycast</td><td>16</td><td>2</td><td>1.40x</td><td>0.81</td><td>1.13</td></tr>
+<tr><td>raycast</td><td>16</td><td>4</td><td>1.44x</td><td>0.81</td><td>1.17</td></tr>
+<tr><td>raycast</td><td>32</td><td>2</td><td>1.70x</td><td>0.85</td><td>1.45</td></tr>
+<tr><td>raycast</td><td>32</td><td>4</td><td>2.45x</td><td>0.85</td><td>2.09</td></tr>
+<tr><td>async_barrier</td><td>8</td><td>2</td><td>1.17x</td><td>0.53</td><td>0.61</td></tr>
+<tr><td>async_barrier</td><td>8</td><td>4</td><td>1.15x</td><td>0.53</td><td>0.61</td></tr>
+<tr><td>async_barrier</td><td>16</td><td>2</td><td>1.58x</td><td>0.60</td><td>0.95</td></tr>
+<tr><td>async_barrier</td><td>16</td><td>4</td><td>1.71x</td><td>0.60</td><td>1.03</td></tr>
+<tr><td>async_barrier</td><td>32</td><td>2</td><td>1.77x</td><td>0.62</td><td>1.10</td></tr>
+<tr><td>async_barrier</td><td>32</td><td>4</td><td>2.03x</td><td>0.62</td><td>1.26</td></tr>
+<tr><td>ocl_nw</td><td>8</td><td>2</td><td>1.11x</td><td>0.51</td><td>0.57</td></tr>
+<tr><td>ocl_nw</td><td>8</td><td>4</td><td>1.06x</td><td>0.51</td><td>0.55</td></tr>
+<tr><td>ocl_nw</td><td>16</td><td>2</td><td>1.33x</td><td>0.65</td><td>0.87</td></tr>
+<tr><td>ocl_nw</td><td>16</td><td>4</td><td>1.38x</td><td>0.65</td><td>0.90</td></tr>
+<tr><td>ocl_nw</td><td>32</td><td>2</td><td>1.47x</td><td>0.70</td><td>1.03</td></tr>
+<tr><td>ocl_nw</td><td>32</td><td>4</td><td>1.61x</td><td>0.70</td><td>1.12</td></tr></tbody></table><h3>FPU in-flight limit (X5fq8)</h3><p>The SimX FPU accepts a new operation only while the number of results in flight is below its output capacity, VX_CFG_FPU_QUEUE_SIZE = 2 x (SIMD width / FPU lanes) = 2 by default (sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158). With FMA latency 8 (VX_config.toml:167) that allows about 2 FP operations per 8 cycles per FPU block, whatever the warp count. Rerun with FPU_QUEUE_SIZE=8 (cycles relative to the default; below 1 = faster):</p><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>FPU_QUEUE_SIZE=8</th></tr></thead><tbody>
+<tr><td>madmax</td><td>4×4</td><td>21209990</td><td>0.807</td></tr>
+<tr><td>madmax</td><td>16×4</td><td>21140106</td><td>0.412</td></tr>
+<tr><td>madmax</td><td>32×4</td><td>21140191</td><td>0.412</td></tr>
+<tr><td>mixfu</td><td>4×4</td><td>13898832</td><td>0.999</td></tr>
+<tr><td>mixfu</td><td>16×4</td><td>11034251</td><td>0.668</td></tr>
+<tr><td>mixfu</td><td>32×4</td><td>11033363</td><td>0.668</td></tr>
+<tr><td>sgemmx</td><td>4×4</td><td>31267704</td><td>0.922</td></tr>
+<tr><td>sgemmx</td><td>16×4</td><td>22914398</td><td>0.674</td></tr>
+<tr><td>sgemmx</td><td>32×4</td><td>21268153</td><td>0.654</td></tr>
+<tr><td>async_barrier</td><td>4×4</td><td>38399650</td><td>0.959</td></tr>
+<tr><td>async_barrier</td><td>16×4</td><td>19808895</td><td>0.802</td></tr>
+<tr><td>async_barrier</td><td>32×4</td><td>19281845</td><td>0.801</td></tr>
+<tr><td>sgemm</td><td>4×4</td><td>787621</td><td>0.999</td></tr>
+<tr><td>sgemm</td><td>16×4</td><td>403226</td><td>1.011</td></tr>
+<tr><td>sgemm</td><td>32×4</td><td>395403</td><td>1.007</td></tr>
+<tr><td>sort</td><td>4×4</td><td>7230186</td><td>1.000</td></tr>
+<tr><td>sort</td><td>16×4</td><td>5760983</td><td>1.000</td></tr>
+<tr><td>sort</td><td>32×4</td><td>5759713</td><td>1.000</td></tr></tbody></table><h3>L2 on vs off (1 core)</h3><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>L2 on / off (cycles ratio)</th></tr></thead><tbody>
+<tr><td>vecadd</td><td>4×4</td><td>350980</td><td>0.978</td></tr>
+<tr><td>vecadd</td><td>8×4</td><td>179550</td><td>1.001</td></tr>
+<tr><td>vecadd</td><td>16×4</td><td>146379</td><td>1.008</td></tr>
+<tr><td>sgemm</td><td>4×4</td><td>787621</td><td>0.997</td></tr>
+<tr><td>sgemm</td><td>8×4</td><td>426724</td><td>0.992</td></tr>
+<tr><td>sgemm</td><td>16×4</td><td>403226</td><td>1.001</td></tr>
+<tr><td>sgemv</td><td>4×4</td><td>185813</td><td>0.965</td></tr>
+<tr><td>sgemv</td><td>8×4</td><td>116502</td><td>0.994</td></tr>
+<tr><td>sgemv</td><td>16×4</td><td>116003</td><td>0.990</td></tr>
+<tr><td>relu</td><td>4×4</td><td>25757065</td><td>1.039</td></tr>
+<tr><td>relu</td><td>8×4</td><td>13298425</td><td>1.051</td></tr>
+<tr><td>relu</td><td>16×4</td><td>10762971</td><td>0.996</td></tr>
+<tr><td>madmax</td><td>4×4</td><td>21209990</td><td>1.000</td></tr>
+<tr><td>madmax</td><td>8×4</td><td>21140977</td><td>1.000</td></tr>
+<tr><td>madmax</td><td>16×4</td><td>21140106</td><td>1.000</td></tr>
+<tr><td>conv3</td><td>4×4</td><td>13035352</td><td>1.002</td></tr>
+<tr><td>conv3</td><td>8×4</td><td>7212111</td><td>1.002</td></tr>
+<tr><td>conv3</td><td>16×4</td><td>6403649</td><td>1.002</td></tr>
+<tr><td>mstress</td><td>4×4</td><td>2183625</td><td>0.994</td></tr>
+<tr><td>mstress</td><td>8×4</td><td>1711456</td><td>0.959</td></tr>
+<tr><td>mstress</td><td>16×4</td><td>1992512</td><td>0.862</td></tr>
+<tr><td>dotproduct</td><td>4×4</td><td>24932838</td><td>0.997</td></tr>
+<tr><td>dotproduct</td><td>8×4</td><td>15225278</td><td>1.000</td></tr>
+<tr><td>dotproduct</td><td>16×4</td><td>10764483</td><td>1.000</td></tr>
+<tr><td>raycast</td><td>4×4</td><td>18396004</td><td>0.998</td></tr>
+<tr><td>raycast</td><td>8×4</td><td>9798317</td><td>0.996</td></tr>
+<tr><td>raycast</td><td>16×4</td><td>6972195</td><td>0.999</td></tr>
+<tr><td>ocl_srad</td><td>4×4</td><td>15266173</td><td>0.998</td></tr>
+<tr><td>ocl_srad</td><td>8×4</td><td>8996411</td><td>0.997</td></tr>
+<tr><td>ocl_srad</td><td>16×4</td><td>7948442</td><td>0.998</td></tr>
+<tr><td>diverge_loop</td><td>4×4</td><td>390061</td><td>0.993</td></tr>
+<tr><td>diverge_loop</td><td>8×4</td><td>209275</td><td>0.993</td></tr>
+<tr><td>diverge_loop</td><td>16×4</td><td>168443</td><td>1.001</td></tr></tbody></table><h3>Cores (L2 on): cycles relative to 1 core, same warps per core, same total work</h3><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>2 cores</th><th>4 cores</th></tr></thead><tbody>
+<tr><td>vecadd</td><td>4×4</td><td>343232</td><td>0.503</td><td>0.253</td></tr>
+<tr><td>vecadd</td><td>8×4</td><td>179783</td><td>0.497</td><td>0.251</td></tr>
+<tr><td>vecadd</td><td>16×4</td><td>147486</td><td>0.501</td><td>0.250</td></tr>
+<tr><td>sgemm</td><td>4×4</td><td>785240</td><td>0.501</td><td>0.251</td></tr>
+<tr><td>sgemm</td><td>8×4</td><td>423437</td><td>0.512</td><td>0.264</td></tr>
+<tr><td>sgemm</td><td>16×4</td><td>403727</td><td>0.495</td><td>0.254</td></tr>
+<tr><td>sgemv</td><td>4×4</td><td>179273</td><td>0.509</td><td>0.257</td></tr>
+<tr><td>sgemv</td><td>8×4</td><td>115778</td><td>0.508</td><td>0.258</td></tr>
+<tr><td>sgemv</td><td>16×4</td><td>114813</td><td>0.503</td><td>0.254</td></tr>
+<tr><td>relu</td><td>4×4</td><td>26769126</td><td>0.505</td><td>0.258</td></tr>
+<tr><td>relu</td><td>8×4</td><td>13975403</td><td>0.508</td><td>0.256</td></tr>
+<tr><td>relu</td><td>16×4</td><td>10721632</td><td>0.501</td><td>0.251</td></tr>
+<tr><td>madmax</td><td>4×4</td><td>21209963</td><td>0.500</td><td>0.250</td></tr>
+<tr><td>madmax</td><td>8×4</td><td>21140606</td><td>0.500</td><td>0.250</td></tr>
+<tr><td>madmax</td><td>16×4</td><td>21140033</td><td>0.500</td><td>0.250</td></tr>
+<tr><td>conv3</td><td>4×4</td><td>13056166</td><td>0.501</td><td>0.251</td></tr>
+<tr><td>conv3</td><td>8×4</td><td>7226692</td><td>0.502</td><td>0.252</td></tr>
+<tr><td>conv3</td><td>16×4</td><td>6416362</td><td>0.502</td><td>0.252</td></tr>
+<tr><td>mstress</td><td>4×4</td><td>2171455</td><td>1.005</td><td>1.007</td></tr>
+<tr><td>mstress</td><td>8×4</td><td>1642044</td><td>1.002</td><td>1.008</td></tr>
+<tr><td>mstress</td><td>16×4</td><td>1717498</td><td>1.006</td><td>1.015</td></tr>
+<tr><td>dotproduct</td><td>4×4</td><td>24861058</td><td>0.500</td><td>0.250</td></tr>
+<tr><td>dotproduct</td><td>8×4</td><td>15230945</td><td>0.501</td><td>0.249</td></tr>
+<tr><td>dotproduct</td><td>16×4</td><td>10762700</td><td>0.501</td><td>0.251</td></tr>
+<tr><td>raycast</td><td>4×4</td><td>18354503</td><td>0.500</td><td>0.250</td></tr>
+<tr><td>raycast</td><td>8×4</td><td>9761748</td><td>0.501</td><td>0.256</td></tr>
+<tr><td>raycast</td><td>16×4</td><td>6962980</td><td>0.508</td><td>0.273</td></tr>
+<tr><td>ocl_srad</td><td>4×4</td><td>15235575</td><td>0.502</td><td>0.254</td></tr>
+<tr><td>ocl_srad</td><td>8×4</td><td>8966036</td><td>0.504</td><td>0.259</td></tr>
+<tr><td>ocl_srad</td><td>16×4</td><td>7936058</td><td>0.508</td><td>0.261</td></tr>
+<tr><td>diverge_loop</td><td>4×4</td><td>387326</td><td>0.503</td><td>0.251</td></tr>
+<tr><td>diverge_loop</td><td>8×4</td><td>207870</td><td>0.503</td><td>0.252</td></tr>
+<tr><td>diverge_loop</td><td>16×4</td><td>168663</td><td>0.495</td><td>0.243</td></tr></tbody></table><h3>Data cache size: cycles relative to the 16 KB default</h3><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>8 KB</th><th>64 KB</th></tr></thead><tbody>
+<tr><td>vecadd</td><td>16×4</td><td>146379</td><td>1.002</td><td>1.003</td></tr>
+<tr><td>vecadd</td><td>4×4</td><td>350980</td><td>1.001</td><td>1.005</td></tr>
+<tr><td>sgemm</td><td>16×4</td><td>403226</td><td>1.010</td><td>1.013</td></tr>
+<tr><td>sgemm</td><td>4×4</td><td>787621</td><td>1.008</td><td>0.997</td></tr>
+<tr><td>sgemv</td><td>16×4</td><td>116003</td><td>1.006</td><td>0.998</td></tr>
+<tr><td>sgemv</td><td>4×4</td><td>185813</td><td>1.016</td><td>0.996</td></tr>
+<tr><td>relu</td><td>16×4</td><td>10762971</td><td>1.003</td><td>1.008</td></tr>
+<tr><td>relu</td><td>4×4</td><td>25757065</td><td>1.004</td><td>1.007</td></tr>
+<tr><td>madmax</td><td>16×4</td><td>21140106</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>madmax</td><td>4×4</td><td>21209990</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>conv3</td><td>16×4</td><td>6403649</td><td>1.009</td><td>1.005</td></tr>
+<tr><td>conv3</td><td>4×4</td><td>13035352</td><td>1.000</td><td>1.003</td></tr>
+<tr><td>mstress</td><td>16×4</td><td>1992512</td><td>1.071</td><td>0.797</td></tr>
+<tr><td>mstress</td><td>4×4</td><td>2183625</td><td>1.098</td><td>0.997</td></tr>
+<tr><td>dotproduct</td><td>16×4</td><td>10764483</td><td>1.000</td><td>1.001</td></tr>
+<tr><td>dotproduct</td><td>4×4</td><td>24932838</td><td>1.000</td><td>0.999</td></tr>
+<tr><td>raycast</td><td>16×4</td><td>6972195</td><td>1.004</td><td>0.998</td></tr>
+<tr><td>raycast</td><td>4×4</td><td>18396004</td><td>1.005</td><td>1.000</td></tr>
+<tr><td>ocl_srad</td><td>16×4</td><td>7948442</td><td>1.001</td><td>1.000</td></tr>
+<tr><td>ocl_srad</td><td>4×4</td><td>15266173</td><td>1.000</td><td>1.001</td></tr>
+<tr><td>diverge_loop</td><td>16×4</td><td>168443</td><td>0.998</td><td>1.002</td></tr>
+<tr><td>diverge_loop</td><td>4×4</td><td>390061</td><td>1.001</td><td>1.005</td></tr></tbody></table><h3>Instruction buffer depth: cycles relative to the default (4)</h3><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>1</th><th>2</th><th>8</th></tr></thead><tbody>
+<tr><td>vecadd</td><td>16×4</td><td>146379</td><td>1.057</td><td>1.009</td><td>1.001</td></tr>
+<tr><td>sgemm</td><td>16×4</td><td>403226</td><td>1.084</td><td>1.025</td><td>1.017</td></tr>
+<tr><td>sgemv</td><td>16×4</td><td>116003</td><td>0.970</td><td>0.982</td><td>0.994</td></tr>
+<tr><td>relu</td><td>16×4</td><td>10762971</td><td>1.055</td><td>1.004</td><td>0.997</td></tr>
+<tr><td>madmax</td><td>16×4</td><td>21140106</td><td>1.000</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>conv3</td><td>16×4</td><td>6403649</td><td>1.013</td><td>1.004</td><td>1.006</td></tr>
+<tr><td>mstress</td><td>16×4</td><td>1992512</td><td>0.979</td><td>1.005</td><td>1.002</td></tr>
+<tr><td>dotproduct</td><td>16×4</td><td>10764483</td><td>1.011</td><td>0.999</td><td>0.997</td></tr>
+<tr><td>raycast</td><td>16×4</td><td>6972195</td><td>1.002</td><td>0.999</td><td>1.000</td></tr>
+<tr><td>ocl_srad</td><td>16×4</td><td>7948442</td><td>1.002</td><td>0.998</td><td>0.999</td></tr>
+<tr><td>diverge_loop</td><td>16×4</td><td>168443</td><td>0.995</td><td>0.994</td><td>0.995</td></tr></tbody></table><h3>Problem size (X8): cycles / occupancy at small, main and large sizes</h3><table class=""><thead><tr><th>app</th><th>W×T</th><th>small</th><th>main (apps.tsv)</th><th>large</th></tr></thead><tbody>
+<tr><td>vecadd</td><td>32×16</td><td>9,447 / occ 28.7</td><td>36,753 / occ 28.5</td><td>585,587 / occ 28.8</td></tr>
+<tr><td>vecadd</td><td>4×4</td><td>86,541 / occ 4.0</td><td>350,980 / occ 4.0</td><td>5,617,505 / occ 4.0</td></tr>
+<tr><td>relu</td><td>32×16</td><td>157,059 / occ 28.3</td><td>2,511,441 / occ 28.4</td><td>10,023,428 / occ 28.4</td></tr>
+<tr><td>relu</td><td>4×4</td><td>1,613,425 / occ 4.0</td><td>25,757,065 / occ 4.0</td><td>103,302,277 / occ 4.0</td></tr>
+<tr><td>dotproduct</td><td>32×16</td><td>184,779 / occ 32.0</td><td>2,953,749 / occ 32.0</td><td>11,804,725 / occ 32.0</td></tr>
+<tr><td>dotproduct</td><td>4×4</td><td>1,558,573 / occ 4.0</td><td>24,932,838 / occ 4.0</td><td>99,731,605 / occ 4.0</td></tr>
+<tr><td>conv3</td><td>32×16</td><td>129,364 / occ 31.7</td><td>2,041,198 / occ 31.9</td><td>8,410,379 / occ 31.9</td></tr>
+<tr><td>conv3</td><td>4×4</td><td>815,407 / occ 4.0</td><td>13,035,352 / occ 4.0</td><td>52,148,549 / occ 4.0</td></tr></tbody></table><h3>Warm vs cold pointer chase</h3><table class=""><thead><tr><th>exp</th><th>warps</th><th>result</th></tr></thead><tbody>
+<tr><td>X8w</td><td>1</td><td>1,598,075 cyc, load_lat 36.0</td></tr>
+<tr><td>X8w</td><td>4</td><td>1,598,075 cyc, load_lat 36.0</td></tr>
 <tr><td>E1</td><td>1</td><td>689,419 cyc, load_lat 47.5</td></tr>
-<tr><td>E1</td><td>4</td><td>689,419 cyc, load_lat 47.5</td></tr></tbody></table><h2>8. Checks</h2><table class=""><thead><tr><th>check</th><th>result</th></tr></thead><tbody>
+<tr><td>E1</td><td>4</td><td>689,419 cyc, load_lat 47.5</td></tr></tbody></table><p>64 warps: vecadd PASS (135,210 cycles); sgemm PASS (392,058 cycles).</p><h2>8. Checks</h2><table class=""><thead><tr><th>check</th><th>result</th></tr></thead><tbody>
 <tr><td>Duplicate runs of the same config (two drivers or reruns) disagree</td><td>0 of 1 duplicate pairs</td></tr>
-<tr><td>Old E4 rows (2 Dec, Ubuntu 24.04) vs the same configs rerun here as E1</td><td>10 identical, 0 different</td></tr>
-<tr><td>Cycles with --perf=4 (dcache) and --perf=7 (memory) vs --perf=1, same config</td><td>0 identical, 0 different</td></tr>
-<tr><td>L1p at latency 0 (MSHR=16, LSU pending limit=32 pinned) vs E1 (the defaults at latency 0)</td><td>0 identical, 0 different</td></tr></tbody></table><h3>Runs that did not pass (recorded, excluded)</h3><table class="small"><thead><tr><th>exp</th><th>app</th><th>status</th><th>count</th></tr></thead><tbody>
+<tr><td>Old E4 rows (2 Dec, Ubuntu 24.04) vs the same configs rerun here as E1</td><td>12 identical, 0 different</td></tr>
+<tr><td>Cycles with --perf=4 (dcache) and --perf=7 (memory) vs --perf=1, same config</td><td>162 identical, 0 different</td></tr>
+<tr><td>L1p at latency 0 (MSHR=16, LSU pending limit=32 pinned) vs E1 (the defaults at latency 0)</td><td>36 identical, 0 different</td></tr></tbody></table><h3>Runs that did not pass (recorded, excluded)</h3><table class="small"><thead><tr><th>exp</th><th>app</th><th>status</th><th>count</th></tr></thead><tbody>
 <tr><td>E1</td><td>async_barrier</td><td>FAIL</td><td>3</td></tr>
 <tr><td>E1</td><td>ocl_bfs</td><td>FAIL</td><td>3</td></tr>
 <tr><td>E1</td><td>ocl_hotspot</td><td>FAIL</td><td>3</td></tr>
 <tr><td>E1</td><td>ocl_nw</td><td>FAIL</td><td>3</td></tr>
-<tr><td>E1</td><td>sgemmx</td><td>FAIL</td><td>3</td></tr></tbody></table><h2>9. One configuration for all apps vs each app's best</h2><p>Over the 18 warp/thread configurations, for the 11 apps that ran at all of them, the single configuration with the lowest geometric-mean slowdown against each app's own best is 16 warps × 32 threads. Slowdown at that shared configuration: median 1.00x, worst 1.13x (sgemv).</p><table class="small"><thead><tr><th>app</th><th>best config (W×T)</th><th>slowdown at shared config</th></tr></thead><tbody>
+<tr><td>E1</td><td>sgemmx</td><td>FAIL</td><td>3</td></tr></tbody></table><h2>9. One configuration for all apps vs each app's best</h2><p>Over the 18 warp/thread configurations, for the 22 apps that ran at all of them, the single configuration with the lowest geometric-mean slowdown against each app's own best is 16 warps × 32 threads. Slowdown at that shared configuration: median 1.00x, worst 1.31x (mstress).</p><table class="small"><thead><tr><th>app</th><th>best config (W×T)</th><th>slowdown at shared config</th></tr></thead><tbody>
+<tr><td>mstress</td><td>2×16</td><td>1.31x</td></tr>
 <tr><td>sgemv</td><td>4×16</td><td>1.13x</td></tr>
 <tr><td>vecadd</td><td>16×32</td><td>1.00x</td></tr>
 <tr><td>relu</td><td>16×32</td><td>1.00x</td></tr>
@@ -131,7 +411,17 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td>madmax</td><td>16×32</td><td>1.00x</td></tr>
 <tr><td>sort</td><td>16×32</td><td>1.00x</td></tr>
 <tr><td>jacobi</td><td>16×32</td><td>1.00x</td></tr>
-<tr><td>diverge</td><td>16×32</td><td>1.00x</td></tr></tbody></table><h2>10. Caveats</h2><ul>
+<tr><td>uniform_ld</td><td>16×32</td><td>1.00x</td></tr>
+<tr><td>ocl_cfd</td><td>16×32</td><td>1.00x</td></tr>
+<tr><td>conv3</td><td>16×32</td><td>1.00x</td></tr>
+<tr><td>pathfinder</td><td>16×32</td><td>1.00x</td></tr>
+<tr><td>ocl_srad</td><td>16×32</td><td>1.00x</td></tr>
+<tr><td>ocl_pathfinder</td><td>16×32</td><td>1.00x</td></tr>
+<tr><td>dotproduct</td><td>16×32</td><td>1.00x</td></tr>
+<tr><td>diverge</td><td>16×32</td><td>1.00x</td></tr>
+<tr><td>diverge_loop</td><td>16×32</td><td>1.00x</td></tr>
+<tr><td>diverge_large</td><td>16×32</td><td>1.00x</td></tr>
+<tr><td>raycast</td><td>16×32</td><td>1.00x</td></tr></tbody></table><h2>10. Caveats</h2><ul>
 <li>SimX is cycle-approximate, not the RTL. One core, L2 off unless stated, issue width pinned to 1 unless stated.</li>
 <li>At issue width 1 the issue arbiter changes from GreedyRR to GreedyMatrix above 8 warps (sim/simx/core.cpp:113), inside the warp sweep.</li>
 <li>Problem sizes were chosen to fill 512 hardware threads and keep 1-warp runs short; the X8 table shows how much results move with size.</li>
