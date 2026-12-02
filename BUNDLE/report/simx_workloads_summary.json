@@ -49,7 +49,11 @@
     "32": 1.0
    },
    "occ_32x16": 28.5,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 48,
+   "dram_per_kcyc_32x16": 83.96593475362556,
+   "dram_lat_32x16": 22.8,
+   "dc_hit_r_16x4": 82,
+   "fpuq8_speedup_32x4": 1.0008724340175954,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 14.662715138742536,
@@ -118,7 +122,11 @@
     "32": 1.0
    },
    "occ_32x16": 15.8,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 41,
+   "dram_per_kcyc_32x16": 199.03870713074977,
+   "dram_lat_32x16": 43.9,
+   "dc_hit_r_16x4": 88,
+   "fpuq8_speedup_32x4": 0.983323909429249,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 4.545403079710145,
@@ -136,7 +144,7 @@
    "lane_t32_w16": 1.0,
    "limits": [
     "work-limited",
-    "memory-limited"
+    "memory-limited (corroborated)"
    ]
   },
   "relu": {
@@ -188,7 +196,11 @@
     "32": 1.0
    },
    "occ_32x16": 28.4,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 59,
+   "dram_per_kcyc_32x16": 52.395019433066516,
+   "dram_lat_32x16": 21.8,
+   "dc_hit_r_16x4": 84,
+   "fpuq8_speedup_32x4": 1.0003202620307072,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.045463335582438,
@@ -258,7 +270,11 @@
     "32": 0.946875
    },
    "occ_32x16": 29.6,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 71,
+   "dram_per_kcyc_32x16": 25.064945948210845,
+   "dram_lat_32x16": 21.6,
+   "dc_hit_r_16x4": 92,
+   "fpuq8_speedup_32x4": 1.0010992632323763,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 14.559057901025234,
@@ -327,7 +343,11 @@
     "32": 1.0
    },
    "occ_32x16": 31.9,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 28,
+   "dram_per_kcyc_32x16": 298.57521388367286,
+   "dram_lat_32x16": 23.0,
+   "dc_hit_r_16x4": 83,
+   "fpuq8_speedup_32x4": 1.0,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 9.31750667345942,
@@ -344,7 +364,7 @@
    "load_lat_t32_w16": 77.1,
    "lane_t32_w16": 1.0,
    "limits": [
-    "memory-limited"
+    "memory-limited (corroborated)"
    ]
   },
   "sgemm": {
@@ -396,6 +416,10 @@
     "32": 1.0
    },
    "occ_32x16": 30.5,
+   "dc_hit_r_32x16": 88,
+   "dram_per_kcyc_32x16": 21.20460184976314,
+   "dram_lat_32x16": 14.5,
+   "dc_hit_r_16x4": 98,
    "fpuq8_speedup_32x4": 0.992980878859261,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
@@ -414,7 +438,7 @@
    "lane_t32_w16": 1.0,
    "limits": [
     "issue-limited",
-    "memory-limited"
+    "load latency rises with T (not memory-bound by cache/DRAM counters)"
    ]
   },
   "mixfu": {
@@ -466,6 +490,10 @@
     "32": 1.0
    },
    "occ_32x16": 32.0,
+   "dc_hit_r_32x16": 88,
+   "dram_per_kcyc_32x16": 0.23080437680463117,
+   "dram_lat_32x16": 18.2,
+   "dc_hit_r_16x4": 99,
    "fpuq8_speedup_32x4": 1.4969321565940588,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
@@ -535,6 +563,10 @@
     "32": 1.0
    },
    "occ_32x16": 32.0,
+   "dc_hit_r_32x16": 98,
+   "dram_per_kcyc_32x16": 0.04994798031368467,
+   "dram_lat_32x16": 20.0,
+   "dc_hit_r_16x4": 100,
    "fpuq8_speedup_32x4": 2.426431357749394,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
@@ -604,6 +636,10 @@
     "32": 1.0
    },
    "occ_32x16": 32.0,
+   "dc_hit_r_32x16": 100,
+   "dram_per_kcyc_32x16": 0.09162098342631937,
+   "dram_lat_32x16": 17.4,
+   "dc_hit_r_16x4": 100,
    "fpuq8_speedup_32x4": 1.0,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
@@ -673,7 +709,11 @@
     "32": 0.996875
    },
    "occ_32x16": 31.7,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 6,
+   "dram_per_kcyc_32x16": 151.9917042251803,
+   "dram_lat_32x16": 66.8,
+   "dc_hit_r_16x4": 89,
+   "fpuq8_speedup_32x4": 0.9997006366218623,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 14.173516200515063,
@@ -690,7 +730,7 @@
    "load_lat_t32_w16": 139.79,
    "lane_t32_w16": 0.996875,
    "limits": [
-    "memory-limited"
+    "memory-limited (corroborated)"
    ]
   },
   "sgemmx": {
@@ -742,6 +782,10 @@
     "32": 0.5
    },
    "occ_32x16": 32.0,
+   "dc_hit_r_32x16": 86,
+   "dram_per_kcyc_32x16": 13.257275971747278,
+   "dram_lat_32x16": 23.3,
+   "dc_hit_r_16x4": 78,
    "fpuq8_speedup_32x4": 1.5294722610756137,
    "occ_4x32": 4.0,
    "t_pts_w4": 4,
@@ -811,7 +855,11 @@
     "32": 0.71875
    },
    "occ_32x16": 32.0,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 17,
+   "dram_per_kcyc_32x16": 151.07564235308536,
+   "dram_lat_32x16": 33.0,
+   "dc_hit_r_16x4": 73,
+   "fpuq8_speedup_32x4": 1.0,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.96275517028222,
@@ -828,7 +876,7 @@
    "load_lat_t32_w16": 61.91,
    "lane_t32_w16": 0.71875,
    "limits": [
-    "memory-limited"
+    "memory-limited (corroborated)"
    ]
   },
   "mstress": {
@@ -880,7 +928,11 @@
     "32": 1.0
    },
    "occ_32x16": 31.7,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 3,
+   "dram_per_kcyc_32x16": 384.40309046946527,
+   "dram_lat_32x16": 101.0,
+   "dc_hit_r_16x4": 31,
+   "fpuq8_speedup_32x4": 1.0,
    "occ_4x32": 3.9,
    "t_pts_w4": 5,
    "ts2_32_w4": 2.0271477289539526,
@@ -897,7 +949,7 @@
    "load_lat_t32_w16": 380.15,
    "lane_t32_w16": 1.0,
    "limits": [
-    "memory-limited"
+    "memory-limited (corroborated)"
    ]
   },
   "ocl_bfs": {
@@ -949,7 +1001,11 @@
     "32": 0.31875
    },
    "occ_32x16": 30.9,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 79,
+   "dram_per_kcyc_32x16": 61.705847274630095,
+   "dram_lat_32x16": 23.3,
+   "dc_hit_r_16x4": 96,
+   "fpuq8_speedup_32x4": 1.0,
    "occ_4x32": 4.0,
    "t_pts_w4": 4,
    "ts2_32_w4": null,
@@ -1018,7 +1074,11 @@
     "32": 0.315625
    },
    "occ_32x16": 31.7,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 28,
+   "dram_per_kcyc_32x16": 99.4274953592958,
+   "dram_lat_32x16": 36.4,
+   "dc_hit_r_16x4": 71,
+   "fpuq8_speedup_32x4": 1.972362284571548,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 5.616350768090174,
@@ -1036,7 +1096,8 @@
    "lane_t32_w16": 0.31875,
    "limits": [
     "divergence-limited",
-    "memory-limited"
+    "memory-limited (corroborated)",
+    "FPU-in-flight-limited"
    ]
   },
   "conv3": {
@@ -1088,7 +1149,11 @@
     "32": 1.0
    },
    "occ_32x16": 31.9,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 93,
+   "dram_per_kcyc_32x16": 16.277695745341706,
+   "dram_lat_32x16": 20.3,
+   "dc_hit_r_16x4": 97,
+   "fpuq8_speedup_32x4": 0.9810015478034586,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.534633241922947,
@@ -1106,7 +1171,7 @@
    "lane_t32_w16": 1.0,
    "limits": [
     "issue-limited",
-    "memory-limited"
+    "load latency rises with T (not memory-bound by cache/DRAM counters)"
    ]
   },
   "pathfinder": {
@@ -1158,7 +1223,11 @@
     "32": 0.99375
    },
    "occ_32x16": 28.2,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 75,
+   "dram_per_kcyc_32x16": 42.17360217360218,
+   "dram_lat_32x16": 15.5,
+   "dc_hit_r_16x4": 90,
+   "fpuq8_speedup_32x4": 1.0,
    "occ_4x32": 3.8,
    "t_pts_w4": 5,
    "ts2_32_w4": 14.009682516969622,
@@ -1175,7 +1244,7 @@
    "load_lat_t32_w16": 28.35,
    "lane_t32_w16": 0.99375,
    "limits": [
-    "memory-limited"
+    "load latency rises with T (not memory-bound by cache/DRAM counters)"
    ]
   },
   "ocl_srad": {
@@ -1227,7 +1296,11 @@
     "32": 0.475
    },
    "occ_32x16": 31.5,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 55,
+   "dram_per_kcyc_32x16": 57.72425840187124,
+   "dram_lat_32x16": 22.7,
+   "dc_hit_r_16x4": 96,
+   "fpuq8_speedup_32x4": 1.0038778857800204,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 7.5649073560138165,
@@ -1244,7 +1317,7 @@
    "load_lat_t32_w16": 28.94,
    "lane_t32_w16": 0.475,
    "limits": [
-    "memory-limited"
+    "memory-limited (corroborated)"
    ]
   },
   "ocl_pathfinder": {
@@ -1296,7 +1369,11 @@
     "32": 0.9875
    },
    "occ_32x16": 32.0,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 68,
+   "dram_per_kcyc_32x16": 45.03957386790927,
+   "dram_lat_32x16": 21.6,
+   "dc_hit_r_16x4": 96,
+   "fpuq8_speedup_32x4": 1.0,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 19.757785875321133,
@@ -1313,7 +1390,7 @@
    "load_lat_t32_w16": 26.55,
    "lane_t32_w16": 0.996875,
    "limits": [
-    "memory-limited"
+    "load latency rises with T (not memory-bound by cache/DRAM counters)"
    ]
   },
   "ocl_hotspot": {
@@ -1365,7 +1442,11 @@
     "32": 0.440625
    },
    "occ_32x16": 31.8,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 62,
+   "dram_per_kcyc_32x16": 64.51679414855764,
+   "dram_lat_32x16": 22.2,
+   "dc_hit_r_16x4": 99,
+   "fpuq8_speedup_32x4": 0.9989186725233001,
    "occ_4x32": 4.0,
    "t_pts_w4": 4,
    "ts2_32_w4": null,
@@ -1434,7 +1515,11 @@
     "32": 0.9125
    },
    "occ_32x16": 32.0,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 49,
+   "dram_per_kcyc_32x16": 11.187477338121823,
+   "dram_lat_32x16": 24.1,
+   "dc_hit_r_16x4": 85,
+   "fpuq8_speedup_32x4": 1.0016526033921067,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 9.294060472093674,
@@ -1503,7 +1588,11 @@
     "32": 0.99375
    },
    "occ_32x16": 30.6,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 100,
+   "dram_per_kcyc_32x16": 0.13247699176906302,
+   "dram_lat_32x16": 18.5,
+   "dc_hit_r_16x4": 100,
+   "fpuq8_speedup_32x4": 1.0,
    "occ_4x32": 3.9,
    "t_pts_w4": 5,
    "ts2_32_w4": 15.518097011731921,
@@ -1572,7 +1661,11 @@
     "32": 0.734375
    },
    "occ_32x16": 30.5,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 65,
+   "dram_per_kcyc_32x16": 33.28453655905694,
+   "dram_lat_32x16": 15.7,
+   "dc_hit_r_16x4": 86,
+   "fpuq8_speedup_32x4": 0.9933979272864054,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 13.188349398311681,
@@ -1642,7 +1735,11 @@
     "32": 0.59375
    },
    "occ_32x16": 31.8,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 18,
+   "dram_per_kcyc_32x16": 21.5119852489244,
+   "dram_lat_32x16": 24.9,
+   "dc_hit_r_16x4": 98,
+   "fpuq8_speedup_32x4": 1.0,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 14.083294552513662,
@@ -1660,7 +1757,7 @@
    "lane_t32_w16": 0.59375,
    "limits": [
     "divergence-limited",
-    "memory-limited"
+    "load latency rises with T (not memory-bound by cache/DRAM counters)"
    ]
   },
   "raycast": {
@@ -1712,7 +1809,11 @@
     "32": 0.3
    },
    "occ_32x16": 29.6,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 52,
+   "dram_per_kcyc_32x16": 77.2353497884559,
+   "dram_lat_32x16": 25.6,
+   "dc_hit_r_16x4": 80,
+   "fpuq8_speedup_32x4": 1.02427918505676,
    "occ_4x32": 4.0,
    "t_pts_w4": 5,
    "ts2_32_w4": 5.487804210108518,
@@ -1731,7 +1832,7 @@
    "limits": [
     "divergence-limited",
     "issue-limited",
-    "memory-limited"
+    "memory-limited (corroborated)"
    ]
   },
   "async_barrier": {
@@ -1783,6 +1884,10 @@
     "32": 0.4875
    },
    "occ_32x16": 31.9,
+   "dc_hit_r_32x16": 75,
+   "dram_per_kcyc_32x16": 21.01801354874399,
+   "dram_lat_32x16": 19.9,
+   "dc_hit_r_16x4": 93,
    "fpuq8_speedup_32x4": 1.2482412681642834,
    "occ_4x32": 4.0,
    "t_pts_w4": 4,
@@ -1852,7 +1957,11 @@
     "32": 0.403125
    },
    "occ_32x16": 8.7,
-   "fpuq8_speedup_32x4": null,
+   "dc_hit_r_32x16": 64,
+   "dram_per_kcyc_32x16": 26.04041261242762,
+   "dram_lat_32x16": 43.9,
+   "dc_hit_r_16x4": 82,
+   "fpuq8_speedup_32x4": 1.0,
    "occ_4x32": 3.4,
    "t_pts_w4": 4,
    "ts2_32_w4": null,
@@ -1886,17 +1995,17 @@
   "vecadd|0|pinned": 16,
   "vecadd|100": 32,
   "vecadd|100|pinned": null,
-  "vecadd|200": 16,
+  "vecadd|200": 32,
   "vecadd|200|pinned": null,
-  "vecadd|400": 32,
-  "vecadd|400|pinned": 32,
+  "vecadd|400": 64,
+  "vecadd|400|pinned": 64,
   "sgemm|0": 8,
   "sgemm|0|pinned": 8,
   "sgemm|100": 16,
   "sgemm|100|pinned": null,
-  "sgemm|200": 16,
+  "sgemm|200": 32,
   "sgemm|200|pinned": null,
-  "sgemm|400": 16,
+  "sgemm|400": 64,
   "sgemm|400|pinned": 16,
   "sgemv|0": 8,
   "sgemv|0|pinned": 8,
@@ -1913,7 +2022,7 @@
   "conv3|200": 16,
   "conv3|200|pinned": null,
   "conv3|400": 16,
-  "conv3|400|pinned": 32,
+  "conv3|400|pinned": 64,
   "mstress|0": 8,
   "mstress|0|pinned": 8,
   "mstress|100": 32,
@@ -2015,8 +2124,8 @@
    "F4": null
   },
   "ocl_pathfinder": {
-   "F1": true,
-   "F2": true,
+   "F1": null,
+   "F2": null,
    "F4": null
   },
   "ocl_hotspot": {
@@ -2061,20 +2170,16 @@
   }
  },
  "f3": {
-  "chase.cold": [
-   false,
-   1,
-   1
-  ],
+  "chase.cold": null,
   "vecadd": [
    true,
    16,
-   32
+   64
   ],
   "sgemm": [
    true,
    8,
-   16
+   64
   ],
   "sgemv": [
    true,
@@ -2107,7 +2212,7 @@
   ],
   [
    "L1p at latency 0 (MSHR=16, LSU pending limit=32 pinned) vs E1 (the defaults at latency 0)",
-   "36 identical, 0 different"
+   "42 identical, 0 different"
   ]
  ],
  "iw_rows": [
@@ -3590,36 +3695,6 @@
    ]
   ],
   [
-   "mstress",
-   4,
-   4,
-   2171455,
-   [
-    1.0053692109668402,
-    1.0072928059757167
-   ]
-  ],
-  [
-   "mstress",
-   8,
-   4,
-   1642044,
-   [
-    1.0022618151523346,
-    1.0079955226534734
-   ]
-  ],
-  [
-   "mstress",
-   16,
-   4,
-   1717498,
-   [
-    1.0055510981672178,
-    1.0149554759306851
-   ]
-  ],
-  [
    "dotproduct",
    4,
    4,
@@ -3737,6 +3812,36 @@
    [
     0.49526570735727454,
     0.24300528272353747
+   ]
+  ],
+  [
+   "mstress",
+   4,
+   4,
+   2171455,
+   [
+    0.5001848990653732,
+    0.2502483357932815
+   ]
+  ],
+  [
+   "mstress",
+   8,
+   4,
+   1642044,
+   [
+    0.500433605920426,
+    0.25092872054585624
+   ]
+  ],
+  [
+   "mstress",
+   16,
+   4,
+   1717498,
+   [
+    0.5025601194295423,
+    0.2528853017587211
    ]
   ]
  ],
@@ -4509,6 +4614,6 @@
   "E1|ocl_bfs|FAIL": 3,
   "E1|ocl_hotspot|FAIL": 3
  },
- "npass": 1247,
- "ntot": 1262
+ "npass": 1332,
+ "ntot": 1347
 }

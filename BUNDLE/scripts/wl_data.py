@@ -93,6 +93,23 @@ def saturation(points):
     return None
 
 
+import re as _re
+def perf_detail(app, w, t):
+    """dcache (class 4) and memory (class 7) counters, parsed directly from the P4/P7 logs."""
+    out = {}
+    try:
+        s = open(EXP / f"logs/P4_{app}_w{w}_t{t}_l0_iw1.log", errors="replace").read()
+        m = _re.search(r"dcache: reqs=(\d+), miss_r=(\d+) \(hit=(\d+)%\), miss_w=(\d+) \(hit=(\d+)%\), evicts=(\d+), bank_st=(\d+) \(utility=(\d+)%\)", s)
+        if m: out.update(dc_reqs=int(m[1]), dc_hit_r=int(m[3]), dc_bank_st=int(m[7]))
+    except FileNotFoundError: pass
+    try:
+        s = open(EXP / f"logs/P7_{app}_w{w}_t{t}_l0_iw1.log", errors="replace").read()
+        m = _re.search(r"PERF: memory: reqs=(\d+) \(r=(\d+), w=(\d+)\), lat=([\d.]+) cyc", s)
+        if m: out.update(mem_reqs=int(m[1]), mem_lat=float(m[4]))
+    except FileNotFoundError: pass
+    return out
+
+
 def app_metrics(db, app):
     m = {"app": app, "class": db.apps[app]["class"], "opencl": db.apps[app]["opencl"], "notes": db.apps[app]["notes"]}
     for t in (4, 16):
@@ -120,6 +137,12 @@ def app_metrics(db, app):
         lanes[t] = (r["simt_util"] / t) if r and r["simt_util"] is not None else None
     m["lane_util_w4"] = lanes
     m["occ_32x16"] = r3216["occupancy"] if r3216 else None
+    pd = perf_detail(app, 32, 16)
+    m["dc_hit_r_32x16"] = pd.get("dc_hit_r")
+    m["dram_per_kcyc_32x16"] = (1000 * pd["mem_reqs"] / r3216["cycles"]) if r3216 and "mem_reqs" in pd else None
+    m["dram_lat_32x16"] = pd.get("mem_lat")
+    pd16 = perf_detail(app, 16, 4)
+    m["dc_hit_r_16x4"] = pd16.get("dc_hit_r")
     r32, rq = db.e1(app, 32, 4), db.g("X5fq8", app, 32, 4)
     m["fpuq8_speedup_32x4"] = (r32["cycles"] / rq["cycles"]) if r32 and rq else None
     m["occ_4x32"] = r432["occupancy"] if r432 else None
@@ -138,12 +161,13 @@ def app_metrics(db, app):
 
 # ---- limiter classification (counter evidence only; the rule is printed in the report) ----
 RULES = [
-    ("work-limited", "occupancy at 32 warps x 16 threads below 80% of 32 (the app cannot keep the warps busy; launch tails alone give about 85-95%)"),
+    ("work-limited", "occupancy at 32 warps x 16 threads below 80% of 32 (the app cannot keep the warps busy; the other apps sit at 88-100%)"),
     ("divergence-limited", "lane utilization (simt_util / T) at 16 warps x 4 threads below 75%"),
     ("issue-limited", "IPC at 32 warps x 4 threads at least 0.80 (issue width is 1, so 1.0 is the ceiling)"),
     ("latency-limited", "idle still falling at the end of the warp sweep: idle(32w) at least 5 points below idle(16w) at 4 threads, and 16->32 warps gives at least 1.10x"),
     ("memory-limited", "at 16 warps, load latency at least doubles from 2 to 32 threads while idle at 32 threads is not more than 5 points below idle at 2 threads"),
-    ("FPU-in-flight-limited", "added after the sweep (not in the handoff): rerunning at 32 warps x 4 threads with VX_CFG_FPU_QUEUE_SIZE=8 instead of the default 2 cuts cycles by at least 1.2x (exp X5fq8; run only for the FP-heavy apps and two controls)"),
+    ("memory-limited (corroborated)", "the memory-limited rule above AND, at 32 warps x 16 threads, dcache read hit rate below 60% (--perf=4) and at least 50 DRAM requests per 1000 cycles (--perf=7). Added after reading the P4/P7 counters (not in the handoff); apps meeting only the load-latency rule are labelled 'load latency rises with T (not memory-bound by cache/DRAM counters)'"),
+    ("FPU-in-flight-limited", "added after the sweep (not in the handoff): rerunning at 32 warps x 4 threads with VX_CFG_FPU_QUEUE_SIZE=8 instead of the default 2 cuts cycles by at least 1.2x (exp X5fq8, all apps at 16 and 32 warps x 4 threads)"),
 ]
 
 
@@ -158,7 +182,10 @@ def classify(m):
     if i16 is not None and i32 is not None and i32 <= i16 - 5 and (m["s16_32_t4"] or 0) >= 1.10:
         labels.append("latency-limited")
     l2, l32, d2, d32 = m["load_lat_t2_w16"], m["load_lat_t32_w16"], m["idle_t2_w16"], m["idle_t32_w16"]
-    if None not in (l2, l32, d2, d32) and l32 >= 2 * l2 and d32 >= d2 - 5: labels.append("memory-limited")
+    if None not in (l2, l32, d2, d32) and l32 >= 2 * l2 and d32 >= d2 - 5:
+        h, q = m.get("dc_hit_r_32x16"), m.get("dram_per_kcyc_32x16")
+        if h is not None and q is not None and h < 60 and q >= 50: labels.append("memory-limited (corroborated)")
+        else: labels.append("load latency rises with T (not memory-bound by cache/DRAM counters)")
     if (m.get("fpuq8_speedup_32x4") or 0) >= 1.2: labels.append("FPU-in-flight-limited")
     return labels or ["none of the rules (plateau below IPC 0.8 with no single counter signature)"]
 

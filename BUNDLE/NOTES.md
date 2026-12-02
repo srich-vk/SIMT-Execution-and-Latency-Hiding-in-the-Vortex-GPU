@@ -204,3 +204,22 @@ All plan lines PASS except the expected fixed-CTA failures (Phase 3 has no new f
       for each of the four earlier findings (`report/simx_workloads.pdf`).
 - [x] CSVs, logs, `apps.tsv`, `NOTES.md`, scripts and report in `BUNDLE/`, zipped (`../handoff_aca_workloads.zip`).
 - [x] §6 microarchitecture write-up (`report/microarchitecture.md`) and mechanism links (report section 11).
+
+## 3 Dec — final checks (after the advisor and an adversarial report review)
+
+- **FPU queue for all 27 apps** (X5fq8 at 16×4, 32×4): only ocl_cfd joins the FPU-limited set (1.97×); sgemv
+  and diverge are unchanged, so their ~0.6 IPC plateau is not this limit.
+- **Memory label corroborated with P4/P7:** the handoff rule (load latency doubles with threads, idle flat) fired
+  for 13 apps; with dcache read hit < 60% and ≥ 50 DRAM requests / 1000 cycles at 32×16 required, 8 remain
+  (sgemv, arith, jacobi, mstress, uniform_ld, ocl_cfd, ocl_srad, raycast). The other 5 are labelled "load latency
+  rises with T (not memory-bound by cache/DRAM counters)".
+- **64 warps** run for the latency apps at every added latency; saturation at +400 lands at 64 for vecadd and
+  sgemm (reported as "≥64": possibly still rising).
+- **mstress multi-core** rows X3c* did 2×/4× work ({PER:N} divides by W×T, not cores); corrected rows X3m*
+  have equal instruction counts.
+- **Total work** checked with load+store counts across the 18 E1 configs: within 1% for 16 apps; ocl_pathfinder
+  varies 1.73× (excluded from F1/F2), uniform_ld 1.15×, ocl_bfs 1.10×, four apps 1.03–1.05×.
+- **Report review:** an independent agent checked the report's prose against results.csv and the source. It found
+  27 problems: wording too broad for the configs measured, wrong line numbers in citations, a stale build, a
+  hard-coded app list, and issue width 2 also replicating fetch slices and ALU/LSU/FPU blocks. All were fixed in
+  `scripts/wl_report.py`. Its 17 numeric spot checks all matched.

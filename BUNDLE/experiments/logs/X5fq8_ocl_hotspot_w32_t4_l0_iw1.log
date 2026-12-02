@@ -1,0 +1,29 @@
+DRIVER: exp=X5fq8 app=ocl_hotspot W=32 T=4 lat=0 iw=1 opts=cfg=-DVX_CFG_FPU_QUEUE_SIZE=8 args=-r 64 -c 64 -y 1 -i 4 -b 4 build=/scratch/sricharan.v/vortex/build_p06
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_FPU_QUEUE_SIZE=8 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_FPU_QUEUE_SIZE=8 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/opencl/hotspot" runtime-simx > /dev/null
+Running: OPTS="-r 64 -c 64 -y 1 -i 4 -b 4" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_FPU_QUEUE_SIZE=8 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/opencl/hotspot" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_p06/tests/opencl/hotspot'
+g++ -std=c++17 -Wall -Wextra -Wfatal-errors -Werror -pthread -I/scratch/sricharan.v/tools/pocl/include -DCL_TARGET_OPENCL_VERSION=120 -DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_FPU_QUEUE_SIZE=8 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -O2 -DNDEBUG -c /scratch/sricharan.v/vortex/tests/opencl/hotspot/main.cc -o main.cc.o
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_FPU_QUEUE_SIZE=8 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"    make -C /scratch/sricharan.v/vortex/build_p06/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_p06/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p06/sw/runtime/stub'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p06/sw/runtime/stub'
+g++ -std=c++17 -Wall -Wextra -Wfatal-errors -Werror -pthread -I/scratch/sricharan.v/tools/pocl/include -DCL_TARGET_OPENCL_VERSION=120 -DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_FPU_QUEUE_SIZE=8 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -O2 -DNDEBUG main.cc.o -Wl,-rpath,/scratch/sricharan.v/tools/llvm-vortex/lib -L/scratch/sricharan.v/vortex/build_p06/sw/runtime -lvortex -L/scratch/sricharan.v/mamba/envs/vx/lib -lOpenCL -o hotspot
+cp /scratch/sricharan.v/vortex/tests/opencl/hotspot/kernel.cl kernel.cl
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_FPU_QUEUE_SIZE=8 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"    make -C /scratch/sricharan.v/vortex/build_p06/sw/runtime/simx DESTDIR=/scratch/sricharan.v/vortex/build_p06/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p06/sw/runtime/simx'
+DESTDIR=/scratch/sricharan.v/vortex/build_p06/sw/runtime make -C /scratch/sricharan.v/vortex/build_p06/sim/simx /scratch/sricharan.v/vortex/build_p06/sw/runtime/libsimx.so
+make[2]: Entering directory '/scratch/sricharan.v/vortex/build_p06/sim/simx'
+make[2]: Leaving directory '/scratch/sricharan.v/vortex/build_p06/sim/simx'
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p06/sw/runtime/simx'
+LD_LIBRARY_PATH=/scratch/sricharan.v/mamba/envs/vx/lib:/scratch/sricharan.v/tools/pocl/lib:/scratch/sricharan.v/vortex/build_p06/sw/runtime:/scratch/sricharan.v/tools/llvm-vortex/lib:/scratch/sricharan.v/mamba/envs/vx/lib POCL_VORTEX_XLEN=32 LLVM_PREFIX=/scratch/sricharan.v/tools/llvm-vortex POCL_VORTEX_BINTOOL="OBJCOPY=/scratch/sricharan.v/tools/llvm-vortex/bin/llvm-objcopy /scratch/sricharan.v/vortex/sw/kernel/scripts/vxbin.py" POCL_VORTEX_CFLAGS="-march=rv32imaf -mabi=ilp32f --target=riscv32-unknown-elf -O3 -mcmodel=medany --sysroot=/scratch/sricharan.v/tools/riscv32-gnu-toolchain/riscv32-unknown-elf --gcc-toolchain=/scratch/sricharan.v/tools/riscv32-gnu-toolchain -fno-rtti -fno-exceptions -nostartfiles -nostdlib -fdata-sections -ffunction-sections -I/scratch/sricharan.v/vortex/build_p06/sw -I/scratch/sricharan.v/vortex/build_p06/hw -I/scratch/sricharan.v/vortex/sw/kernel/include -DVX_CFG_XLEN=32 -DVX_CFG_XLEN_32 -DNDEBUG -DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_FPU_QUEUE_SIZE=8 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -D__VORTEX__ -Xclang -target-feature -Xclang +xvortex -Xclang -target-feature -Xclang +zicond -mllvm -disable-loop-idiom-all	 -Wall -Wextra -Wfatal-errors -Werror" POCL_VORTEX_LDFLAGS="-fuse-ld=lld -Wl,-z,norelro -Wl,-Bstatic,--gc-sections,-T/scratch/sricharan.v/vortex/sw/kernel/scripts/link32.ld,--defsym=STARTUP_ADDR=0x80000000 /scratch/sricharan.v/vortex/build_p06/sw/kernel/libvortex2.a -L/scratch/sricharan.v/tools/libc32/lib -lm -lc /scratch/sricharan.v/tools/libcrt32/lib/baremetal/libclang_rt.builtins-riscv32.a" OCL_ICD_VENDORS=/scratch/sricharan.v/tools/pocl/etc/OpenCL/vendors VORTEX_DRIVER=simx ./hotspot -r 64 -c 64 -y 1 -i 4 -b 4
+HotSpot: rows=64 cols=64 pyramid_height=1 iterations=4 block_size=4
+Elapsed time: 22286 ms
+PERF: scheduler: idle=24%, occupancy=31.9 (100%), simt_util=3.7 (94%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=94%, opds=2%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=61%, lsu=26%, sfu=10%, fpu=4%
+PERF: branches: total=445552, divergent=33776 (rate=8%)
+PERF: memory: ifetch_lat=6.00, load_lat=12.49, loads=2959440, stores=1606176
+PERF: instrs=4763488, cycles=6283018, IPC=0.758
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_p06/tests/opencl/hotspot'

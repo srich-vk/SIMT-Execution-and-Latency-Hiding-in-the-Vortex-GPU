@@ -4,7 +4,7 @@ h1{font-size:19pt;margin-bottom:2px} h2{font-size:13.5pt;border-bottom:1px solid
 table{border-collapse:collapse;font-size:8.2pt;margin:8px 0} th,td{border:1px solid #d9d9d9;padding:2px 5px;text-align:right} th{background:#f3f5f7}
 td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} img{max-width:100%} .small td{font-size:7.6pt}
 @page{size:A4 landscape;margin:12mm} h2,h3{break-after:avoid} img,table{break-inside:avoid}
-</style></head><body><h1>SimX workload sweep: warps, threads and latency across 27 stock Vortex kernels</h1><p class="note">Vortex 3fb83fda, SimX, 1 core, issue width pinned to 1 unless stated, RV32. 1247 passing runs of 1262 recorded (527 E1 rows used for the warp/thread sweep). Every number below is computed by <code>scripts/wl_report.py</code> from <code>experiments/results.csv</code>; every row has a log in <code>experiments/logs/</code>. Apps, sizes and classes: <code>experiments/apps.tsv</code>; decisions and failures: <code>NOTES.md</code>.</p><h2>Summary</h2><ul><li><b>Warp scaling saturates, but where depends on the workload.</b> Smallest warp count reaching 90% of the best speedup at 4 threads per warp: 4 warps: 1 app, 8 warps: 9 apps, 16 warps: 17 apps. The earlier 4-kernel finding (near-linear to 8, little after 16) holds for 19 of 27 testable apps.</li><li><b>More warps can make a kernel slower:</b> mstress (8→16 warps 0.86x, 16→32 0.89x).</li><li><b>For FP-heavy kernels the plateau is a functional-unit limit, not a warp limit.</b> The FPU allows 2 results in flight by default; with 8, cycles at 32 warps fall by madmax 2.43x, mixfu 1.50x, sgemmx 1.53x, async_barrier 1.25x.</li><li><b>Threads per warp</b> cut cycles nearly in proportion for most apps while idle stays put (F2 holds for 19 of 22); they stop helping when the app runs out of per-CTA lanes (fixed 16-thread CTAs) or memory bandwidth (sgemv, mstress).</li><li><b>Divergence</b> keeps lane utilization below 80% at 16 warps for uniform_ld, ocl_cfd, diverge_loop, diverge_large, raycast; the share stays flat as warps grow (F4 holds for 6 of 7 testable).</li><li><b>Added memory latency</b> moves the saturation point to more warps for 4 of 6 latency apps (F3). Part of what lets warps keep up is that Vortex enlarges the MSHRs and LSU queue with the latency knob; pinning them back slows +400 runs by up to 4.16x.</li><li><b>Issue width:</b> at 8 warps, where only the issue width changes (both settings use the round-robin arbiter), going from 1 to 2 issue slots gives a median 1.15x; at 16 warps the median is 1.70x, but there the arbiter also changes (GreedyMatrix with 16 warps in one slice, GreedyRR with 8 per slice), so the two effects are not separated.</li></ul><h2>1. What was run</h2><p>27 apps in 8 classes (dense 6, divergent 4, irregular 3, memlat 1, reduction 1, stencil 5, streaming 5, sync 2); 6 are OpenCL (Rodinia-style, through PoCL). Each app has a fixed total amount of work across all configurations. Core sweep (exp E1): warps 1–32 at 4 and 16 threads, threads 2–32 at 4 and 16 warps (18 unique configs). Classes were set by reading each kernel's source and disassembly, not by name (see NOTES.md for corrections).</p><h2>2. Warp scaling, per app</h2><img src='figures_wl/wl_warps.png'><p class='note'>Apps whose stock host code fixes a 16-thread CTA (sgemmx, async_barrier, ocl_hotspot, ocl_nw, ocl_bfs) cannot run at 1×4 or 2×4; they have no 4-thread curve from 1 warp. Their 16-thread curve is complete.</p><img src='figures_wl/wl_idle.png'><h2>3. Thread scaling, per app</h2><img src='figures_wl/wl_threads.png'><h2>4. Per-app table</h2><table class="small"><thead><tr><th>app</th><th>class</th><th>sat. warps t=4</th><th>sat. warps t=16</th><th>1→8 warps (t=4)</th><th>8→16 warps (t=4)</th><th>IPC at sat. (t=4)</th><th>IPC 32w×4t</th><th>idle% 1w</th><th>idle% 16w</th><th>load lat 16×4</th><th>divergent-branch share 16×4</th><th>lane util 16×4</th><th>lane util 4×32</th><th>occupancy 32×16</th><th>occupancy 4×32</th></tr></thead><tbody>
+</style></head><body><h1>SimX workload sweep: warps, threads and latency across 27 stock Vortex kernels</h1><p class="note">Vortex 3fb83fda, SimX, 1 core, issue width pinned to 1 unless stated, RV32. 1332 passing runs of 1347 recorded (486 E1 rows on the 18-config warp/thread grid for the 27 apps). Every number below is computed by <code>scripts/wl_report.py</code> from <code>experiments/results.csv</code>; every row has a log in <code>experiments/logs/</code> except the 72 E1 rows of vecadd, sgemm, sgemv and diverge reused from 2 Dec (their configs reproduced exactly where rerun, <code>experiments/repro_node04/</code>). Apps, sizes and classes: <code>experiments/apps.tsv</code>; decisions and failures: <code>NOTES.md</code>.</p><h2>Summary</h2><ul><li><b>Warp scaling saturates, but where depends on the workload.</b> Smallest warp count reaching 90% of the best speedup at 4 threads per warp: 4 warps: 1 app, 8 warps: 9 apps, 16 warps: 17 apps. The earlier 4-kernel finding (near-linear to 8, little after 16) holds for 18 of 26 testable apps (not tested: ocl_pathfinder, whose work changes with W×T).</li><li><b>More warps can make a kernel slower</b> (cycles rise when warps double): sgemv (4→8 warps at t=16: 0.81x); arith (16→32 warps at t=16: 0.93x); mstress (8→16 warps at t=4: 0.86x, 16→32 warps at t=4: 0.89x, 2→4 warps at t=16: 0.86x, 4→8 warps at t=16: 0.89x, 16→32 warps at t=16: 0.90x); ocl_bfs (16→32 warps at t=16: 0.95x).</li><li><b>For 5 FP-using kernels a functional-unit structure caps the plateau.</b> The FPU allows 2 results in flight by default; with 8, cycles at 32 warps × 4 threads fall by madmax 2.43x (IPC 0.23 → 0.55), ocl_cfd 1.97x (IPC 0.38 → 0.75), sgemmx 1.53x (IPC 0.39 → 0.60), mixfu 1.50x (IPC 0.53 → 0.79), async_barrier 1.25x (IPC 0.62 → 0.77). The plateau rises but remains a plateau (adding warps beyond 16 still gives about 1.0x).</li><li><b>Threads per warp, at 4 warps:</b> cycles fall nearly in proportion for most apps while idle stays within 10 points (F2 holds for 18 of 21; where it fails, idle rises). Apps gaining less than 8x from 2 to 32 threads at 4 warps: sgemv (4.55x), mstress (2.03x), ocl_cfd (5.62x; work-group capped at 16 threads), ocl_srad (7.56x; work-group capped at 16 threads), raycast (5.49x). <b>At 16 warps</b> the picture differs: idle changes by more than 10 points from 2 to 32 threads for 9 apps (sgemv, arith, sgemm, mstress, ocl_bfs, conv3, pathfinder, raycast, ocl_nw).</li><li><b>Divergence</b> keeps lane utilization at or below 75% at 16 warps × 4 threads for uniform_ld, ocl_cfd, diverge_loop, diverge_large, raycast; the share stays flat as warps grow (F4 holds for 6 of 7 testable).</li><li><b>Added memory latency</b> moves the saturation point to more warps for 4 of 5 testable latency apps (F3; chase.cold is one thread and cannot test it). Part of what lets warps keep up is that Vortex enlarges the MSHRs and LSU queue with the latency knob; pinning them back slows +400 runs by up to 4.92x (sgemv at 64 warps).</li><li><b>Issue width:</b> issue width 2 at 8 warps gives a median 1.15x over issue width 1, and 1.70x at 16 warps. This is not issue slots alone: each extra slice also adds a fetch slice and ALU, LSU and FPU blocks (VX_config.toml:71, 125, 133, 157), and at 16 warps the arbiter also changes (GreedyMatrix → GreedyRR).</li></ul><h2>1. What was run</h2><p>27 apps in 8 classes (dense 6, divergent 4, irregular 3, memlat 1, reduction 1, stencil 5, streaming 5, sync 2); 6 are OpenCL (Rodinia-style, through PoCL). Each app is given a fixed total problem size across all configurations (load+store counts confirm this for most apps; exceptions in the caveats). Core sweep (exp E1): warps 1–32 at 4 and 16 threads, threads 2–32 at 4 and 16 warps (18 unique configs). Classes were set by reading each kernel's source and disassembly, not by name (see NOTES.md for corrections).</p><h2>2. Warp scaling, per app</h2><img src='figures_wl/wl_warps.png'><p class='note'>Apps whose stock host code fixes a 16-thread CTA (sgemmx, async_barrier, ocl_hotspot, ocl_nw, ocl_bfs) cannot run at 1×4, 2×4 or 4×2; they have no 4-thread curve from 1 warp. Their 16-thread curve is complete.</p><img src='figures_wl/wl_idle.png'><h2>3. Thread scaling, per app</h2><img src='figures_wl/wl_threads.png'><h2>4. Per-app table</h2><table class="small"><thead><tr><th>app</th><th>class</th><th>sat. warps t=4</th><th>sat. warps t=16</th><th>1→8 warps (t=4)</th><th>8→16 warps (t=4)</th><th>IPC at sat. (t=4)</th><th>IPC 32w×4t</th><th>idle% 1w</th><th>idle% 16w</th><th>load lat 16×4</th><th>divergent-branch share 16×4</th><th>lane util 16×4</th><th>lane util 4×32</th><th>occupancy 32×16</th><th>occupancy 4×32</th></tr></thead><tbody>
 <tr><td><b>arith</b></td><td>streaming</td><td>16</td><td>8</td><td>6.54x</td><td>1.12x</td><td>0.70</td><td>0.70</td><td>90</td><td>30</td><td>27.6</td><td>0%</td><td>100%</td><td>100%</td><td>31.9</td><td>4.0</td></tr>
 <tr><td><b>dropout</b></td><td>streaming</td><td>16</td><td>16</td><td>6.73x</td><td>1.13x</td><td>0.68</td><td>0.73</td><td>91</td><td>31</td><td>13.2</td><td>13%</td><td>95%</td><td>95%</td><td>29.6</td><td>4.0</td></tr>
 <tr><td><b>relu</b></td><td>streaming</td><td>16</td><td>16</td><td>7.45x</td><td>1.24x</td><td>0.76</td><td>0.83</td><td>92</td><td>24</td><td>15.2</td><td>0%</td><td>100%</td><td>100%</td><td>28.4</td><td>4.0</td></tr>
@@ -31,37 +31,37 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td><b>diverge_loop</b></td><td>divergent</td><td>16</td><td>16</td><td>7.31x</td><td>1.24x</td><td>0.73</td><td>0.80</td><td>92</td><td>27</td><td>14.1</td><td>9%</td><td>72%</td><td>73%</td><td>30.5</td><td>4.0</td></tr>
 <tr><td><b>raycast</b></td><td>divergent</td><td>16</td><td>16</td><td>7.38x</td><td>1.41x</td><td>0.81</td><td>0.85</td><td>92</td><td>19</td><td>18.3</td><td>13%</td><td>68%</td><td>30%</td><td>29.6</td><td>4.0</td></tr>
 <tr><td><b>async_barrier</b></td><td>sync</td><td>16</td><td>16</td><td>–</td><td>1.14x</td><td>0.60</td><td>0.62</td><td>–</td><td>40</td><td>17.4</td><td>0%</td><td>100%</td><td>49%</td><td>31.9</td><td>4.0</td></tr>
-<tr><td><b>ocl_nw</b></td><td>sync</td><td>16</td><td>8</td><td>–</td><td>1.25x</td><td>0.65</td><td>0.70</td><td>–</td><td>35</td><td>17.5</td><td>3%</td><td>95%</td><td>40%</td><td>8.7</td><td>3.4</td></tr></tbody></table><p class='note'>Saturation point: smallest warp count whose cycles are within 90% of the best speedup (best cycles / cycles ≥ 0.9). IPC counts warp instructions per cycle; with issue width 1 the ceiling is 1.0. Lane utilization = simt_util / threads per warp. Divergent-branch share = SPLITs that split / all branch instructions.</p><h2>5. What limits each app at the plateau (counter evidence only)</h2><p>Rules (the first five are from the handoff; the sixth was added after the FPU finding). An app can get several labels:</p><ul><li><b>work-limited</b>: occupancy at 32 warps x 16 threads below 80% of 32 (the app cannot keep the warps busy; launch tails alone give about 85-95%)</li><li><b>divergence-limited</b>: lane utilization (simt_util / T) at 16 warps x 4 threads below 75%</li><li><b>issue-limited</b>: IPC at 32 warps x 4 threads at least 0.80 (issue width is 1, so 1.0 is the ceiling)</li><li><b>latency-limited</b>: idle still falling at the end of the warp sweep: idle(32w) at least 5 points below idle(16w) at 4 threads, and 16-&gt;32 warps gives at least 1.10x</li><li><b>memory-limited</b>: at 16 warps, load latency at least doubles from 2 to 32 threads while idle at 32 threads is not more than 5 points below idle at 2 threads</li><li><b>FPU-in-flight-limited</b>: added after the sweep (not in the handoff): rerunning at 32 warps x 4 threads with VX_CFG_FPU_QUEUE_SIZE=8 instead of the default 2 cuts cycles by at least 1.2x (exp X5fq8; run only for the FP-heavy apps and two controls)</li></ul><table class=""><thead><tr><th>app</th><th>class</th><th>limiter labels</th></tr></thead><tbody>
-<tr><td><b>arith</b></td><td>streaming</td><td>memory-limited</td></tr>
+<tr><td><b>ocl_nw</b></td><td>sync</td><td>16</td><td>8</td><td>–</td><td>1.25x</td><td>0.65</td><td>0.70</td><td>–</td><td>35</td><td>17.5</td><td>3%</td><td>95%</td><td>40%</td><td>8.7</td><td>3.4</td></tr></tbody></table><p class='note'>Saturation point: smallest warp count whose cycles are within 90% of the best speedup (best cycles / cycles ≥ 0.9). IPC counts warp instructions per cycle; with issue width 1 the ceiling is 1.0. Lane utilization = simt_util / threads per warp. Divergent-branch share = SPLITs that split / all branch-type instructions (BR, JAL, JALR, SYS). ocl_pathfinder's speedups are inflated: its loads+stores shrink as W×T grows (halo work).</p><h2>5. What limits each app in its many-warp / wide-warp configurations</h2><p>Rules 1–5 are from the handoff; rule 6 (added after reading the P4/P7 counters) splits rule 5, which is therefore never emitted on its own; rule 7 (added after the FPU finding) rests on a rerun, not on counters. Each rule reads the configurations it names (32×4, 16×4, 16×2–32, 32×16), which are not all the same plateau. An app can get several labels:</p><ul><li><b>work-limited</b>: occupancy at 32 warps x 16 threads below 80% of 32 (the app cannot keep the warps busy; the other apps sit at 88-100%)</li><li><b>divergence-limited</b>: lane utilization (simt_util / T) at 16 warps x 4 threads below 75%</li><li><b>issue-limited</b>: IPC at 32 warps x 4 threads at least 0.80 (issue width is 1, so 1.0 is the ceiling)</li><li><b>latency-limited</b>: idle still falling at the end of the warp sweep: idle(32w) at least 5 points below idle(16w) at 4 threads, and 16-&gt;32 warps gives at least 1.10x</li><li><b>memory-limited</b>: at 16 warps, load latency at least doubles from 2 to 32 threads while idle at 32 threads is not more than 5 points below idle at 2 threads</li><li><b>memory-limited (corroborated)</b>: the memory-limited rule above AND, at 32 warps x 16 threads, dcache read hit rate below 60% (--perf=4) and at least 50 DRAM requests per 1000 cycles (--perf=7). Added after reading the P4/P7 counters (not in the handoff); apps meeting only the load-latency rule are labelled &#x27;load latency rises with T (not memory-bound by cache/DRAM counters)&#x27;</li><li><b>FPU-in-flight-limited</b>: added after the sweep (not in the handoff): rerunning at 32 warps x 4 threads with VX_CFG_FPU_QUEUE_SIZE=8 instead of the default 2 cuts cycles by at least 1.2x (exp X5fq8, all apps at 16 and 32 warps x 4 threads)</li></ul><table class=""><thead><tr><th>app</th><th>class</th><th>limiter labels</th></tr></thead><tbody>
+<tr><td><b>arith</b></td><td>streaming</td><td>memory-limited (corroborated)</td></tr>
 <tr><td><b>dropout</b></td><td>streaming</td><td>none of the rules (plateau below IPC 0.8 with no single counter signature)</td></tr>
 <tr><td><b>relu</b></td><td>streaming</td><td>issue-limited, latency-limited</td></tr>
-<tr><td><b>sgemv</b></td><td>streaming</td><td>work-limited, memory-limited</td></tr>
+<tr><td><b>sgemv</b></td><td>streaming</td><td>work-limited, memory-limited (corroborated)</td></tr>
 <tr><td><b>vecadd</b></td><td>streaming</td><td>issue-limited</td></tr>
-<tr><td><b>jacobi</b></td><td>dense</td><td>memory-limited</td></tr>
+<tr><td><b>jacobi</b></td><td>dense</td><td>memory-limited (corroborated)</td></tr>
 <tr><td><b>madmax</b></td><td>dense</td><td>FPU-in-flight-limited</td></tr>
 <tr><td><b>mixfu</b></td><td>dense</td><td>FPU-in-flight-limited</td></tr>
-<tr><td><b>sgemm</b></td><td>dense</td><td>issue-limited, memory-limited</td></tr>
+<tr><td><b>sgemm</b></td><td>dense</td><td>issue-limited, load latency rises with T (not memory-bound by cache/DRAM counters)</td></tr>
 <tr><td><b>sgemmx</b></td><td>dense</td><td>FPU-in-flight-limited</td></tr>
 <tr><td><b>sort</b></td><td>dense</td><td>none of the rules (plateau below IPC 0.8 with no single counter signature)</td></tr>
-<tr><td><b>uniform_ld</b></td><td>memlat</td><td>memory-limited</td></tr>
-<tr><td><b>mstress</b></td><td>irregular</td><td>memory-limited</td></tr>
+<tr><td><b>uniform_ld</b></td><td>memlat</td><td>memory-limited (corroborated)</td></tr>
+<tr><td><b>mstress</b></td><td>irregular</td><td>memory-limited (corroborated)</td></tr>
 <tr><td><b>ocl_bfs</b></td><td>irregular</td><td>issue-limited</td></tr>
-<tr><td><b>ocl_cfd</b></td><td>irregular</td><td>divergence-limited, memory-limited</td></tr>
-<tr><td><b>conv3</b></td><td>stencil</td><td>issue-limited, memory-limited</td></tr>
+<tr><td><b>ocl_cfd</b></td><td>irregular</td><td>divergence-limited, memory-limited (corroborated), FPU-in-flight-limited</td></tr>
+<tr><td><b>conv3</b></td><td>stencil</td><td>issue-limited, load latency rises with T (not memory-bound by cache/DRAM counters)</td></tr>
 <tr><td><b>ocl_hotspot</b></td><td>stencil</td><td>none of the rules (plateau below IPC 0.8 with no single counter signature)</td></tr>
-<tr><td><b>ocl_pathfinder</b></td><td>stencil</td><td>memory-limited</td></tr>
-<tr><td><b>ocl_srad</b></td><td>stencil</td><td>memory-limited</td></tr>
-<tr><td><b>pathfinder</b></td><td>stencil</td><td>memory-limited</td></tr>
+<tr><td><b>ocl_pathfinder</b></td><td>stencil</td><td>load latency rises with T (not memory-bound by cache/DRAM counters)</td></tr>
+<tr><td><b>ocl_srad</b></td><td>stencil</td><td>memory-limited (corroborated)</td></tr>
+<tr><td><b>pathfinder</b></td><td>stencil</td><td>load latency rises with T (not memory-bound by cache/DRAM counters)</td></tr>
 <tr><td><b>dotproduct</b></td><td>reduction</td><td>none of the rules (plateau below IPC 0.8 with no single counter signature)</td></tr>
 <tr><td><b>diverge</b></td><td>divergent</td><td>none of the rules (plateau below IPC 0.8 with no single counter signature)</td></tr>
-<tr><td><b>diverge_large</b></td><td>divergent</td><td>divergence-limited, memory-limited</td></tr>
+<tr><td><b>diverge_large</b></td><td>divergent</td><td>divergence-limited, load latency rises with T (not memory-bound by cache/DRAM counters)</td></tr>
 <tr><td><b>diverge_loop</b></td><td>divergent</td><td>divergence-limited, issue-limited</td></tr>
-<tr><td><b>raycast</b></td><td>divergent</td><td>divergence-limited, issue-limited, memory-limited</td></tr>
+<tr><td><b>raycast</b></td><td>divergent</td><td>divergence-limited, issue-limited, memory-limited (corroborated)</td></tr>
 <tr><td><b>async_barrier</b></td><td>sync</td><td>FPU-in-flight-limited</td></tr>
-<tr><td><b>ocl_nw</b></td><td>sync</td><td>work-limited</td></tr></tbody></table><p>Label counts: memory-limited 13, issue-limited 7, none of the rules (plateau below IPC 0.8 with no single counter signature) 5, FPU-in-flight-limited 4, divergence-limited 4, work-limited 2, latency-limited 1.</p><h2>6. Does the earlier 4-kernel story hold?</h2><ul>
-<li><b>F1. Warps help almost linearly until 8–16, then stop.</b> Test: 1→8 warps gives at least 0.7×8 = 5.6x and 16→32 warps gives less than 1.15x (4 threads; 16 threads where 4 cannot start at 1 warp). Holds for 19, does not hold for 8, not testable for 0.</li>
-<li><b>F2. Threads per warp add work per instruction but do not reduce idle time.</b> Test: at 4 warps, idle at 32 threads within 10 points of idle at 2 threads. Holds for 19, does not hold for 3, not testable for 5.</li>
-<li><b>F3. Longer latency moves the saturation point to more warps.</b> Test: saturation warp count at +400 cycles larger than at +0 (4 threads, warps 1–32). Holds for 4 of 6 latency apps; does not hold for 2.</li>
+<tr><td><b>ocl_nw</b></td><td>sync</td><td>work-limited</td></tr></tbody></table><p>Label counts: memory-limited (corroborated) 8, issue-limited 7, none of the rules (plateau below IPC 0.8 with no single counter signature) 5, load latency rises with T (not memory-bound by cache/DRAM counters) 5, FPU-in-flight-limited 5, divergence-limited 4, work-limited 2, latency-limited 1.</p><h2>6. Does the earlier 4-kernel story hold?</h2><ul>
+<li><b>F1. Warps help almost linearly until 8–16, then stop.</b> Test: 1→8 warps gives at least 0.7×8 = 5.6x and 16→32 warps gives less than 1.15x (4 threads; 16 threads where 4 cannot start at 1 warp). Holds for 18, does not hold for 8, not testable for 1.</li>
+<li><b>F2. Threads per warp add work per instruction but do not reduce idle time.</b> Test: at 4 warps, idle at 32 threads within 10 points of idle at 2 threads. Holds for 18, does not hold for 3, not testable for 6.</li>
+<li><b>F3. Longer latency moves the saturation point to more warps.</b> Test: saturation warp count at +400 cycles larger than at +0 (4 threads, warps 1–64; "≥" marks a saturation point at the largest warp count run, i.e. possibly still rising). Holds for 4 of 5 testable latency apps; does not hold for 1; chase.cold (one thread) is not testable.</li>
 <li><b>F4. Divergence costs a fixed share of lanes that warps do not recover.</b> Test, for apps whose lane utilization at 4 threads drops below 90% somewhere: lane utilization varies by at most 10 points across 1–32 warps. Holds for 6, does not hold for 1; 20 apps are not divergent enough to test.</li></ul><table class=""><thead><tr><th>app</th><th>F1</th><th>F2</th><th>F4</th></tr></thead><tbody>
 <tr><td><b>arith</b></td><td>holds</td><td><b>does not hold</b></td><td>–</td></tr>
 <tr><td><b>dropout</b></td><td>holds</td><td>holds</td><td>–</td></tr>
@@ -80,7 +80,7 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td><b>ocl_cfd</b></td><td><b>does not hold</b></td><td>holds</td><td>holds</td></tr>
 <tr><td><b>conv3</b></td><td>holds</td><td>holds</td><td>–</td></tr>
 <tr><td><b>ocl_hotspot</b></td><td>holds</td><td>–</td><td>–</td></tr>
-<tr><td><b>ocl_pathfinder</b></td><td>holds</td><td>holds</td><td>–</td></tr>
+<tr><td><b>ocl_pathfinder</b></td><td>–</td><td>–</td><td>–</td></tr>
 <tr><td><b>ocl_srad</b></td><td>holds</td><td>holds</td><td>–</td></tr>
 <tr><td><b>pathfinder</b></td><td>holds</td><td>holds</td><td>–</td></tr>
 <tr><td><b>dotproduct</b></td><td><b>does not hold</b></td><td>holds</td><td><b>does not hold</b></td></tr>
@@ -90,16 +90,43 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td><b>raycast</b></td><td>holds</td><td>holds</td><td>holds</td></tr>
 <tr><td><b>async_barrier</b></td><td>holds</td><td>–</td><td>–</td></tr>
 <tr><td><b>ocl_nw</b></td><td><b>does not hold</b></td><td>–</td><td>–</td></tr></tbody></table><h3>F3: saturation warp count by added latency</h3><table class=""><thead><tr><th>app</th><th>+0</th><th>+100</th><th>+200</th><th>+400</th><th>+400 pinned</th><th>F3</th></tr></thead><tbody>
-<tr><td>chase.cold</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b>does not hold</b></td></tr>
-<tr><td>vecadd</td><td>16</td><td>32</td><td>16</td><td>32</td><td>32</td><td>holds</td></tr>
-<tr><td>sgemm</td><td>8</td><td>16</td><td>16</td><td>16</td><td>16</td><td>holds</td></tr>
+<tr><td>chase.cold</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>–</td></tr>
+<tr><td>vecadd</td><td>16</td><td>32</td><td>32</td><td>≥64</td><td>≥64</td><td>holds</td></tr>
+<tr><td>sgemm</td><td>8</td><td>16</td><td>32</td><td>≥64</td><td>16</td><td>holds</td></tr>
 <tr><td>sgemv</td><td>8</td><td>16</td><td>16</td><td>16</td><td>16</td><td>holds</td></tr>
-<tr><td>conv3</td><td>16</td><td>16</td><td>16</td><td>16</td><td>32</td><td><b>does not hold</b></td></tr>
+<tr><td>conv3</td><td>16</td><td>16</td><td>16</td><td>16</td><td>≥64</td><td><b>does not hold</b></td></tr>
 <tr><td>mstress</td><td>8</td><td>32</td><td>32</td><td>32</td><td>4</td><td>holds</td></tr></tbody></table><img src='figures_wl/wl_latency.png'><p class='note'>Pinned: DCACHE_MSHR_SIZE=16 and LSU_PENDING_LIMIT=32, their values at latency 0. Without pinning, Vortex enlarges both when the latency knob is raised (VX_config.toml:146, :294).</p><h3>chase.cold (one thread, cold misses): a direct read of memory latency</h3><table class=""><thead><tr><th>added latency</th><th>load latency (cycles)</th><th>cycles at 1 warp</th></tr></thead><tbody>
 <tr><td>+0</td><td>47.5</td><td>689,419</td></tr>
 <tr><td>+100</td><td>147.4</td><td>1,475,640</td></tr>
 <tr><td>+200</td><td>247.4</td><td>2,295,340</td></tr>
-<tr><td>+400</td><td>447.3</td><td>3,934,740</td></tr></tbody></table><h2>7. Confounds and memory system (Phase 3)</h2><h3>Issue width (I1)</h3><img src='figures_wl/wl_issue_width.png'><p class='note'>At issue width 2, 16 warps are 8 per issue slice, so the slice arbiter is GreedyRR (≤ 8 warps per slice) instead of GreedyMatrix: comparing 16 warps at iw 1 and iw 2 changes both the issue width and the arbiter; 8 warps at iw 1 vs 2 changes only the issue width (both GreedyRR).</p><table class="small"><thead><tr><th>app</th><th>warps</th><th>issue width</th><th>speedup vs iw 1</th><th>IPC iw 1</th><th>IPC iw n</th></tr></thead><tbody>
+<tr><td>+400</td><td>447.3</td><td>3,934,740</td></tr></tbody></table><h2>7. Confounds and memory system (Phase 3)</h2><h3>Cache and memory counters (P4: --perf=4, P7: --perf=7; same cycles as --perf=1)</h3><table class="small"><thead><tr><th>app</th><th>dcache read hit % 16×4</th><th>dcache read hit % 32×16</th><th>DRAM requests / 1000 cycles 32×16</th><th>DRAM-side latency 32×16</th><th>load lat 16×2</th><th>load lat 16×32</th></tr></thead><tbody>
+<tr><td>arith</td><td>83</td><td>28</td><td>298.6</td><td>23.0</td><td>25.0</td><td>77.1</td></tr>
+<tr><td>dropout</td><td>92</td><td>71</td><td>25.1</td><td>21.6</td><td>12.4</td><td>17.9</td></tr>
+<tr><td>relu</td><td>84</td><td>59</td><td>52.4</td><td>21.8</td><td>13.8</td><td>23.0</td></tr>
+<tr><td>sgemv</td><td>88</td><td>41</td><td>199.0</td><td>43.9</td><td>20.8</td><td>135.2</td></tr>
+<tr><td>vecadd</td><td>82</td><td>48</td><td>84.0</td><td>22.8</td><td>14.9</td><td>29.0</td></tr>
+<tr><td>jacobi</td><td>89</td><td>6</td><td>152.0</td><td>66.8</td><td>11.9</td><td>139.8</td></tr>
+<tr><td>madmax</td><td>100</td><td>98</td><td>0.0</td><td>20.0</td><td>11.1</td><td>12.6</td></tr>
+<tr><td>mixfu</td><td>99</td><td>88</td><td>0.2</td><td>18.2</td><td>12.1</td><td>14.9</td></tr>
+<tr><td>sgemm</td><td>98</td><td>88</td><td>21.2</td><td>14.5</td><td>12.3</td><td>43.8</td></tr>
+<tr><td>sgemmx</td><td>78</td><td>86</td><td>13.3</td><td>23.3</td><td>14.0</td><td>14.0</td></tr>
+<tr><td>sort</td><td>100</td><td>100</td><td>0.1</td><td>17.4</td><td>11.1</td><td>11.3</td></tr>
+<tr><td>uniform_ld</td><td>73</td><td>17</td><td>151.1</td><td>33.0</td><td>21.7</td><td>61.9</td></tr>
+<tr><td>mstress</td><td>31</td><td>3</td><td>384.4</td><td>101.0</td><td>38.1</td><td>380.1</td></tr>
+<tr><td>ocl_bfs</td><td>96</td><td>79</td><td>61.7</td><td>23.3</td><td>12.4</td><td>16.2</td></tr>
+<tr><td>ocl_cfd</td><td>71</td><td>28</td><td>99.4</td><td>36.4</td><td>17.5</td><td>39.2</td></tr>
+<tr><td>conv3</td><td>97</td><td>93</td><td>16.3</td><td>20.3</td><td>12.9</td><td>36.5</td></tr>
+<tr><td>ocl_hotspot</td><td>99</td><td>62</td><td>64.5</td><td>22.2</td><td>11.9</td><td>18.5</td></tr>
+<tr><td>ocl_pathfinder</td><td>96</td><td>68</td><td>45.0</td><td>21.6</td><td>12.0</td><td>26.6</td></tr>
+<tr><td>ocl_srad</td><td>96</td><td>55</td><td>57.7</td><td>22.7</td><td>12.3</td><td>28.9</td></tr>
+<tr><td>pathfinder</td><td>90</td><td>75</td><td>42.2</td><td>15.5</td><td>13.3</td><td>28.4</td></tr>
+<tr><td>dotproduct</td><td>85</td><td>49</td><td>11.2</td><td>24.1</td><td>12.5</td><td>21.6</td></tr>
+<tr><td>diverge</td><td>100</td><td>100</td><td>0.1</td><td>18.5</td><td>11.3</td><td>11.8</td></tr>
+<tr><td>diverge_large</td><td>98</td><td>18</td><td>21.5</td><td>24.9</td><td>11.3</td><td>70.0</td></tr>
+<tr><td>diverge_loop</td><td>86</td><td>65</td><td>33.3</td><td>15.7</td><td>13.0</td><td>20.9</td></tr>
+<tr><td>raycast</td><td>80</td><td>52</td><td>77.2</td><td>25.6</td><td>14.7</td><td>42.9</td></tr>
+<tr><td>async_barrier</td><td>93</td><td>75</td><td>21.0</td><td>19.9</td><td>10.8</td><td>11.7</td></tr>
+<tr><td>ocl_nw</td><td>82</td><td>64</td><td>26.0</td><td>43.9</td><td>13.1</td><td>24.8</td></tr></tbody></table><h3>Issue width (I1)</h3><img src='figures_wl/wl_issue_width.png'><p class='note'>At issue width 2, 16 warps are 8 per issue slice, so the slice arbiter is GreedyRR (≤ 8 warps per slice) instead of GreedyMatrix: comparing 16 warps at iw 1 and iw 2 changes both the issue width and the arbiter; 8 warps at iw 1 vs 2 keeps the arbiter type (both GreedyRR). In both cases issue width N also gives N fetch slices and N ALU, LSU and FPU blocks (VX_config.toml:71, 125, 133, 157), each FPU block with its own 2-entry in-flight limit, so I1 measures the whole slice, not issue slots alone.</p><table class="small"><thead><tr><th>app</th><th>warps</th><th>issue width</th><th>speedup vs iw 1</th><th>IPC iw 1</th><th>IPC iw n</th></tr></thead><tbody>
 <tr><td>arith</td><td>8</td><td>2</td><td>1.15x</td><td>0.63</td><td>0.72</td></tr>
 <tr><td>arith</td><td>8</td><td>4</td><td>1.10x</td><td>0.63</td><td>0.69</td></tr>
 <tr><td>arith</td><td>16</td><td>2</td><td>1.72x</td><td>0.70</td><td>1.21</td></tr>
@@ -261,25 +288,67 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td>ocl_nw</td><td>16</td><td>2</td><td>1.33x</td><td>0.65</td><td>0.87</td></tr>
 <tr><td>ocl_nw</td><td>16</td><td>4</td><td>1.38x</td><td>0.65</td><td>0.90</td></tr>
 <tr><td>ocl_nw</td><td>32</td><td>2</td><td>1.47x</td><td>0.70</td><td>1.03</td></tr>
-<tr><td>ocl_nw</td><td>32</td><td>4</td><td>1.61x</td><td>0.70</td><td>1.12</td></tr></tbody></table><h3>FPU in-flight limit (X5fq8)</h3><p>The SimX FPU accepts a new operation only while the number of results in flight is below its output capacity, VX_CFG_FPU_QUEUE_SIZE = 2 x (SIMD width / FPU lanes) = 2 by default (sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158). With FMA latency 8 (VX_config.toml:167) that allows about 2 FP operations per 8 cycles per FPU block, whatever the warp count. Rerun with FPU_QUEUE_SIZE=8 (cycles relative to the default; below 1 = faster):</p><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>FPU_QUEUE_SIZE=8</th></tr></thead><tbody>
+<tr><td>ocl_nw</td><td>32</td><td>4</td><td>1.61x</td><td>0.70</td><td>1.12</td></tr></tbody></table><h3>FPU in-flight limit (X5fq8)</h3><p>The SimX FPU accepts a new operation only while the number of results in flight is below its output capacity, VX_CFG_FPU_QUEUE_SIZE = 2 x (SIMD width / FPU lanes) = 2 by default (sim/simx/fpu_unit.cpp:51, 521-523; VX_config.toml:158). With FMA latency 8 (VX_config.toml:167) that allows about 2 FP operations per 8 cycles per FPU block, whatever the warp count. Rerun with FPU_QUEUE_SIZE=8 (cycles relative to the default; below 1 = faster):</p><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>FPU_QUEUE_SIZE=8</th></tr></thead><tbody>
+<tr><td>arith</td><td>16×4</td><td>4857758</td><td>1.000</td></tr>
+<tr><td>arith</td><td>32×4</td><td>4887733</td><td>1.000</td></tr>
+<tr><td>dropout</td><td>16×4</td><td>5433358</td><td>0.996</td></tr>
+<tr><td>dropout</td><td>32×4</td><td>5058029</td><td>0.999</td></tr>
+<tr><td>relu</td><td>16×4</td><td>10762971</td><td>0.994</td></tr>
+<tr><td>relu</td><td>32×4</td><td>9760760</td><td>1.000</td></tr>
+<tr><td>sgemv</td><td>16×4</td><td>116003</td><td>1.011</td></tr>
+<tr><td>sgemv</td><td>32×4</td><td>116517</td><td>1.017</td></tr>
+<tr><td>vecadd</td><td>16×4</td><td>146379</td><td>1.003</td></tr>
+<tr><td>vecadd</td><td>32×4</td><td>136519</td><td>0.999</td></tr>
+<tr><td>jacobi</td><td>16×4</td><td>17846628</td><td>1.000</td></tr>
+<tr><td>jacobi</td><td>32×4</td><td>17585396</td><td>1.000</td></tr>
 <tr><td>madmax</td><td>4×4</td><td>21209990</td><td>0.807</td></tr>
 <tr><td>madmax</td><td>16×4</td><td>21140106</td><td>0.412</td></tr>
 <tr><td>madmax</td><td>32×4</td><td>21140191</td><td>0.412</td></tr>
 <tr><td>mixfu</td><td>4×4</td><td>13898832</td><td>0.999</td></tr>
 <tr><td>mixfu</td><td>16×4</td><td>11034251</td><td>0.668</td></tr>
 <tr><td>mixfu</td><td>32×4</td><td>11033363</td><td>0.668</td></tr>
-<tr><td>sgemmx</td><td>4×4</td><td>31267704</td><td>0.922</td></tr>
-<tr><td>sgemmx</td><td>16×4</td><td>22914398</td><td>0.674</td></tr>
-<tr><td>sgemmx</td><td>32×4</td><td>21268153</td><td>0.654</td></tr>
-<tr><td>async_barrier</td><td>4×4</td><td>38399650</td><td>0.959</td></tr>
-<tr><td>async_barrier</td><td>16×4</td><td>19808895</td><td>0.802</td></tr>
-<tr><td>async_barrier</td><td>32×4</td><td>19281845</td><td>0.801</td></tr>
 <tr><td>sgemm</td><td>4×4</td><td>787621</td><td>0.999</td></tr>
 <tr><td>sgemm</td><td>16×4</td><td>403226</td><td>1.011</td></tr>
 <tr><td>sgemm</td><td>32×4</td><td>395403</td><td>1.007</td></tr>
+<tr><td>sgemmx</td><td>4×4</td><td>31267704</td><td>0.922</td></tr>
+<tr><td>sgemmx</td><td>16×4</td><td>22914398</td><td>0.674</td></tr>
+<tr><td>sgemmx</td><td>32×4</td><td>21268153</td><td>0.654</td></tr>
 <tr><td>sort</td><td>4×4</td><td>7230186</td><td>1.000</td></tr>
 <tr><td>sort</td><td>16×4</td><td>5760983</td><td>1.000</td></tr>
-<tr><td>sort</td><td>32×4</td><td>5759713</td><td>1.000</td></tr></tbody></table><h3>L2 on vs off (1 core)</h3><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>L2 on / off (cycles ratio)</th></tr></thead><tbody>
+<tr><td>sort</td><td>32×4</td><td>5759713</td><td>1.000</td></tr>
+<tr><td>uniform_ld</td><td>16×4</td><td>4431410</td><td>1.000</td></tr>
+<tr><td>uniform_ld</td><td>32×4</td><td>4432948</td><td>1.000</td></tr>
+<tr><td>mstress</td><td>16×4</td><td>1992512</td><td>1.000</td></tr>
+<tr><td>mstress</td><td>32×4</td><td>2250119</td><td>1.000</td></tr>
+<tr><td>ocl_bfs</td><td>16×4</td><td>1545776</td><td>1.000</td></tr>
+<tr><td>ocl_bfs</td><td>32×4</td><td>1565973</td><td>1.000</td></tr>
+<tr><td>ocl_cfd</td><td>16×4</td><td>14179821</td><td>0.511</td></tr>
+<tr><td>ocl_cfd</td><td>32×4</td><td>14204466</td><td>0.507</td></tr>
+<tr><td>conv3</td><td>16×4</td><td>6403649</td><td>1.028</td></tr>
+<tr><td>conv3</td><td>32×4</td><td>6283517</td><td>1.019</td></tr>
+<tr><td>ocl_hotspot</td><td>16×4</td><td>6482494</td><td>1.000</td></tr>
+<tr><td>ocl_hotspot</td><td>32×4</td><td>6276224</td><td>1.001</td></tr>
+<tr><td>ocl_pathfinder</td><td>16×4</td><td>5199401</td><td>1.000</td></tr>
+<tr><td>ocl_pathfinder</td><td>32×4</td><td>4849680</td><td>1.000</td></tr>
+<tr><td>ocl_srad</td><td>16×4</td><td>7948442</td><td>1.001</td></tr>
+<tr><td>ocl_srad</td><td>32×4</td><td>7916838</td><td>0.996</td></tr>
+<tr><td>pathfinder</td><td>16×4</td><td>4149611</td><td>1.000</td></tr>
+<tr><td>pathfinder</td><td>32×4</td><td>3951575</td><td>1.000</td></tr>
+<tr><td>dotproduct</td><td>16×4</td><td>10764483</td><td>0.997</td></tr>
+<tr><td>dotproduct</td><td>32×4</td><td>10122574</td><td>0.998</td></tr>
+<tr><td>diverge</td><td>16×4</td><td>6215050</td><td>1.000</td></tr>
+<tr><td>diverge</td><td>32×4</td><td>6173882</td><td>1.000</td></tr>
+<tr><td>diverge_large</td><td>16×4</td><td>1710815</td><td>1.000</td></tr>
+<tr><td>diverge_large</td><td>32×4</td><td>1693444</td><td>1.000</td></tr>
+<tr><td>diverge_loop</td><td>16×4</td><td>168443</td><td>1.003</td></tr>
+<tr><td>diverge_loop</td><td>32×4</td><td>153176</td><td>1.007</td></tr>
+<tr><td>raycast</td><td>16×4</td><td>6972195</td><td>0.941</td></tr>
+<tr><td>raycast</td><td>32×4</td><td>6609185</td><td>0.976</td></tr>
+<tr><td>async_barrier</td><td>4×4</td><td>38399650</td><td>0.959</td></tr>
+<tr><td>async_barrier</td><td>16×4</td><td>19808895</td><td>0.802</td></tr>
+<tr><td>async_barrier</td><td>32×4</td><td>19281845</td><td>0.801</td></tr>
+<tr><td>ocl_nw</td><td>16×4</td><td>2244989</td><td>1.000</td></tr>
+<tr><td>ocl_nw</td><td>32×4</td><td>2140719</td><td>1.000</td></tr></tbody></table><h3>L2 on vs off (1 core)</h3><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>L2 on / off (cycles ratio)</th></tr></thead><tbody>
 <tr><td>vecadd</td><td>4×4</td><td>350980</td><td>0.978</td></tr>
 <tr><td>vecadd</td><td>8×4</td><td>179550</td><td>1.001</td></tr>
 <tr><td>vecadd</td><td>16×4</td><td>146379</td><td>1.008</td></tr>
@@ -331,9 +400,6 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td>conv3</td><td>4×4</td><td>13056166</td><td>0.501</td><td>0.251</td></tr>
 <tr><td>conv3</td><td>8×4</td><td>7226692</td><td>0.502</td><td>0.252</td></tr>
 <tr><td>conv3</td><td>16×4</td><td>6416362</td><td>0.502</td><td>0.252</td></tr>
-<tr><td>mstress</td><td>4×4</td><td>2171455</td><td>1.005</td><td>1.007</td></tr>
-<tr><td>mstress</td><td>8×4</td><td>1642044</td><td>1.002</td><td>1.008</td></tr>
-<tr><td>mstress</td><td>16×4</td><td>1717498</td><td>1.006</td><td>1.015</td></tr>
 <tr><td>dotproduct</td><td>4×4</td><td>24861058</td><td>0.500</td><td>0.250</td></tr>
 <tr><td>dotproduct</td><td>8×4</td><td>15230945</td><td>0.501</td><td>0.249</td></tr>
 <tr><td>dotproduct</td><td>16×4</td><td>10762700</td><td>0.501</td><td>0.251</td></tr>
@@ -345,7 +411,10 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td>ocl_srad</td><td>16×4</td><td>7936058</td><td>0.508</td><td>0.261</td></tr>
 <tr><td>diverge_loop</td><td>4×4</td><td>387326</td><td>0.503</td><td>0.251</td></tr>
 <tr><td>diverge_loop</td><td>8×4</td><td>207870</td><td>0.503</td><td>0.252</td></tr>
-<tr><td>diverge_loop</td><td>16×4</td><td>168663</td><td>0.495</td><td>0.243</td></tr></tbody></table><h3>Data cache size: cycles relative to the 16 KB default</h3><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>8 KB</th><th>64 KB</th></tr></thead><tbody>
+<tr><td>diverge_loop</td><td>16×4</td><td>168663</td><td>0.495</td><td>0.243</td></tr>
+<tr><td>mstress</td><td>4×4</td><td>2171455</td><td>0.500</td><td>0.250</td></tr>
+<tr><td>mstress</td><td>8×4</td><td>1642044</td><td>0.500</td><td>0.251</td></tr>
+<tr><td>mstress</td><td>16×4</td><td>1717498</td><td>0.503</td><td>0.253</td></tr></tbody></table><h3>Data cache size: cycles relative to the 16 KB default</h3><table class=""><thead><tr><th>app</th><th>W×T</th><th>baseline cycles</th><th>8 KB</th><th>64 KB</th></tr></thead><tbody>
 <tr><td>vecadd</td><td>16×4</td><td>146379</td><td>1.002</td><td>1.003</td></tr>
 <tr><td>vecadd</td><td>4×4</td><td>350980</td><td>1.001</td><td>1.005</td></tr>
 <tr><td>sgemm</td><td>16×4</td><td>403226</td><td>1.010</td><td>1.013</td></tr>
@@ -386,15 +455,15 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td>dotproduct</td><td>32×16</td><td>184,779 / occ 32.0</td><td>2,953,749 / occ 32.0</td><td>11,804,725 / occ 32.0</td></tr>
 <tr><td>dotproduct</td><td>4×4</td><td>1,558,573 / occ 4.0</td><td>24,932,838 / occ 4.0</td><td>99,731,605 / occ 4.0</td></tr>
 <tr><td>conv3</td><td>32×16</td><td>129,364 / occ 31.7</td><td>2,041,198 / occ 31.9</td><td>8,410,379 / occ 31.9</td></tr>
-<tr><td>conv3</td><td>4×4</td><td>815,407 / occ 4.0</td><td>13,035,352 / occ 4.0</td><td>52,148,549 / occ 4.0</td></tr></tbody></table><h3>Warm vs cold pointer chase</h3><table class=""><thead><tr><th>exp</th><th>warps</th><th>result</th></tr></thead><tbody>
+<tr><td>conv3</td><td>4×4</td><td>815,407 / occ 4.0</td><td>13,035,352 / occ 4.0</td><td>52,148,549 / occ 4.0</td></tr></tbody></table><h3>Warm vs cold pointer chase</h3><p class='note'>Not like for like: the warm run (chase -b65536 -i32768) and the cold run (chase -b1048576 -i8192 -c) differ in footprint and step count; compare load latency, not cycles.</p><table class=""><thead><tr><th>exp</th><th>warps</th><th>result</th></tr></thead><tbody>
 <tr><td>X8w</td><td>1</td><td>1,598,075 cyc, load_lat 36.0</td></tr>
 <tr><td>X8w</td><td>4</td><td>1,598,075 cyc, load_lat 36.0</td></tr>
 <tr><td>E1</td><td>1</td><td>689,419 cyc, load_lat 47.5</td></tr>
-<tr><td>E1</td><td>4</td><td>689,419 cyc, load_lat 47.5</td></tr></tbody></table><p>64 warps: vecadd PASS (135,210 cycles); sgemm PASS (392,058 cycles).</p><h2>8. Checks</h2><table class=""><thead><tr><th>check</th><th>result</th></tr></thead><tbody>
+<tr><td>E1</td><td>4</td><td>689,419 cyc, load_lat 47.5</td></tr></tbody></table><p>64 warps: vecadd PASS (135,210 cycles); sgemm PASS (392,058 cycles); chase.cold PASS (689,419 cycles); sgemv PASS (135,396 cycles); conv3 PASS (6,250,503 cycles); mstress PASS (2,410,842 cycles).</p><h2>8. Checks</h2><table class=""><thead><tr><th>check</th><th>result</th></tr></thead><tbody>
 <tr><td>Duplicate runs of the same config (two drivers or reruns) disagree</td><td>0 of 1 duplicate pairs</td></tr>
 <tr><td>Old E4 rows (2 Dec, Ubuntu 24.04) vs the same configs rerun here as E1</td><td>12 identical, 0 different</td></tr>
 <tr><td>Cycles with --perf=4 (dcache) and --perf=7 (memory) vs --perf=1, same config</td><td>162 identical, 0 different</td></tr>
-<tr><td>L1p at latency 0 (MSHR=16, LSU pending limit=32 pinned) vs E1 (the defaults at latency 0)</td><td>36 identical, 0 different</td></tr></tbody></table><h3>Runs that did not pass (recorded, excluded)</h3><table class="small"><thead><tr><th>exp</th><th>app</th><th>status</th><th>count</th></tr></thead><tbody>
+<tr><td>L1p at latency 0 (MSHR=16, LSU pending limit=32 pinned) vs E1 (the defaults at latency 0)</td><td>42 identical, 0 different</td></tr></tbody></table><h3>Runs that did not pass (recorded, excluded)</h3><table class="small"><thead><tr><th>exp</th><th>app</th><th>status</th><th>count</th></tr></thead><tbody>
 <tr><td>E1</td><td>async_barrier</td><td>FAIL</td><td>3</td></tr>
 <tr><td>E1</td><td>ocl_bfs</td><td>FAIL</td><td>3</td></tr>
 <tr><td>E1</td><td>ocl_hotspot</td><td>FAIL</td><td>3</td></tr>
@@ -422,21 +491,23 @@ td:first-child,th:first-child{text-align:left} .note{color:#555;font-size:9pt} i
 <tr><td>diverge_loop</td><td>16×32</td><td>1.00x</td></tr>
 <tr><td>diverge_large</td><td>16×32</td><td>1.00x</td></tr>
 <tr><td>raycast</td><td>16×32</td><td>1.00x</td></tr></tbody></table><h2>10. Caveats</h2><ul>
-<li>SimX is cycle-approximate, not the RTL. One core, L2 off unless stated, issue width pinned to 1 unless stated.</li>
-<li>At issue width 1 the issue arbiter changes from GreedyRR to GreedyMatrix above 8 warps (sim/simx/core.cpp:113), inside the warp sweep.</li>
-<li>Problem sizes were chosen to fill 512 hardware threads and keep 1-warp runs short; the X8 table shows how much results move with size.</li>
-<li>Several stock apps fix their CTA / work-group size (16 threads), so they cannot run where W×T &lt; 16 and fill at most half a 32-thread warp.</li>
+<li>SimX is cycle-approximate, not the RTL. One core, L2 off unless stated, issue width pinned to 1 unless stated. IPC figures are per core.</li>
+<li>At issue width 1 the issue arbiter changes from GreedyRR to GreedyMatrix above 8 warps (sim/simx/core.cpp:113), inside the warp sweep. No run isolates this switch.</li>
+<li>Problem sizes were chosen to fill 512 hardware threads where the app allows (not sgemv: 256 rows; not ocl_nw; ocl_bfs has a fixed input) and to keep 1-warp runs to minutes (up to 141M cycles); the X8 table shows how much results move with size.</li>
+<li>Several stock apps fix their CTA / work-group size at 16 threads (sgemmx, async_barrier, ocl_hotspot, ocl_nw, ocl_bfs), so they cannot run where W×T &lt; 16 and fill at most half a 32-thread warp; ocl_cfd and ocl_srad cap their work-group at 16 (min(T,16)), with the same effect at 32 threads.</li>
 <li>raycast prints PASSED without a reference check (its output image is not compared).</li>
-<li>Counters are end-of-run totals; behaviour over time (phases) is not measured (NOTES.md, X7).</li></ul><h2>11. Mechanisms behind the measured results</h2>
-<p>Each row links a measured pattern to the SimX mechanism that produces it (details and more citations: <code>report/microarchitecture.md</code>, verified against the source in three adversarial rounds).</p>
+<li>Counters are end-of-run totals; behaviour over time (phases) is not measured (NOTES.md, X7).</li>
+<li>Fixed total work, checked with load+store counts across the 18 E1 configs: within 1% for 16 apps; varies for ocl_pathfinder 1.73x, uniform_ld 1.15x, ocl_bfs 1.10x, ocl_nw 1.05x, ocl_srad 1.04x, ocl_cfd 1.03x, dotproduct 1.03x. ocl_pathfinder's halo loads grow as its work-group (set to W×T) shrinks, so its speedups are not like for like and it is left out of F1/F2. Not checkable for vecadd, sgemm, sgemv and diverge (rows reused from 2 Dec, no per-run counter text). mstress X3 multi-core rows did 2x/4x work (per-thread size divided by W×T only); the corrected rows are X3m1/X3m2/X3m4.</li>
+<li>Rule 6 (memory corroboration) and rule 7 (FPU in-flight) were added after looking at the data. The dcache hit rate is the integer percentage SimX prints.</li></ul><h2>11. Mechanisms behind the measured results</h2>
+<p>Each row links a measured pattern to the SimX mechanism that produces it (details: <code>report/microarchitecture.md</code>, verified against the source in three adversarial rounds). Rows marked <i>hypothesis</i> are not isolated by any run.</p>
 <table><thead><tr><th>Measured pattern</th><th>Mechanism in SimX 3fb83fda</th></tr></thead><tbody>
-<tr><td>IPC never exceeds 1 at issue width 1; apps near IPC 0.8–0.85 stop gaining from warps; issue width 2 helps most once ≥ 8 warps are resident</td><td>One issue arbiter per issue slice grants one instruction per cycle (sim/simx/core.cpp:113, 833-1023); ISSUE_WIDTH slices, warp w in slice w % ISSUE_WIDTH (core.cpp:840-841).</td></tr>
-<tr><td>Idle falls as warps are added, until other limits bind</td><td>Idle counts cycles in which no fetch slice had a ready warp; a warp is not ready while its next instruction waits on the per-warp, per-register scoreboard (RAW/WAW) or while it is suspended after fetching a branch (scheduler.cpp:207-216; core.cpp:779-798).</td></tr>
-<tr><td>Wider warps cut cycles in proportion but leave idle unchanged</td><td>NUM_THREADS sets SIMD_WIDTH and the ALU/FPU/LSU lane count (VX_config.toml:72, 124, 128), so a wider warp does more work per issued instruction; the number of schedulable entities (warps) does not change.</td></tr>
-<tr><td>FP-heavy kernels plateau at low IPC with all warps resident; FPU_QUEUE_SIZE=8 removes most of it</td><td>The FPU admits an operation only while results in flight are below its output capacity, FPU_QUEUE_SIZE = 2 × (SIMD width / FPU lanes) = 2 (sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158), against an 8-cycle FMA (VX_config.toml:167).</td></tr>
-<tr><td>Divergent kernels lose a fixed share of lanes that more warps do not recover</td><td>SPLIT pushes an IPDOM entry and runs one side of the branch with a reduced thread mask; JOIN restores it (sim/simx/wctl_unit.cpp:116-125). Lanes belong to one warp, and the warp is the smallest unit the scheduler picks.</td></tr>
-<tr><td>The stock diverge kernel shows 0 divergence</td><td>The compiler if-converts its branches into Zicond czero operations (M-007), so no SPLIT executes.</td></tr>
-<tr><td>Above 8 warps per slice the scaling curve can change shape</td><td>The issue arbiter is GreedyRR up to 8 warps per slice and GreedyMatrix above (sim/simx/core.cpp:113).</td></tr>
+<tr><td>Per-core IPC stays below 1 at issue width 1 (highest single-core value 0.91); the apps labelled issue-limited (vecadd 0.81, relu 0.83, sgemm 0.85, ocl_bfs 0.83, conv3 0.82, diverge_loop 0.80, raycast 0.85 IPC at 32×4) are close to that ceiling</td><td>One issue arbiter per issue slice grants one instruction per cycle (sim/simx/core.cpp:113, 833-1023); warp w belongs to slice w % ISSUE_WIDTH (core.cpp:840-841). Raising ISSUE_WIDTH also adds fetch slices and ALU/LSU/FPU blocks (VX_config.toml:71, 125, 133, 157).</td></tr>
+<tr><td>Idle falls as warps are added, until other limits bind</td><td>Idle counts cycles in which no fetch slice found a candidate warp (sim/simx/core.cpp:567-608, counter at :607). A warp is not a candidate while suspended after a branch, jump, CSR or warp-control instruction (decode.cpp:769-791, 923, 1112-1158), or while its instruction buffer is full (core.cpp:581-584), which happens when its head instruction waits at the scoreboard; with an L1 present and every buffer full, any unstalled warp counts (core.cpp:572-575).</td></tr>
+<tr><td>At 4 warps, wider warps cut cycles nearly in proportion and leave idle within 10 points for most apps</td><td>NUM_THREADS sets SIMD_WIDTH and the ALU, LSU and FPU lane counts (VX_config.toml:72, 124, 132, 156), so a wider warp does more work per issued instruction. It also widens the LSU line and dcache word (VX_config.toml:138, 281), and NUM_WARPS sizes the LSU pending pool (VX_config.toml:143), so neither sweep changes one thing only.</td></tr>
+<tr><td>Some FP-using kernels plateau at low IPC with all warps resident; FPU_QUEUE_SIZE=8 raises the plateau</td><td>The FPU admits an operation only while results in flight are below its output capacity, FPU_QUEUE_SIZE = 2 × (SIMD width / FPU lanes) = 2 (sim/simx/fpu_unit.cpp:51, 521-523; VX_config.toml:158), against an 8-cycle FMA (VX_config.toml:167).</td></tr>
+<tr><td>Divergent kernels lose a fixed share of lanes that more warps do not recover</td><td>SPLIT pushes an IPDOM entry and runs the smaller side with a reduced thread mask; the first JOIN switches to the other side's mask and the second restores the original (sim/simx/wctl_unit.cpp:104-158). Lanes belong to one warp, and the warp is the smallest unit the scheduler picks.</td></tr>
+<tr><td>The stock diverge kernel shows near-zero divergence (5–9 divergent SPLITs per run)</td><td>The compiler if-converts its per-thread branches into Zicond czero operations (M-007); the few SPLITs that remain rarely split.</td></tr>
+<tr><td><i>Hypothesis:</i> above 8 warps per slice the scaling curve can change shape</td><td>The issue arbiter is GreedyRR up to 8 warps per slice and GreedyMatrix above (sim/simx/core.cpp:113). Not isolated by any run.</td></tr>
 <tr><td>Added DRAM latency needs more warps; pinning MSHR / LSU pending slows long-latency runs</td><td>PLATFORM_MEMORY_LATENCY adds fixed cycles to each DRAM response; LSU_PENDING_LIMIT and DCACHE_MSHR_SIZE are derived from the bytes needed in flight, so they grow with that latency (VX_config.toml:146, 294).</td></tr>
-<tr><td>Five stock apps fail at W×T &lt; 16</td><td>The runtime rejects a CTA larger than warps × threads per core (sw/runtime/common/queue.cpp:360; legacy_utils.cpp:134-135).</td></tr>
+<tr><td>Five stock apps fail at W×T &lt; 16</td><td>sgemmx and async_barrier: the runtime rejects a CTA larger than warps × threads (sw/runtime/common/queue.cpp:360; legacy_utils.cpp:134-135). ocl_hotspot and ocl_nw: PoCL returns -54 (CL_INVALID_WORK_GROUP_SIZE). ocl_bfs: prints "Failed!" with no kernel run and no rejection message; cause not determined.</td></tr>
 </tbody></table></body></html>

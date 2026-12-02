@@ -6,7 +6,7 @@
     "id": "1.2.1",
     "status": "partial",
     "method_used": "SIM",
-    "answer": "In the SimX workload sweep (1 core, issue width 1) [M-011], plateau labels are memory 13, issue 7, FPU-in-flight 4, divergence 4, work 2, latency 1, none 5; labels overlap, several kernels carry 2-3 [M-015]. For four kernels at 16 warps x 4 threads, scoreboard stalls are 75-98% of cycles [M-002]. IPC at 32 warps spans 0.23 (madmax) to 0.85 [M-014]. Raising the FPU queue 2 to 8 speeds madmax 2.42x at 16 warps; sgemm is unchanged (0.99x) [M-016]. Reasoning: no single resource; memory-limited is the most frequent label (13 of 27, often alongside another).",
+    "answer": "In the SimX workload sweep (1 core, issue width 1) [M-011], plateau labels are memory-limited with cache/DRAM corroboration 8, load latency rising with T but not memory-bound 5, issue-limited 7, FPU-in-flight 5, divergence 4, work 2, latency 1, and 5 fit no rule; labels overlap, several kernels carry 2-3 [M-015]. For four kernels at 16 warps x 4 threads, scoreboard stalls are 75-98% of cycles [M-002]. IPC at 32 warps spans 0.23 (madmax) to 0.85 [M-014]. Raising the FPU queue 2 to 8 speeds madmax 2.42x at 16 warps; sgemm is unchanged (0.99x) [M-016]. Reasoning: no single resource; memory-limited with cache/DRAM corroboration (8 of 27) and issue-limited (7) are the most frequent labels.",
     "evidence_ids": [
      "M-011",
      "M-015",
@@ -287,7 +287,7 @@
     "id": "4.5",
     "status": "partial",
     "method_used": "SIM+LIT",
-    "answer": "On the 27 kernels (8 classes, 1 core): saturation is 4 warps for 1, 8 for 9, 16 for 17 kernels [M-011]; 1 to 8 warps gives 3.24x-11.92x for the 22 kernels that run at 1 warp [M-012]; IPC at 32 warps is 0.23-0.85 [M-014]; six limiter labels plus 5 kernels fitting none [M-015]. The statement says only 'small kernels' [S010]; the paper targets ML, graph analytics and rendering [S035]. Vortex ships Rodinia and other suites [V106][W2-015]; one prior study used 143 benchmarks [W2-029]. Reasoning: moderately varied.",
+    "answer": "On the 27 kernels (8 classes, 1 core): saturation is 4 warps for 1, 8 for 9, 16 for 17 kernels [M-011]; 1 to 8 warps gives 3.24x-11.92x for the 22 kernels that run at 1 warp [M-012]; IPC at 32 warps is 0.23-0.85 [M-014]; seven limiter labels plus 5 kernels fitting none [M-015]. The statement says only 'small kernels' [S010]; the paper targets ML, graph analytics and rendering [S035]. Vortex ships Rodinia and other suites [V106][W2-015]; one prior study used 143 benchmarks [W2-029]. Reasoning: moderately varied.",
     "evidence_ids": [
      "M-011",
      "M-012",
@@ -306,7 +306,7 @@
     "id": "4.5.1",
     "status": "partial",
     "method_used": "SIM",
-    "answer": "Evidence suggests yes. In SimX (1 core) [M-011], fixed counter rules label plateaus memory-limited 13, issue-limited 7, FPU-in-flight 4, divergence 4, work 2, latency 1, and 5 fit no rule; labels overlap [M-015]. Raising the FPU queue 2 to 8 sped madmax 2.42x at 16 warps, while sgemm stayed 0.99-1.00x and sort 1.00x [M-016]. The Vortex paper saw near-linear core scaling for compute-bound benchmarks and less for memory-bound ones [S075], and memory-bandwidth limits for texture filtering [S079]. Parboil kernels split between bandwidth-bound and compute-bound [W2-041].",
+    "answer": "Evidence suggests yes. In SimX (1 core) [M-011], fixed counter rules label plateaus memory-limited with cache/DRAM corroboration 8, load latency rising with T but not memory-bound 5, issue-limited 7, FPU-in-flight 5, divergence 4, work 2, latency 1, and 5 fit no rule; labels overlap [M-015]. Raising the FPU queue 2 to 8 sped madmax 2.42x at 16 warps, while sgemm stayed 0.99-1.00x and sort 1.00x [M-016]. The Vortex paper saw near-linear core scaling for compute-bound benchmarks and less for memory-bound ones [S075], and memory-bandwidth limits for texture filtering [S079]. Parboil kernels split between bandwidth-bound and compute-bound [W2-041].",
     "evidence_ids": [
      "M-011",
      "M-015",
@@ -323,7 +323,7 @@
     "id": "4.5.3",
     "status": "partial",
     "method_used": "SIM+LIT",
-    "answer": "26 of 27 kernels saturate at 8 or 16 warps (9 and 17, 90%-of-best threshold) [M-011], but limiter labels do not cluster: six labels plus 5 kernels fitting none, with overlap [M-015]. Prior work says optimal parallelism differs per application [W2-051], and designing for one benchmark (HPL) can lead to wrong choices for the real mix [W3-017]. Reasoning: saturation clusters at 8-16 warps, a typical limiter does not exist.",
+    "answer": "26 of 27 kernels saturate at 8 or 16 warps (9 and 17, 90%-of-best threshold) [M-011], but limiter labels do not cluster: seven labels plus 5 kernels fitting none, with overlap [M-015]. Prior work says optimal parallelism differs per application [W2-051], and designing for one benchmark (HPL) can lead to wrong choices for the real mix [W3-017]. Reasoning: saturation clusters at 8-16 warps, a typical limiter does not exist.",
     "evidence_ids": [
      "M-011",
      "M-015",
@@ -461,7 +461,7 @@
     "id": "7.4.1",
     "status": "partial",
     "method_used": "SIM",
-    "answer": "In SimX (1 core, issue width 1) [M-011]: when the plateau is set by issue width (IPC 0.80-0.85 against 1.0; 7 issue-limited kernels) [M-014][M-015]; by the FPU in-flight cap (larger queue: madmax up to 2.43x at 32 warps) [M-016]; by too little work (sgemv, ocl_nw) [M-015][M-004]; or by memory (13), divergence (4) or latency (1) [M-015]. mstress slows beyond 8 warps (0.86x) [M-013]. Reasoning: issue, FPU, work and divergence limits need hardware or input changes; memory contention like mstress's is partly in scheduler reach via throttling, bandwidth itself is not.",
+    "answer": "In SimX (1 core, issue width 1) [M-011]: when the plateau is set by issue width (IPC 0.80-0.85 against 1.0; 7 issue-limited kernels) [M-014][M-015]; by the FPU in-flight cap (larger queue: madmax up to 2.43x at 32 warps) [M-016]; by too little work (sgemv, ocl_nw) [M-015][M-004]; or by memory (8 with cache/DRAM corroboration; 5 more show load latency rising with threads without being memory-bound), the FPU in-flight limit (5), divergence (4) or latency (1) [M-015][M-016]. mstress slows beyond 8 warps (0.86x) [M-013]. Reasoning: issue, FPU, work and divergence limits need hardware or input changes; memory contention like mstress's is partly in scheduler reach via throttling, bandwidth itself is not.",
     "evidence_ids": [
      "M-011",
      "M-014",
@@ -851,7 +851,7 @@
     "id": "4",
     "status": "partial",
     "method_used": "ARG+LIT+SIM",
-    "answer": "The statement names no workload, only \"small kernels\" [S010]. In SimX (1 core), our fixed counter rules label 27 kernels with different limiters (some get several): memory 13, issue 7, none 5, FPU-in-flight 4, divergence 4, work 2, latency 1 [M-015]. For SSSP on GPUs, memory-access irregularity depends on input graph type (about 18-26% RMAT vs about 28-72% road) and changes little with input size [W3-012]. Reasoning: an \"ideal\" must be stated against a named kernel set and input.",
+    "answer": "The statement names no workload, only \"small kernels\" [S010]. In SimX (1 core), our fixed counter rules label 27 kernels with different limiters (some get several): memory-limited with cache/DRAM corroboration 8, load latency rising with T but not memory-bound 5, issue-limited 7, FPU-in-flight 5, divergence 4, work 2, latency 1, and 5 fit no rule [M-015]. For SSSP on GPUs, memory-access irregularity depends on input graph type (about 18-26% RMAT vs about 28-72% road) and changes little with input size [W3-012]. Reasoning: an \"ideal\" must be stated against a named kernel set and input.",
     "evidence_ids": [
      "S010",
      "M-015",

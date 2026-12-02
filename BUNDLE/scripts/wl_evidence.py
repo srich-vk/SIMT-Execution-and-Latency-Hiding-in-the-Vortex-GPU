@@ -36,12 +36,16 @@ add("Speedup from 1 to 8 resident warps at 4 threads per warp, and from 8 to 16 
     " (n/a = the kernel's fixed 16-thread CTA cannot run at 1 warp x 4 threads).",
     f"{SRC}, exp E1, threads=4", ["4.5", "4.1.1", "7.4", "1.1.3", "1.2.2", "5.1.2"], "warp scaling by workload")
 
-# 3. degradation: kernels slower with more warps
-deg = [(a, M[a]["s8_16_t4"], M[a]["s16_32_t4"]) for a in APPS if (M[a]["s8_16_t4"] or 2) < 0.97 or (M[a]["s16_32_t4"] or 2) < 0.97]
+# 3. degradation: kernels slower with more warps (4 and 16 threads per warp)
+deg = []
+for a in sorted(APPS):
+    for t in (4, 16):
+        for w1, w2 in zip(WARPS, WARPS[1:]):
+            r1, r2 = db.e1(a, w1, t), db.e1(a, w2, t)
+            if r1 and r2 and r1["cycles"] / r2["cycles"] < 0.97: deg.append(f"{a} {w1}->{w2} warps at {t} threads {r1['cycles']/r2['cycles']:.2f}x")
 if deg:
-    add("Kernels whose cycles rise when warps are added beyond 8 (4 threads per warp): " +
-        "; ".join(f"{a}: 8->16 warps {x(s1)}, 16->32 {x(s2)}" for a, s1, s2 in deg) + ".",
-        f"{SRC}, exp E1, threads=4", ["7.4", "7.4.1", "5.1.2", "4.1.6", "5.4.1"], "more parallelism can slow a kernel down")
+    add("Cases where doubling resident warps increased cycles by more than 3% (speedup below 0.97x), fixed total work: " + "; ".join(deg) + ".",
+        f"{SRC}, exp E1, threads 4 and 16", ["7.4", "7.4.1", "5.1.2", "4.1.6", "5.4.1"], "more parallelism can slow a kernel down")
 
 # 4. IPC at 32 warps (issue ceiling 1.0)
 add("IPC (warp instructions per cycle; ceiling 1.0 at issue width 1) at 32 warps x 4 threads: " +
@@ -61,7 +65,8 @@ fq = [(a, db.e1(a, w, 4), db.g("X5fq8", a, w, 4), w) for a in ("madmax", "mixfu"
 fq = [(a, b, q, w) for a, b, q, w in fq if b and q]
 if fq:
     add("Raising VX_CFG_FPU_QUEUE_SIZE from its default 2 to 8 (the FPU admits a new operation only while fewer results than this are in flight) changes cycles by: " +
-        "; ".join(f"{a} at {w} warps {b['cycles']/q['cycles']:.2f}x (IPC {b['ipc']:.3f} -> {q['ipc']:.3f})" for a, b, q, w in fq) + " (4 threads per warp).",
+        "; ".join(f"{a} at {w} warps {b['cycles']/q['cycles']:.2f}x (IPC {b['ipc']:.3f} -> {q['ipc']:.3f})" for a, b, q, w in fq) + " (4 threads per warp). For all 27 kernels at 32 warps x 4 threads: " +
+        "; ".join(f"{a} {db.e1(a,32,4)['cycles']/db.g('X5fq8',a,32,4)['cycles']:.2f}x" for a in sorted(APPS) if db.e1(a,32,4) and db.g('X5fq8',a,32,4)) + ".",
         f"{SRC}, exp X5fq8 vs E1; sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158", ["7.4.1", "3.3.2", "3.3.4", "1.2.1", "3.2.5", "8.1.3"],
         "a functional-unit structure, not warp count, caps FP-heavy kernels")
 
@@ -82,10 +87,12 @@ add("Active lanes per issued instruction (simt_util / 4) at 4 threads per warp, 
 
 # 9. latency x warps (L1)
 def satl(a, lat, pinned=False):
-    rows = [(w, (db.g("L1p", a, w, 4, lat) if pinned else (db.e1(a, w, 4) if lat == 0 else db.g("E2", a, w, 4, lat)))) for w in WARPS]
-    return saturation([(w, r["cycles"]) for w, r in rows if r])
+    rows = [(w, (db.g("L1p", a, w, 4, lat) if pinned else (db.e1(a, w, 4) if lat == 0 else db.g("E2", a, w, 4, lat)))) for w in list(WARPS) + [64]]
+    pts = [(w, r["cycles"]) for w, r in rows if r]
+    sat = saturation(pts)
+    return ("≥" if pts and sat == max(w for w, _ in pts) and sat != 1 else "") + str(sat)
 L1 = ["chase.cold", "vecadd", "sgemm", "sgemv", "conv3", "mstress"]
-add("Saturation warp count (90% of best speedup, 4 threads per warp, warps 1-32) at added DRAM latency +0/+100/+200/+400 cycles: " +
+add("Saturation warp count (90% of best speedup, 4 threads per warp, warps 1-64; '≥' = at the largest warp count run) at added DRAM latency +0/+100/+200/+400 cycles: " +
     "; ".join(f"{a} {satl(a,0)}/{satl(a,100)}/{satl(a,200)}/{satl(a,400)}" for a in L1) +
     ". With DCACHE_MSHR_SIZE=16 and LSU_PENDING_LIMIT=32 pinned (their latency-0 values) at +400: " +
     "; ".join(f"{a} {satl(a,400,True)}" for a in L1) + ".",
@@ -130,11 +137,12 @@ def ratio_list(e, base_fn, cfgs, apps):
             if b and r: out.append((a, w, t, b["cycles"] / r["cycles"]))
     return out
 SUB = ["vecadd", "sgemm", "sgemv", "relu", "madmax", "conv3", "mstress", "dotproduct", "raycast", "ocl_srad", "diverge_loop"]
-c2 = ratio_list("X3c2", lambda a, w, t: db.g("X3c1", a, w, t), [(8, 4)], SUB)
-c4 = ratio_list("X3c4", lambda a, w, t: db.g("X3c1", a, w, t), [(8, 4)], SUB)
+SUBX = [a for a in SUB if a != "mstress"]
+c2 = ratio_list("X3c2", lambda a, w, t: db.g("X3c1", a, w, t), [(8, 4)], SUBX) + ratio_list("X3m2", lambda a, w, t: db.g("X3m1", a, w, t), [(8, 4)], ["mstress"])
+c4 = ratio_list("X3c4", lambda a, w, t: db.g("X3c1", a, w, t), [(8, 4)], SUBX) + ratio_list("X3m4", lambda a, w, t: db.g("X3m1", a, w, t), [(8, 4)], ["mstress"])
 if c2 and c4:
     add("With L2 enabled and the same total work, speedup over 1 core at 8 warps x 4 threads per core: " +
-        "; ".join(f"{a} 2 cores {s2:.2f}x, 4 cores {s4:.2f}x" for (a, _, _, s2), (_, _, _, s4) in zip(c2, c4)) + ".",
+        "; ".join(f"{a} 2 cores {s2:.2f}x, 4 cores {s4:.2f}x" for (a, _, _, s2), (_, _, _, s4) in zip(c2, c4)) + " (mstress from the corrected runs X3m*, whose per-thread size also divides by the core count).",
         f"{SRC}, exps X3c1/X3c2/X3c4", ["3.2.1", "7.2.5", "7.4.4", "5.4.3", "3.1.6", "5.1.3"], "scaling across cores vs within a core")
 l2 = ratio_list("X3c1", lambda a, w, t: db.e1(a, w, t), [(8, 4)], SUB)
 if l2:

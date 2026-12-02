@@ -1,0 +1,21 @@
+X5fq8 16 4 0 1 vecadd,sgemv,relu,dropout,arith,jacobi,uniform_ld cfg=-DVX_CFG_FPU_QUEUE_SIZE=8
+X5fq8 16 4 0 1 mstress,ocl_bfs,ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder cfg=-DVX_CFG_FPU_QUEUE_SIZE=8
+X5fq8 16 4 0 1 ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,ocl_nw cfg=-DVX_CFG_FPU_QUEUE_SIZE=8
+X5fq8 32 4 0 1 vecadd,sgemv,relu,dropout,arith,jacobi,uniform_ld cfg=-DVX_CFG_FPU_QUEUE_SIZE=8
+X5fq8 32 4 0 1 mstress,ocl_bfs,ocl_cfd,conv3,pathfinder,ocl_srad,ocl_pathfinder cfg=-DVX_CFG_FPU_QUEUE_SIZE=8
+X5fq8 32 4 0 1 ocl_hotspot,dotproduct,diverge,diverge_loop,diverge_large,raycast,ocl_nw cfg=-DVX_CFG_FPU_QUEUE_SIZE=8
+E1 64 4 0 1 chase.cold,sgemv,conv3,mstress
+E2 64 4 100 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 64 4 200 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+E2 64 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress
+L1p 64 4 0 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+L1p 64 4 400 1 chase.cold,vecadd,sgemm,sgemv,conv3,mstress cfg=-DVX_CFG_DCACHE_MSHR_SIZE=16,-DVX_CFG_LSU_PENDING_LIMIT=32
+X3m1 4 4 0 1 mstress cores=1;l2=1;args.mstress=-n 4096
+X3m1 8 4 0 1 mstress cores=1;l2=1;args.mstress=-n 2048
+X3m1 16 4 0 1 mstress cores=1;l2=1;args.mstress=-n 1024
+X3m2 4 4 0 1 mstress cores=2;l2=1;args.mstress=-n 2048
+X3m2 8 4 0 1 mstress cores=2;l2=1;args.mstress=-n 1024
+X3m2 16 4 0 1 mstress cores=2;l2=1;args.mstress=-n 512
+X3m4 4 4 0 1 mstress cores=4;l2=1;args.mstress=-n 1024
+X3m4 8 4 0 1 mstress cores=4;l2=1;args.mstress=-n 512
+X3m4 16 4 0 1 mstress cores=4;l2=1;args.mstress=-n 256
