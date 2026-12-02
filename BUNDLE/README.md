@@ -14,4 +14,11 @@
 
 **Latest (2 Dec, evening):** `report/simx_results.pdf` has the complete SimX results (187 runs, incl. a divergence sweep) and the research update. The evidence page now has a step 5 (our measurements) and covers 220 of 221 questions. Summary in `HANDOFF.md` §11.
 
+**Latest (3 Dec): workload sweep and study of all questions.** Start with `NOTES.md` (what was run, every decision and deviation), then:
+- `report/simx_workloads.pdf` — 27 stock Vortex kernels in 8 classes × warps/threads (results.csv now holds 1,263 runs, 1,248 passing, including the 170 rows from 2 Dec): per-app scaling panels and table, a counter-only limiter classification, holds / does not hold for the four earlier findings, latency, issue width, cores, cache and problem-size experiments, and the mechanism behind each result. Built by `scripts/wl_report.py` from `experiments/results.csv`.
+- `report/microarchitecture.md` — how SimX schedules warps, executes, tracks dependencies and handles divergence, with file:line citations checked in three adversarial rounds.
+- `report/answer_sheets.md` and `data/question_methods.csv` — every question in the graph with its study method (SimX run, Vortex source, literature, reasoning), status, evidence ids and remaining gap. The starred questions 4.5 and 5.2 come first.
+- New evidence: `evidence/evidence_measurements.jsonl` M-011..M-030 and `evidence/evidence_prior_work_4.jsonl` (112 retrieved, re-checked literature items for thin questions); the evidence page is rebuilt.
+- Environment for a Rocky 8 node without sudo: `experiments/setup_node04.sh`, `experiments/env_node04.sh`. Sweep driver: `experiments/run_sweep2.sh` with `experiments/apps.tsv`.
+
 **Open decision:** the survey outline (HANDOFF §8 step 4). The approach (middle ground) and SimX runs were decided on 2 Dec.

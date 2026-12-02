@@ -291,10 +291,27 @@ P.append(f'<p class="note">Vortex 3fb83fda, SimX, 1 core, issue width pinned to 
          f'({nE1} E1 rows used for the warp/thread sweep). Every number below is computed by <code>scripts/wl_report.py</code> from '
          f'<code>experiments/results.csv</code>; every row has a log in <code>experiments/logs/</code>. Apps, sizes and classes: <code>experiments/apps.tsv</code>; '
          f'decisions and failures: <code>NOTES.md</code>.</p>')
+
+sat_hist = collections.Counter(M[a]["sat_t4"] for a in APPS)
+deg_apps = [a for a in APPS if (M[a]["s8_16_t4"] or 2) < 0.97 or (M[a]["s16_32_t4"] or 2) < 0.97]
+fq_rows = {a: (db.e1(a, 32, 4), db.g("X5fq8", a, 32, 4)) for a in ("madmax", "mixfu", "sgemmx", "async_barrier")}
+fq_txt = ", ".join(f"{a} {b['cycles']/q['cycles']:.2f}x" for a, (b, q) in fq_rows.items() if b and q)
+lane_div = [a for a in APPS if M[a]["lane_util_16x4"] is not None and M[a]["lane_util_16x4"] < 0.8]
+iw16 = [r[3] for r in iw_rows if r[1] == 16 and r[2] == "2"]; iw8 = [r[3] for r in iw_rows if r[1] == 8 and r[2] == "2"]
+P.append("<h2>Summary</h2><ul>")
+P.append(f"<li><b>Warp scaling saturates, but where depends on the workload.</b> Smallest warp count reaching 90% of the best speedup at 4 threads per warp: " + ", ".join(f"{k} warps: {v} app{'s' if v != 1 else ''}" for k, v in sorted(sat_hist.items(), key=lambda kv: kv[0] or 0)) + ". The earlier 4-kernel finding (near-linear to 8, little after 16) holds for " + f"{count('F1')[0]} of {count('F1')[0]+count('F1')[1]} testable apps.</li>")
+if deg_apps: P.append("<li><b>More warps can make a kernel slower:</b> " + ", ".join(f"{a} (8→16 warps {fmt(M[a]['s8_16_t4'], x=True)}, 16→32 {fmt(M[a]['s16_32_t4'], x=True)})" for a in deg_apps) + ".</li>")
+if fq_txt: P.append(f"<li><b>For FP-heavy kernels the plateau is a functional-unit limit, not a warp limit.</b> The FPU allows 2 results in flight by default; with 8, cycles at 32 warps fall by {fq_txt}.</li>")
+P.append(f"<li><b>Threads per warp</b> cut cycles nearly in proportion for most apps while idle stays put (F2 holds for {count('F2')[0]} of {count('F2')[0]+count('F2')[1]}); they stop helping when the app runs out of per-CTA lanes (fixed 16-thread CTAs) or memory bandwidth (sgemv, mstress).</li>")
+P.append(f"<li><b>Divergence</b> keeps lane utilization below 80% at 16 warps for {', '.join(lane_div)}; the share stays flat as warps grow (F4 holds for {count('F4')[0]} of {count('F4')[0]+count('F4')[1]} testable).</li>")
+P.append(f"<li><b>Added memory latency</b> moves the saturation point to more warps for {f3h} of {len([v for v in f3.values() if v])} latency apps (F3). Part of what lets warps keep up is that Vortex enlarges the MSHRs and LSU queue with the latency knob; pinning them back slows +400 runs by up to {max([1]+[db.g('L1p',a,w,4,400)['cycles']/db.g('E2',a,w,4,400)['cycles'] for a in L1APPS for w in WARPS if db.g('L1p',a,w,4,400) and db.g('E2',a,w,4,400)]):.2f}x.</li>")
+if iw8 and iw16: P.append(f"<li><b>Issue width:</b> at 8 warps, where only the issue width changes (both settings use the round-robin arbiter), going from 1 to 2 issue slots gives a median {statistics.median(iw8):.2f}x; at 16 warps the median is {statistics.median(iw16):.2f}x, but there the arbiter also changes (GreedyMatrix with 16 warps in one slice, GreedyRR with 8 per slice), so the two effects are not separated.</li>")
+P.append("</ul>")
+
 P.append("<h2>1. What was run</h2>")
 P.append(f"<p>{len(APPS)} apps in {len(cls_count)} classes ({', '.join(f'{k} {v}' for k, v in sorted(cls_count.items()))}); "
          f"{sum(1 for a in APPS if M[a]['opencl'])} are OpenCL (Rodinia-style, through PoCL). Each app has a fixed total amount of work across all "
-         "configurations. Core sweep (exp E1): warps 1–32 at 4 and 16 threads, threads 2–32 at 4 and 16 warps (19 configs). "
+         "configurations. Core sweep (exp E1): warps 1–32 at 4 and 16 threads, threads 2–32 at 4 and 16 warps (18 unique configs). "
          "Classes were set by reading each kernel's source and disassembly, not by name (see NOTES.md for corrections).</p>")
 P.append("<h2>2. Warp scaling, per app</h2><img src='figures_wl/wl_warps.png'>")
 P.append("<p class='note'>Apps whose stock host code fixes a 16-thread CTA (sgemmx, async_barrier, ocl_hotspot, ocl_nw, ocl_bfs) cannot run at 1×4 or 2×4; they have no 4-thread curve from 1 warp. Their 16-thread curve is complete.</p>")
@@ -352,6 +369,21 @@ P.append("""<h2>10. Caveats</h2><ul>
 <li>Several stock apps fix their CTA / work-group size (16 threads), so they cannot run where W×T &lt; 16 and fill at most half a 32-thread warp.</li>
 <li>raycast prints PASSED without a reference check (its output image is not compared).</li>
 <li>Counters are end-of-run totals; behaviour over time (phases) is not measured (NOTES.md, X7).</li></ul>""")
+
+P.append("""<h2>11. Mechanisms behind the measured results</h2>
+<p>Each row links a measured pattern to the SimX mechanism that produces it (details and more citations: <code>report/microarchitecture.md</code>, verified against the source in three adversarial rounds).</p>
+<table><thead><tr><th>Measured pattern</th><th>Mechanism in SimX 3fb83fda</th></tr></thead><tbody>
+<tr><td>IPC never exceeds 1 at issue width 1; apps near IPC 0.8–0.85 stop gaining from warps; issue width 2 helps most once ≥ 8 warps are resident</td><td>One issue arbiter per issue slice grants one instruction per cycle (sim/simx/core.cpp:113, 833-1023); ISSUE_WIDTH slices, warp w in slice w % ISSUE_WIDTH (core.cpp:840-841).</td></tr>
+<tr><td>Idle falls as warps are added, until other limits bind</td><td>Idle counts cycles in which no fetch slice had a ready warp; a warp is not ready while its next instruction waits on the per-warp, per-register scoreboard (RAW/WAW) or while it is suspended after fetching a branch (scheduler.cpp:207-216; core.cpp:779-798).</td></tr>
+<tr><td>Wider warps cut cycles in proportion but leave idle unchanged</td><td>NUM_THREADS sets SIMD_WIDTH and the ALU/FPU/LSU lane count (VX_config.toml:72, 124, 128), so a wider warp does more work per issued instruction; the number of schedulable entities (warps) does not change.</td></tr>
+<tr><td>FP-heavy kernels plateau at low IPC with all warps resident; FPU_QUEUE_SIZE=8 removes most of it</td><td>The FPU admits an operation only while results in flight are below its output capacity, FPU_QUEUE_SIZE = 2 × (SIMD width / FPU lanes) = 2 (sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158), against an 8-cycle FMA (VX_config.toml:167).</td></tr>
+<tr><td>Divergent kernels lose a fixed share of lanes that more warps do not recover</td><td>SPLIT pushes an IPDOM entry and runs one side of the branch with a reduced thread mask; JOIN restores it (sim/simx/wctl_unit.cpp:116-125). Lanes belong to one warp, and the warp is the smallest unit the scheduler picks.</td></tr>
+<tr><td>The stock diverge kernel shows 0 divergence</td><td>The compiler if-converts its branches into Zicond czero operations (M-007), so no SPLIT executes.</td></tr>
+<tr><td>Above 8 warps per slice the scaling curve can change shape</td><td>The issue arbiter is GreedyRR up to 8 warps per slice and GreedyMatrix above (sim/simx/core.cpp:113).</td></tr>
+<tr><td>Added DRAM latency needs more warps; pinning MSHR / LSU pending slows long-latency runs</td><td>PLATFORM_MEMORY_LATENCY adds fixed cycles to each DRAM response; LSU_PENDING_LIMIT and DCACHE_MSHR_SIZE are derived from the bytes needed in flight, so they grow with that latency (VX_config.toml:146, 294).</td></tr>
+<tr><td>Five stock apps fail at W×T &lt; 16</td><td>The runtime rejects a CTA larger than warps × threads per core (sw/runtime/common/queue.cpp:360; legacy_utils.cpp:134-135).</td></tr>
+</tbody></table>""")
+
 doc = f"<!doctype html><html><head><meta charset='utf-8'><title>SimX workload sweep</title><style>{CSS}</style></head><body>{''.join(P)}</body></html>"
 (OUT / "simx_workloads.html").write_text(doc)
 try:

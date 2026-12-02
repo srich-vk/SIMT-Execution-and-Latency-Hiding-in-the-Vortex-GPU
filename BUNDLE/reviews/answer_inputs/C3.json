@@ -1,0 +1,1299 @@
+{
+ "cluster": "C3",
+ "name": "Memory, budget and the programmer",
+ "statement_note": "Cluster C3 (Memory, budget and the programmer): statement terms linked to its questions are \"number of resident warps\" (4.2.1, 5.1.2); \"explore resident warps and threads per warp\" (5.1.2); \"when additional parallelism hides latency\" (4.2.1, 5.1.2); \"additional parallelism\" (4.2.1, 5.1.2). The statement contains no term naming memory, caches, storage, data reuse, an area or energy budget, the programmer, or edge versus cloud deployment.",
+ "questions": [
+  {
+   "id": "1.3.5",
+   "text": "Who gets to define what counts as useful?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "W3-017"
+   ]
+  },
+  {
+   "id": "2.1",
+   "text": "Whose goal is it: the user's, the designer's, the operator's?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "V121"
+   ]
+  },
+  {
+   "id": "2.1.3",
+   "text": "Are there parties this list leaves out?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "W3-018"
+   ]
+  },
+  {
+   "id": "2.3.6",
+   "text": "Does the right unit change with where the chip will be used?",
+   "method": "ARG",
+   "method_secondary": "SRC",
+   "study_item": "Deployment profiles tinygpu..a100 (V100)",
+   "evidence_ids": [
+    "V100",
+    "W3-006",
+    "W3-007"
+   ]
+  },
+  {
+   "id": "3",
+   "text": "Ideal under what limits?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "W3-005",
+    "W3-007",
+    "W3-011"
+   ]
+  },
+  {
+   "id": "3.2",
+   "text": "What else could that cost have bought instead?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "W3-005"
+   ]
+  },
+  {
+   "id": "3.2.2",
+   "text": "Could the same area hold more storage close to the compute units?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "dcache 8-64 KB and L2 on vs more warps, same apps",
+   "evidence_ids": [
+    "M-021",
+    "M-024",
+    "M-025",
+    "S055",
+    "S073",
+    "S077",
+    "V077",
+    "V078",
+    "W2-030",
+    "W2-034"
+   ]
+  },
+  {
+   "id": "3.2.4",
+   "text": "Do specialised units on the chip compete for the same budget?",
+   "method": "LIT",
+   "method_secondary": "SRC",
+   "study_item": "TCU/RTU/TEX blocks share budget (V027,V075); extensions off -> not SIM",
+   "evidence_ids": [
+    "S046",
+    "S064",
+    "S073",
+    "S079",
+    "V027",
+    "V088",
+    "W3-007"
+   ]
+  },
+  {
+   "id": "3.2.6",
+   "text": "What else could the same design effort have produced?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "W3-007",
+    "W3-008"
+   ]
+  },
+  {
+   "id": "3.2.7",
+   "text": "Does the right mix of unit types change between edge and cloud chips?",
+   "method": "SRC",
+   "method_secondary": "SIM",
+   "study_item": "Profiles (V100); run tinygpu vs larger profile (VERIFY)",
+   "evidence_ids": [
+    "V100"
+   ]
+  },
+  {
+   "id": "3.4",
+   "text": "Who has to build it, verify it, and program for it?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "W3-008"
+   ]
+  },
+  {
+   "id": "3.4.3",
+   "text": "Does a programmer need to understand the scheduler to write fast code?",
+   "method": "SRC",
+   "method_secondary": "LIT",
+   "study_item": "Lockstep spinlock deadlock (W2-003)",
+   "evidence_ids": [
+    "V121",
+    "W2-003"
+   ]
+  },
+  {
+   "id": "3.4.4",
+   "text": "How much of the scheduler's behaviour should a programmer be able to see?",
+   "method": "SRC",
+   "method_secondary": "ARG",
+   "study_item": "Perf counters + perfetto traces (V074)",
+   "evidence_ids": [
+    "V009",
+    "V074",
+    "W3-021"
+   ]
+  },
+  {
+   "id": "4.1.6",
+   "text": "Do pieces of work compete for the same storage near the compute units?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "dcache size x warps: miss rate rise with warps (thrash)",
+   "evidence_ids": [
+    "M-004",
+    "M-013",
+    "M-024",
+    "M-025",
+    "S048",
+    "S055",
+    "V041",
+    "V077",
+    "V078",
+    "V109",
+    "V125",
+    "W2-034"
+   ]
+  },
+  {
+   "id": "4.2.1",
+   "text": "Is the amount of available parallel work a property of the program, or of how the program is run?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "Same app: vary size and W x T; occupancy (partly M-003/M-004)",
+   "evidence_ids": [
+    "M-003",
+    "M-017",
+    "M-027",
+    "M-029",
+    "S007",
+    "S019",
+    "S021",
+    "S026",
+    "V041",
+    "W1-023",
+    "W2-042",
+    "W3-016"
+   ]
+  },
+  {
+   "id": "4.2.2",
+   "text": "Is data reuse fixed by the program, or does it depend on the order work runs?",
+   "method": "SIM",
+   "method_secondary": "LIT",
+   "study_item": "Miss rate vs warp count/arbiter as interleaving change (approx.: no policy knob)",
+   "evidence_ids": [
+    "M-025",
+    "V044",
+    "V049",
+    "W1-013",
+    "W1-014",
+    "W1-018",
+    "W2-052"
+   ]
+  },
+  {
+   "id": "5.1.2",
+   "text": "Is deciding how many groups run at once one of its choices?",
+   "method": "SIM",
+   "method_secondary": "SRC",
+   "study_item": "Config warp count as static throttle: any app slower with more warps? (approx.; no throttle V105)",
+   "evidence_ids": [
+    "M-001",
+    "M-011",
+    "M-012",
+    "M-013",
+    "M-019",
+    "S007",
+    "S016",
+    "S019",
+    "S021",
+    "S026",
+    "S042",
+    "S065",
+    "S067",
+    "S069",
+    "S070",
+    "SA03",
+    "SA04",
+    "V019",
+    "V039",
+    "V040",
+    "V041",
+    "V042",
+    "V109",
+    "VA03",
+    "VA05",
+    "W1-014",
+    "W1-023",
+    "W1-025",
+    "W1-064",
+    "W2-032",
+    "W2-042",
+    "W2-048"
+   ]
+  },
+  {
+   "id": "5.4.1",
+   "text": "How do the scheduler's choices shape the traffic the memory system must carry?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "Warps x threads -> load latency, misses, MSHR stalls (partly M-004)",
+   "evidence_ids": [
+    "M-004",
+    "M-013",
+    "M-021",
+    "S055",
+    "S056",
+    "S057",
+    "S077",
+    "S078",
+    "S079",
+    "V062",
+    "V071",
+    "V084",
+    "V085",
+    "V086",
+    "W1-027",
+    "W2-042",
+    "W2-052",
+    "W2-059"
+   ]
+  },
+  {
+   "id": "5.5.3",
+   "text": "Which choices should be left to the programmer?",
+   "method": "SRC",
+   "method_secondary": "LIT",
+   "study_item": "cluster_dim, launch params, intrinsics",
+   "evidence_ids": [
+    "M-029",
+    "S042",
+    "S043",
+    "V037",
+    "V039",
+    "V048",
+    "V049",
+    "W1-007",
+    "W1-043",
+    "W1-050",
+    "W1-051",
+    "W3-024"
+   ]
+  },
+  {
+   "id": "5.5.6",
+   "text": "Does the memory system make scheduling choices of its own?",
+   "method": "SRC",
+   "method_secondary": "SIM",
+   "study_item": "MSHR, read-merge (V086); toggle DCACHE_READ_MERGE",
+   "evidence_ids": [
+    "S056",
+    "S057",
+    "SA06",
+    "V081",
+    "V082",
+    "V083",
+    "W2-059"
+   ]
+  },
+  {
+   "id": "6.2.2",
+   "text": "What would it need to know about which data each group will touch next?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Missing: link locality-aware scheduling items (P=0)",
+   "evidence_ids": [
+    "V084",
+    "W4-091",
+    "W4-092",
+    "W4-093",
+    "W4-094",
+    "W4-095",
+    "W4-096",
+    "W4-097",
+    "W4-098",
+    "W4-099",
+    "W4-100"
+   ]
+  },
+  {
+   "id": "6.4.3",
+   "text": "Is there anything the programmer knows that neither the compiler nor the hardware can discover?",
+   "method": "ARG",
+   "method_secondary": "SRC",
+   "study_item": "cluster_dim hint (V049)",
+   "evidence_ids": [
+    "V037",
+    "V049",
+    "W1-007"
+   ]
+  },
+  {
+   "id": "7.3.2",
+   "text": "Should effects that reach through the memory system be credited to the scheduler?",
+   "method": "ARG",
+   "method_secondary": "SIM",
+   "study_item": "Memory counters per run",
+   "evidence_ids": [
+    "V071",
+    "V072",
+    "W1-018"
+   ]
+  },
+  {
+   "id": "8.2.1",
+   "text": "Which differences between an edge device and a cloud chip matter to the scheduler?",
+   "method": "SRC",
+   "method_secondary": "SIM",
+   "study_item": "Profiles tinygpu vs a100-like (VERIFY)",
+   "evidence_ids": [
+    "V100",
+    "V101",
+    "VA04"
+   ]
+  },
+  {
+   "id": "8.4.2",
+   "text": "What makes a scheduler simple?",
+   "method": "ARG",
+   "method_secondary": "SRC",
+   "study_item": "Lowest-index encoder as simplest",
+   "evidence_ids": [
+    "V001",
+    "V008",
+    "W2-031",
+    "W2-056",
+    "W2A-02"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "eid": "M-001",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "At 4 threads per warp, issue width pinned to 1, 1 core, cycles fall almost in half per doubling of resident warps from 1 to 8 for all four kernels (vecadd 1.31M to 180k, sgemm 3.14M to 427k); going from 8 to 16 warps gives vecadd 1.23x, sgemm 1.06x, sgemv 1.00x, diverge 1.07x; from 16 to 32 warps gives vecadd 1.07x, sgemm 1.02x, sgemv 1.00x, diverge 1.01x. Scheduler idle falls from vecadd 92%, sgemm 89%, sgemv 90%, diverge 91% at 1 warp to 24%, 17%, 41%, 38% at 16 warps.",
+   "source": "experiments/results.csv, E1, threads=4",
+   "access": "full"
+  },
+  {
+   "eid": "M-003",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "At 4 warps, raising threads per warp from 2 to 32 with fixed total work cuts cycles by vecadd 14.66x, sgemm 15.31x, sgemv 4.55x, diverge 15.52x (ideal 16x), while scheduler idle stays near its 2-thread value for vecadd (67% to 70%) and sgemm (57% to 59%).",
+   "source": "experiments/results.csv, E1, warps=4",
+   "access": "full"
+  },
+  {
+   "eid": "M-004",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "sgemv (-m256 -n256) average load latency at 4 warps rises from 16 cycles at 2 threads to 109 at 32 threads, with cycles 71k at 16 threads and 79k at 32; at 32 warps it reaches 132 cycles at 32 threads. Because sgemv has 256 rows of work, configurations with more than 256 hardware threads leave warps without work (occupancy 15.8 of 32 at 16 threads, 8.2 at 32).",
+   "source": "experiments/results.csv, E1, sgemv",
+   "access": "full"
+  },
+  {
+   "eid": "M-011",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Across 27 stock Vortex kernels in 8 classes (1 core, issue width 1, 4 threads per warp, fixed total work per kernel), the smallest warp count reaching 90% of the kernel's best speedup is: 4 warps for 1 kernels, 8 warps for 9 kernels, 16 warps for 17 kernels. Per kernel: arith 16; async_barrier 16; conv3 16; diverge 8; diverge_large 16; diverge_loop 16; dotproduct 16; dropout 16; jacobi 16; madmax 4; mixfu 8; mstress 8; ocl_bfs 16; ocl_cfd 8; ocl_hotspot 16; ocl_nw 16; ocl_pathfinder 16; ocl_srad 16; pathfinder 16; raycast 16; relu 16; sgemm 8; sgemmx 8; sgemv 8; sort 8; uniform_ld 8; vecadd 16.",
+   "source": "experiments/results.csv, exp E1, threads=4, warps 1-32",
+   "access": "full"
+  },
+  {
+   "eid": "M-012",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Speedup from 1 to 8 resident warps at 4 threads per warp, and from 8 to 16 and 16 to 32: arith 6.54x/1.12x/0.99x; async_barrier n/a/1.14x/1.03x; conv3 7.19x/1.13x/1.02x; diverge 6.73x/1.07x/1.01x; diverge_large 7.03x/1.14x/1.01x; diverge_loop 7.31x/1.24x/1.10x; dotproduct 4.81x/1.41x/1.06x; dropout 6.73x/1.13x/1.07x; jacobi 6.95x/1.13x/1.01x; madmax 3.24x/1.00x/1.00x; mixfu 5.02x/1.00x/1.00x; mstress 5.07x/0.86x/0.89x; ocl_bfs n/a/1.33x/0.99x; ocl_cfd 4.79x/1.02x/1.00x; ocl_hotspot n/a/1.29x/1.03x; ocl_nw n/a/1.25x/1.05x; ocl_pathfinder 11.92x/1.17x/1.07x; ocl_srad 6.67x/1.13x/1.00x; pathfinder 6.93x/1.24x/1.05x; raycast 7.38x/1.41x/1.05x; relu 7.45x/1.24x/1.10x; sgemm 7.37x/1.06x/1.02x; sgemmx n/a/0.99x/1.08x; sgemv 6.11x/1.00x/1.00x; sort 4.86x/1.01x/1.00x; uniform_ld 5.84x/1.01x/1.00x; vecadd 7.31x/1.23x/1.07x (n/a = the kernel's fixed 16-thread CTA cannot run at 1 warp x 4 threads).",
+   "source": "experiments/results.csv, exp E1, threads=4",
+   "access": "full"
+  },
+  {
+   "eid": "M-013",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Kernels whose cycles rise when warps are added beyond 8 (4 threads per warp): mstress: 8->16 warps 0.86x, 16->32 0.89x.",
+   "source": "experiments/results.csv, exp E1, threads=4",
+   "access": "full"
+  },
+  {
+   "eid": "M-017",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "At 4 warps, going from 2 to 32 threads per warp (fixed total work) cuts cycles by arith 9.32x (idle 61% -> 78%); conv3 15.53x (idle 60% -> 61%); diverge 15.52x (idle 66% -> 67%); diverge_large 14.08x (idle 70% -> 68%); diverge_loop 13.19x (idle 68% -> 69%); dotproduct 9.29x (idle 74% -> 77%); dropout 14.56x (idle 64% -> 67%); jacobi 14.17x (idle 65% -> 69%); madmax 16.00x (idle 77% -> 77%); mixfu 16.01x (idle 58% -> 58%); mstress 2.03x (idle 56% -> 94%); ocl_cfd 5.62x (idle 71% -> 73%); ocl_pathfinder 19.76x (idle 64% -> 65%); ocl_srad 7.56x (idle 63% -> 64%); pathfinder 14.01x (idle 66% -> 71%); raycast 5.49x (idle 69% -> 71%); relu 15.05x (idle 67% -> 69%); sgemm 15.31x (idle 57% -> 59%); sgemv 4.55x (idle 62% -> 89%); sort 15.85x (idle 60% -> 61%); uniform_ld 15.96x (idle 62% -> 62%); vecadd 14.66x (idle 67% -> 70%).",
+   "source": "experiments/results.csv, exp E1, warps=4, threads 2-32",
+   "access": "full"
+  },
+  {
+   "eid": "M-019",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Saturation warp count (90% of best speedup, 4 threads per warp, warps 1-32) at added DRAM latency +0/+100/+200/+400 cycles: chase.cold 1/1/1/1; vecadd 16/32/16/32; sgemm 8/16/16/16; sgemv 8/16/16/16; conv3 16/16/16/16; mstress 8/32/32/32. With DCACHE_MSHR_SIZE=16 and LSU_PENDING_LIMIT=32 pinned (their latency-0 values) at +400: chase.cold 1; vecadd 32; sgemm 16; sgemv 16; conv3 32; mstress 4.",
+   "source": "experiments/results.csv, exps E1, E2, L1p",
+   "access": "full"
+  },
+  {
+   "eid": "M-021",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "At +400 cycles, pinning the MSHR and LSU-pending sizes to their latency-0 values (16, 32) instead of letting Vortex enlarge them changes cycles by up to mstress 32 warps 4.16x; sgemv 32 warps 2.67x; sgemv 16 warps 2.55x; mstress 16 warps 2.15x; sgemv 8 warps 1.63x; vecadd 16 warps 1.62x (pinned / unpinned).",
+   "source": "experiments/results.csv, exps L1p vs E2",
+   "access": "full"
+  },
+  {
+   "eid": "M-024",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Turning the 1 MB L2 on (1 core, 8 warps x 4 threads) changes speed by: vecadd 1.00x; sgemm 1.01x; sgemv 1.01x; relu 0.95x; madmax 1.00x; conv3 1.00x; mstress 1.04x; dotproduct 1.00x; raycast 1.00x; ocl_srad 1.00x; diverge_loop 1.01x (L2-off cycles / L2-on cycles).",
+   "source": "experiments/results.csv, exp X3c1 vs E1",
+   "access": "full"
+  },
+  {
+   "eid": "M-025",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Data cache 8 KB and 64 KB instead of the default 16 KB at 16 warps x 4 threads, speed relative to 16 KB: vecadd 1.00x / 1.00x; sgemm 0.99x / 0.99x; sgemv 0.99x / 1.00x; relu 1.00x / 0.99x; madmax 1.00x / 1.00x; conv3 0.99x / 0.99x; mstress 0.93x / 1.26x; dotproduct 1.00x / 1.00x; raycast 1.00x / 1.00x; ocl_srad 1.00x / 1.00x; diverge_loop 1.00x / 1.00x.",
+   "source": "experiments/results.csv, exps X4d8, X4d64 vs E1",
+   "access": "full"
+  },
+  {
+   "eid": "M-027",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "At 32 warps x 16 threads, the same kernel at three problem sizes: vecadd small size: occupancy 28.7 of 32, 9,447 cycles; vecadd large size: occupancy 28.8 of 32, 585,587 cycles; vecadd main size: occupancy 28.5, 36,753 cycles; relu small size: occupancy 28.3 of 32, 157,059 cycles; relu large size: occupancy 28.4 of 32, 10,023,428 cycles; relu main size: occupancy 28.4, 2,511,441 cycles; dotproduct small size: occupancy 32.0 of 32, 184,779 cycles; dotproduct large size: occupancy 32.0 of 32, 11,804,725 cycles; dotproduct main size: occupancy 32.0, 2,953,749 cycles; conv3 small size: occupancy 31.7 of 32, 129,364 cycles; conv3 large size: occupancy 31.9 of 32, 8,410,379 cycles; conv3 main size: occupancy 31.9, 2,041,198 cycles.",
+   "source": "experiments/results.csv, exps X8s/X8l vs E1",
+   "access": "full"
+  },
+  {
+   "eid": "M-029",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Five stock kernels (sgemmx, async_barrier, ocl_hotspot, ocl_nw, ocl_bfs) fix their CTA / work-group at 16 threads in host code; the runtime refuses to launch them at 1x4, 2x4 and 4x2 (W x T < 16), and at 32 threads per warp a 16-thread CTA leaves half of each warp's lanes unused.",
+   "source": "experiments/results.csv (15 FAIL rows), NOTES.md, experiments/app_sizing_reports.json",
+   "access": "full"
+  },
+  {
+   "eid": "S007",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement names \"the number of resident warps\" as one of two quantities whose effect on performance is to be explored.",
+   "source": "statement: \"explore how the number of resident warps and threads per warp affects performance\"",
+   "access": ""
+  },
+  {
+   "eid": "S016",
+   "kind": "METHOD",
+   "work": "",
+   "fact": "The statement prescribes exploring how two quantities, the number of resident warps and threads per warp, affect performance.",
+   "source": "statement: \"explore how the number of resident warps and threads per warp affects performance\"",
+   "access": ""
+  },
+  {
+   "eid": "S019",
+   "kind": "ASK",
+   "work": "",
+   "fact": "The statement asks to \"Explain when additional parallelism hides latency\"; the ask is phrased as a condition (\"when\").",
+   "source": "statement: \"Explain when additional parallelism hides latency\"",
+   "access": ""
+  },
+  {
+   "eid": "S021",
+   "kind": "ASK",
+   "work": "",
+   "fact": "The ask's term \"additional parallelism\" follows the sentence naming \"the number of resident warps and threads per warp\" as the explored quantities; the statement gives no further definition of \"parallelism\".",
+   "source": "statement: \"additional parallelism\" (sentence 3) after \"the number of resident warps and threads per warp\" (sentence 2)",
+   "access": ""
+  },
+  {
+   "eid": "S026",
+   "kind": "UNNAMED",
+   "work": "",
+   "fact": "Cluster C3 (Memory, budget and the programmer): statement terms linked to its questions are \"number of resident warps\" (4.2.1, 5.1.2); \"explore resident warps and threads per warp\" (5.1.2); \"when additional parallelism hides latency\" (4.2.1, 5.1.2); \"additional parallelism\" (4.2.1, 5.1.2). The statement contains no term naming memory, caches, storage, data reuse, an area or energy budget, the programmer, or edge versus cloud deployment.",
+   "source": "statement: full text (title, three sentences)",
+   "access": ""
+  },
+  {
+   "eid": "S042",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Table 2 (\"Proposed RISC-V Vortex ISA extension\") lists wspawn with operands %numW, %PC and description \"Wavefronts activation\"; Section 3.2 describes wspawn as able to \"activate a number of wavefronts at a specific program's PC value\", states of the new instructions \"They are all RISC-V R-Type instructions and fit in one opcode\", and states that tex \"follows the R4 type format of RISC-V ISA\".",
+   "source": "paper: Section 3.2; Table 2",
+   "access": ""
+  },
+  {
+   "eid": "S043",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Table 2 lists tmc with operand %numT; Section 3.2 describes tmc as enabling or disabling threads within a wavefront through a thread mask [paraphrase].",
+   "source": "paper: Section 3.2; Table 2",
+   "access": ""
+  },
+  {
+   "eid": "S046",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Table 2 lists tex with operands %dest, %u, %v, %lod for texture sampling and filtering; Section 3.1 states it was added because texture lookups are often a bottleneck in software rendering [paraphrase].",
+   "source": "paper: Sections 3.1, 3.2; Table 2",
+   "access": ""
+  },
+  {
+   "eid": "S048",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1 lists the SIMT components: a \"hardware wavefront scheduler that contains the PC, thread mask registers, and an IPDOM stack\"; \"banked GPRs that contain the general-purpose registers for each thread in each wavefront\"; \"high-bandwidth caches with parallel access by the threads in the active wavefront\"; and a \"barrier control module for wavefront-level synchronization\".",
+   "source": "paper: Section 4.1; Figure 4",
+   "access": ""
+  },
+  {
+   "eid": "S055",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1.4 describes per-core instruction and data caches, an optional shared memory usable as scratchpad or stack, an optional L2 shared by a cluster of cores, an optional L3 shared by clusters, and cache flush operations for a weakly coherent memory space [paraphrase].",
+   "source": "paper: Section 4.1.4 (Memory system)",
+   "access": ""
+  },
+  {
+   "eid": "S056",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.3 describes a multi-banked, non-blocking, pipelined cache with an MSHR per bank [paraphrase]; in its schedule stage \"the next request into the pipeline is selected from the incoming core request, the memory fill, or the MSHR entry\" \"with priority given to the latter\".",
+   "source": "paper: Section 4.3 (High-Bandwidth Caches); Figure 6",
+   "access": ""
+  },
+  {
+   "eid": "S057",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.3 states \"The bank selector also resolves bank conflicts by selecting a single request going into a bank at the time\" and \"If virtual ports are enabled, the bank selector will coalesce requests that map to the same bank and the same cache line.\"",
+   "source": "paper: Section 4.3 (High-Bandwidth Caches)",
+   "access": ""
+  },
+  {
+   "eid": "S064",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.1 states \"we use a subset of the Rodinia [19] OpenCL kernels\", classified into \"a compute-bounded group that includes sgemm, vecadd, and sfilter\" and \"a memory-bounded group that includes sxapy, nearn, gaussian, and bfs\" (spelling as in the paper); \"The texture benchmarks all use a 1080p source texture as input\", with point, bilinear and trilinear sampling evaluated in Section 6.4.",
+   "source": "paper: Sections 6.1, 6.4",
+   "access": ""
+  },
+  {
+   "eid": "S065",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Table 3 (\"Synthesis results for different core configurations\") reports, for 4W-4T / 2W-8T / 8W-2T / 4W-8T / 8W-4T: LUT 21502 / 36361 / 16981 / 37857 / 24485; Regs 32661 / 54438 / 24343 / 57614 / 34854; BRAM 131 / 238 / 77 / 247 / 139; f(MHz) 233 / 224 / 225 / 224 / 228.",
+   "source": "paper: Section 6.2.1; Table 3",
+   "access": ""
+  },
+  {
+   "eid": "S067",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.1 states \"Increasing the number of wavefronts involves the following changes to the hardware\", listing wavefront scheduler logic, GPR tables, IPDOM stacks, \"increasing the number of register scoreboards,\" and wavefront table entries, with ALUs multiplexed among wavefronts rather than added; it states the cost of adding wavefronts depends on the number of threads per wavefront [paraphrase in part].",
+   "source": "paper: Section 6.2.1 (Design Space Configurations)",
+   "access": ""
+  },
+  {
+   "eid": "S069",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.1 states \"changing the configuration to 8W-2T, maximizing wavefronts, generates cheaper hardware, about a 27% area reduction\" and \"This comes with a reduction in performance in terms of IPC, 36% for sgemm in the extreme case.\"",
+   "source": "paper: Section 6.2.1; Table 3; Figure 14",
+   "access": ""
+  },
+  {
+   "eid": "S070",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.1 states \"The 8W-4T configuration has some performance gains and a relatively less expensive area\"; the 4W-8T configuration appears in Table 3 and Figure 14 but is not discussed in the text.",
+   "source": "paper: Section 6.2.1; Table 3; Figure 14",
+   "access": ""
+  },
+  {
+   "eid": "S073",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.2 states \"At eight cores, 53% of Arria 10 FPGA's logic is utilized\", that \"that cost is occupied primarily by the texture units and caches (16KB for L1 caches and shared memory)\", and \"The FPU area is relatively low because we utilize the existing floating-point DSP blocks\"; Figure 15 shows the area distribution.",
+   "source": "paper: Section 6.2.2 (Area Cost); Figure 15",
+   "access": ""
+  },
+  {
+   "eid": "S077",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Table 5 (\"Virtual multi-ported 4-bank cache synthesis results\") reports for 1-port / 2-port / 4-port: LUT 10747 / 11722 / 13516; Registers 13238 / 13650 / 14928; BRAM 72 / 72 / 72; Frequency (MHz) 253 / 250 / 244. Section 6.3 gives about 9% added logic from 1 to 2 ports and about 25% from 1 to 4 ports [paraphrase].",
+   "source": "paper: Section 6.3; Table 5",
+   "access": ""
+  },
+  {
+   "eid": "S078",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.3 states sgemm and vecadd had the most bank conflicts, with bank utilization of 67% and 71%; \"Increasing the number of virtual ports linearly increases the bank utilization of those benchmarks up to 100%\"; \"A 100% bank utilization means that all requests that were issued did not directly experience bank conflicts\", with \"all stalls originated from the banks' input FIFOs being full\"; \"sgemm considerably benefits from this optimization\"; \"The 2-port configuration has the best balance between improved utilization and cost.\"",
+   "source": "paper: Section 6.3 (High-bandwidth Cache); Figure 19",
+   "access": ""
+  },
+  {
+   "eid": "S079",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.4 states \"the point-sampling difference is very negligible across all core configurations\"; bilinear filtering \"shows more improvement, with an almost 2x speed up on a single core where the memory bandwidth is less saturated\"; \"As the core count increases, that speed is slightly reduced due to memory bandwidth\"; trilinear gains \"are not as strong when compared with bilinear filtering, mainly due to memory bandwidth since trilinear doubles the number of requests to the memory\"; and \"we also observe the effect of memory contention as the number of cores increase\".",
+   "source": "paper: Section 6.4 (Texture Sampling); Figure 20",
+   "access": ""
+  },
+  {
+   "eid": "SA03",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.3 states \"We analyzed the performance of our high-bandwidth caches for our baseline 4W-4T processor configuration\"; Section 6.2.2 states \"We managed to fit a baseline processor configuration with up to 16 cores on the Intel Arria 10 (A10) and up to 32 cores on the Intel Stratix 10 (S10) FPGA where we reached scaling up to 32 cores at a 200 MHz clock speed.\"",
+   "source": "paper: Sections 6.2.2, 6.3",
+   "access": ""
+  },
+  {
+   "eid": "SA04",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.1 states \"Table 3 shows the area costs of various configurations of a processor core as we increase the number of wavefronts (i.e. 4W, 8W) or the number of threads (i.e. 4T, 8T).\"",
+   "source": "paper: Section 6.2.1; Table 3",
+   "access": ""
+  },
+  {
+   "eid": "SA06",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.2.2 states \"The texture memory unit first de-duplicates memory accesses that are repeated across threads\"; \"The batch of unique addresses, along with instruction metadata, are passed to the texel memory scheduler for issue to the data cache\"; \"Only when all the texels in the batch have returned does the scheduler begin servicing the next batch\"; the metadata includes \"wavefront-id\".",
+   "source": "paper: Section 4.2.2 (Texture Unit Microarchitecture)",
+   "access": ""
+  },
+  {
+   "eid": "V001",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Each frontend slice picks the lowest-index warp from a priority encoder over ready_warps = active & ~stalled, restricted to warps whose ibuffer is not full; with an L1 present, once every ibuffer of the core is full any ready warp is a candidate; without an L1 only warps with ibuffer room are candidates.",
+   "source": "hw/rtl/core/VX_warp_sched.sv:213-235",
+   "access": ""
+  },
+  {
+   "eid": "V008",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The issue arbiter in each issue slice is VX_generic_arbiter with TYPE \"M\" (matrix) when PER_ISSUE_WARPS > 8 and TYPE \"R\" (round-robin) otherwise, with STICKY = 1 commented 'Greedy'; with STICKY the grant stays on the previous grantee while it still requests; with one warp per issue slice the arbiter is a pass-through.",
+   "source": "hw/rtl/core/VX_scoreboard.sv:190-203; hw/rtl/libs/VX_rr_arbiter.sv:36-45,461-465; hw/rtl/libs/VX_matrix_arbiter.sv:57",
+   "access": ""
+  },
+  {
+   "eid": "V009",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG [3.0] entry states that VX_scoreboard drives a dedicated VX_gto_arbiter (Greedy-Then-Oldest) with a suppress mask, replacing the v2.x round-robin VX_stream_arb.",
+   "source": "CHANGELOG.md:283",
+   "access": ""
+  },
+  {
+   "eid": "V019",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "VX_CFG_NUM_WARPS (default 4) and VX_CFG_NUM_THREADS (default 4) set warps per core and threads per warp; ci/blackbox.sh exposes them as --warps and --threads.",
+   "source": "VX_config.toml:59-60; ci/blackbox.sh:22",
+   "access": ""
+  },
+  {
+   "eid": "V027",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "VX_CFG_NUM_ALU_BLOCKS, VX_CFG_NUM_LSU_BLOCKS, VX_CFG_NUM_FPU_BLOCKS and VX_CFG_NUM_TCU_BLOCKS default to ISSUE_WIDTH; VX_CFG_NUM_SFU_BLOCKS defaults to 1.",
+   "source": "VX_config.toml:125,129,133,157,395",
+   "access": ""
+  },
+  {
+   "eid": "V037",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The kernel headers define __UNIFORM__ as __attribute__((annotate(\"vortex.uniform\"))) under Clang, an annotation for values uniform across a warp (used, for example, on kernel argument pointers).",
+   "source": "sw/kernel/include/vx_intrinsics.h:24-28; tests/regression/occupancy/kernel.cpp:4",
+   "access": ""
+  },
+  {
+   "eid": "V039",
+   "kind": "PINS",
+   "work": "",
+   "fact": "WSPAWN activates every warp with index below rs1 except the issuing warp, at the PC in rs2; a spawned warp starts with only thread 0 active and inherits the spawner's mscratch.",
+   "source": "hw/rtl/core/VX_wctl_unit.sv:168-173; hw/rtl/core/VX_warp_sched_ctx.sv:181-192,288-291",
+   "access": ""
+  },
+  {
+   "eid": "V040",
+   "kind": "PINS",
+   "work": "",
+   "fact": "TMC sets the warp's thread mask from rs1 and a zero mask deactivates the warp; PRED with no active then-lanes and a zero restore mask is also an exit.",
+   "source": "hw/rtl/core/VX_warp_sched_ctx.sv:194-198; hw/rtl/core/VX_wctl_unit.sv:195-196",
+   "access": ""
+  },
+  {
+   "eid": "V041",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Each core's CTA dispatcher has NUM_CTA_SLOTS = VX_CFG_NUM_WARPS; the usable slot count is the largest m in [1, NUM_WARPS] with m x stride <= LMEM_SIZE, where stride is the kernel's aligned LMEM footprint.",
+   "source": "hw/rtl/core/VX_cta_dispatch.sv:51-56; docs/designs/cta_dispatch_architecture.md:315-331",
+   "access": ""
+  },
+  {
+   "eid": "V042",
+   "kind": "PINS",
+   "work": "",
+   "fact": "A CTA alone in its cluster is admitted to the lowest free usable slot (priority encoder over usable & ~slot_valid) and waits only for capacity.",
+   "source": "hw/rtl/core/VX_cta_dispatch.sv:535-549; docs/designs/cta_dispatch_architecture.md:333-338",
+   "access": ""
+  },
+  {
+   "eid": "V044",
+   "kind": "PINS",
+   "work": "",
+   "fact": "There is one KMU per processor; it walks the grid two levels deep (intra-cluster offsets first, then cluster origins in X, Y, Z order), and cluster_dim = (1,1,1) gives the plain row-major walk.",
+   "source": "docs/designs/cta_dispatch_architecture.md:34,250-262; hw/rtl/VX_kmu.sv:153-334",
+   "access": ""
+  },
+  {
+   "eid": "V048",
+   "kind": "DOC",
+   "work": "",
+   "fact": "A cluster larger than the usable slot count is clamped: extra members land on the same core but serialize into slots, a group_barrier over the full K is documented to deadlock, and the runtime does not reject such sizes.",
+   "source": "docs/designs/cta_dispatch_architecture.md:823-830",
+   "access": ""
+  },
+  {
+   "eid": "V049",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "vx_launch_info_t::cluster_dim[3] requests that every K-CTA group be co-resident on one core; the dispatcher reserves K contiguous LMEM slots for it.",
+   "source": "CHANGELOG.md:216; docs/designs/cta_dispatch_architecture.md:250-262",
+   "access": ""
+  },
+  {
+   "eid": "V062",
+   "kind": "PINS",
+   "work": "",
+   "fact": "A BAR's request to the core-wide barrier unit is held until every LSU scheduler and the MMU report empty; barrier state is addressed by {NW_BITS taken from rs1, barrier id}, with VX_CFG_NUM_BARRIERS = 8 by default.",
+   "source": "hw/rtl/core/VX_wctl_unit.sv:146-147,186-188,228-259; hw/rtl/VX_gpu_pkg.sv:151-154; VX_config.toml:61",
+   "access": ""
+  },
+  {
+   "eid": "V071",
+   "kind": "COUNTER",
+   "work": "",
+   "fact": "Memory counters: instruction-fetch and load request counts and total latencies, per-level cache reads, writes, read/write misses, dirty evictions, bank conflicts and MSHR stalls, off-chip memory latency, LMEM bank conflicts and coalescer misses.",
+   "source": "VX_types.toml:686-791",
+   "access": ""
+  },
+  {
+   "eid": "V072",
+   "kind": "COUNTER",
+   "work": "",
+   "fact": "ci/blackbox.sh --perf=<class> enables PERF_ENABLE and selects a counter class: 1 core, 3 icache, 4 dcache, 5 l2cache, 6 l3cache, 7 mem, 11 tcu, 12 raster, 13 tex, 14 om, 15 rtu, 16 dxa (exported as VORTEX_PROFILING).",
+   "source": "ci/blackbox.sh:36-37,82,210; VX_types.toml:607-624",
+   "access": ""
+  },
+  {
+   "eid": "V074",
+   "kind": "COUNTER",
+   "work": "",
+   "fact": "ci/perfetto.py converts SimX or rtlsim logs into Chrome Trace JSON with per-instruction async slices keyed by UUID (first observed stage to commit), stage markers, per-warp counters active, stalled and active_threads, and cache/memory instant events.",
+   "source": "docs/perfetto_analysis.md:33-43,107-137",
+   "access": ""
+  },
+  {
+   "eid": "V077",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "L2 and L3 are disabled by default (VX_CFG_L2_ENABLE, VX_CFG_L3_ENABLE); default sizes are 16 KB icache and dcache, 1 MB L2, 2 MB L3, all with FIFO replacement.",
+   "source": "VX_config.toml:16-17,262,276,290,335,340,365; docs/simulation.md:146-154",
+   "access": ""
+  },
+  {
+   "eid": "V078",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "LMEM capacity defaults to max(16 KB, NUM_LSU_LANES x 2 KB) rounded up to a power of two; the comment states the 16 KB floor holds a full warp-count group of co-resident CTAs for DXA multicast rendezvous.",
+   "source": "VX_config.toml:376-389",
+   "access": ""
+  },
+  {
+   "eid": "V081",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The DRAM model configures Ramulator's controller with an FRFCFS scheduler and an open-row policy.",
+   "source": "sim/common/dram_sim.cpp:245-254",
+   "access": ""
+  },
+  {
+   "eid": "V082",
+   "kind": "DOC",
+   "work": "",
+   "fact": "cache_subsystem.md states each cache bank's input arbitration is strict priority: init > replay > fill > flush > core_req, with at most one source per cycle.",
+   "source": "docs/designs/cache_subsystem.md:335-341",
+   "access": ""
+  },
+  {
+   "eid": "V083",
+   "kind": "PINS",
+   "work": "",
+   "fact": "In the LSU, a load takes an outstanding-pool slot when accepted and responses return in any order; stores take no slot; the pool depth VX_CFG_LSU_PENDING_SIZE defaults to min(LSU_PENDING_LIMIT, max(8, 2 x warps x SIMD/lanes)).",
+   "source": "docs/designs/lsu_pipeline_design.md:229-262; VX_config.toml:143",
+   "access": ""
+  },
+  {
+   "eid": "V084",
+   "kind": "DOC",
+   "work": "",
+   "fact": "lsu_pipeline_design.md lists as not implemented: prefetching (every request is demand-driven), address-ranged fences, temporal coalescing across requests, and request reordering (requests leave the staging queue in arrival order).",
+   "source": "docs/designs/lsu_pipeline_design.md:452-462",
+   "access": ""
+  },
+  {
+   "eid": "V085",
+   "kind": "PINS",
+   "work": "",
+   "fact": "When NUM_LSU_LANES > 1 and the dcache word is wider than the LSU word, a VX_mem_coalescer merges a warp request's lanes into dcache-word requests.",
+   "source": "hw/rtl/core/VX_lsu_mem_path.sv:152-166",
+   "access": ""
+  },
+  {
+   "eid": "V086",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "VX_CFG_DCACHE_READ_MERGE (default 1) serves same-word reads arriving together from one LSU block's coalescer channels with one bank access and returns the response to all of them.",
+   "source": "VX_config.toml:327-330",
+   "access": ""
+  },
+  {
+   "eid": "V088",
+   "kind": "DOC",
+   "work": "",
+   "fact": "Each core has one DXA, one TEX and one RTU accelerator path reached through VX_sfu_shared, and WGMMA tile buffers are shared by a core's TCU blocks.",
+   "source": "docs/designs/core_partitioning.md:132-138",
+   "access": ""
+  },
+  {
+   "eid": "V100",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "Hardware profiles in profiles/*.json name machines from tinygpu (1 core, 2 warps x 2 threads) to GPU shapes such as a100 (108 cores x 64 warps x 32 threads, ISSUE_WIDTH 4, FETCH_WIDTH 4); CONFIGS and blackbox flags override profile values.",
+   "source": "docs/simulation.md:222-273; profiles/a100.json:6-8,18,39",
+   "access": ""
+  },
+  {
+   "eid": "V101",
+   "kind": "DOC",
+   "work": "",
+   "fact": "simulation.md states the profiles other than tinygpu (10 to 304 cores) are SimX-scale machines for architecture studies, not FPGA builds.",
+   "source": "docs/simulation.md:279-281",
+   "access": ""
+  },
+  {
+   "eid": "V109",
+   "kind": "DOC",
+   "work": "",
+   "fact": "tests/regression/occupancy launches more CTAs per core (4) than may share local memory at once (2) to force admission stalls.",
+   "source": "tests/regression/occupancy/main.cpp:18-19",
+   "access": ""
+  },
+  {
+   "eid": "V121",
+   "kind": "DOC",
+   "work": "",
+   "fact": "AGENTS.md sets the design rule that for any design question, including scheduling, Vortex picks the solution mainstream CUDA, HIP, OpenCL and Vulkan stacks would use.",
+   "source": "AGENTS.md:140",
+   "access": ""
+  },
+  {
+   "eid": "V125",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Within one kernel LMEM is partitioned into equal slots of pitch stride (the kernel's aligned LMEM footprint), and slot i owns bytes [i*stride, (i+1)*stride) for the whole kernel.",
+   "source": "docs/designs/cta_dispatch_architecture.md:320-324",
+   "access": ""
+  },
+  {
+   "eid": "VA03",
+   "kind": "LIMIT",
+   "work": "",
+   "fact": "SimX declares MAX_NUM_WARPS = 64 and WarpMask as std::bitset<MAX_NUM_WARPS>, and its Arbiter asserts at most 64 requesters; the RTL CP register file and the C++ CP model static-assert VX_CFG_NUM_WARPS < 128 with the message 'GPU_DEV_CAPS exact-count fields overflow'.",
+   "source": "sim/simx/constants.h:70; sim/simx/types.h:96; sim/common/simobject_lib.h:54,67; hw/rtl/cp/VX_cp_axil_regfile.sv:140-142; sim/common/cmd_processor.cpp:30-32",
+   "access": ""
+  },
+  {
+   "eid": "VA04",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "simulation.md states that a profile's pointer-chase latencies calibrate, in order, VX_CFG_L1_LINK_LATENCY, VX_CFG_L2_LINK_LATENCY and VX_CFG_PLATFORM_MEMORY_LATENCY; profiles/a100.json sets VX_CFG_L2_LINK_LATENCY = 61 and VX_CFG_PLATFORM_MEMORY_LATENCY = 11, its sources entries stating they were calibrated in SimX to a 200-cycle L2 hit and a 290-cycle global memory latency; VX_config.toml defaults all three to 0.",
+   "source": "docs/simulation.md:301-309; profiles/a100.json:45,54,87-88; VX_config.toml:111,311,348",
+   "access": ""
+  },
+  {
+   "eid": "VA05",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Each operand collector's register banks hold NUM_REGS entries per SIMD slice for every warp it serves (BANK_SIZE = NUM_REGS x SIMD_COUNT x PER_OPC_WARPS / NUM_BANKS), with NUM_REGS = 32 integer plus 32 floating-point registers when F is enabled; microarchitecture.md states each thread has its own 32 int + 32 fp registers.",
+   "source": "hw/rtl/core/VX_opc_unit.sv:40; hw/rtl/VX_gpu_pkg.sv:111,122,124,753; docs/designs/microarchitecture.md:9",
+   "access": ""
+  },
+  {
+   "eid": "W1-007",
+   "kind": "PRIOR",
+   "work": "Wang et al., Barrier Exemption and Programmable Warp Priority (SASS control field), arXiv 2611.24437 (2026)",
+   "fact": "The paper reports that SASS control-code bits 124:122, appearing over 500000 times in closed-source libraries such as cuBLAS and cuDNN but never emitted by nvcc for user programs, control two mechanisms on Volta through Blackwell: barrier exemption (EXEMPT) and programmable warp priority (START, TILE, END) over three levels (high, normal, low); all warps start at normal; START raises to high, END after START returns to normal, END after TILE demotes to low.",
+   "source": "Abstract; Sec. IV-A, Fig. 3",
+   "access": "full"
+  },
+  {
+   "eid": "W1-013",
+   "kind": "PRIOR",
+   "work": "Rogers et al., Cache-Conscious Wavefront Scheduling, MICRO 2012",
+   "fact": "On highly cache-sensitive (HCS) benchmarks in GPGPU-Sim 3.1.0 (30 cores, 32 KB L1D), LRR shows a 64% slowdown relative to GTO, which the paper attributes to round-robin touching too much data for the L1D; GTO is slightly faster than 2LVL-GTO.",
+   "source": "Sec. 5.1, Fig. 7; Sec. 4, Table 1",
+   "access": "full"
+  },
+  {
+   "eid": "W1-014",
+   "kind": "PRIOR",
+   "work": "Rogers et al., Cache-Conscious Wavefront Scheduling, MICRO 2012",
+   "fact": "CCWS, which throttles wavefronts based on a lost-intra-wavefront-locality detector, reports a 24% harmonic-mean improvement over prior policies across HCS and moderately cache-sensitive benchmarks, 63% over GTO and 72% over 2LVL-GTO on HCS alone, and on average 25% fewer L1D misses.",
+   "source": "Abstract; Sec. 5.1, Fig. 7",
+   "access": "full"
+  },
+  {
+   "eid": "W1-018",
+   "kind": "PRIOR",
+   "work": "Rogers et al., Cache-Conscious Wavefront Scheduling, MICRO 2012",
+   "fact": "Using a trace-based simulator, the paper reports that Belady-optimal replacement applied to the LRR access stream has a higher miss rate than all evaluated schedulers with LRU, and that CCWS with LRU has a lower miss rate than GTO and 2LVL-GTO with Belady-optimal replacement.",
+   "source": "Sec. 4; Sec. 5.1, Fig. 8",
+   "access": "full"
+  },
+  {
+   "eid": "W1-023",
+   "kind": "PRIOR",
+   "work": "Kayiran et al., Neither More Nor Less (DYNCTA), PACT 2013",
+   "fact": "Across 31 applications in GPGPU-Sim v2.1.2b (30 cores, round-robin warp scheduling), the per-application optimal CTA count per core improves IPC over the maximum-TLP default by 39% on average (25% geometric mean), up to 4.9x (IIX); even at maximum TLP cores are inactive for 49% of cycles on average and about 90% for PVC, SSC and IIX.",
+   "source": "Sec. I, Fig. 1; Sec. III-A; Sec. II, Table I",
+   "access": "full"
+  },
+  {
+   "eid": "W1-025",
+   "kind": "PRIOR",
+   "work": "Kayiran et al., Neither More Nor Less (DYNCTA), PACT 2013",
+   "fact": "DYNCTA reports a 28% average speedup (18% geometric mean, max 3.6x) over the CUDA default versus 39% for optimal static TLP, 12.5% over the two-level warp scheduler, 33% lower average round-trip memory latency, and average CTAs per core of 5.38 (default), 2.93 (optimal) and 2.69 (DYNCTA).",
+   "source": "Sec. V-A",
+   "access": "full"
+  },
+  {
+   "eid": "W1-027",
+   "kind": "PRIOR",
+   "work": "Jog et al., OWL: CTA-Aware Scheduling, ASPLOS 2013",
+   "fact": "The abstract describes four schemes (CTA-aware two-level warp scheduling, locality-aware warp scheduling, DRAM bank-level-parallelism-aware warp scheduling, opportunistic memory-side prefetching) and reports a 33% average performance improvement over round-robin warp scheduling on a 28-core GPGPU platform with highly memory-intensive applications.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W1-043",
+   "kind": "PRIOR",
+   "work": "NVIDIA, Tuning CUDA Applications for Volta (CUDA docs archive)",
+   "fact": "The guide states core math latencies can be hidden by as few as 4 warps per SM assuming 4-way instruction-level parallelism per warp, with many more warps recommended to cover memory transaction and control-flow latencies; under Independent Thread Scheduling, code assuming warp-synchronous lockstep is invalid, warp intrinsics are replaced by *_sync variants taking a lane mask, and __syncwarp() is to be inserted where threads of a warp exchange data through memory.",
+   "source": "Secs. 1.4.1.1, 1.4.1.2",
+   "access": "full"
+  },
+  {
+   "eid": "W1-050",
+   "kind": "PRIOR",
+   "work": "Shah et al., FlashAttention-3, NeurIPS 2024",
+   "fact": "FlashAttention-3 splits each CTA into a producer warpgroup issuing TMA loads into a circular shared-memory buffer and consumer warpgroups running WGMMA, reallocating registers with setmaxnreg toward consumers; pingpong scheduling uses bar.sync barriers to force one warpgroup's GEMMs before the other's, with softmax of one overlapping GEMMs of the other, raising FP16 forward throughput from 570 to 620-640 TFLOPS (head dim 128, sequence length 8192); the paper notes the schedule is not as clean as depicted.",
+   "source": "Sec. 3.1, Algorithm 1, Fig. 1; Sec. 2.2",
+   "access": "full"
+  },
+  {
+   "eid": "W1-051",
+   "kind": "PRIOR",
+   "work": "Shah et al., FlashAttention-3, NeurIPS 2024",
+   "fact": "Table 2 (FP16, non-causal, batch 4, seqlen 8448, 16 heads, head dim 128) reports 3.538 ms / 661 TFLOPs/s for full FlashAttention-3, 4.021 ms / 582 without GEMM-softmax pipelining, and 4.105 ms / 570 without warp specialization.",
+   "source": "Sec. 4.2, Table 2",
+   "access": "full"
+  },
+  {
+   "eid": "W1-064",
+   "kind": "PRIOR",
+   "work": "Sethia and Mahlke, Equalizer, MICRO 2014",
+   "fact": "The abstract describes a hardware runtime that monitors a kernel's resource requirements and adjusts on-chip concurrency, core frequency and memory frequency; across 27 kernels it reports 15% energy savings in energy mode and 22% speedup in performance mode.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W2-003",
+   "kind": "LIMIT",
+   "work": "Vortex master 3fb83fda",
+   "fact": "A source comment states that a per-thread spinlock deadlocks within a warp 'on architectures with strict warp-lockstep execution (Vortex, pre-Volta CUDA)': the lock holder diverges into the critical section but the IPDOM stack stalls it until the other threads leave the spin loop; the test serializes at warp granularity (only thread 0 of each warp takes the lock). A second comment omits an LR/SC mutex test for the same reason.",
+   "source": "tests/regression/amo/kernel.cpp:199-215,242-245; tests/regression/amo/testcases.h:285-287",
+   "access": "source"
+  },
+  {
+   "eid": "W2-030",
+   "kind": "PRIOR",
+   "work": "Analyzing Modern NVIDIA GPU cores (Huerta et al.), arXiv 2503.20481, 2025 (arXiv page lists DOI 10.1145/3725843.3756041)",
+   "fact": "Section 5.3.1 states 'the RFC is controlled by the compiler', with total capacity of six 1024-bit operand values; Section 7.4 reports that with two read ports per register file bank performance improves by approximately 44% for MaxFlops (a compute-bound microbenchmark) and by about 12% for Cutlass (sgemm).",
+   "source": "Section 5.3.1; Section 7.4",
+   "access": "full"
+  },
+  {
+   "eid": "W2-031",
+   "kind": "PRIOR",
+   "work": "Energy-efficient Mechanisms for Managing Thread Context in Throughput Processors (Gebhart et al.), ISCA 2011",
+   "fact": "Section 3.2 describes a two-level scheduler that 'partitions warps into an active set eligible for execution and an inactive pending set', and states 'We choose to suspend active warps when they consume a value produced by a long latency operation'; instructions marked by the compiler as sourcing an operand produced by a long-latency operation trigger the suspension.",
+   "source": "Section 3.2",
+   "access": "full"
+  },
+  {
+   "eid": "W2-032",
+   "kind": "PRIOR",
+   "work": "Energy-efficient Mechanisms for Managing Thread Context in Throughput Processors (Gebhart et al.), ISCA 2011",
+   "fact": "Section 5.2 reports a two-level scheduler with 8 active warps achieves nearly identical performance to all 32 warps active, and 6 active warps lose 1% on compute and 5% on graphics shaders; the abstract reports the active thread count can be reduced by a factor of 4 with minimal performance impact, giving a 36% reduction of register file energy.",
+   "source": "Section 5.2; Abstract",
+   "access": "full"
+  },
+  {
+   "eid": "W2-034",
+   "kind": "PRIOR",
+   "work": "Energy-efficient Mechanisms for Managing Thread Context in Throughput Processors (Gebhart et al.), ISCA 2011",
+   "fact": "The baseline SM has 32 threads per warp and 32 warps (1024 threads) and a main register file of 32 banks totalling 128KB per SM; Section 1 states the 6-entry per-thread register file cache is 21x smaller than the main register file.",
+   "source": "Sections 1, 2.1, 3.1",
+   "access": "full"
+  },
+  {
+   "eid": "W2-042",
+   "kind": "PRIOR",
+   "work": "Analyzing CUDA Workloads Using a Detailed GPU Simulator (Bakhoda et al.), ISPASS 2009",
+   "fact": "The abstract states 'running fewer threads concurrently than on-chip resources might otherwise allow can improve performance by reducing contention in the memory system'; Section 4.7 reports AES and MUM see 8.6x and 5.4x higher average memory latency at 200% vs 50% resources and states 'always scheduling the maximal number of CTAs supported by a shader core is not always the best scheduling policy'.",
+   "source": "Abstract; Section 4.7; Figure 16",
+   "access": "full"
+  },
+  {
+   "eid": "W2-048",
+   "kind": "PRIOR",
+   "work": "Neither More Nor Less: Optimizing Thread-level Parallelism for GPGPUs (Kayiran et al.), PACT 2013",
+   "fact": "The abstract reports the proposed CTA scheduler (DYNCTA) 'provides 28% average improvement in performance compared to the existing CTA scheduler'; Section I states 'The average IPC improvement across all 31 applications with optimal TLP over maximum TLP is 39% (25% geometric mean)'.",
+   "source": "Abstract; Section I; Conclusions",
+   "access": "full"
+  },
+  {
+   "eid": "W2-052",
+   "kind": "PRIOR",
+   "work": "Cache-Conscious Wavefront Scheduling (Rogers, O'Connor, Aamodt), MICRO 2012",
+   "fact": "The abstract reports an estimated cost of 0.17% total chip area and a harmonic mean 24% performance improvement over previously proposed scheduling policies; Section 5.1 gives the 24% as the harmonic mean across the highly and moderately cache-sensitive benchmarks, and reports a harmonic mean 63% improvement over a simple greedy wavefront scheduler (and 72% over 2LVL-GTO) on highly cache-sensitive benchmarks; Section 5.7 gives 0.026 mm2 per core at 55nm, 0.78 mm2 for 30 cores, 0.17% of GeForce GTX 285 area.",
+   "source": "Abstract; Sections 5.1, 5.7",
+   "access": "full"
+  },
+  {
+   "eid": "W2-056",
+   "kind": "PRIOR",
+   "work": "Improving GPU Performance via Large Warps and Two-Level Warp Scheduling (Narasiman et al.), MICRO 2011",
+   "fact": "Section 3.2 describes grouping concurrently executing warps into fixed-size fetch groups, prioritizing one group with round-robin inside it, and switching groups once all its warps stall on a long-latency operation; it states pure round-robin 'tends to make all warps arrive at the same long latency operation at roughly the same time'; Section 5.3 reports a fetch group size of 8 warps works best.",
+   "source": "Sections 3.2, 5.3",
+   "access": "full"
+  },
+  {
+   "eid": "W2-059",
+   "kind": "PRIOR",
+   "work": "OWL: Cooperative Thread Array Aware Scheduling Techniques for Improving GPGPU Performance (Jog et al.), 2013; Pure page lists ACM SIGPLAN Notices 48(4):395-406 (ASPLOS proceedings issue not named on page)",
+   "fact": "The abstract describes four coordinated schemes: CTA-aware two-level warp scheduling, locality-aware warp scheduling, bank-level-parallelism-aware warp scheduling, and opportunistic memory-side prefetching; on a 28-core GPGPU platform with highly memory-intensive applications it reports 33% average improvement over round-robin warp scheduling.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W2A-02",
+   "kind": "PRIOR",
+   "work": "Vortex master 3fb83fda",
+   "fact": "VX_warp_sched.sv selects 'the slice's lowest ready warp': ready_warps = active_warps & ~stalled_warps, preferred_warps = ready_warps & ~ibuf_full, and a VX_priority_encoder picks the lowest-index candidate; with L1 enabled, once every ibuffer of the core is full any ready warp may fetch. VX_warp_sched_ctx.sv describes per-warp state as active, stalled, thread mask, PC, trap CSRs, ibuffer occupancy and in-flight instruction count.",
+   "source": "hw/rtl/core/VX_warp_sched.sv:213-235; hw/rtl/core/VX_warp_sched_ctx.sv:16-17",
+   "access": "source"
+  },
+  {
+   "eid": "W3-005",
+   "kind": "PRIOR",
+   "work": "Horowitz, Computing's Energy Problem (and what we can do about it), ISSCC 2014",
+   "fact": "At 45 nm, 0.9 V, the paper gives about 70 pJ per instruction for a simple in-order processor ('vs. a few pJ for an operation'), with an I-cache access of 25 pJ and a register-file access of 6 pJ in that breakdown, 20 pJ for a first-level cache fetch, and 1 to 2 nJ for a DRAM access ('a couple of orders-of-magnitude higher'); for the machine discussed in Sec. 5 it states over 50% of die energy is dissipated in caches and register files.",
+   "source": "Sec. 5; Sec. 6; Fig. 1.1.9 (per-operation values in the figure itself are not legible in the retrieved copy and are not used)",
+   "access": "full"
+  },
+  {
+   "eid": "W3-006",
+   "kind": "PRIOR",
+   "work": "Barroso, Hoelzle, Ranganathan, The Datacenter as a Computer, 3rd ed. (2018; Springer open-access reprint 2022)",
+   "fact": "Chapter 6 defines TCO = data center depreciation + data center Opex + server depreciation + server Opex, and expresses facility cost 'in terms of dollars per critical watt' (about $9-13/W for large enterprise centers, $7-9/W for newer builds; $12/W over 12 years is $0.08/W per month, $0.13 with 8% financing). Electricity enters as a price (6.7 cents/kWh in case A, $0.10/kWh in case B). In case B data center costs are 44%, energy 19% and server costs 36% of TCO; in case A server amortization alone is 61.9%.",
+   "source": "Ch. 6 intro; Sec. 6.1; Sec. 6.2; Sec. 6.3, Figs. 6.1-6.2",
+   "access": "full"
+  },
+  {
+   "eid": "W3-007",
+   "kind": "PRIOR",
+   "work": "Hennessy and Patterson, A New Golden Age for Computer Architecture, Communications of the ACM 62(2), 2019",
+   "fact": "The article states Dennard scaling 'faded to almost nothing by 2012' and that inefficiency now limits performance improvement to a few percent per year; it gives four reasons domain-specific architectures are more efficient (a more efficient form of parallelism for the domain, software-controlled memories, reduced precision such as 4-, 8- or 16-bit integers for inference, and domain-specific languages), reports TPU v1 29x faster than a general-purpose CPU on its inference workloads, and calls the stream of new DNN designs 'This avalanche of DNN architectures'.",
+   "source": "Sections on the end of Dennard scaling and Moore's law; 'Domain-specific architectures'",
+   "access": "full"
+  },
+  {
+   "eid": "W3-008",
+   "kind": "PRIOR",
+   "work": "Foster (Siemens/Mentor), 'Part 5: The 2012 Wilson Research Group Functional Verification Study', Verification Horizons blog (15 Jul 2013)",
+   "fact": "For non-FPGA projects the post reports mean project time spent in verification of 49% (2007 study) and 56% (2010 and 2012 studies), a 75% rise in the mean peak number of verification engineers over five years, and on average a one-to-one ratio of peak design to verification engineers; it states many FPGA projects spend less time in verification.",
+   "source": "Sections on time spent in verification and verification engineers",
+   "access": "full"
+  },
+  {
+   "eid": "W3-011",
+   "kind": "PRIOR",
+   "work": "Esmaeilzadeh, Blem, St. Amant, Sankaralingam, Burger, Dark Silicon and the End of Multicore Scaling, ISCA 2011 (talk slides)",
+   "fact": "The slides state 'Result: designs are power, not area, limited', name 'Power + Limited Parallelism' as sources of dark silicon, and project that 'The best designs speed up 14% per year rather than the recent trend of 34% per year' (best organization 3.7x against an 18x target). Per-node dark-silicon fractions appear on a slide but could not be paired with nodes in the retrieved copy and are not used.",
+   "source": "Slides 'Why Diminishing Returns?', 'Dark Silicon', 'Multicore Era Projections'",
+   "access": "full"
+  },
+  {
+   "eid": "W3-016",
+   "kind": "PRIOR",
+   "work": "Volkov, Better Performance at Lower Occupancy, talk slides, UC Berkeley, 22 Sep 2010 (copy hosted by sambuz.com; Micikevicius's GTC 2010 slides cite it as talk 2238 at GTC 2010)",
+   "fact": "The slides report faster library kernels at lower occupancy (CUFFT 2.2 to 2.3: 33% to 17% occupancy, 45 to 93 Gflop/s; CUBLAS 1.1 to 2.0: 67% to 33%, 128 to 204 Gflop/s), threads needed for full utilization on GTX480 falling from 576 at ILP=1 to 192 at ILP=4, '87% of pin bandwidth at only 8% occupancy', and matrix multiply rising from 242 to 485 Gflop/s as occupancy fell to 33%; under 'Fallacy' it states that increasing occupancy is not the only way to hide latency: 'increasing ILP is another way'.",
+   "source": "Slides 3, 14-24, 38, 52-64",
+   "access": "full"
+  },
+  {
+   "eid": "W3-017",
+   "kind": "PRIOR",
+   "work": "Heroux and Dongarra, Toward a New Metric for Ranking High Performance Computing Systems, Sandia report SAND2013-4744 (June 2013)",
+   "fact": "The report states 'HPL rankings of computer systems are no longer so strongly correlated to real application performance'; many important calculations 'have much lower computation-to-data-access ratios, access memory irregularly'; and 'designing a system for good HPL performance can actually lead to design choices that are wrong' for the real application mix, possibly adding unnecessary components or complexity.",
+   "source": "Introduction and sections on HPL relevance and Type 1/Type 2 patterns",
+   "access": "full"
+  },
+  {
+   "eid": "W3-018",
+   "kind": "PRIOR",
+   "work": "Gupta, Kim, Lee, Tse, Lee, Wei, Brooks, Wu, Chasing Carbon: The Elusive Environmental Footprint of Computing, arXiv 2011.02839 (2020; HPCA 2021)",
+   "fact": "The abstract separates emissions from operational energy use and from hardware manufacturing and infrastructure, states that operational emissions are falling while the overall footprint keeps rising, and states that 'most emissions related to modern mobile and data-center equipment come from hardware manufacturing and infrastructure'.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W3-021",
+   "kind": "PRIOR",
+   "work": "Amert, Otterness, Yang, Anderson, Smith, GPU Scheduling on the NVIDIA TX2: Hidden Details Revealed, RTSS 2017",
+   "fact": "The paper states GPUs 'tend to be closed-source \"black boxes\"' with undisclosed features, that 'For certification to be tenable, such features must be documented', that sharing across processes with separate address spaces was 'less deterministic' (time slicing adds overhead and execution-time variation), that NULL-stream use 'is problematic if real-time predictability and efficient platform utilization are desired', and that high-priority streams can starve low-priority ones while priorities had no effect across processes.",
+   "source": "Abstract; Sec. 1; Secs. 4.1-4.2; Sec. 5; Appendix A",
+   "access": "full"
+  },
+  {
+   "eid": "W3-024",
+   "kind": "PRIOR",
+   "work": "Micikevicius, Analysis-Driven Optimization, GTC 2010 (NVIDIA slides)",
+   "fact": "Slide 49 ('Latency: Optimization') recommends processing 'several output elements per thread' because this 'gives more independent memory and arithmetic instructions' that get pipelined, and refers to 'Vasily Volkov's talk 2238 at GTC 2010 for a detailed treatment'.",
+   "source": "Slide 49",
+   "access": "full"
+  },
+  {
+   "eid": "W4-091",
+   "kind": "PRIOR",
+   "work": "Timothy G. Rogers, Mike O'Connor, Tor M. Aamodt, \"Cache-Conscious Wavefront Scheduling\" (CCWS), MICRO-45, 2012 (IEEE/ACM, pp. 72-83, DOI 10.1109/MICRO.2012.16)",
+   "fact": "Section 1 classifies locality where data is \"initially referenced and re-referenced from the same wavefront as intra-wavefront locality\". Data \"initially referenced by one wavefront and re-referenced by another is classified as inter-wavefront locality\". It states that \"the majority of data reuse observed in our HCS benchmarks comes from intra-wavefront locality\" (Fig. 1, unbounded L1D, 128B lines). Section 3.3.2: \"CCWS operates by preventing loads that are predicted to interfere with intra-wavefront locality from issuing through a 'Can Issue' bit vector\". Section 3.3.3: the lost intra-wavefront locality detector (LLD) uses a victim tag array (VTA). Its sets \"are sub-divided among the all the wavefront contexts supported on this core\", and it \"only stores cache tags and does not store line data\". When a miss reserves a line in the L1D, \"the wavefront ID (WID) of the wavefront reserving that line is written in addition to the tag\". On eviction, \"its tag information is written to that wavefront's portion of the VTA\". On an L1D miss the VTA is probed. A hit in that wavefront's portion signals that \"a wavefront has missed on a cache line that may have been a hit if that wavefront had more exclusive access to the L1D cache\". Section 3.3.4: lost-locality scores (LLS) \"are stored in a max heap\" and \"decrease by one point every cycle until they reach the base locality score\". The system works by \"preventing the wavefronts with the smallest LLS from issuing load instructions\".",
+   "source": "Section 1 and Fig. 1 (p. 72); Sections 3.3.2-3.3.4 and Fig. 5 (pp. 74-75)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-092",
+   "kind": "PRIOR",
+   "work": "Timothy G. Rogers, Mike O'Connor, Tor M. Aamodt, \"Divergence-Aware Warp Scheduling\" (DAWS), MICRO-46, Davis CA, December 2013 (ACM, pp. 99-110, DOI 10.1145/2540708.2540718)",
+   "fact": "Abstract: DAWS \"introduces a divergence-based cache footprint predictor to estimate how much L1 data cache capacity is needed to capture intra-warp locality in loops\". \"Predictor estimates are created from an online characterization of memory divergence and runtime information about the level of control flow divergence in warps\". It contrasts Cache-Conscious Wavefront Scheduling, \"which makes reactive scheduling decisions based on detected cache thrashing\", with DAWS, which \"makes proactive scheduling decisions based on cache usage predictions\". Section 4.2 classifies each static load in a loop on \"two criteria, memory divergence ... and loop trip repetition\". Section 4.2.1 defines loads as completely diverged, \"completely converged\" or \"somewhat diverged\". It states that \"memory divergence behaviour can be characterized on a per-PC basis\" (Fig. 5, BFS). For footprint prediction, DAWS will \"assume the worst possible case\", and \"Exploring branch prediction is beyond the scope of this work\". Section 4.2.2 says loads hitting the same line get the same \"repetition ID\", and \"only one load from each repetition ID is counted\". Section 5 says \"Warp 0's active mask is used to predict that warp 0 will access 32 cache lines (one for each active lane)\". When adding a warp's prediction pushes the total past the effective cache size, \"that warp is prevented from issuing loads\". \"When a warp exits the loop its predicted footprint is cleared\". Section 5.2 says Profiled-DAWS \"requires that loops with intra-warp locality be known in advance of running the kernel\". For Detected-DAWS, \"The only requirement ... is that the compiler mark the beginning and ending of the program's loops\". It detects divergence and repetition at runtime by following \"a sampling warp through a loop\".",
+   "source": "Abstract (p.99); Section 4.2 and 4.2.1 with Fig. 5 (pp.102-103); Section 4.2.2 (p.103); Section 5 with Fig. 6 (pp.103-104); Section 5.2 Detected-DAWS (pp.105-106)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-093",
+   "kind": "PRIOR",
+   "work": "Adwait Jog, Onur Kayiran, Asit K. Mishra, Mahmut T. Kandemir, Onur Mutlu, Ravishankar Iyer, Chita R. Das, \"Orchestrated Scheduling and Prefetching for GPGPUs\", ISCA 2013 (ACM)",
+   "fact": "Footnote 1 (Section 1): \"Two warps that have consecutive IDs are called consecutive warps\"; \"Due to the way data is usually partitioned across different warps, it is very likely that consecutive warps access nearby cache blocks\". Abstract: existing schedulers \"schedule consecutive warps, which are likely to access nearby cache blocks and thus prefetch accurately for one another, back-to-back in consecutive cycles\". The abstract says this either causes prefetches to be generated \"too close to the time their corresponding addresses are actually demanded by another warp\" or requires prefetchers \"to correctly predict the addresses required by a future 'far-ahead' warp\". Section 1 calls predicting for a \"far-ahead\", non-consecutive warp \"fundamentally more difficult\" for two reasons: \"non-consecutive warps do not exhibit high spatial locality among each other\", and the far-ahead warp's schedule time \"may vary depending on the other warp scheduling decisions\". Section 1 describes the prefetch-aware (PA) scheduler's core idea as \"to separate in time the scheduling of consecutive warps\", so that \"a simple prefetcher can issue prefetches for the next N cache blocks\". It also says the PA scheduler \"places non-consecutive warps in the same fetch group\". Section 4.2: a spatial locality detector tracks misses per \"macro-block\" of 512 bytes (\"4 cache blocks\") in a per-core table that is \"a fully-associative 64-entry table\". A macro-block is \"hot if at least C cache blocks in the macro-block were requested\" (\"We set C to 2\"). The prefetcher then requests \"the cache lines in the hot macro-block that have not yet been demanded\".",
+   "source": "Abstract; Section 1 and footnote 1; Section 4.2 (Spatial Locality Detection Based Prefetching)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-094",
+   "kind": "PRIOR",
+   "work": "Yunho Oh, Keunsoo Kim, Myung Kuk Yoon, Jong Hyun Park, Yongjun Park, Won Woo Ro, Murali Annavaram, \"APRES: Improving Cache Efficiency by Exploiting Load Characteristics on GPUs\", 2016 ACM/IEEE 43rd Annual International Symposium on Computer Architecture (ISCA 2016), DOI 10.1109/ISCA.2016.26",
+   "fact": "Abstract: scheduling for hits first \"is required to predict which warp will hit the cache in the near future\". It also says: \"Without directly predicting future cache hit/miss for each warp, APRES creates a group of warps that will execute the same load instruction in the near future\". This relies on the observation that \"the locality behavior tends to be consistent regardless of warp ID\". The Abstract continues: if the first executed warp in the group hits, the load is treated as \"a high locality type\" and APRES \"prioritizes all warps in the group\". If the first warp misses, the load is \"considered as a strided type\" and APRES generates prefetch requests for the other warps in the group. Section IV.A (Locality Aware Warp Scheduling, LAWS, Fig. 6): LAWS groups \"warps that executed the same static load previously\" because warps \"share the same kernel code, and tend to execute a similar sequence of instructions\". The grouping key is the \"LLPC (last load PC)\". Section III.B: stride is calculated \"by dividing the difference of the two addresses by the difference of the warp IDs\". For SRAD, \"78.2% and 75.0% of accesses from the two loads have the regular stride value of 16,384\" (Table I). Section IV.B (Scheduling Aware Prefetching, Fig. 9): the Prefetch Table stores \"the PC address, the warp ID which lastly issues the load, and the memory address\" plus a stride. SAP prefetches \"only when the inter-warp stride currently calculated matches\" the stored value. Example: \"2000 + (-1) * 100 = 1900\". Table II and Section IV.C give the total hardware cost as \"724 Bytes\" per SM.",
+   "source": "Abstract; Section III.B and Table I; Section IV.A (LAWS, Fig. 6); Section IV.B (Scheduling Aware Prefetching, Fig. 9); Section IV.C and Table II",
+   "access": "full"
+  },
+  {
+   "eid": "W4-095",
+   "kind": "PRIOR",
+   "work": "Rogers, O'Connor, Aamodt, \"Cache-Conscious Wavefront Scheduling\", IEEE/ACM MICRO 2012 (pp. 72-83)",
+   "fact": "The paper splits L1D reuse into \"intra-wavefront locality\" (data \"initially referenced and re-referenced from the same wavefront\") and \"inter-wavefront locality\". It states that \"the majority of data reuse observed in our HCS benchmarks comes from intra-wavefront locality\" (Fig. 1, unbounded L1D, 128B lines). CCWS is \"a wavefront scheduler that reacts to access level feedback from the L1D cache and a victim tag array (VTA)\". When the L1D reserves a line, \"the wavefront ID (WID) of the wavefront reserving that line is written in addition to the tag\". On eviction, the tag is written to \"that wavefront's portion of the VTA\". A later L1D miss that hits in that wavefront's VTA portion signals that the wavefront \"missed on a cache line that may have been a hit if that wavefront had more exclusive access\". These signals raise per-wavefront \"lost-locality scores (LLS)\", which are kept in a max heap. CCWS prevents \"loads that are predicted to interfere with intra-wavefront locality from issuing\" through a \"Can Issue\" bit vector.",
+   "source": "Sec. 1 and Fig. 1; Sec. 3.3.1 (High-Level Description); Sec. 3.3.2 (Effect on Baseline Issue Logic, \"Can Issue\" bit vector); Sec. 3.3.3 (Lost Intra-Wavefront Locality Detector); Sec. 3.3.4 (Locality Scoring System Operation); Fig. 5",
+   "access": "full"
+  },
+  {
+   "eid": "W4-096",
+   "kind": "PRIOR",
+   "work": "Timothy G. Rogers, Mike O'Connor, Tor M. Aamodt, \"Divergence-Aware Warp Scheduling\", MICRO-46 (ACM/IEEE International Symposium on Microarchitecture), Davis CA, December 2013",
+   "fact": "Abstract: DAWS \"introduces a divergence-based cache footprint predictor to estimate how much L1 data cache capacity is needed to capture intra-warp locality in loops\". The \"predictor estimates are created from an online characterization of memory divergence and runtime information about the level of control flow divergence in warps\". The abstract also says CCWS \"makes reactive scheduling decisions based on detected cache thrashing\", while DAWS \"makes proactive scheduling decisions based on cache usage predictions\". Sec. 4.2: \"All loads predicted to reference the same cache line are assigned the same repetition ID\". This classification \"is done either by the compiler ... or by hardware\". Sec. 5.1 (Profiled-DAWS): a \"static load classification table\" holds each load's loop PC, an IsDiv flag and a RepID. Profiled-DAWS fills it \"when a kernel is launched\", and the values \"are based on profiling information from previous runs of the kernel\". Detected-DAWS instead classifies loads in hardware (Sec. 5.2.2). The \"cache footprint prediction table\" has \"one entry for each warp issue slot on the core\", and each entry holds \"the predicted footprint (in cache lines)\" and the loop PC. To find loop bounds, \"we require that the compiler adds markers to the first and last instruction of each loop\". Sec. 5.1.1: a diverged load \"contributes as many cache lines as there are active threads\". A converged load (\"and there is more than one thread active\") \"contributes two cache lines\". Each repetition group \"is only counted once\".",
+   "source": "Abstract; Sec. 4.2 (Static Load Classification, repetition ID); Sec. 5.1 (static load classification table, cache footprint prediction table, compiler loop markers); Sec. 5.1.1 (Warp-Based Cache Footprint Prediction); Sec. 5.2.2 (hardware classification in Detected-DAWS)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-097",
+   "kind": "PRIOR",
+   "work": "Oh, Kim, Yoon, Park, Park, Ro, Annavaram, \"APRES: Improving Cache Efficiency by Exploiting Load Characteristics on GPUs\", ISCA 2016",
+   "fact": "The abstract lists three observations. \"certain static load instructions tend to generate memory addresses having very high locality\". Loads without locality can still \"show highly strided access pattern\". \"the locality behavior tends to be consistent regardless of warp ID\". It states that \"it is required to predict which warp will hit the cache in the near future\". APRES \"first groups warps that are predicted to execute the same load instruction in the near future\". Its Locality Aware Warp Scheduler (LAWS) does this \"by grouping warps that executed the same static load previously\". If the first warp in a group hits, \"the load is considered as a high locality type\" and all warps in the group are prioritized. If it misses, the load is treated as \"a strided type\" and APRES \"generates prefetch requests for the other warps in the group\".",
+   "source": "Abstract; Sec. 1 (Introduction); Sec. 4 (Architecture, LAWS description, Fig. 5)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-098",
+   "kind": "PRIOR",
+   "work": "Jog, Kayiran, Mishra, Kandemir, Mutlu, Iyer, Das, \"Orchestrated Scheduling and Prefetching for GPGPUs\", ISCA 2013 (Tel Aviv)",
+   "fact": "Abstract: existing warp scheduling policies \"schedule consecutive warps, which are likely to access nearby cache blocks and thus prefetch accurately for one another, back-to-back in consecutive cycles\", which \"causes prefetches to be generated by a warp too close to the time their corresponding addresses are actually demanded by another warp\". Footnote 1: \"Two warps that have consecutive IDs are called consecutive warps. Due to the way data is usually partitioned across different warps, it is very likely that consecutive warps access nearby cache blocks.\" Sec. 1: \"accurately predicting the addresses required by a 'far-ahead', non-consecutive warp is fundamentally more difficult than accurately predicting the addresses required by the next consecutive warp\". Sec. 3.1: \"the sets of addresses required by two non-consecutive warps may have no predictable relationship with each other\". Sec. 1: the PA scheduler \"places non-consecutive warps in the same fetch group\"; with consecutive warps separated in time, \"a simple prefetcher can issue prefetches for the next N cache blocks, which are likely to be completed by the time the consecutive warps that need them are scheduled.\"",
+   "source": "Abstract; Sec. 1 Introduction (incl. footnote 1); Sec. 3.1 (Shortcomings of the State-of-the-Art Warp Schedulers)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-099",
+   "kind": "PRIOR",
+   "work": "NVIDIA, CUDA Programming Guide, Sec. 4.15 \"L2 Cache Control\" (vendor documentation)",
+   "fact": "Sec. 4.15.2: \"An access policy window specifies a contiguous region of global memory\" together with a persistence property for L2 accesses in that region. The guide sets the window on a CUDA stream (\"set an L2 persisting access window using a CUDA Stream\", via cudaStreamSetAttribute) and on a graph node (\"L2 persistence can also be set for a CUDA Graph Kernel Node\"). \"The hitRatio parameter can be used to specify the fraction of accesses that receive the hitProp property.\" Sec. 4.15.3 defines three properties. With streaming, accesses \"are less likely to persist in the L2 cache\". With persisting, accesses \"are more likely to persist in the L2 cache\". Normal \"forcibly resets previously applied persisting access property to a normal status\".",
+   "source": "Sec. 4.15.2 (L2 Policy for Persisting Accesses); Sec. 4.15.3 (L2 Access Properties)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-100",
+   "kind": "PRIOR",
+   "work": "NVIDIA, CUDA C++ Best Practices Guide, Sec. 10.2.2 L2 Cache (vendor documentation)",
+   "fact": "Sec. 10.2.2.1 (L2 Cache Access Window): \"A portion of the L2 cache can be set aside for persistent accesses to a data region in global memory.\" \"The access policy window requires a value for hitRatio and num_bytes.\" In the section's code example, comments describe base_ptr as \"Global Memory data pointer\" and num_bytes as \"Number of bytes for persisting accesses\" \"(Must be less than cudaDeviceProp::accessPolicyMaxWindowSize)\". Sec. 10.2.2.2 (Tuning the Access Window Hit-Ratio): \"The hitRatio parameter can be used to specify the fraction of accesses that receive the hitProp property\"; \"if the hitRatio value is 0.6, 60% of the memory accesses in the global memory region have the persisting property and 40% of the memory accesses have the streaming property.\"",
+   "source": "Sec. 10.2.2.1 L2 Cache Access Window (prose and code-example comments); Sec. 10.2.2.2 Tuning the Access Window Hit-Ratio",
+   "access": "full"
+  }
+ ]
+}

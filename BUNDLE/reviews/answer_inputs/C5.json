@@ -1,0 +1,953 @@
+{
+ "cluster": "C5",
+ "name": "Sharing, waiting and worst cases",
+ "statement_note": "Cluster C5 (Sharing, waiting and worst cases): statement terms linked to its questions are \"performance\" (2). The statement contains no term naming multiple programs or users sharing the GPU, how long tasks wait, deadlines, fairness, worst-case behaviour, or CPU-GPU sharing.",
+ "questions": [
+  {
+   "id": "1.1.4",
+   "text": "Would the problem appear with a single program running alone, or only when several compete?",
+   "method": "ARG",
+   "method_secondary": "SRC",
+   "study_item": "Single program already needs it (M-001); multi-program not supported (V047)",
+   "evidence_ids": [
+    "V047",
+    "W1-059"
+   ]
+  },
+  {
+   "id": "2",
+   "text": "Ideal by what measure?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Roll-up of 2.x",
+   "evidence_ids": [
+    "S011",
+    "S028",
+    "S072"
+   ]
+  },
+  {
+   "id": "2.1.4",
+   "text": "Does whoever pays for the hardware have a goal distinct from whoever uses it?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "TCO source exists; suffices",
+   "evidence_ids": [
+    "W1-067",
+    "W3-006"
+   ]
+  },
+  {
+   "id": "2.1.5",
+   "text": "Should one user's work be able to slow down another's?",
+   "method": "LIT",
+   "method_secondary": "SRC",
+   "study_item": "Isolation lit exists; Vortex single resident kernel (V047). Not SIM",
+   "evidence_ids": [
+    "V052",
+    "V057",
+    "V058",
+    "W1-060",
+    "W1-062",
+    "W1-067",
+    "W3-020"
+   ]
+  },
+  {
+   "id": "2.2",
+   "text": "Finish one task fast, or finish many tasks in total?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Latency vs throughput framing",
+   "evidence_ids": [
+    "S036",
+    "W1-060",
+    "W2-066"
+   ]
+  },
+  {
+   "id": "2.2.2",
+   "text": "How long is too long to wait for one task?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Missing: tail-latency/QoS source",
+   "evidence_ids": [
+    "V057",
+    "W1-059",
+    "W4-065",
+    "W4-066",
+    "W4-067",
+    "W4-068",
+    "W4-069",
+    "W4-070",
+    "W4-071",
+    "W4-072",
+    "W4-073",
+    "W4-074",
+    "W4-075"
+   ]
+  },
+  {
+   "id": "2.2.3",
+   "text": "Does the average wait matter more, or the worst wait?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Missing: avg-vs-worst wait source",
+   "evidence_ids": [
+    "V089",
+    "W1-060",
+    "W1-062",
+    "W4-065",
+    "W4-066",
+    "W4-067",
+    "W4-068",
+    "W4-069",
+    "W4-070",
+    "W4-071",
+    "W4-072",
+    "W4-073",
+    "W4-074"
+   ]
+  },
+  {
+   "id": "2.2.4",
+   "text": "Do some tasks come with deadlines that others lack?",
+   "method": "SRC",
+   "method_secondary": "LIT",
+   "study_item": "No deadline/QoS in Vortex (V060); real-time lit exists",
+   "evidence_ids": [
+    "V053",
+    "V054",
+    "V060",
+    "W1-061"
+   ]
+  },
+  {
+   "id": "2.4",
+   "text": "Which measure is the objective, and which are only constraints?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "V060",
+    "W3-011"
+   ]
+  },
+  {
+   "id": "2.4.1",
+   "text": "What makes a measure something to push as far as possible, rather than merely satisfy?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "W3-020"
+   ]
+  },
+  {
+   "id": "2.4.2",
+   "text": "Once a constraint is met, does doing better on it count for anything?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "V092",
+    "W3-020"
+   ]
+  },
+  {
+   "id": "2.4.4",
+   "text": "Can a constraint become the objective when it grows tight?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Power-cap-as-objective (GPU Boost notes)",
+   "evidence_ids": [
+    "W3-011",
+    "W3-022"
+   ]
+  },
+  {
+   "id": "4.3.5",
+   "text": "Does a program's character change when other programs share the chip with it?",
+   "method": "SRC",
+   "method_secondary": "LIT",
+   "study_item": "Single resident kernel (V047); not SIM",
+   "evidence_ids": [
+    "V047",
+    "W1-062"
+   ]
+  },
+  {
+   "id": "5.3.2",
+   "text": "Which choices are made only when work arrives or finishes?",
+   "method": "SRC",
+   "method_secondary": "",
+   "study_item": "KMU dispatch, wspawn, warp exit",
+   "evidence_ids": [
+    "V042",
+    "V043",
+    "V055",
+    "V063",
+    "W1-059",
+    "W2-012"
+   ]
+  },
+  {
+   "id": "5.5.5",
+   "text": "When the compiler and the hardware both shape the same choice, whose decision prevails?",
+   "method": "LIT",
+   "method_secondary": "SRC",
+   "study_item": "Existing 17 suffice",
+   "evidence_ids": [
+    "S041",
+    "W1-001",
+    "W1-002",
+    "W1-004",
+    "W1-007",
+    "W1-008",
+    "W1-047",
+    "W1-050",
+    "W1-053",
+    "W2-014",
+    "W2-021",
+    "W2-022",
+    "W2-025",
+    "W2-026",
+    "W2-036",
+    "W2A-04",
+    "W3-002"
+   ]
+  },
+  {
+   "id": "6.2",
+   "text": "What information would it need to decide well?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "W3-003"
+   ]
+  },
+  {
+   "id": "6.2.1",
+   "text": "What would it need to know about how long each group of threads will run?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Existing 4",
+   "evidence_ids": [
+    "W1-028",
+    "W1-029",
+    "W1-058",
+    "W3-020"
+   ]
+  },
+  {
+   "id": "6.4.6",
+   "text": "How far should the scheduler trust information supplied by others?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Existing 4",
+   "evidence_ids": [
+    "V048",
+    "W1-011",
+    "W1-053",
+    "W3-002"
+   ]
+  },
+  {
+   "id": "7.2.1",
+   "text": "Can an all-knowing scheduler be defined precisely enough to compute what it would do?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Scheduling NP-hardness, Belady",
+   "evidence_ids": [
+    "W3-003",
+    "W3-004"
+   ]
+  },
+  {
+   "id": "7.3.4",
+   "text": "How many alternative designs must be tried before one can be called ideal?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "S017",
+    "S061",
+    "V103"
+   ]
+  },
+  {
+   "id": "8.2.2",
+   "text": "What changes when the GPU shares its chip and memory with the CPU?",
+   "method": "ARG",
+   "method_secondary": "SIM",
+   "study_item": "Higher DRAM latency as shared-memory proxy (approx.)",
+   "evidence_ids": [
+    "M-005",
+    "M-019",
+    "S033",
+    "S060",
+    "V061"
+   ]
+  },
+  {
+   "id": "8.2.3",
+   "text": "What changes when many users share one chip instead of one owning it?",
+   "method": "SRC",
+   "method_secondary": "LIT",
+   "study_item": "V047, V060; not SIM",
+   "evidence_ids": [
+    "V047",
+    "V052",
+    "V057",
+    "V058",
+    "V059",
+    "V060",
+    "W1-059",
+    "W1-062",
+    "W1-067"
+   ]
+  },
+  {
+   "id": "8.4.1",
+   "text": "What counts as badly wrong?",
+   "method": "ARG",
+   "method_secondary": "SRC",
+   "study_item": "Stall timeout (V066)",
+   "evidence_ids": [
+    "V029",
+    "V048",
+    "V066",
+    "V089",
+    "W1-049",
+    "W1-058"
+   ]
+  },
+  {
+   "id": "8.4.3",
+   "text": "Can its worst-case behaviour be known in advance?",
+   "method": "LIT",
+   "method_secondary": "SRC",
+   "study_item": "Existing 7",
+   "evidence_ids": [
+    "V057",
+    "V066",
+    "W1-060",
+    "W1-061",
+    "W1-062",
+    "W1-067",
+    "W3-021"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "eid": "M-005",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "With a fixed DRAM latency added through VX_CFG_PLATFORM_MEMORY_LATENCY (threads=4), speedup from 1 to 16 warps is vecadd: +0 8.97x, +100 8.58x, +200 9.76x, +400 7.72x; sgemv: +0 6.13x, +100 6.95x, +200 7.54x, +400 7.64x; sgemm: +0 7.79x, +100 8.02x, +200 8.02x, +400 7.63x; gain from 8 to 16 warps is vecadd: +0 1.23x, +400 1.76x; sgemv: +0 1.00x, +400 1.77x; sgemm: +0 1.06x, +400 1.42x. At +400 cycles and 16 warps vecadd still has 51% scheduler idle (versus 24% with no added latency) and an average load latency of 153 cycles.",
+   "source": "experiments/results.csv, E2 (and E1 for +0)",
+   "access": "full"
+  },
+  {
+   "eid": "M-019",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Saturation warp count (90% of best speedup, 4 threads per warp, warps 1-32) at added DRAM latency +0/+100/+200/+400 cycles: chase.cold 1/1/1/1; vecadd 16/32/16/32; sgemm 8/16/16/16; sgemv 8/16/16/16; conv3 16/16/16/16; mstress 8/32/32/32. With DCACHE_MSHR_SIZE=16 and LSU_PENDING_LIMIT=32 pinned (their latency-0 values) at +400: chase.cold 1; vecadd 32; sgemm 16; sgemv 16; conv3 32; mstress 4.",
+   "source": "experiments/results.csv, exps E1, E2, L1p",
+   "access": "full"
+  },
+  {
+   "eid": "S011",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement uses \"performance\" as the quantity affected by the two explored quantities; the text names no specific metric such as execution time, IPC, throughput or energy.",
+   "source": "statement: \"affects performance\" / \"when performance saturates\"",
+   "access": ""
+  },
+  {
+   "eid": "S017",
+   "kind": "METHOD",
+   "work": "",
+   "fact": "The statement's prescribed exploration names no scheduling policy, scheduler variant or baseline to compare; the only varied quantities it names are the number of resident warps and threads per warp.",
+   "source": "statement: full text (Run ... explore how the number of resident warps and threads per warp affects performance)",
+   "access": ""
+  },
+  {
+   "eid": "S028",
+   "kind": "UNNAMED",
+   "work": "",
+   "fact": "Cluster C5 (Sharing, waiting and worst cases): statement terms linked to its questions are \"performance\" (2). The statement contains no term naming multiple programs or users sharing the GPU, how long tasks wait, deadlines, fairness, worst-case behaviour, or CPU-GPU sharing.",
+   "source": "statement: full text (title, three sentences)",
+   "access": ""
+  },
+  {
+   "eid": "S033",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "The abstract describes Vortex as \"a PCIe-based soft GPU that supports OpenCL and OpenGL\" and states \"we implemented the complete software and hardware stacks of Vortex on FPGA\". Section 5.1 describes host-to-FPGA transfers over PCIe via OPAE, with input data copied into FPGA local memory and results read back to host-visible shared memory [paraphrase].",
+   "source": "paper: Abstract; Section 5.1",
+   "access": ""
+  },
+  {
+   "eid": "S036",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 1 states that GPGPUs \"heavily leverage data-parallel multi-threading to maximize throughput at a relatively low energy cost.\"",
+   "source": "paper: Section 1 (Introduction)",
+   "access": ""
+  },
+  {
+   "eid": "S041",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 3.1 states \"we couldn't support predication because of RISC-V dependency\", that \"we couldn't rely on using registers to store the divergence stack\" because \"RISC-V doesn't have enough free registers\", and \"We opted for an explicit split/join instruction within the internal hardware architecture.\"",
+   "source": "paper: Section 3.1",
+   "access": ""
+  },
+  {
+   "eid": "S060",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.5 describes four simulation drivers: OPAE (Intel's AFU Simulation Environment, ASE), VLSIM (Verilator simulation of the full RTL with AFU interface and memory in software), RTLSIM (processor RTL without the AFU, emulating an SoC in which host and accelerator share one memory interface) and SIMX; \"All drivers share a common API that applications use when executing on the platform.\"",
+   "source": "paper: Section 4.5 (Hardware Simulation); Figure 8",
+   "access": ""
+  },
+  {
+   "eid": "S061",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.5 states the SIMX driver \"implements a cycle-level simulator for Vortex and is ideal for architecture design-space exploration\"; Section 6.5 states \"The simulation tools in Section 4.5 enable the design-space exploration of more complex architectures that cannot fit on FPGAs.\" The retrieved text contains no comparison of SIMX against RTL or FPGA results and states no accuracy figure.",
+   "source": "paper: Sections 4.5, 6.5",
+   "access": ""
+  },
+  {
+   "eid": "S072",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Figure 14 is captioned \"IPC results for different core configurations\"; the paper reports IPC as its performance metric in Figures 14, 18 and 19, and the text quantifies per-configuration IPC changes only for sgemm. The per-benchmark values plotted in Figure 14 were not retrieved (image).",
+   "source": "paper: Section 6.2.1; Figures 14, 18, 19",
+   "access": ""
+  },
+  {
+   "eid": "V029",
+   "kind": "DOC",
+   "work": "",
+   "fact": "core_partitioning.md states that a fixed priority to the lowest batch made a warp's dispatch latency depend on its slice, made kernel time depend on which warp took a serial role, and that the low slices could starve the high ones.",
+   "source": "docs/designs/core_partitioning.md:105-110",
+   "access": ""
+  },
+  {
+   "eid": "V042",
+   "kind": "PINS",
+   "work": "",
+   "fact": "A CTA alone in its cluster is admitted to the lowest free usable slot (priority encoder over usable & ~slot_valid) and waits only for capacity.",
+   "source": "hw/rtl/core/VX_cta_dispatch.sv:535-549; docs/designs/cta_dispatch_architecture.md:333-338",
+   "access": ""
+  },
+  {
+   "eid": "V043",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The CTA dispatcher has two FSM states: IDLE accepts one CTA, DISPATCH emits one warp per cycle until the last warp, picking free warps with a priority encoder over ~(active_warps | dispatched_warps); a CTA of N threads expands over ceil(N/NUM_THREADS) cycles.",
+   "source": "docs/designs/cta_dispatch_architecture.md:518-533",
+   "access": ""
+  },
+  {
+   "eid": "V047",
+   "kind": "LIMIT",
+   "work": "",
+   "fact": "Concurrent multi-kernel residency is listed as an open item: the fixed-stride slots assume a single resident kernel (one ctx_id at a time).",
+   "source": "docs/designs/cta_dispatch_architecture.md:837-839",
+   "access": ""
+  },
+  {
+   "eid": "V048",
+   "kind": "DOC",
+   "work": "",
+   "fact": "A cluster larger than the usable slot count is clamped: extra members land on the same core but serialize into slots, a group_barrier over the full K is documented to deadlock, and the runtime does not reject such sizes.",
+   "source": "docs/designs/cta_dispatch_architecture.md:823-830",
+   "access": ""
+  },
+  {
+   "eid": "V052",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The RTL command processor defaults to VX_CP_NUM_QUEUES = 1 and the design document states the runtime programs only queue 0.",
+   "source": "hw/rtl/VX_define.vh:32-34; docs/designs/command_processor.md:312-314",
+   "access": ""
+  },
+  {
+   "eid": "V053",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The CP resource arbiters are VX_rr_arbiter with grant_ready tied high (one-cycle, non-sticky grant); each engine's bid_priority input is marked unused.",
+   "source": "hw/rtl/cp/VX_cp_arbiter.sv:20-55",
+   "access": ""
+  },
+  {
+   "eid": "V054",
+   "kind": "PINS",
+   "work": "",
+   "fact": "vortex2.h defines queue priorities LOW, NORMAL and HIGH; Queue stores the value in priority_, and no other runtime code reads priority_.",
+   "source": "sw/runtime/include/vortex2.h:156-160,175-180; sw/runtime/common/queue.cpp:24; searched 'priority_' in sw/runtime: only vortex2_internal.h:802 and queue.cpp:24",
+   "access": ""
+  },
+  {
+   "eid": "V055",
+   "kind": "DOC",
+   "work": "",
+   "fact": "command_processor.md states that a CP engine accepts a new command only in S_IDLE, and that fetch, decode, execute and retire of successive commands in one queue are strictly serial.",
+   "source": "docs/designs/command_processor.md:282-286",
+   "access": ""
+  },
+  {
+   "eid": "V057",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The trap design document states that asynchronous preempt-from-CP, interrupts, supervisor mode and register-file/IPDOM save-restore are future work, and that for preemption 'nothing is built'.",
+   "source": "docs/designs/trap_and_exception_foundation.md:13-18,229-245",
+   "access": ""
+  },
+  {
+   "eid": "V058",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The VM design document records one global address space with no ASID (the ASID field is ignored everywhere) as a deliberate simplification.",
+   "source": "docs/designs/virtual_memory_subsystem.md:906,920-925; sw/runtime/common/vm.cpp:118",
+   "access": ""
+  },
+  {
+   "eid": "V059",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The VM status table states the RTL CP has no page walker and DEV_CAPS.VM_ENABLED = 0 on FPGA, making VM simulation-only.",
+   "source": "docs/designs/virtual_memory_subsystem.md:904",
+   "access": ""
+  },
+  {
+   "eid": "V060",
+   "kind": "ABSENT",
+   "work": "",
+   "fact": "No deadline, QoS or real-time scheduling mechanism is present; the only QoS fields are the AXI sideband signals, driven to constant 0.",
+   "source": "searched 'deadline|qos|quality of service|real-time' (case-insensitive) in hw/rtl, sim/simx, sw/runtime, docs/designs: hits only in 7 hw/rtl files, all AXI QoS sideband ports or comments; hw/rtl/libs/VX_mem_to_axi.sv:336,371 drive awqos/arqos to 4'b0000",
+   "access": ""
+  },
+  {
+   "eid": "V061",
+   "kind": "DOC",
+   "work": "",
+   "fact": "In the gem5 integration the only state both the simulated host and the device can reach is device memory; the command ring, completion slots and staging buffers are allocated there.",
+   "source": "docs/designs/vortex_gem5_integration.md:59-62",
+   "access": ""
+  },
+  {
+   "eid": "V063",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Barrier arrival increments a count; release occurs when the participating warps have all arrived and the pending event count (incremented by expect_tx, decremented by transaction completions) is zero; the release mask is the set of waiting warps and the phase bit toggles. VX_CFG_MAX_BAR_EVENTS = 32.",
+   "source": "hw/rtl/core/VX_bar_unit.sv:74-180; hw/rtl/core/VX_wctl_unit.sv:149-166; VX_config.toml:62",
+   "access": ""
+  },
+  {
+   "eid": "V066",
+   "kind": "LIMIT",
+   "work": "",
+   "fact": "A simulation-time assertion (RUNTIME_ASSERT, defined under SIMULATION) fires when every active warp has been stalled for SCHED_STALL_TIMEOUT cycles; VX_DBG_STALL_TIMEOUT = 100000 x 2^(L2+L3 enabled) x max(1, clusters x cores x warps / 64).",
+   "source": "hw/rtl/core/VX_scheduler.sv:292-327; hw/rtl/VX_platform.vh:21,41-45; VX_config.toml:575-577",
+   "access": ""
+  },
+  {
+   "eid": "V089",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG states DXA writes into shared memory and TCU WGMMA operand reads now share the LMEM DMA port round-robin, and that under the earlier fixed priority DXA starved the TCU for about 510 cycles per tiled-scatter transfer.",
+   "source": "CHANGELOG.md:128-130",
+   "access": ""
+  },
+  {
+   "eid": "V092",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The perf_gate check runs on rtlsim against checked-in golden cycle counts within +/-2%, with exact retired-instruction match and a config hash; an improvement beyond 2% also fails until a human updates the baseline.",
+   "source": "ci/testcases/core.yaml:17-21; CHANGELOG.md:254",
+   "access": ""
+  },
+  {
+   "eid": "V103",
+   "kind": "PINS",
+   "work": "",
+   "fact": "ci/roofline.py runs a kernel through blackbox.sh, searches a 25-entry knob table (threads, warps, issue width, ALU/FPU/LSU block counts, cores, ibuffer size, LSU pending size, dcache/icache/L2 size, ways, banks, MSHRs and write-back, memory banks and data size) with --config=single|random|fast|best (fast = coordinate descent) to maximize IPC, and plots a FLOP/cycle roofline; no entry in the table selects a scheduling policy.",
+   "source": "ci/roofline.py:9-31,59-85,146; AGENTS.md:129",
+   "access": ""
+  },
+  {
+   "eid": "W1-001",
+   "kind": "PRIOR",
+   "work": "Huerta et al., Analyzing Modern NVIDIA GPU Cores, arXiv 2503.20481 (2025)",
+   "fact": "The paper reports that the issue scheduler of the studied NVIDIA GPU (RTX A6000; model also applied to Turing) keeps issuing from the same warp while it is eligible and, when it switches, selects the youngest eligible warp; the authors name this Compiler Guided Greedy Then Youngest (CGGTY) and state it was confirmed only for warps of the same CTA.",
+   "source": "Sec. 5.1.2; Fig. 4",
+   "access": "full"
+  },
+  {
+   "eid": "W1-002",
+   "kind": "PRIOR",
+   "work": "Huerta et al., Analyzing Modern NVIDIA GPU Cores, arXiv 2503.20481 (2025)",
+   "fact": "Per the paper, the compiler sets a per-instruction Stall counter equal to producer latency minus the instructions between producer and first consumer; it decrements every cycle and the warp cannot issue while it is nonzero; hardware does not check RAW hazards for fixed-latency instructions, and an incorrect value gives wrong results. A Yield bit tells the scheduler not to issue from that warp in the next cycle.",
+   "source": "Sec. 5.1.1-5.1.2; Sec. 4",
+   "access": "full"
+  },
+  {
+   "eid": "W1-004",
+   "kind": "PRIOR",
+   "work": "Huerta et al., Analyzing Modern NVIDIA GPU Cores, arXiv 2503.20481 (2025)",
+   "fact": "Each warp has six dependence counters (SB0-SB5, up to 63 each) incremented at producer issue and decremented at write-back (RAW/WAW) or after source reads (WAR). Table 7 compares control bits with a scoreboard: scoreboard speed-up 0.97x; area overhead relative to a 256 KB register file 0.09% (control bits, 41 bits per warp) versus 5.32% (scoreboard with max 63 consumers, 2,324 bits per warp); for Hopper (64 warps/SM) 0.13% versus 7.09%.",
+   "source": "Sec. 4, Fig. 2; Sec. 7.5, Table 7",
+   "access": "full"
+  },
+  {
+   "eid": "W1-007",
+   "kind": "PRIOR",
+   "work": "Wang et al., Barrier Exemption and Programmable Warp Priority (SASS control field), arXiv 2611.24437 (2026)",
+   "fact": "The paper reports that SASS control-code bits 124:122, appearing over 500000 times in closed-source libraries such as cuBLAS and cuDNN but never emitted by nvcc for user programs, control two mechanisms on Volta through Blackwell: barrier exemption (EXEMPT) and programmable warp priority (START, TILE, END) over three levels (high, normal, low); all warps start at normal; START raises to high, END after START returns to normal, END after TILE demotes to low.",
+   "source": "Abstract; Sec. IV-A, Fig. 3",
+   "access": "full"
+  },
+  {
+   "eid": "W1-008",
+   "kind": "PRIOR",
+   "work": "Wang et al., Barrier Exemption and Programmable Warp Priority (SASS control field), arXiv 2611.24437 (2026)",
+   "fact": "The paper states that the default warp scheduler follows a greedy-then-oldest (GTO) policy favoring warps of older CTAs (citing prior work), and that without marks older CTAs run ahead and exit early, leaving younger CTAs with too few active warps. Adding TILE and END in each loop iteration of CUDA SDK BlackScholes (16 four-warp CTAs per SM, H20) cut SM completion from 43.8K to 36.2K cycles (21%).",
+   "source": "Sec. IV-B",
+   "access": "full"
+  },
+  {
+   "eid": "W1-011",
+   "kind": "PRIOR",
+   "work": "Wang et al., Barrier Exemption and Programmable Warp Priority (SASS control field), arXiv 2611.24437 (2026)",
+   "fact": "The paper states that shared or global accesses touched by other warps across a barrier must stay unmarked for correctness, and reports that optimized builds passed all 18505 llama.cpp unit tests and matched baseline results on all 10267 vLLM unit tests.",
+   "source": "Sec. III-B; Sec. V-A; Sec. VI-A",
+   "access": "full"
+  },
+  {
+   "eid": "W1-028",
+   "kind": "PRIOR",
+   "work": "Lee, Arunkumar, Wu, CAWA, ISCA 2015",
+   "fact": "The abstract describes execution-time disparity among warps of a thread block (the warp criticality problem) and CAWA: an instruction- and stall-based criticality predictor, a scheduler giving the critical warp more issue time, and a criticality-aware L1 reuse predictor; it reports a 23% improvement, versus 16% for GTO and -2% for the 2-level scheduler.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W1-029",
+   "kind": "PRIOR",
+   "work": "Liu et al., Barrier-Aware Warp Scheduling (BAWS), ICS 2016",
+   "fact": "Across 13 barrier-intensive applications on a GPGPU-Sim v3.2.2 GTX480 configuration, warps spend on average about 30% of time stalled on barriers under LRR and 37% under GTO (thread-block exit points counted as barriers), with a maximum of up to 61%.",
+   "source": "Sec. 1, Fig. 1; Sec. 5, Table 1",
+   "access": "full"
+  },
+  {
+   "eid": "W1-047",
+   "kind": "PRIOR",
+   "work": "ElTantawy and Aamodt, MIMD Synchronization on SIMT Architectures, MICRO 2016",
+   "fact": "The automated CFG transformation shows 8.2%-10.9% overhead versus manual transformation; the AWARE hardware reconvergence mechanism (delayed and timeout reconvergence, FIFO warp-split scheduling) performs on par with the compiler transformation, uses about 1 KB per warp, and its virtualized version shows a 16% worst-case and 5% average slowdown.",
+   "source": "Sec. IV; Sec. V-B, Figs. 8-12",
+   "access": "full"
+  },
+  {
+   "eid": "W1-049",
+   "kind": "PRIOR",
+   "work": "ElTantawy and Aamodt, Warp Scheduling for Fine-Grained Synchronization (BOWS), HPCA 2018",
+   "fact": "BOWS per-SM storage (Table III) includes a 16-entry x 35-bit spin-inducing-branch prediction table, 48 x 192-bit history registers, 48 x 14-bit pending delay counters and a 48 x 5-bit backed-off queue; the paper reports no false spin detections with the XOR hashing configuration; it states strict GTO without BOWS can livelock on HT and ATM and rotates GTO age priority every 50,000 cycles in its evaluation.",
+   "source": "Sec. IV-B, Table III; Sec. IV-C",
+   "access": "full"
+  },
+  {
+   "eid": "W1-050",
+   "kind": "PRIOR",
+   "work": "Shah et al., FlashAttention-3, NeurIPS 2024",
+   "fact": "FlashAttention-3 splits each CTA into a producer warpgroup issuing TMA loads into a circular shared-memory buffer and consumer warpgroups running WGMMA, reallocating registers with setmaxnreg toward consumers; pingpong scheduling uses bar.sync barriers to force one warpgroup's GEMMs before the other's, with softmax of one overlapping GEMMs of the other, raising FP16 forward throughput from 570 to 620-640 TFLOPS (head dim 128, sequence length 8192); the paper notes the schedule is not as clean as depicted.",
+   "source": "Sec. 3.1, Algorithm 1, Fig. 1; Sec. 2.2",
+   "access": "full"
+  },
+  {
+   "eid": "W1-053",
+   "kind": "PRIOR",
+   "work": "Shah et al., FlashAttention-3, NeurIPS 2024",
+   "fact": "The paper states NVCC often rearranges instructions, which can disrupt the intended WGMMA/non-WGMMA pipelining; SASS analysis shows the 2-stage overlap works as intended, while for a 3-stage variant the compiler overlapped only the first WGMMA with softmax.",
+   "source": "Sec. 3.2; Appendix B.2-B.3",
+   "access": "full"
+  },
+  {
+   "eid": "W1-058",
+   "kind": "PRIOR",
+   "work": "Lakshminarayana and Kim, Effect of Instruction Fetch and Memory Scheduling on GPU Performance (Georgia Tech, c. 2010; venue not printed on PDF)",
+   "fact": "On a trace-driven simulator (8 cores, warp size 32), fetch policies other than ICOUNT give about 3-6% average improvement over RR on symmetric applications; ICOUNT degrades most applications by starving warps; on asymmetric applications no fetch/DRAM policy combination beats RR+FRFCFS on average; the paper concludes compute-intensive benchmarks are insensitive to fetch and DRAM scheduling because the processor can always find warps to execute.",
+   "source": "Sec. 3.1-3.2, Table 1; Sec. 4.1, Figs. 3, 8; Conclusion",
+   "access": "full"
+  },
+  {
+   "eid": "W1-059",
+   "kind": "PRIOR",
+   "work": "Tanasic et al., Enabling Preemptive Multiprogramming on GPUs, ISCA 2014",
+   "fact": "The paper states a GPU core holds up to 256 KB of register file and 48 KB of scratchpad and that saving and restoring this context can take up to 44 us on GK110 at peak memory bandwidth; its Kepler-like baseline takes kernel launches in FCFS order, runs commands to completion without preemption, and lets one kernel's thread blocks fill all SMs.",
+   "source": "Sec. 1; Sec. 2.2-2.3; Table 2",
+   "access": "full"
+  },
+  {
+   "eid": "W1-060",
+   "kind": "PRIOR",
+   "work": "Tanasic et al., Enabling Preemptive Multiprogramming on GPUs, ISCA 2014",
+   "fact": "Versus non-preemptive priority queues, context switching gives 2x-15.6x and SM draining 1.6x-6x turnaround improvement for the high-priority process as process count grows; system-throughput overhead is 1.08x-1.12x (context switch) and 1.09x-1.38x (draining); dynamic spatial sharing improves fairness over FCFS by 1.1x-3.35x (context switch); draining cannot effectively preempt very long-running or persistent kernels.",
+   "source": "Sec. 3.2; Sec. 4.2-4.4, Figs. 5-8",
+   "access": "full"
+  },
+  {
+   "eid": "W1-061",
+   "kind": "PRIOR",
+   "work": "Park, Park, Mahlke, Chimera: Collaborative Preemption, ASPLOS 2015",
+   "fact": "The abstract describes SM flushing, which preempts an SM instantly by exploiting idempotent execution, used together with context switching and draining; it reports deadline violations for only 0.2% of preemption requests under a 15 us preemption-latency constraint, and 5.5x average normalized turnaround time and 12.2% system throughput improvement for multi-programmed workloads.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W1-062",
+   "kind": "PRIOR",
+   "work": "Gilman and Walls, Characterizing Concurrency Mechanisms for NVIDIA GPUs under Deep Learning Workloads, arXiv 2110.00459 (2021)",
+   "fact": "On an RTX 3090 (82 SMs), the paper reports priority streams cannot preempt executing thread blocks; with inference on the higher-priority stream co-running with a best-effort training task, inference turnaround was about 2x (ResNet-50), 3x (ResNet-152), 4x (VGG-19) and 1.75x (DenseNet-201) relative to inference alone; time-slicing used a fixed slice of about 2 ms assigned round-robin, which the authors could not configure, with about 145 us between slices, and gave the most predictable performance of the three mechanisms; under MPS, ResNet-152 inference turnaround increased 2x when co-run with ResNet-152 training.",
+   "source": "Sec. 3; Sec. 4.1-4.3, Figs. 1-2; Sec. 5",
+   "access": "full"
+  },
+  {
+   "eid": "W1-067",
+   "kind": "PRIOR",
+   "work": "NVIDIA, Multi-Instance GPU User Guide (introduction)",
+   "fact": "The guide states MIG partitions supported GPUs (starting with the NVIDIA Ampere architecture) into up to seven GPU instances with separate SMs and engines, assigns on-chip crossbar ports, L2 cache banks, memory controllers and DRAM address buses uniquely to an individual instance, states that workloads can run with predictable throughput and latency even when other tasks thrash their own caches or saturate their DRAM interfaces, and states that one client cannot impact the work or scheduling of other clients.",
+   "source": "Introduction",
+   "access": "full"
+  },
+  {
+   "eid": "W2-012",
+   "kind": "PINS",
+   "work": "Vortex master 3fb83fda",
+   "fact": "For batched submission, vortex2.h states the Command Processor retires commands in order and 'each launch fully drains before the next begins', described as the device-wide inter-stage barrier.",
+   "source": "sw/runtime/include/vortex2.h:353-366",
+   "access": "source"
+  },
+  {
+   "eid": "W2-014",
+   "kind": "ABSENT",
+   "work": "Vortex master 3fb83fda",
+   "fact": "A case-insensitive search for 'stall count|control code|reuse flag|dependency barrier|scoreboard hint|compiler.{0,20}schedul' in docs, hw/rtl, sim/simx, sw and third_party returns one hit, an unrelated mention of pipeline-stall counters (firesim_integration.md:428). The search does not cover compiler-emitted control-flow instructions: the docs describe a Vortex branch-divergence compiler pass (W2A-04), and vx_intrinsics.h defines a __UNIFORM__ annotation ('vortex.uniform') and split/join/pred intrinsics.",
+   "source": "search as stated over docs, hw/rtl, sim/simx, sw, third_party; sw/kernel/include/vx_intrinsics.h:25,131-162; docs/designs/vortexpipe_architecture.md:462-473",
+   "access": "source"
+  },
+  {
+   "eid": "W2-021",
+   "kind": "PRIOR",
+   "work": "Dissecting the NVIDIA Volta GPU Architecture via Microbenchmarking (Jia et al.), arXiv 1804.06826, 2018",
+   "fact": "Section 2.1 lists six control fields with widths 4, 6, 3, 3, 1 and 4 bits: reuse flags, wait barrier mask, read barrier index, write barrier index, yield flag and stall cycles; it reports 4 register reuse caches and 6 available dependency barriers.",
+   "source": "Section 2.1 pp.12-13",
+   "access": "full"
+  },
+  {
+   "eid": "W2-022",
+   "kind": "PRIOR",
+   "work": "Dissecting the NVIDIA Volta GPU Architecture via Microbenchmarking (Jia et al.), arXiv 1804.06826, 2018",
+   "fact": "The report describes the 4-bit stall-cycles field as how long the scheduler waits before issuing the next instruction, and the yield bit as making the scheduler prefer to issue the next instruction from the current warp.",
+   "source": "Section 2.1 p.13",
+   "access": "full"
+  },
+  {
+   "eid": "W2-025",
+   "kind": "PRIOR",
+   "work": "Analyzing Modern NVIDIA GPU cores (Huerta et al.), arXiv 2503.20481, 2025 (arXiv page lists DOI 10.1145/3725843.3756041)",
+   "fact": "Section 4 states these GPU architectures 'rely on the compiler to handle register data dependencies' and that the compiler sets a per-instruction Stall counter 'with the latency of the producing instruction minus the number of instructions between the producer and the first consumer'; it describes the Yield bit as indicating to the hardware that in the next cycle it should not issue an instruction of the same warp.",
+   "source": "Section 4",
+   "access": "full"
+  },
+  {
+   "eid": "W2-026",
+   "kind": "PRIOR",
+   "work": "Analyzing Modern NVIDIA GPU cores (Huerta et al.), arXiv 2503.20481, 2025 (arXiv page lists DOI 10.1145/3725843.3756041)",
+   "fact": "Section 5.1.2 names the issue policy 'Compiler Guided Greedy Then Youngest (CGGTY)': the scheduler selects from the same warp while it meets the eligibility criteria and, when switching, selects the youngest eligible warp.",
+   "source": "Section 5.1.2",
+   "access": "full"
+  },
+  {
+   "eid": "W2-036",
+   "kind": "PRIOR",
+   "work": "A Compile-Time Managed Multi-Level Register File Hierarchy (Gebhart, Keckler, Dally), MICRO 2011",
+   "fact": "Section 1 states the compiler performs register allocation and moves threads between active and pending states; Section 4.1 defines a strand as an instruction sequence whose dependences on long-latency instructions come from a previous strand, the warp being descheduled by the two-level scheduler until the long-latency operation completes.",
+   "source": "Sections 1, 4.1",
+   "access": "full"
+  },
+  {
+   "eid": "W2-066",
+   "kind": "PRIOR",
+   "work": "System-Level Performance Metrics for Multiprogram Workloads (Eyerman, Eeckhout), IEEE Micro 28(3) 2008",
+   "fact": "The abstract states multiprogram assessment 'involves a balance between single-program performance and overall system performance', argues for developing metrics 'in a top-down fashion', and proposes average normalized turnaround time (user-oriented) and system throughput (system-oriented).",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W2A-04",
+   "kind": "PRIOR",
+   "work": "Vortex master 3fb83fda",
+   "fact": "vortexpipe_architecture.md states the +xvortex target feature makes Clang's RISC-V backend emit Vortex intrinsics and 'the SIMT-aware branch-divergence pass', which is left enabled by default and 'lowers divergent SIMT control flow into masked execution'; disabling it with '-mllvm -vortex-branch-divergence=0' 'would break the SIMT semantics the kernel relies on'.",
+   "source": "docs/designs/vortexpipe_architecture.md:462-473",
+   "access": "source"
+  },
+  {
+   "eid": "W3-002",
+   "kind": "PRIOR",
+   "work": "Chips and Cheese, 'Inside Kepler: Nvidia's Strong Start on 28 nm' (third-party analysis article)",
+   "fact": "The article states that Kepler uses 'static software assisted scheduling': every seven instructions are preceded by a 64-bit control word, 'Hardware unconditionally trusts the scheduling info', Fermi's large multi-ported register scoreboard was replaced with a simpler structure, and the scheme 'was successful enough to be used in every Nvidia generation afterward'.",
+   "source": "Sections 'SMX Frontend' / 'Static Scheduling'; 'Final Words'",
+   "access": "full"
+  },
+  {
+   "eid": "W3-003",
+   "kind": "PRIOR",
+   "work": "Jain and Lin, Rethinking Belady's Algorithm to Accommodate Prefetching (author PDF named isca18; venue not printed in the text)",
+   "fact": "The paper states that Belady's MIN 'provably minimizes the number of cache misses', that Belady and Palermo (1974) prove MIN identical to Mattson's OPT, and that MIN and its variants 'are impractical because they rely on knowledge of the future'; Hawkeye instead 'reconstructs Belady's optimal solution for past accesses and learns this optimal solution', with OPTgen implementable using set sampling.",
+   "source": "Sec. I; Sec. II.A; Sec. IV; Sec. IV.A",
+   "access": "full"
+  },
+  {
+   "eid": "W3-004",
+   "kind": "PRIOR",
+   "work": "Brucker, Lenstra, Rinnooy Kan, Complexity of Machine Scheduling Problems, Mathematisch Centrum report BW 43/75 (April 1975)",
+   "fact": "The report states that a large number of machine scheduling problems are NP-complete, including minimum makespan on two identical machines (shown via PARTITION; credited to Bruno et al. 1974) and unit-time, precedence-constrained makespan on a variable number of machines (credited to Ullman); it states a polynomial-bounded algorithm 'is highly unlikely to exist' and leaves the three-machine unit-time precedence case open.",
+   "source": "Sec. 1-2; Sec. 4, Theorem 3(a), Table III; Sec. 5 (OCR scan)",
+   "access": "full"
+  },
+  {
+   "eid": "W3-006",
+   "kind": "PRIOR",
+   "work": "Barroso, Hoelzle, Ranganathan, The Datacenter as a Computer, 3rd ed. (2018; Springer open-access reprint 2022)",
+   "fact": "Chapter 6 defines TCO = data center depreciation + data center Opex + server depreciation + server Opex, and expresses facility cost 'in terms of dollars per critical watt' (about $9-13/W for large enterprise centers, $7-9/W for newer builds; $12/W over 12 years is $0.08/W per month, $0.13 with 8% financing). Electricity enters as a price (6.7 cents/kWh in case A, $0.10/kWh in case B). In case B data center costs are 44%, energy 19% and server costs 36% of TCO; in case A server amortization alone is 61.9%.",
+   "source": "Ch. 6 intro; Sec. 6.1; Sec. 6.2; Sec. 6.3, Figs. 6.1-6.2",
+   "access": "full"
+  },
+  {
+   "eid": "W3-011",
+   "kind": "PRIOR",
+   "work": "Esmaeilzadeh, Blem, St. Amant, Sankaralingam, Burger, Dark Silicon and the End of Multicore Scaling, ISCA 2011 (talk slides)",
+   "fact": "The slides state 'Result: designs are power, not area, limited', name 'Power + Limited Parallelism' as sources of dark silicon, and project that 'The best designs speed up 14% per year rather than the recent trend of 34% per year' (best organization 3.7x against an 18x target). Per-node dark-silicon fractions appear on a slide but could not be paired with nodes in the retrieved copy and are not used.",
+   "source": "Slides 'Why Diminishing Returns?', 'Dark Silicon', 'Multicore Era Projections'",
+   "access": "full"
+  },
+  {
+   "eid": "W3-020",
+   "kind": "PRIOR",
+   "work": "Chen, Yang, Mars, Tang, Baymax: QoS Awareness and Increased Utilization for Non-Preemptive Accelerators in Warehouse Scale Computers, ASPLOS 2016",
+   "fact": "Under default MPS co-location on a GPU, the 99th-percentile latency of user-facing queries exceeded the QoS target in 40 of 88 co-locations, by up to 195.9x. Baymax issues a throughput-oriented kernel only if its predicted duration fits the QoS headroom left for every active user-facing query, and reports 91.3% higher utilization for pairwise co-locations (87.4% with all Rodinia workloads co-located) while keeping 99th-percentile latency within target.",
+   "source": "Sec. 1; Sec. 2.2; Sec. 5.2.2; Secs. 7.3, 7.5, 7.6",
+   "access": "full"
+  },
+  {
+   "eid": "W3-021",
+   "kind": "PRIOR",
+   "work": "Amert, Otterness, Yang, Anderson, Smith, GPU Scheduling on the NVIDIA TX2: Hidden Details Revealed, RTSS 2017",
+   "fact": "The paper states GPUs 'tend to be closed-source \"black boxes\"' with undisclosed features, that 'For certification to be tenable, such features must be documented', that sharing across processes with separate address spaces was 'less deterministic' (time slicing adds overhead and execution-time variation), that NULL-stream use 'is problematic if real-time predictability and efficient platform utilization are desired', and that high-priority streams can starve low-priority ones while priorities had no effect across processes.",
+   "source": "Abstract; Sec. 1; Secs. 4.1-4.2; Sec. 5; Appendix A",
+   "access": "full"
+  },
+  {
+   "eid": "W3-022",
+   "kind": "PRIOR",
+   "work": "NVIDIA, NVIDIA GPU Boost for Tesla K40 (application note)",
+   "fact": "The note defines the base clock as the clock that runs the TDP application (typically a DGEMM variant) under TDP test conditions, states 'HPC workloads vary in the power consumption and profile' so several workloads leave power headroom (K20X example, 235 W budget), lets users select boost clocks (810 or 875 MHz vs 745 MHz base) if measured power is below 235 W, and states that if power monitoring detects a possible limit violation 'the GPU comes down to a lower clock level as a precaution', returning once the spike subsides.",
+   "source": "Sections 'GPU Boost Basics', 'NVIDIA GPU Boost in Tesla K40', 'Best Practices', 'Application Behavior'; Fig. 1; Table 1 (base clock printed as 745 MHz in text, 735 MHz in Table 1)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-065",
+   "kind": "PRIOR",
+   "work": "Quan Chen, Hailong Yang, Jason Mars, Lingjia Tang, \"Baymax: QoS Awareness and Increased Utilization for Non-Preemptive Accelerators in Warehouse Scale Computers\", ASPLOS 2016 (ACM)",
+   "fact": "The evaluation defines QoS as tail latency: \"Throughout this section, the QoS is defined as the 99%-ile latency\" (§7.1). Fig. 2 shows \"the 99%-ile latency of the user-facing applications normalized to its QoS target (150 milliseconds [15, 25])\" on an Nvidia K40 GPU. §4.3 states that the QoS target of a user-facing query \"is in the granularity of hundreds of milliseconds to support smooth user interaction\". With default MPS scheduling, \"the 99%-ile latency of user-facing queries in 40 out of the 88 co-locations is much larger than the expected QoS target\". Taken across co-location pairs, \"The 99%-ile latency of user-facing applications is 10.8x of the QoS target on average and up to 195.9x in the worst case.\" With priority-based scheduling, user-facing applications \"in 33 out of the 88 co-locations still suffer from QoS violation by 1.6x on average (up to 5.2x in the worst case)\". §1 states that on a non-preemptive accelerator \"all the following tasks have to wait for its completion before they can get executed. This mechanism introduces severe queuing delay to user-facing services.\"",
+   "source": "§1 Introduction (p.2); §2.2 'Long Tail Latency and Low Utilization' and Fig. 2 (p.3); §4.3 'Low Overhead Prediction Models' (p.6); §7.1 'Experimental Setup' (p.9)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-066",
+   "kind": "PRIOR",
+   "work": "Yujeong Choi, Minsoo Rhu (KAIST), \"PREMA: A Predictive Multi-task Scheduling Algorithm For Preemptible Neural Processing Units\", arXiv preprint 1909.04548v1, 6 Sep 2019 (v1 text marked \"Preprint. Under submission.\")",
+   "fact": "Metrics follow Eyerman et al.: per-task normalized turnaround time, where \"NTT is a measure of a task's performance slowdown when executing with other tasks\", and \"its arithmetic average across all multi-tasked workloads (Average NTT ...)\". STP is also used, and fairness is defined as \"a measurement of equal progress of tasks under a multi-tasked context, relative to their isolated execution\" (Eq. 1-2). The paper states \"Vendor-specific SLA targets are unique to each workload's characteristics\" and are \"proprietary information not publicly disclosed\". It defines the SLA target as (Time_isolated × N), \"sweeping the value of N from 2 to 20\", and notes that an SLA target with \"N equal or less than 1\" is \"practically an impossible QoS goal\". The introduction states that the \"baseline NP-FCFS scheduler increases the 95%-ile tail latency of high-priority tasks by up to 85× (average 21×)\" vs isolated execution. §VI-C states \"SJF does better than PREMA in terms of SLA violation for all tasks\" (Fig. 13) but \"SJF significantly worsens the tail latency of high-priority requests\" (Fig. 14).",
+   "source": "§I Introduction; §III Methodology, 'Metrics' paragraph, Eq. 1-2; §VI-C 'Quality-of-Service (QoS)', Fig. 13-14",
+   "access": "full"
+  },
+  {
+   "eid": "W4-067",
+   "kind": "PRIOR",
+   "work": "Arpan Gujarati, Reza Karimi, Safya Alzayat, Wei Hao, Antoine Kaufmann, Ymir Vigfusson, Jonathan Mace, \"Serving DNNs like Clockwork: Performance Predictability from the Bottom Up\", OSDI 2020 (arXiv:2006.02464v2)",
+   "fact": "§2 says that for most cloud and datacenter services a latency SLO specifies acceptable request latencies, \"typically on the order of milliseconds\", and gives the example that an SLO \"might specify a 10ms average response time, or a 40ms 99th percentile response time, or both\". It says the bigger challenge \"lies in minimizing tail latency, the insidious bane of interactive performance\". §3 says \"performance-conscious code that is optimized to improve throughput or average latency does not fix tail latency\", and that making all requests match the worst-case latency is \"often a steep price when worst-case latency is significantly higher than the median\". §6.1 runs 15 ResNet50 instances on 1 GPU with 16 closed-loop clients per model and varies the SLO from 10ms to 500ms. The INFaaS runs were on different EC2 hardware and are included \"for qualitative comparison\". There, Clipper \"only treats SLOs as an average latency target, not a strict threshold\", and as SLOs tighten Clipper's and INFaaS's \"goodput collapses below a 100ms SLO\". Goodput counts only requests completed within the SLO. The abstract reports meeting \"100ms latency targets for 99.9999% of requests\".",
+   "source": "Abstract (p.1); §2 'Background and Motivation', 'Low-latency inference' paragraph (p.2) and continuation (p.3); §3 'Predictable Performance' (p.3); §6.1 'How Does Clockwork Compare?' and Fig. 5 (p.9-10)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-068",
+   "kind": "PRIOR",
+   "work": "Mingcong Han, Hanze Zhang, Rong Chen, Haibo Chen, \"Microsecond-scale Preemption for Concurrent GPU-accelerated DNN Inferences\" (REEF), 16th USENIX Symposium on Operating Systems Design and Implementation (OSDI), 2022",
+   "fact": "The abstract says existing approaches \"either have to monopolize GPU or let the real-time tasks to wait for best-effort tasks to complete, which causes low utilization or high latency, or both\". §1 says real-time task latency is \"low (about 4 ms) and stable when monopolizing the GPU\", but \"the tail latency of real-time tasks significantly increases by over an order of magnitude (close to 50 ms) when running concurrently with best-effort tasks. This, unfortunately, is unacceptable for real-time scenarios [85].\" Prior wait-based preemption \"may cause a preemption delay of several milliseconds\"; \"Although it may be sufficient for traditional GPU workloads, this approach is still far from optimal for DNN inference tasks since the preemption latency is non-trivial compared to the execution time of real-time inference tasks\" (Fig. 1(c)). Fig. 1 setup: VGG (real-time) and ResNet (best-effort) on one AMD Radeon Instinct MI50 GPU.",
+   "source": "Abstract (p.539); §1 Introduction, p.540, with Fig. 1(b) (concurrent-stream tail latency) and Fig. 1(c) (wait-based preemption latency); Fig. 1 caption p.539",
+   "access": "full"
+  },
+  {
+   "eid": "W4-069",
+   "kind": "PRIOR",
+   "work": "Myeongjae Jeon, Shivaram Venkataraman, Amar Phanishayee, Junjie Qian, Wencong Xiao, Fan Yang, \"Analysis of Large-Scale Multi-Tenant GPU Clusters for DNN Training Workloads\" (Philly), USENIX ATC 2019",
+   "fact": "§3.1 plots \"the CDF of queueing delay in Figure 3 for all jobs in five of the largest virtual clusters\" and says \"Jobs that need more than 4 GPUs tend to have a slightly longer tail in the distribution of queueing delays\". For VC2, \"25% of jobs using >4 GPUs ... experience a queueing delay of at least 10 minutes; in comparison, only 10% of 1 GPU jobs experience a queueing delay of at least 10 minutes.\" It then says \"But overall, queuing delays for jobs, irrespective of their GPU demand, are not markedly distinct\", partly because the policy relaxes locality \"to start a job without incurring a very long queueing delay penalty\". Table 2 (\"Frequencies of two types of queueing delay\", for jobs that run at least one minute and use 2 or more GPUs) lists fragmentation at 3117 (97.9%) of occurrences for >8-GPU jobs and 10928 (74.2%) for 5-8-GPU jobs. §3.1.1 says fragmentation delay accounts for \"around 80% of the delay in terms of waiting time\". §5 says the scheduler \"waits for a limited time to see if locality can be achieved\" in order \"to keep queuing time low as longer wait times affect user experience\". It adds that \"deep learning jobs run for many hours or even days\" and that \"waiting for locality for a longer time could be more beneficial\".",
+   "source": "§3.1 'Queueing Delays', Fig. 3, Table 2 (PDF p.6, proceedings p.951); §3.1.1 (PDF p.7); §5 'Design Implications for Future Schedulers', 'Prioritizing locality' (PDF p.12)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-070",
+   "kind": "PRIOR",
+   "work": "Reddi, Cheng, Kanter, Mattson et al. (47 authors), \"MLPerf Inference Benchmark\", ISCA 2020 (arXiv:1911.02549v2)",
+   "fact": "The paper states that \"quality-of-service (QoS) requirements for machine learning inference vary by several orders of magnitude from effectively no latency constraint for offline processes to milliseconds for real-time applications\" (§II-A). In the Server scenario, the system \"responds to each query within a benchmark-specific latency bound that varies from 15 to 250 milliseconds. No more than 1% of queries may exceed the latency bound for the vision tasks and no more than 3% may do so for translation\" (§III-C). Table III lists these server QoS constraints: image classification (heavy) 15 ms, image classification (light) 10 ms, object detection (heavy) 100 ms, object detection (light) 10 ms, machine translation 250 ms. The paper's text gives 15 ms as the lower bound, but its table lists 10 ms entries. In Multistream, the arrival interval \"also acts as a latency bound that ranges from 50 to 100 milliseconds\", and \"No more than 1% of the queries may produce one or more skipped intervals\". The Single-stream metric is \"the query stream's 90th-percentile latency\". Servers \"must optimize for tail latency and potentially process inferences with a suboptimal batch size\", and \"The server scenario's QoS constraints derive from estimates of the inference timing budget given an overall user latency target\". §III-D is titled \"Statistically Confident Tail-Latency Bounds\", and it says \"A 99th-percentile guarantee requires 262,742 queries\" (Table IV, 99% confidence).",
+   "source": "§II-A Diversity of Models; §III-C Realistic End-User Scenarios and Table III; §III-D Statistically Confident Tail-Latency Bounds and Table IV",
+   "access": "full"
+  },
+  {
+   "eid": "W4-071",
+   "kind": "PRIOR",
+   "work": "Gujarati, Karimi, Alzayat, Hao, Kaufmann, Vigfusson, Mace, \"Serving DNNs like Clockwork: Performance Predictability from the Bottom Up\", 14th USENIX Symposium on Operating Systems Design and Implementation (OSDI), 2020",
+   "fact": "Abstract: Clockwork is reported \"meeting 100ms latency targets for 99.9999% of requests\". §2 (p.444): a latency SLO \"specifies the service's acceptable request latencies, typically on the order of milliseconds. For example, a latency SLO might specify a 10ms average response time, or a 40ms 99th percentile response time, or both.\" §2 (p.445): \"the bigger challenge lies in minimizing tail latency, the insidious bane of interactive performance\". §2 (p.445), on executing 11 million ResNet50v2 inferences in isolation on an NVIDIA Tesla V100 GPU (batch size 1): \"The 99.99th percentile latency was within 0.03% of the median latency.\" Fig. 2 caption (p.445): \"Running inferences concurrently gains up to 25% throughput (middle), at a cost of substantially increased latency variability (right)\". §3 (p.445): \"Even performance-conscious code that is optimized to improve throughput or average latency does not fix tail latency\"; when a worker executes a request that takes unusually long, \"the other requests that were enqueued on the worker in the meantime then incur the extra delay from the unexpected wait-time.\" §3 (p.446), on a worker using thread pools to serve inference requests in parallel: \"While concurrent threads indeed increase inference throughput by up to 25%, the factors above cause tail latency to increase by 100x.\"",
+   "source": "Abstract (p.443); §2 Background and Motivation (pp.444-445); Fig. 2 (p.445); §3 Predictable Performance (pp.445-446)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-072",
+   "kind": "PRIOR",
+   "work": "Myeongjae Jeon, Shivaram Venkataraman, Amar Phanishayee, Junjie Qian, Wencong Xiao, Fan Yang, \"Analysis of Large-Scale Multi-Tenant GPU Clusters for DNN Training Workloads\" (Microsoft Philly cluster), 2019 USENIX Annual Technical Conference (ATC '19)",
+   "fact": "§3.1, Fig. 3 (\"CDF of scheduler queueing delay for five of the largest virtual clusters\"): \"Jobs that need more than 4 GPUs tend to have a slightly longer tail in the distribution of queueing delays compared to their 1 GPU and 2-4 GPU counterparts. For example for VC2, 25% of jobs using > 4 GPUs ... experience a queueing delay of at least 10 minutes; in comparison, only 10% of 1 GPU jobs experience a queueing delay of at least 10 minutes. But overall, queuing delays for jobs, irrespective of their GPU demand, are not markedly distinct. This is partially a consequence of our scheduling policy that chooses to relax locality constraints in order to start a job without incurring a very long queueing delay penalty.\" §3.1.1 (Table 2 gives the counts of fair-share vs fragmentation delay by job size): \"across all jobs fragmentation delay is responsible for around 80% of the delay in terms of waiting time\". §5, 'Prioritizing locality': the scheduler \"waits for a limited time to see if locality can be achieved and if not the job is scheduled with the resources available at relaxed locality. The main reason for this approach is to keep queuing time low as longer wait times affect user experience.\" The authors continue: \"given that deep learning jobs run for many hours or even days, incurring a 10% or 20% drop in efficiency could extend the job running time by multiple hours. Thus in such scenarios, waiting for locality for a longer time could be more beneficial.\"",
+   "source": "§3.1, Fig. 3, Fig. 4, Table 2 (p.951); §3.1.1 text on fragmentation delay (p.952); §5 Design Implications for Future Schedulers, 'Prioritizing locality' (p.957)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-073",
+   "kind": "PRIOR",
+   "work": "Weng, Xiao, Yu, Wang, Wang, He, Li, Zhang, Lin, Ding, \"MLaaS in the Wild: Workload Analysis and Scheduling in Large-Scale Heterogeneous GPU Clusters\" (Alibaba PAI trace), USENIX NSDI 2022",
+   "fact": "§1: \"Short-running task instances are prone to long queueing delays caused by head-of-line blocking. In fact, around 9% of short-lived instances spent more than half of their completion time waiting to be scheduled.\" §3.2 'Non-uniform queueing delays': queueing delay (\"measured from the moment of task submission to the start of the task instance\") \"varies greatly among instances\". For long-running instances, the 9% figure \"drops to 3%\". Instances willing to share GPUs have a \"90th percentile (P90) queueing delay being 497 seconds\". Non-sharing instances have a \"P90 delay being 1,150 (8,286) seconds for those requesting one GPU (> 1 GPU)\". For V100 instances, \"the median and P90 delays are 113 and 13,709 seconds\"; for low-end miscellaneous GPUs they are \"only 11 and 360 seconds\" (Fig. 4d). §6.3 (trace-driven simulation of 100,000 sampled tasks, Fig. 19a): \"Over 90% instances and tasks are launched immediately under the two policies.\" \"Compared to load-balancing, reserving-and-packing reduces the average task queueing by 45%, mostly attributed to the significant cutoff of the tail latency by over 10,000 seconds.\"",
+   "source": "§1 Introduction (PDF p.2); §3.2 Temporal Pattern, 'Non-uniform queueing delays' paragraph (PDF p.5), Fig. 4 caption (PDF p.4); §6.3 Deployed Scheduling Policies, 'Benefits' paragraph and Fig. 19 (simulation) (PDF p.10)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-074",
+   "kind": "PRIOR",
+   "work": "Qinghao Hu, Peng Sun, Shengen Yan, Yonggang Wen, Tianwei Zhang, \"Characterization and Prediction of Deep Learning Workloads in Large-Scale GPU Datacenters\" (SenseTime Helios trace), SC21 (arXiv:2109.01313)",
+   "fact": "§3.2.2: \"plenty of short-term debugging jobs suffer from severe queuing delays. Users usually fail to get the code debugging feedback timely, which considerably affects their experience.\" Implication #6: \"A lot of failed jobs are for debugging purposes, and last for a very short time\". Because they are mixed with long-term production jobs, they \"possibly suffer from much longer waiting time than execution\". The authors propose a debugging VC that enforces \"a short-term limit (e.g., 2 minutes)\". This is a run-time limit, not a wait threshold. §3.3 (Fig. 9a): \"most users do not suffer from severe job queuing, whereas a few users have jobs blocked for a long time.\" \"In Uranus, the top 1% of users (only 3) bear over 70% queuing time\". §4.2.1: FIFO is runtime-unaware, and \"users complain that even short-term jobs can suffer from long queuing delays.\" §4.2.3 (trace-driven simulation): \"the queuing period takes 70~90% of the total job completion time in other clusters while 42% in Uranus (Table 3)\". The other clusters are the other three Helios clusters, in the context of comparing QSSF with FIFO. Table 3 FIFO average queuing time (s): Venus 52,933; Earth 13,699; Saturn 50,202; Uranus 8,394; Philly 56,531. Table 4 FIFO/QSSF queuing-delay ratio for short-term jobs (\"<15 mins\"): Venus 11.44, Earth 33.51, Saturn 22.88, Uranus 9.24, Philly 26.95.",
+   "source": "§3.2.2 incl. Implication #6; §3.3 and Fig. 9(a); §4.2.1; §4.2.3 Tables 3-4 (arXiv HTML v2)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-075",
+   "kind": "PRIOR",
+   "work": "NVIDIA, Triton Inference Server User Guide, \"Batchers\" page, Dynamic Batcher subsections (vendor documentation)",
+   "fact": "'Delayed Batching': requests can be \"delayed for a limited time in the scheduler to allow other requests to join the dynamic batch\". The example config \"sets the maximum delay time of 100 microseconds for a request\" (max_queue_delay_microseconds: 100). The batcher \"will delay sending the batch as long as no request is delayed longer than the configured max_queue_delay_microseconds value\". 'Priority Levels': priority_levels lets \"requests with higher priority ... bypass requests with lower priority\". 'Queue Policy': \"The timeout_action, default_timeout_microseconds and allow_timeout_override settings allow the queue to be configured so that individual requests are rejected or deferred if their time in the queue exceeds a specified timeout.\" A \"maximum queue size\" can be set with max_queue_size.",
+   "source": "Batchers > Dynamic Batcher > 'Delayed Batching', 'Priority Levels', 'Queue Policy' headings",
+   "access": "full"
+  }
+ ]
+}

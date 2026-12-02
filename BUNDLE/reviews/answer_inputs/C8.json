@@ -1,0 +1,252 @@
+{
+ "cluster": "C8",
+ "name": "Weighing goals on one scale",
+ "statement_note": "Cluster C8 (Weighing goals on one scale): the statement names nothing that touches this cluster; no term in it names weighing goals against each other, conversion to money, constraint thresholds, or comparison at equal cost budget.",
+ "questions": [
+  {
+   "id": "2.1.2",
+   "text": "When their goals conflict, who settles the conflict?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "S031",
+    "V053",
+    "V054"
+   ]
+  },
+  {
+   "id": "2.3.5",
+   "text": "Can time, energy, and silicon all be converted into money?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "TCO exists; suffices",
+   "evidence_ids": [
+    "S031",
+    "W3-006",
+    "W3-018"
+   ]
+  },
+  {
+   "id": "2.4.3",
+   "text": "Who sets the threshold for each constraint?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "S031",
+    "V092",
+    "V118"
+   ]
+  },
+  {
+   "id": "2.5.2",
+   "text": "Where two measures pull apart, how should they be weighed against each other?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "S031",
+    "V120",
+    "W2-065",
+    "W2-066",
+    "W3-019"
+   ]
+  },
+  {
+   "id": "3.3.1",
+   "text": "On what common scale can a smarter scheduler and extra hardware be compared?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Existing 9 suffice",
+   "evidence_ids": [
+    "S031",
+    "V025",
+    "V115",
+    "V118",
+    "W2-005",
+    "W2-027",
+    "W2-052",
+    "W2-063",
+    "W2-064"
+   ]
+  },
+  {
+   "id": "7.1.3",
+   "text": "Should schedulers be compared on the same hardware resources or on the same cost budget?",
+   "method": "ARG",
+   "method_secondary": "SIM",
+   "study_item": "Iso-thread comparisons as in 3.2.1",
+   "evidence_ids": [
+    "S031",
+    "V118",
+    "W2-063"
+   ]
+  },
+  {
+   "id": "8.1.4",
+   "text": "Could two careful designers disagree about the ideal for the same context?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "S031",
+    "V121"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "eid": "S031",
+   "kind": "UNNAMED",
+   "work": "",
+   "fact": "Cluster C8 (Weighing goals on one scale): the statement names nothing that touches this cluster; no term in it names weighing goals against each other, conversion to money, constraint thresholds, or comparison at equal cost budget.",
+   "source": "statement: full text (title, three sentences)",
+   "access": ""
+  },
+  {
+   "eid": "V025",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG reports, for one operand collector per issue slice instead of four at 64 warps, 4 issue slices and 32 threads (rtlsim, 8 SIMT kernels): 2.1% faster on geomean, worst case +0.8% (sgemv), and 2 per slice matching 4 to the cycle; on Beacon's core build (16 warps, 16 threads, 4 collectors to 1): LUTs -12.1%, flip-flops -13.3%, block RAM -70%, same logic depth.",
+   "source": "CHANGELOG.md:65-70",
+   "access": ""
+  },
+  {
+   "eid": "V053",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The CP resource arbiters are VX_rr_arbiter with grant_ready tied high (one-cycle, non-sticky grant); each engine's bid_priority input is marked unused.",
+   "source": "hw/rtl/cp/VX_cp_arbiter.sv:20-55",
+   "access": ""
+  },
+  {
+   "eid": "V054",
+   "kind": "PINS",
+   "work": "",
+   "fact": "vortex2.h defines queue priorities LOW, NORMAL and HIGH; Queue stores the value in priority_, and no other runtime code reads priority_.",
+   "source": "sw/runtime/include/vortex2.h:156-160,175-180; sw/runtime/common/queue.cpp:24; searched 'priority_' in sw/runtime: only vortex2_internal.h:802 and queue.cpp:24",
+   "access": ""
+  },
+  {
+   "eid": "V092",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The perf_gate check runs on rtlsim against checked-in golden cycle counts within +/-2%, with exact retired-instruction match and a config hash; an improvement beyond 2% also fails until a human updates the baseline.",
+   "source": "ci/testcases/core.yaml:17-21; CHANGELOG.md:254",
+   "access": ""
+  },
+  {
+   "eid": "V115",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The Yosys/ASAP7 synthesis baseline records for the core DUT (NUM_THREADS=8, NUM_WARPS=8): cell area 71902.189 um2, SRAM area 27414.4 um2, Fmax 1044.386 MHz, power 1160.0 mW; for top (4 warps x 4 threads): cell area 155558.511 um2, power 276.0 mW.",
+   "source": "ci/baselines/synthesis/yosys/core.json:27-47,77-95",
+   "access": ""
+  },
+  {
+   "eid": "V118",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG states fpga_gate gates post-implementation Fmax and area against goldens (default +/-5% with per-build overrides) and asic_gate gates Fmax and standard-cell area while recording WNS/TNS, SRAM area, cell count and power alongside.",
+   "source": "CHANGELOG.md:256-257",
+   "access": ""
+  },
+  {
+   "eid": "V120",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG entry for the hashed dcache set index lists per-workload cycle changes of both signs: sgemv 512x512 -20.1% (4 threads) and -23.9% (16 threads), mxfp8 tensor -4.8%, perf_gate geomean -1.1%, and two TCU tile layouts +1.1% and +1.8%.",
+   "source": "CHANGELOG.md:49-53",
+   "access": ""
+  },
+  {
+   "eid": "V121",
+   "kind": "DOC",
+   "work": "",
+   "fact": "AGENTS.md sets the design rule that for any design question, including scheduling, Vortex picks the solution mainstream CUDA, HIP, OpenCL and Vulkan stacks would use.",
+   "source": "AGENTS.md:140",
+   "access": ""
+  },
+  {
+   "eid": "W2-005",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "mlp_optimizations.md states gains are changes in total kernel cycles, each 'measured against the same configuration with the feature off'; its summary table defines Gain as 'the best measured change in cycles against the same configuration with the feature off (rtlsim unless marked)' and Area as a Beacon or Vivado measurement where one exists, 'n/m' meaning not measured (e.g. lane-gather writeback merge: sgemm -9.7% (16T) / -20.6% (32T), area '-2,428 LUT per gather').",
+   "source": "docs/designs/mlp_optimizations.md:16-18,26,54",
+   "access": "source"
+  },
+  {
+   "eid": "W2-027",
+   "kind": "PRIOR",
+   "work": "Analyzing Modern NVIDIA GPU cores (Huerta et al.), arXiv 2503.20481, 2025 (arXiv page lists DOI 10.1145/3725843.3756041)",
+   "fact": "Table 7 reports for dependence management: control bits, speed-up 1 and area overhead 0.09%; scoreboarding with 63 consumers, speed-up 0.97x and area overhead 5.32%; unlimited consumers, 0.97x. Section 7.5 states a scoreboard needs 332 entries per warp and, at 63 consumers per entry, 2324 bits per warp.",
+   "source": "Table 7; Section 7.5",
+   "access": "full"
+  },
+  {
+   "eid": "W2-052",
+   "kind": "PRIOR",
+   "work": "Cache-Conscious Wavefront Scheduling (Rogers, O'Connor, Aamodt), MICRO 2012",
+   "fact": "The abstract reports an estimated cost of 0.17% total chip area and a harmonic mean 24% performance improvement over previously proposed scheduling policies; Section 5.1 gives the 24% as the harmonic mean across the highly and moderately cache-sensitive benchmarks, and reports a harmonic mean 63% improvement over a simple greedy wavefront scheduler (and 72% over 2LVL-GTO) on highly cache-sensitive benchmarks; Section 5.7 gives 0.026 mm2 per core at 55nm, 0.78 mm2 for 30 cores, 0.17% of GeForce GTX 285 area.",
+   "source": "Abstract; Sections 5.1, 5.7",
+   "access": "full"
+  },
+  {
+   "eid": "W2-063",
+   "kind": "PRIOR",
+   "work": "Amdahl's Law in the Multicore Era (Hill, Marty), IEEE Computer 2008",
+   "fact": "The article assumes a chip holds at most n base core equivalents (BCEs), limited by 'power, area, or some combination', with r BCEs buying a core of sequential performance perf(r); its graphs double performance at 4 BCEs and triple it at 9. For f = 0.975 and n = 256 it reports a best symmetric speedup of 51.2 (36 cores of 7.1 BCEs) and a best asymmetric speedup of 125.0.",
+   "source": "cost model section; symmetric and asymmetric sections",
+   "access": "full"
+  },
+  {
+   "eid": "W2-064",
+   "kind": "PRIOR",
+   "work": "Amdahl's Law in the Multicore Era (Hill, Marty), IEEE Computer 2008",
+   "fact": "The article recommends to 'view the entire chip's performance rather than focusing on core efficiencies' and states the models ignore dynamic and static power and that the specific quantitative results 'are suspect because the real world is much more complex'.",
+   "source": "conclusions; limitations",
+   "access": "full"
+  },
+  {
+   "eid": "W2-065",
+   "kind": "PRIOR",
+   "work": "Energy dissipation in general purpose microprocessors (Gonzalez, Horowitz), DOI 10.1109/4.535411, pp. 1277-1284 (retrieved page does not show journal, volume or year)",
+   "fact": "The abstract states the authors 'chose the energy-delay product to compare different processors' because processor energy depends on performance; careful design reduced energy dissipation 'by almost 25%', pipelining gives 'approximately a 2x improvement in energy-delay product', superscalar issue does not improve it further, and 50-80% of energy is dissipated in the clock network and on-chip memories.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W2-066",
+   "kind": "PRIOR",
+   "work": "System-Level Performance Metrics for Multiprogram Workloads (Eyerman, Eeckhout), IEEE Micro 28(3) 2008",
+   "fact": "The abstract states multiprogram assessment 'involves a balance between single-program performance and overall system performance', argues for developing metrics 'in a top-down fashion', and proposes average normalized turnaround time (user-oriented) and system throughput (system-oriented).",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W3-006",
+   "kind": "PRIOR",
+   "work": "Barroso, Hoelzle, Ranganathan, The Datacenter as a Computer, 3rd ed. (2018; Springer open-access reprint 2022)",
+   "fact": "Chapter 6 defines TCO = data center depreciation + data center Opex + server depreciation + server Opex, and expresses facility cost 'in terms of dollars per critical watt' (about $9-13/W for large enterprise centers, $7-9/W for newer builds; $12/W over 12 years is $0.08/W per month, $0.13 with 8% financing). Electricity enters as a price (6.7 cents/kWh in case A, $0.10/kWh in case B). In case B data center costs are 44%, energy 19% and server costs 36% of TCO; in case A server amortization alone is 61.9%.",
+   "source": "Ch. 6 intro; Sec. 6.1; Sec. 6.2; Sec. 6.3, Figs. 6.1-6.2",
+   "access": "full"
+  },
+  {
+   "eid": "W3-018",
+   "kind": "PRIOR",
+   "work": "Gupta, Kim, Lee, Tse, Lee, Wei, Brooks, Wu, Chasing Carbon: The Elusive Environmental Footprint of Computing, arXiv 2011.02839 (2020; HPCA 2021)",
+   "fact": "The abstract separates emissions from operational energy use and from hardware manufacturing and infrastructure, states that operational emissions are falling while the overall footprint keeps rising, and states that 'most emissions related to modern mobile and data-center equipment come from hardware manufacturing and infrastructure'.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W3-019",
+   "kind": "PRIOR",
+   "work": "Azizi, Mahesri, Lee, Patel, Horowitz, Energy-Performance Tradeoffs in Processor Architecture and Circuit Design: A Marginal Cost Analysis, ISCA 2010",
+   "fact": "The paper presents energy-performance Pareto-optimal curves ('show the entire range of trade-offs') as more general than ED^n metrics, states that at an optimum 'the marginal costs of all parameters should be equal', and finds 'the single-issue in-order architecture is appropriate for very low energy design points, while the quad-issue out-of-order is only appropriate at very high performance points', with dual-issue designs efficient over large middle ranges.",
+   "source": "Sec. 4; Sec. 5",
+   "access": "full"
+  }
+ ]
+}

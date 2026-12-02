@@ -4,3 +4,4 @@ HANDOFF.md
 *.lock
 *.lock.q
 *.next.*
+*.zip

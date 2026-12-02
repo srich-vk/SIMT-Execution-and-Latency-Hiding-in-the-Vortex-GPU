@@ -144,3 +144,63 @@ the aggregate `cycles` is the maximum over cores. The CSV parser reads the aggre
 - Old E1 rows of the 4 original apps were reused (same key); diverge_loop/diverge_large were rerun as E1 and
   compared with the old E4 rows in the report's checks.
 - Phase 3 (L1, L1p, I1, P4/P7, X3, X4, X5, X8) runs concurrently on a second set of build dirs (`build_pNN`).
+
+## 3 Dec — Phase 3 and extra families
+
+All plan lines PASS except the expected fixed-CTA failures (Phase 3 has no new failures). Labels in
+`results.csv` (key columns are unchanged, so variants are named by `exp`):
+- `E2` latency +100/+200/+400 × warps 1–32 at 4 threads (old E2 rows reused up to 16 warps);
+  `L1p` same at +0/+400 with `DCACHE_MSHR_SIZE=16`, `LSU_PENDING_LIMIT=32` pinned (latency-0 values).
+  Check: L1p at +0 equals E1 in all 36 runs.
+- `I1` issue width 2 and 4 at 8/16/32 warps × 4 threads, all 27 apps.
+- `P4`/`P7` `--perf=4` (dcache) and `--perf=7` (memory) at 4×4, 16×4, 32×16: cycles identical to `--perf=1`
+  in all 162 runs (handoff P1 VERIFY: confirmed). Full counter text per run in `results.csv.perf.jsonl`.
+- `X3c1/X3c2/X3c4` 1/2/4 cores with L2 on, 4/8/16 warps × 4 threads, 11 apps (same total work).
+- `X4d8/X4d64` dcache 8 KB / 64 KB; `X5ib1/2/8` ibuffer depth; `X8s/X8l` problem size; `X8w` warm chase.
+- 64 warps: `E1 64 4` vecadd and sgemm — see report section 7 for the outcome.
+- **Added after a counter anomaly:** `X5fq8` (`VX_CFG_FPU_QUEUE_SIZE=8`, default 2). Nine apps matched none
+  of the handoff's five limiter rules: full occupancy, 40–77% idle, scoreboard stalls near 100%, FU stall
+  counters at 0%. `sim/simx/fpu_unit.cpp:521-522` admits an FPU op only while results in flight are below
+  `FPU_QUEUE_SIZE` (= 2), against an 8-cycle FMA. Rerun at 4/16/32 warps: madmax 2.43×, sgemmx 1.53×, mixfu
+  1.50×, async_barrier 1.25× faster at 32 warps; controls sort and sgemm unchanged. Added as a sixth,
+  clearly marked rule in the report.
+- Classification rule tweak: work-limited uses occupancy < 80% of 32 at 32×16 (launch tails alone give
+  85–95%, e.g. vecadd 28.5); the handoff said "well below".
+
+## Report and evidence (3 Dec)
+
+- `report/simx_workloads.{html,pdf}` built by `scripts/wl_report.py` (data layer `scripts/wl_data.py`).
+  New scripts rather than edits to `make_figures.py` / `build_report.py`, so the 2 Dec report stays
+  reproducible; `build_report.py` was patched only to keep M-011+ when it rewrites the measurements file.
+- PDF via WeasyPrint (Playwright's browser download fails on this node's Node.js); figures embedded as PNG.
+- `evidence/evidence_measurements.jsonl`: M-011..M-030 from `scripts/wl_evidence.py`.
+- `evidence/evidence_prior_work_4.jsonl`: 112 literature items for 12 thin questions (2 gatherers per topic +
+  adversarial re-fetch review; 1 rejected). Review trail: `reviews/evidence_prior_work_4_review.jsonl`.
+- `viz/scheduler_evidence_graph.html` rebuilt with `scripts/build_viz.py` (needs networkx); clusters unchanged.
+
+## 3 Dec — study of all 221 questions (Part C)
+
+- `data/question_methods.csv`: per question, primary/secondary method (SIM / SRC / LIT / ARG), experiment
+  family, study item, status, cited evidence ids, measurement ids, remaining gap. The method map came from a
+  read-only agent (`data/question_methods_draft.csv`); status, answers and gaps from the answer sheets.
+- `report/answer_sheets.md`: one evidence-linked answer per question (starred 4.5 and 5.2 first). Writer per
+  cluster, adversarial reviewer checking each citation against the evidence text (283 problems flagged in
+  total), fixer; every cited id was checked to exist. Result: 18 answered, 199 partial, 4 not answerable here.
+  77 questions now cite at least one of our measurements (31 before).
+- Not studied by simulation, by construction: energy, power, heat and area (no model in SimX), multi-tenant
+  sharing, deadlines and arrival (one resident kernel), scheduling policy (no policy knob), behaviour over time
+  (X7 dropped, see above).
+
+## Handoff §5 checklist
+
+- [x] Reproducibility check matches the old rows exactly (4 kernels at 4×4, plus 25 non-default configs).
+- [x] `apps.tsv` with 27 passing apps across 8 classes (6 OpenCL); sizes justified here and in `app_sizing_reports.json`.
+- [x] Divergence of each "divergent" app checked in counters and disassembly (diverge: 0, if-converted; raycast,
+      diverge_loop, diverge_large, uniform_ld, ocl_cfd: real splits).
+- [x] Phase 2 complete for every kept app (only the documented fixed-CTA failures); Phase 3 L1 (to 32 warps,
+      plus 64-warp probe) and I1 complete; P1 done (cycles identical across perf classes).
+- [x] Occupancy checked for every point used in a claim (rule 4 list above; work-limited label in the report).
+- [x] Report with per-app panels, per-app table, the classification rule and results, and holds / does not hold
+      for each of the four earlier findings (`report/simx_workloads.pdf`).
+- [x] CSVs, logs, `apps.tsv`, `NOTES.md`, scripts and report in `BUNDLE/`, zipped (`../handoff_aca_workloads.zip`).
+- [x] §6 microarchitecture write-up (`report/microarchitecture.md`) and mechanism links (report section 11).

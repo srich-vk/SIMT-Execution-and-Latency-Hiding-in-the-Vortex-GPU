@@ -1,0 +1,2301 @@
+{
+ "cluster": "C0",
+ "name": "Objectives and workload variety",
+ "statement_note": "Cluster C0 (Objectives and workload variety): statement terms linked to its questions are \"warp scheduling\" (5.1, 5.1.1); \"number of resident warps\" (4.1.5, 5.1.1); \"threads per warp\" (3.2.1, 8.1.3); \"small kernels\" (4.5, 7.1.5); \"performance\" (2.3); \"latency hiding\" (1.2.2); \"saturation\" (7.4.1); \"study the microarchitecture (four foci)\" (5.1.1); \"when performance saturates\" (7.4.1); \"additional parallelism\" (4.1.5). The statement contains no term naming energy, power, heat, silicon area, fairness, multiple objectives, placement across cores, or heterogeneous units.",
+ "questions": [
+  {
+   "id": "1.2.1",
+   "text": "Which resource on the chip is scarcest?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "Stall breakdown + IPC at plateau per app class: issue slot vs LSU vs memory",
+   "evidence_ids": [
+    "M-002",
+    "M-014",
+    "M-015",
+    "M-016",
+    "V069",
+    "W1-052"
+   ]
+  },
+  {
+   "id": "1.2.2",
+   "text": "What is lost when that resource sits idle?",
+   "method": "SIM",
+   "method_secondary": "ARG",
+   "study_item": "Idle% x cycles lost vs warps (done E1; extend to all apps)",
+   "evidence_ids": [
+    "M-001",
+    "M-012",
+    "S012",
+    "S023",
+    "V067",
+    "V073"
+   ]
+  },
+  {
+   "id": "2.1.1",
+   "text": "Do these parties ever want conflicting things?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Stakeholder conflicts",
+   "evidence_ids": [
+    "W2-066"
+   ]
+  },
+  {
+   "id": "2.2.1",
+   "text": "Does speeding up the total ever slow down the single task?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Preemption trade (W1-060); not SIM (single kernel)",
+   "evidence_ids": [
+    "W1-060",
+    "W3-020"
+   ]
+  },
+  {
+   "id": "2.2.5",
+   "text": "What does a fair share mean when tasks differ in size?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Missing: GPU fairness source (only 1 Vortex item)",
+   "evidence_ids": [
+    "V029",
+    "W4-049",
+    "W4-050",
+    "W4-051",
+    "W4-052",
+    "W4-053",
+    "W4-054",
+    "W4-055",
+    "W4-056",
+    "W4-057",
+    "W4-058",
+    "W4-059",
+    "W4-060",
+    "W4-061",
+    "W4-062",
+    "W4-063",
+    "W4-064"
+   ]
+  },
+  {
+   "id": "2.3",
+   "text": "Per unit time, per unit energy, or per unit silicon?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Existing 14 suffice (4 are Vortex docs)",
+   "evidence_ids": [
+    "S011",
+    "S023",
+    "S034",
+    "S068",
+    "S072",
+    "V110",
+    "W2-004",
+    "W2-005",
+    "W2-007",
+    "W2-061",
+    "W2-062",
+    "W2-065",
+    "W2A-01",
+    "W3-005"
+   ]
+  },
+  {
+   "id": "2.3.1",
+   "text": "How does doing work faster change the energy it costs?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Energy lit exists; no energy model (V112), not SIM",
+   "evidence_ids": [
+    "S036",
+    "V111",
+    "V112",
+    "W2-032",
+    "W2-055",
+    "W2-065",
+    "W2-068"
+   ]
+  },
+  {
+   "id": "2.3.2",
+   "text": "Is the measure total energy spent, or power drawn at any one moment?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Energy vs power; existing ok",
+   "evidence_ids": [
+    "S081",
+    "V111",
+    "W2A-01",
+    "W3-022"
+   ]
+  },
+  {
+   "id": "2.3.3",
+   "text": "Does heat deserve a measure of its own, apart from energy?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Missing: thermal/dark-silicon source (P=0)",
+   "evidence_ids": [
+    "V112",
+    "V113",
+    "V114",
+    "W4-001",
+    "W4-002",
+    "W4-003",
+    "W4-004",
+    "W4-007",
+    "W4-008",
+    "W4-009",
+    "W4-010",
+    "W4-011"
+   ]
+  },
+  {
+   "id": "2.3.4",
+   "text": "What measures do time, energy, and silicon leave out?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "W2-007",
+    "W2-064",
+    "W2A-01",
+    "W3-018"
+   ]
+  },
+  {
+   "id": "2.5",
+   "text": "Can one scheduler be ideal for more than one measure at once?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "W3-019"
+   ]
+  },
+  {
+   "id": "2.5.1",
+   "text": "Do any of the measures naturally move together?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Only time measurable in SimX",
+   "evidence_ids": [
+    "W2-032",
+    "W2-055",
+    "W2-068"
+   ]
+  },
+  {
+   "id": "2.5.3",
+   "text": "Does folding several measures into one score hide anything?",
+   "method": "ARG",
+   "method_secondary": "SIM",
+   "study_item": "Illustrate: geomean speedup across X1 apps hides per-app losses",
+   "evidence_ids": [
+    "M-028",
+    "V118",
+    "V120",
+    "W2-065",
+    "W2-066"
+   ]
+  },
+  {
+   "id": "2.5.4",
+   "text": "Is being nearly best on several measures worth more than being best on one?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "W3-019"
+   ]
+  },
+  {
+   "id": "3.2.1",
+   "text": "Could the same area be spent on more compute units instead?",
+   "method": "SIM",
+   "method_secondary": "LIT",
+   "study_item": "Iso-thread configs: 1c x16w vs 2c x8w vs wider warps vs IW2 (approx. \"same budget\")",
+   "evidence_ids": [
+    "M-006",
+    "M-022",
+    "M-023",
+    "S008",
+    "S023",
+    "S066",
+    "S068",
+    "S069",
+    "S071",
+    "S074",
+    "W2-007",
+    "W2-008",
+    "W2-009",
+    "W2-063"
+   ]
+  },
+  {
+   "id": "3.2.3",
+   "text": "Could the same energy let the compute units run faster?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Missing: DVFS source (P=0); not SIM",
+   "evidence_ids": [
+    "V112",
+    "W4-014",
+    "W4-015",
+    "W4-016",
+    "W4-017",
+    "W4-018",
+    "W4-019",
+    "W4-020",
+    "W4-021",
+    "W4-022",
+    "W4-023",
+    "W4-024",
+    "W4-025",
+    "W4-026"
+   ]
+  },
+  {
+   "id": "3.3.2",
+   "text": "Can smarter scheduling do anything extra hardware cannot?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "M-009: warps cannot recover lanes",
+   "evidence_ids": [
+    "M-009",
+    "M-016",
+    "V026",
+    "W2-057"
+   ]
+  },
+  {
+   "id": "3.3.3",
+   "text": "Does extra hardware create new scheduling problems of its own?",
+   "method": "SIM",
+   "method_secondary": "SRC",
+   "study_item": "IW 2/4 -> per-slice warps, arbiter switch; more cores -> memory contention (V022)",
+   "evidence_ids": [
+    "M-022",
+    "V016",
+    "W2-008"
+   ]
+  },
+  {
+   "id": "4.1.5",
+   "text": "Is the work large enough to fill the whole chip?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "Problem-size sweep at max config; occupancy (sgemv shortfall M-004)",
+   "evidence_ids": [
+    "M-003",
+    "M-004",
+    "M-027",
+    "M-029",
+    "S007",
+    "S021",
+    "S023",
+    "V019",
+    "V046",
+    "V067",
+    "W2-018",
+    "W3-014"
+   ]
+  },
+  {
+   "id": "4.2",
+   "text": "Which of those can the scheduler shape, and which can it only react to?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Roll-up; CCWS relink",
+   "evidence_ids": [
+    "W1-014"
+   ]
+  },
+  {
+   "id": "4.2.5",
+   "text": "Can reacting to a property ever make it worse?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "CCWS relink; suffices",
+   "evidence_ids": [
+    "W1-033",
+    "W1-037"
+   ]
+  },
+  {
+   "id": "4.5",
+   "text": "How varied is the work one scheduler must serve?",
+   "method": "SIM",
+   "method_secondary": "LIT",
+   "study_item": "Spread across 8 classes: saturation pt, limiter, instr mix, IPC",
+   "evidence_ids": [
+    "M-011",
+    "M-012",
+    "S010",
+    "S023",
+    "S035",
+    "S064",
+    "V070",
+    "V106",
+    "W2-015",
+    "W2-016",
+    "W2-029",
+    "W2-037"
+   ]
+  },
+  {
+   "id": "4.5.1",
+   "text": "Do different workloads strain different parts of the chip?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "Stall breakdown + instr mix + --perf=4/7 per app",
+   "evidence_ids": [
+    "M-011",
+    "M-015",
+    "S035",
+    "S064",
+    "S075",
+    "S076",
+    "S079",
+    "V069",
+    "V070",
+    "W1-055",
+    "W2-037",
+    "W2-038",
+    "W2-040",
+    "W2-041",
+    "W2-054",
+    "W3-012"
+   ]
+  },
+  {
+   "id": "4.5.3",
+   "text": "Does a typical workload exist at all?",
+   "method": "SIM",
+   "method_secondary": "LIT",
+   "study_item": "Cluster apps by counter profile; is there a central one?",
+   "evidence_ids": [
+    "M-011",
+    "M-015",
+    "V106",
+    "W2-037",
+    "W2-051",
+    "W3-017"
+   ]
+  },
+  {
+   "id": "4.5.4",
+   "text": "Will tomorrow's workloads resemble today's?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Missing: workload-trend source (P=1)",
+   "evidence_ids": [
+    "W3-007",
+    "W4-038",
+    "W4-039",
+    "W4-040",
+    "W4-041",
+    "W4-042",
+    "W4-043",
+    "W4-044",
+    "W4-045",
+    "W4-046",
+    "W4-047",
+    "W4-048"
+   ]
+  },
+  {
+   "id": "5.1",
+   "text": "What does it choose among?",
+   "method": "SRC",
+   "method_secondary": "",
+   "study_item": "Roll-up of 5.1.x",
+   "evidence_ids": [
+    "S003",
+    "S023",
+    "SA02"
+   ]
+  },
+  {
+   "id": "5.1.1",
+   "text": "What does it choose among across the groups of threads that share one core?",
+   "method": "SRC",
+   "method_secondary": "SIM",
+   "study_item": "V001/V008/V011 suffice; arbiter switch at >8 warps/slice",
+   "evidence_ids": [
+    "S003",
+    "S007",
+    "S014",
+    "S023",
+    "S047",
+    "S048",
+    "S049",
+    "S050",
+    "S051",
+    "S083",
+    "SA01",
+    "SA02",
+    "V001",
+    "V008",
+    "V009",
+    "V010",
+    "V012",
+    "V017",
+    "V021",
+    "V023",
+    "V065",
+    "VA01",
+    "VA02",
+    "W1-007",
+    "W1-012",
+    "W1-042",
+    "W1-045",
+    "W2-026",
+    "W2-031",
+    "W2-056",
+    "W2A-02"
+   ]
+  },
+  {
+   "id": "5.1.3",
+   "text": "What does it choose among when placing work across all the cores of the chip?",
+   "method": "SRC",
+   "method_secondary": "SIM",
+   "study_item": "KMU CTA placement; cores 1-8 sweep",
+   "evidence_ids": [
+    "M-023",
+    "V044",
+    "V045",
+    "V076",
+    "W2-048",
+    "W2-068"
+   ]
+  },
+  {
+   "id": "5.1.4",
+   "text": "What does it choose among when the chip has different kinds of units?",
+   "method": "SRC",
+   "method_secondary": "SIM",
+   "study_item": "Dispatch to ALU/FPU/LSU/SFU blocks (V027); vary NUM_*_BLOCKS",
+   "evidence_ids": [
+    "S046",
+    "SA06",
+    "V016",
+    "V027",
+    "V028",
+    "V030",
+    "V075",
+    "V088",
+    "V089"
+   ]
+  },
+  {
+   "id": "5.1.5",
+   "text": "Is waiting, rather than issuing anything, one of its options?",
+   "method": "SRC",
+   "method_secondary": "ARG",
+   "study_item": "Does picker ever withhold issue? (ibuffer-full rule V001)",
+   "evidence_ids": [
+    "S050",
+    "V017"
+   ]
+  },
+  {
+   "id": "6.2.5",
+   "text": "Is there information that would not change its decisions at all?",
+   "method": "LIT",
+   "method_secondary": "SIM",
+   "study_item": "Issue-limited apps: warps>8 change nothing",
+   "evidence_ids": [
+    "M-014",
+    "W1-016"
+   ]
+  },
+  {
+   "id": "7.1.5",
+   "text": "On what set of programs should the comparison be made?",
+   "method": "SIM",
+   "method_secondary": "LIT",
+   "study_item": "The 8-class app set itself (Phase 1 selection)",
+   "evidence_ids": [
+    "S010",
+    "S023",
+    "S064",
+    "V093",
+    "V106",
+    "W2-001",
+    "W2-015",
+    "W2-016",
+    "W2-017",
+    "W2-029",
+    "W2-033",
+    "W2-037",
+    "W2-038",
+    "W2-039",
+    "W2-044",
+    "W2-047",
+    "W2-050",
+    "W2-054",
+    "W2-058",
+    "W3-017"
+   ]
+  },
+  {
+   "id": "7.4.1",
+   "text": "When is the outcome limited by something the scheduler cannot influence?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "Plateau limiter classification per app (issue/latency/memory/divergence/work)",
+   "evidence_ids": [
+    "M-001",
+    "M-002",
+    "M-013",
+    "M-014",
+    "M-015",
+    "M-016",
+    "S013",
+    "S020",
+    "S023",
+    "S075",
+    "S076",
+    "S079",
+    "V069",
+    "V079",
+    "V080",
+    "W2-041",
+    "W2-044",
+    "W2-068"
+   ]
+  },
+  {
+   "id": "8.1",
+   "text": "Is there one ideal, or one per context?",
+   "method": "ARG",
+   "method_secondary": "SIM",
+   "study_item": "Does best config differ per app?",
+   "evidence_ids": [
+    "M-011",
+    "M-028",
+    "W3-019"
+   ]
+  },
+  {
+   "id": "8.1.1",
+   "text": "Is there anything every context has in common that a single ideal could rest on?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Little's law relink",
+   "evidence_ids": [
+    "W1-054"
+   ]
+  },
+  {
+   "id": "8.1.3",
+   "text": "Does the ideal shift as the hardware around the scheduler changes?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "Saturation pt moves with latency, cache, IW",
+   "evidence_ids": [
+    "M-016",
+    "M-019",
+    "M-021",
+    "S008",
+    "S023",
+    "S039",
+    "S081",
+    "V022",
+    "V100",
+    "V123"
+   ]
+  },
+  {
+   "id": "8.3.4",
+   "text": "What happens when an adaptive scheduler misreads a change in its situation?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "CCWS relink",
+   "evidence_ids": [
+    "W1-015"
+   ]
+  },
+  {
+   "id": "8.4.4",
+   "text": "How should it behave when it knows nothing about the work in front of it?",
+   "method": "SRC",
+   "method_secondary": "ARG",
+   "study_item": "Lowest-index default (V001)",
+   "evidence_ids": [
+    "V001"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "eid": "M-001",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "At 4 threads per warp, issue width pinned to 1, 1 core, cycles fall almost in half per doubling of resident warps from 1 to 8 for all four kernels (vecadd 1.31M to 180k, sgemm 3.14M to 427k); going from 8 to 16 warps gives vecadd 1.23x, sgemm 1.06x, sgemv 1.00x, diverge 1.07x; from 16 to 32 warps gives vecadd 1.07x, sgemm 1.02x, sgemv 1.00x, diverge 1.01x. Scheduler idle falls from vecadd 92%, sgemm 89%, sgemv 90%, diverge 91% at 1 warp to 24%, 17%, 41%, 38% at 16 warps.",
+   "source": "experiments/results.csv, E1, threads=4",
+   "access": "full"
+  },
+  {
+   "eid": "M-002",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "At 16 warps and 4 threads the scoreboard-stall share of cycles is vecadd 75%, sgemm 90%, sgemv 98%, diverge 89% while issue width is 1; sgemm IPC (warp instructions per cycle) reaches 0.83 at 16 warps and 0.85 at 32.",
+   "source": "experiments/results.csv, E1, warps 16 and 32, threads=4",
+   "access": "full"
+  },
+  {
+   "eid": "M-003",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "At 4 warps, raising threads per warp from 2 to 32 with fixed total work cuts cycles by vecadd 14.66x, sgemm 15.31x, sgemv 4.55x, diverge 15.52x (ideal 16x), while scheduler idle stays near its 2-thread value for vecadd (67% to 70%) and sgemm (57% to 59%).",
+   "source": "experiments/results.csv, E1, warps=4",
+   "access": "full"
+  },
+  {
+   "eid": "M-004",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "sgemv (-m256 -n256) average load latency at 4 warps rises from 16 cycles at 2 threads to 109 at 32 threads, with cycles 71k at 16 threads and 79k at 32; at 32 warps it reaches 132 cycles at 32 threads. Because sgemv has 256 rows of work, configurations with more than 256 hardware threads leave warps without work (occupancy 15.8 of 32 at 16 threads, 8.2 at 32).",
+   "source": "experiments/results.csv, E1, sgemv",
+   "access": "full"
+  },
+  {
+   "eid": "M-006",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "At 32 warps and 8 threads, leaving issue width at its default (2 at 32 warps) instead of pinning it to 1 changes cycles by vecadd 68k to 43k (1.61x), sgemm 197k to 119k (1.66x), sgemv 123k to 69k (1.78x), diverge 3.09M to 1.57M (1.97x).",
+   "source": "experiments/results.csv, E1 vs E3, warps=32, threads=8",
+   "access": "full"
+  },
+  {
+   "eid": "M-009",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "For the same divergent kernels at 8 threads per warp, cycles from 1 to 16 warps fall by diverge_loop 9.22x (1 to 8 warps 7.35x), diverge_large 7.99x (1 to 8 warps 6.96x), while active lanes per instruction stay at diverge_loop 5.9 of 8, diverge_large 4.8 of 8 at every warp count.",
+   "source": "experiments/results_e4.csv, E4, threads=8",
+   "access": "full"
+  },
+  {
+   "eid": "M-011",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Across 27 stock Vortex kernels in 8 classes (1 core, issue width 1, 4 threads per warp, fixed total work per kernel), the smallest warp count reaching 90% of the kernel's best speedup is: 4 warps for 1 kernels, 8 warps for 9 kernels, 16 warps for 17 kernels. Per kernel: arith 16; async_barrier 16; conv3 16; diverge 8; diverge_large 16; diverge_loop 16; dotproduct 16; dropout 16; jacobi 16; madmax 4; mixfu 8; mstress 8; ocl_bfs 16; ocl_cfd 8; ocl_hotspot 16; ocl_nw 16; ocl_pathfinder 16; ocl_srad 16; pathfinder 16; raycast 16; relu 16; sgemm 8; sgemmx 8; sgemv 8; sort 8; uniform_ld 8; vecadd 16.",
+   "source": "experiments/results.csv, exp E1, threads=4, warps 1-32",
+   "access": "full"
+  },
+  {
+   "eid": "M-012",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Speedup from 1 to 8 resident warps at 4 threads per warp, and from 8 to 16 and 16 to 32: arith 6.54x/1.12x/0.99x; async_barrier n/a/1.14x/1.03x; conv3 7.19x/1.13x/1.02x; diverge 6.73x/1.07x/1.01x; diverge_large 7.03x/1.14x/1.01x; diverge_loop 7.31x/1.24x/1.10x; dotproduct 4.81x/1.41x/1.06x; dropout 6.73x/1.13x/1.07x; jacobi 6.95x/1.13x/1.01x; madmax 3.24x/1.00x/1.00x; mixfu 5.02x/1.00x/1.00x; mstress 5.07x/0.86x/0.89x; ocl_bfs n/a/1.33x/0.99x; ocl_cfd 4.79x/1.02x/1.00x; ocl_hotspot n/a/1.29x/1.03x; ocl_nw n/a/1.25x/1.05x; ocl_pathfinder 11.92x/1.17x/1.07x; ocl_srad 6.67x/1.13x/1.00x; pathfinder 6.93x/1.24x/1.05x; raycast 7.38x/1.41x/1.05x; relu 7.45x/1.24x/1.10x; sgemm 7.37x/1.06x/1.02x; sgemmx n/a/0.99x/1.08x; sgemv 6.11x/1.00x/1.00x; sort 4.86x/1.01x/1.00x; uniform_ld 5.84x/1.01x/1.00x; vecadd 7.31x/1.23x/1.07x (n/a = the kernel's fixed 16-thread CTA cannot run at 1 warp x 4 threads).",
+   "source": "experiments/results.csv, exp E1, threads=4",
+   "access": "full"
+  },
+  {
+   "eid": "M-013",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Kernels whose cycles rise when warps are added beyond 8 (4 threads per warp): mstress: 8->16 warps 0.86x, 16->32 0.89x.",
+   "source": "experiments/results.csv, exp E1, threads=4",
+   "access": "full"
+  },
+  {
+   "eid": "M-014",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "IPC (warp instructions per cycle; ceiling 1.0 at issue width 1) at 32 warps x 4 threads: arith 0.70; async_barrier 0.62; conv3 0.82; diverge 0.62; diverge_large 0.65; diverge_loop 0.80; dotproduct 0.74; dropout 0.73; jacobi 0.70; madmax 0.23; mixfu 0.53; mstress 0.42; ocl_bfs 0.83; ocl_cfd 0.38; ocl_hotspot 0.76; ocl_nw 0.70; ocl_pathfinder 0.70; ocl_srad 0.71; pathfinder 0.78; raycast 0.85; relu 0.83; sgemm 0.85; sgemmx 0.39; sgemv 0.58; sort 0.50; uniform_ld 0.57; vecadd 0.81.",
+   "source": "experiments/results.csv, exp E1, 32x4",
+   "access": "full"
+  },
+  {
+   "eid": "M-015",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Applying fixed counter rules to each kernel at its plateau (rules in report/simx_workloads.pdf section 5): memory-limited 13, issue-limited 7, none of the rules (plateau below IPC 0.8 with no single counter signature) 5, FPU-in-flight-limited 4, divergence-limited 4, work-limited 2, latency-limited 1. Per kernel: arith: memory-limited; async_barrier: FPU-in-flight-limited; conv3: issue-limited/memory-limited; diverge: none of the rules (plateau below IPC 0.8 with no single counter signature); diverge_large: divergence-limited/memory-limited; diverge_loop: divergence-limited/issue-limited; dotproduct: none of the rules (plateau below IPC 0.8 with no single counter signature); dropout: none of the rules (plateau below IPC 0.8 with no single counter signature); jacobi: memory-limited; madmax: FPU-in-flight-limited; mixfu: FPU-in-flight-limited; mstress: memory-limited; ocl_bfs: issue-limited; ocl_cfd: divergence-limited/memory-limited; ocl_hotspot: none of the rules (plateau below IPC 0.8 with no single counter signature); ocl_nw: work-limited; ocl_pathfinder: memory-limited; ocl_srad: memory-limited; pathfinder: memory-limited; raycast: divergence-limited/issue-limited/memory-limited; relu: issue-limited/latency-limited; sgemm: issue-limited/memory-limited; sgemmx: FPU-in-flight-limited; sgemv: work-limited/memory-limited; sort: none of the rules (plateau below IPC 0.8 with no single counter signature); uniform_ld: memory-limited; vecadd: issue-limited.",
+   "source": "report/simx_workloads_summary.json (computed from results.csv)",
+   "access": "full"
+  },
+  {
+   "eid": "M-016",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Raising VX_CFG_FPU_QUEUE_SIZE from its default 2 to 8 (the FPU admits a new operation only while fewer results than this are in flight) changes cycles by: madmax at 4 warps 1.24x (IPC 0.226 -> 0.279); madmax at 16 warps 2.42x (IPC 0.226 -> 0.549); madmax at 32 warps 2.43x (IPC 0.226 -> 0.549); mixfu at 4 warps 1.00x (IPC 0.417 -> 0.418); mixfu at 16 warps 1.50x (IPC 0.526 -> 0.787); mixfu at 32 warps 1.50x (IPC 0.526 -> 0.787); sgemmx at 4 warps 1.08x (IPC 0.265 -> 0.288); sgemmx at 16 warps 1.48x (IPC 0.362 -> 0.537); sgemmx at 32 warps 1.53x (IPC 0.390 -> 0.597); async_barrier at 4 warps 1.04x (IPC 0.311 -> 0.325); async_barrier at 16 warps 1.25x (IPC 0.604 -> 0.753); async_barrier at 32 warps 1.25x (IPC 0.620 -> 0.774); sgemm at 4 warps 1.00x (IPC 0.425 -> 0.426); sgemm at 16 warps 0.99x (IPC 0.831 -> 0.822); sgemm at 32 warps 0.99x (IPC 0.847 -> 0.841); sort at 4 warps 1.00x (IPC 0.400 -> 0.400); sort at 16 warps 1.00x (IPC 0.502 -> 0.502); sort at 32 warps 1.00x (IPC 0.502 -> 0.502) (4 threads per warp).",
+   "source": "experiments/results.csv, exp X5fq8 vs E1; sim/simx/fpu_unit.cpp:521-522; VX_config.toml:158",
+   "access": "full"
+  },
+  {
+   "eid": "M-019",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Saturation warp count (90% of best speedup, 4 threads per warp, warps 1-32) at added DRAM latency +0/+100/+200/+400 cycles: chase.cold 1/1/1/1; vecadd 16/32/16/32; sgemm 8/16/16/16; sgemv 8/16/16/16; conv3 16/16/16/16; mstress 8/32/32/32. With DCACHE_MSHR_SIZE=16 and LSU_PENDING_LIMIT=32 pinned (their latency-0 values) at +400: chase.cold 1; vecadd 32; sgemm 16; sgemv 16; conv3 32; mstress 4.",
+   "source": "experiments/results.csv, exps E1, E2, L1p",
+   "access": "full"
+  },
+  {
+   "eid": "M-021",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "At +400 cycles, pinning the MSHR and LSU-pending sizes to their latency-0 values (16, 32) instead of letting Vortex enlarge them changes cycles by up to mstress 32 warps 4.16x; sgemv 32 warps 2.67x; sgemv 16 warps 2.55x; mstress 16 warps 2.15x; sgemv 8 warps 1.63x; vecadd 16 warps 1.62x (pinned / unpinned).",
+   "source": "experiments/results.csv, exps L1p vs E2",
+   "access": "full"
+  },
+  {
+   "eid": "M-022",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Speedup from issue width 2 and 4 over issue width 1 at the same warp count (4 threads per warp), median over kernels: 8 warps iw2 1.15x; 8 warps iw4 1.10x; 16 warps iw2 1.70x; 16 warps iw4 1.84x; 32 warps iw2 1.77x; 32 warps iw4 2.72x. Largest: madmax at 32 warps, iw 4: 4.00x.",
+   "source": "experiments/results.csv, exp I1 vs E1",
+   "access": "full"
+  },
+  {
+   "eid": "M-023",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "With L2 enabled and the same total work, speedup over 1 core at 8 warps x 4 threads per core: vecadd 2 cores 2.01x, 4 cores 3.98x; sgemm 2 cores 1.95x, 4 cores 3.78x; sgemv 2 cores 1.97x, 4 cores 3.88x; relu 2 cores 1.97x, 4 cores 3.91x; madmax 2 cores 2.00x, 4 cores 4.00x; conv3 2 cores 1.99x, 4 cores 3.98x; mstress 2 cores 1.00x, 4 cores 0.99x; dotproduct 2 cores 2.00x, 4 cores 4.01x; raycast 2 cores 2.00x, 4 cores 3.90x; ocl_srad 2 cores 1.99x, 4 cores 3.85x; diverge_loop 2 cores 1.99x, 4 cores 3.97x.",
+   "source": "experiments/results.csv, exps X3c1/X3c2/X3c4",
+   "access": "full"
+  },
+  {
+   "eid": "M-027",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "At 32 warps x 16 threads, the same kernel at three problem sizes: vecadd small size: occupancy 28.7 of 32, 9,447 cycles; vecadd large size: occupancy 28.8 of 32, 585,587 cycles; vecadd main size: occupancy 28.5, 36,753 cycles; relu small size: occupancy 28.3 of 32, 157,059 cycles; relu large size: occupancy 28.4 of 32, 10,023,428 cycles; relu main size: occupancy 28.4, 2,511,441 cycles; dotproduct small size: occupancy 32.0 of 32, 184,779 cycles; dotproduct large size: occupancy 32.0 of 32, 11,804,725 cycles; dotproduct main size: occupancy 32.0, 2,953,749 cycles; conv3 small size: occupancy 31.7 of 32, 129,364 cycles; conv3 large size: occupancy 31.9 of 32, 8,410,379 cycles; conv3 main size: occupancy 31.9, 2,041,198 cycles.",
+   "source": "experiments/results.csv, exps X8s/X8l vs E1",
+   "access": "full"
+  },
+  {
+   "eid": "M-028",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Among the 18 warp x thread configurations, the one with the lowest geometric-mean slowdown against each kernel's own best (22 kernels) is 16 warps x 32 threads; at it, slowdowns are: mstress 1.31x (best 2x16); sgemv 1.13x (best 4x16); vecadd 1.00x (best 16x32); relu 1.00x (best 16x32); dropout 1.00x (best 16x32); arith 1.00x (best 16x32); sgemm 1.00x (best 16x32); mixfu 1.00x (best 16x32); madmax 1.00x (best 16x32); sort 1.00x (best 16x32); jacobi 1.00x (best 16x32); uniform_ld 1.00x (best 16x32); ocl_cfd 1.00x (best 16x32); conv3 1.00x (best 16x32); pathfinder 1.00x (best 16x32); ocl_srad 1.00x (best 16x32); ocl_pathfinder 1.00x (best 16x32); dotproduct 1.00x (best 16x32); diverge 1.00x (best 16x32); diverge_loop 1.00x (best 16x32); diverge_large 1.00x (best 16x32); raycast 1.00x (best 16x32).",
+   "source": "experiments/results.csv, exp E1",
+   "access": "full"
+  },
+  {
+   "eid": "M-029",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Five stock kernels (sgemmx, async_barrier, ocl_hotspot, ocl_nw, ocl_bfs) fix their CTA / work-group at 16 threads in host code; the runtime refuses to launch them at 1x4, 2x4 and 4x2 (W x T < 16), and at 32 threads per warp a 16-thread CTA leaves half of each warp's lanes unused.",
+   "source": "experiments/results.csv (15 FAIL rows), NOTES.md, experiments/app_sizing_reports.json",
+   "access": "full"
+  },
+  {
+   "eid": "S003",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement names \"warp scheduling\" as the first of four focus areas within the microarchitecture.",
+   "source": "statement: \"focusing on warp scheduling\"",
+   "access": ""
+  },
+  {
+   "eid": "S007",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement names \"the number of resident warps\" as one of two quantities whose effect on performance is to be explored.",
+   "source": "statement: \"explore how the number of resident warps and threads per warp affects performance\"",
+   "access": ""
+  },
+  {
+   "eid": "S008",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement names \"threads per warp\" as the second quantity whose effect on performance is to be explored.",
+   "source": "statement: \"the number of resident warps and threads per warp\"",
+   "access": ""
+  },
+  {
+   "eid": "S010",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement specifies \"small kernels\" as the workload; it names no particular kernel, application or benchmark suite.",
+   "source": "statement: \"Run small kernels on SimX\"",
+   "access": ""
+  },
+  {
+   "eid": "S011",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement uses \"performance\" as the quantity affected by the two explored quantities; the text names no specific metric such as execution time, IPC, throughput or energy.",
+   "source": "statement: \"affects performance\" / \"when performance saturates\"",
+   "access": ""
+  },
+  {
+   "eid": "S012",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement uses the phrase \"hides latency\", with \"additional parallelism\" as the grammatical subject that hides it.",
+   "source": "statement: \"when additional parallelism hides latency\"",
+   "access": ""
+  },
+  {
+   "eid": "S013",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement uses the phrase \"performance saturates\" for a condition to be explained.",
+   "source": "statement: \"when performance saturates\"",
+   "access": ""
+  },
+  {
+   "eid": "S014",
+   "kind": "METHOD",
+   "work": "",
+   "fact": "The statement prescribes studying the microarchitecture (\"Study\"), \"focusing on\" four named areas: warp scheduling, instruction execution, dependency tracking and branch divergence.",
+   "source": "statement: \"Study the Vortex GPU microarchitecture, focusing on warp scheduling, instruction execution, dependency tracking, and branch divergence\"",
+   "access": ""
+  },
+  {
+   "eid": "S020",
+   "kind": "ASK",
+   "work": "",
+   "fact": "The statement asks to explain \"when performance saturates\", phrased as a condition (\"when\").",
+   "source": "statement: \"and when performance saturates\"",
+   "access": ""
+  },
+  {
+   "eid": "S021",
+   "kind": "ASK",
+   "work": "",
+   "fact": "The ask's term \"additional parallelism\" follows the sentence naming \"the number of resident warps and threads per warp\" as the explored quantities; the statement gives no further definition of \"parallelism\".",
+   "source": "statement: \"additional parallelism\" (sentence 3) after \"the number of resident warps and threads per warp\" (sentence 2)",
+   "access": ""
+  },
+  {
+   "eid": "S023",
+   "kind": "UNNAMED",
+   "work": "",
+   "fact": "Cluster C0 (Objectives and workload variety): statement terms linked to its questions are \"warp scheduling\" (5.1, 5.1.1); \"number of resident warps\" (4.1.5, 5.1.1); \"threads per warp\" (3.2.1, 8.1.3); \"small kernels\" (4.5, 7.1.5); \"performance\" (2.3); \"latency hiding\" (1.2.2); \"saturation\" (7.4.1); \"study the microarchitecture (four foci)\" (5.1.1); \"when performance saturates\" (7.4.1); \"additional parallelism\" (4.1.5). The statement contains no term naming energy, power, heat, silicon area, fairness, multiple objectives, placement across cores, or heterogeneous units.",
+   "source": "statement: full text (title, three sentences)",
+   "access": ""
+  },
+  {
+   "eid": "S034",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "The abstract states: \"Vortex can scale up to 32 cores on an Altera Stratix 10 FPGA, delivering a peak performance of 25.6 GFlops at 200 Mhz.\" The retrieved text does not state how the 25.6 GFlops figure is computed.",
+   "source": "paper: Abstract",
+   "access": ""
+  },
+  {
+   "eid": "S035",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "The abstract lists the application areas as \"machine learning, graph analytics, and graphics rendering\".",
+   "source": "paper: Abstract",
+   "access": ""
+  },
+  {
+   "eid": "S036",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 1 states that GPGPUs \"heavily leverage data-parallel multi-threading to maximize throughput at a relatively low energy cost.\"",
+   "source": "paper: Section 1 (Introduction)",
+   "access": ""
+  },
+  {
+   "eid": "S039",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 3.1 states \"AMD GCN implements 64-thread wavefronts that are grouped into compute units (CU)\", describes an RDNA 32-thread wavefront mode [paraphrase], and states \"PTX uses Warp structures to represent wavefronts, each having 32 threads\". Table 1 (\"Comparing mainstream GPU ISAs with Vortex\") compares RDNA, GCN, PTX, GEM, PowerVR and Vortex on memory model, threading, register file, thread control, synchronization, flow control, ALU, memory and GPU operations (cell values not reliably retrieved).",
+   "source": "paper: Section 3.1; Table 1",
+   "access": ""
+  },
+  {
+   "eid": "S046",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Table 2 lists tex with operands %dest, %u, %v, %lod for texture sampling and filtering; Section 3.1 states it was added because texture lookups are often a bottleneck in software rendering [paraphrase].",
+   "source": "paper: Sections 3.1, 3.2; Table 2",
+   "access": ""
+  },
+  {
+   "eid": "S047",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1 states Vortex \"implements a standard five-stage in-order RISC-V pipeline augmented by the following SIMT hardware components\".",
+   "source": "paper: Section 4.1; Figure 4",
+   "access": ""
+  },
+  {
+   "eid": "S048",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1 lists the SIMT components: a \"hardware wavefront scheduler that contains the PC, thread mask registers, and an IPDOM stack\"; \"banked GPRs that contain the general-purpose registers for each thread in each wavefront\"; \"high-bandwidth caches with parallel access by the threads in the active wavefront\"; and a \"barrier control module for wavefront-level synchronization\".",
+   "source": "paper: Section 4.1; Figure 4",
+   "access": ""
+  },
+  {
+   "eid": "S049",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1.1 places the wavefront scheduler in the fetch stage, deciding what to fetch from the instruction cache, and describes two parts: wavefront masks used to choose the next wavefront and a wavefront table holding each wavefront's private state [paraphrase].",
+   "source": "paper: Section 4.1.1 (Wavefront Scheduler)",
+   "access": ""
+  },
+  {
+   "eid": "S050",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1.1 states \"The scheduler uses four thread masks\": an active wavefront mask, a stalled wavefront mask for wavefronts excluded from scheduling temporarily, a barrier mask for \"stalled wavefronts waiting at a barrier instruction\", and a visible wavefront mask supporting a hierarchical scheduling policy [paraphrase in part]. Barrier waiting is the only stall cause the retrieved Section 4.1.1 names.",
+   "source": "paper: Section 4.1.1 (Wavefront Scheduler)",
+   "access": ""
+  },
+  {
+   "eid": "S051",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1.1 states: \"In each cycle, the scheduler selects one wavefront from the visible wavefront mask and invalidates that wavefront. When a visible wavefront mask is zero, the active mask is refilled by checking which wavefronts are currently active and not stalled.\" The text names the active mask as the one refilled.",
+   "source": "paper: Section 4.1.1 (Wavefront Scheduler)",
+   "access": ""
+  },
+  {
+   "eid": "S064",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.1 states \"we use a subset of the Rodinia [19] OpenCL kernels\", classified into \"a compute-bounded group that includes sgemm, vecadd, and sfilter\" and \"a memory-bounded group that includes sxapy, nearn, gaussian, and bfs\" (spelling as in the paper); \"The texture benchmarks all use a 1080p source texture as input\", with point, bilinear and trilinear sampling evaluated in Section 6.4.",
+   "source": "paper: Sections 6.1, 6.4",
+   "access": ""
+  },
+  {
+   "eid": "S066",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.1 states \"Increasing the number of threads is similar to increasing the SIMD width\" and lists the associated hardware changes as more ALUs, wider GPR reads/writes and pipeline registers, more arbitration logic and more IPDOM entries [paraphrase in part].",
+   "source": "paper: Section 6.2.1 (Design Space Configurations)",
+   "access": ""
+  },
+  {
+   "eid": "S068",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.1 states that changing from 4W-4T to 2W-8T \"introduces a 69% area cost increase in LUT and registers,\" \"as well as a speedup of 20% for sgemm.\"",
+   "source": "paper: Section 6.2.1; Table 3; Figure 14",
+   "access": ""
+  },
+  {
+   "eid": "S069",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.1 states \"changing the configuration to 8W-2T, maximizing wavefronts, generates cheaper hardware, about a 27% area reduction\" and \"This comes with a reduction in performance in terms of IPC, 36% for sgemm in the extreme case.\"",
+   "source": "paper: Section 6.2.1; Table 3; Figure 14",
+   "access": ""
+  },
+  {
+   "eid": "S071",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.1 states \"We picked 4W-4T primarily to allow scaling to 16/32 cores on the target FPGAs while achieving good performance.\"",
+   "source": "paper: Section 6.2.1 (Design Space Configurations)",
+   "access": ""
+  },
+  {
+   "eid": "S072",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Figure 14 is captioned \"IPC results for different core configurations\"; the paper reports IPC as its performance metric in Figures 14, 18 and 19, and the text quantifies per-configuration IPC changes only for sgemm. The per-benchmark values plotted in Figure 14 were not retrieved (image).",
+   "source": "paper: Section 6.2.1; Figures 14, 18, 19",
+   "access": ""
+  },
+  {
+   "eid": "S074",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Table 4 (\"Hardware synthesis for all core configurations\") reports cores / ALM% / Regs / BRAM% / DSP / fmax(MHz) / FPGA: 1 / 13 / 78K / 10 / 2 / 234 / A10; 2 / 19 / 111K / 15 / 5 / 225 / A10; 4 / 30 / 176K / 25 / 9 / 223 / A10; 8 / 53 / 305K / 45 / 19 / 210 / A10; 16 / 85 / 525K / 83 / 38 / 203 / A10; 32 / 70 / 1057K / 23 / 20 / 200 / S10.",
+   "source": "paper: Section 6.2.2; Table 4",
+   "access": ""
+  },
+  {
+   "eid": "S075",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.3 states \"Figure 18 shows the performance scaling of the Vortex processor at various core configurations on the FPGA in terms of IPC\"; \"For the compute-bounded benchmarks, the IPC increases almost linearly with the addition of cores\"; \"For the memory-bounded benchmarks, the results still see some IPC increase with the core count\". The core counts on Figure 18's axis were not retrieved.",
+   "source": "paper: Section 6.2.3 (Performance Scaling); Figure 18",
+   "access": ""
+  },
+  {
+   "eid": "S076",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.3 names as an exception \"the nearn program, which is also compute-bound\", citing \"an expensive long-latency floating-point square-root operation\"; Section 6.1 lists nearn in the memory-bounded group.",
+   "source": "paper: Sections 6.1, 6.2.3",
+   "access": ""
+  },
+  {
+   "eid": "S079",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.4 states \"the point-sampling difference is very negligible across all core configurations\"; bilinear filtering \"shows more improvement, with an almost 2x speed up on a single core where the memory bandwidth is less saturated\"; \"As the core count increases, that speed is slightly reduced due to memory bandwidth\"; trilinear gains \"are not as strong when compared with bilinear filtering, mainly due to memory bandwidth since trilinear doubles the number of requests to the memory\"; and \"we also observe the effect of memory contention as the number of cores increase\".",
+   "source": "paper: Section 6.4 (Texture Sampling); Figure 20",
+   "access": ""
+  },
+  {
+   "eid": "S081",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.6 states \"Early during Vortex development [24], we synthesized an 8-wavefront-4-thread single-core Vortex configuration using a 15-nm educational cell library, obtaining a 46.8mW design running at 300 MHz\"; Figures 16 and 17 are cited for \"the GDS layout and power design distribution\"; no area value in mm2 appears in the text. It states \"Vortex's microarchitecture was optimized for FPGAs\" and that porting to ASIC \"requires changes to address platform differences with FPGAs such as clock tree, reset distribution, power management, memories, and performance, which is outside the scope of our current work.\"",
+   "source": "paper: Section 6.6 (Porting Vortex to ASIC Design Flow); Figures 16, 17",
+   "access": ""
+  },
+  {
+   "eid": "S083",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "The paper uses \"wavefront\" for Vortex's thread groups; \"warp\" appears in Section 3.1 (\"PTX uses Warp structures to represent wavefronts, each having 32 threads\"), in Section 4.1.1's stalled-mask definition (\"indicates which warps should not be scheduled temporarily\"), in Table 1's PTX entry, and in the titles of references [28] and [51]. The statement uses \"warp\".",
+   "source": "paper: Sections 3.1, 4.1.1; Table 1; References [28], [51]",
+   "access": ""
+  },
+  {
+   "eid": "SA01",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1.1 states the fourth mask is \"a visible wavefront mask to support hierarchical scheduling policy [51]\"; reference [51] is titled \"Improving GPU Performance via Large Warps and Two-level Warp Scheduling\".",
+   "source": "paper: Section 4.1.1 (Wavefront Scheduler); References [51]",
+   "access": ""
+  },
+  {
+   "eid": "SA02",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1.1 does not state which wavefront is selected when several bits of the visible mask are set; \"round-robin\", \"greedy\" and \"oldest\" do not occur in the paper, and \"priority\" occurs only in Section 4.3 (cache schedule stage).",
+   "source": "paper: Section 4.1.1; text search of HTML and PDF versions",
+   "access": ""
+  },
+  {
+   "eid": "SA06",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.2.2 states \"The texture memory unit first de-duplicates memory accesses that are repeated across threads\"; \"The batch of unique addresses, along with instruction metadata, are passed to the texel memory scheduler for issue to the data cache\"; \"Only when all the texels in the batch have returned does the scheduler begin servicing the next batch\"; the metadata includes \"wavefront-id\".",
+   "source": "paper: Section 4.2.2 (Texture Unit Microarchitecture)",
+   "access": ""
+  },
+  {
+   "eid": "V001",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Each frontend slice picks the lowest-index warp from a priority encoder over ready_warps = active & ~stalled, restricted to warps whose ibuffer is not full; with an L1 present, once every ibuffer of the core is full any ready warp is a candidate; without an L1 only warps with ibuffer room are candidates.",
+   "source": "hw/rtl/core/VX_warp_sched.sv:213-235",
+   "access": ""
+  },
+  {
+   "eid": "V008",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The issue arbiter in each issue slice is VX_generic_arbiter with TYPE \"M\" (matrix) when PER_ISSUE_WARPS > 8 and TYPE \"R\" (round-robin) otherwise, with STICKY = 1 commented 'Greedy'; with STICKY the grant stays on the previous grantee while it still requests; with one warp per issue slice the arbiter is a pass-through.",
+   "source": "hw/rtl/core/VX_scoreboard.sv:190-203; hw/rtl/libs/VX_rr_arbiter.sv:36-45,461-465; hw/rtl/libs/VX_matrix_arbiter.sv:57",
+   "access": ""
+  },
+  {
+   "eid": "V009",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG [3.0] entry states that VX_scoreboard drives a dedicated VX_gto_arbiter (Greedy-Then-Oldest) with a suppress mask, replacing the v2.x round-robin VX_stream_arb.",
+   "source": "CHANGELOG.md:283",
+   "access": ""
+  },
+  {
+   "eid": "V010",
+   "kind": "ABSENT",
+   "work": "",
+   "fact": "No RTL instance selects VX_gto_arbiter: it is reachable only through VX_generic_arbiter TYPE \"G\", and no instantiation in hw/rtl passes TYPE \"G\".",
+   "source": "hw/rtl/libs/VX_generic_arbiter.sv:97-111; searched '(\"G\")' and '= \"G\"' in hw/rtl (*.sv, *.vh): only the definition lines in VX_generic_arbiter.sv",
+   "access": ""
+  },
+  {
+   "eid": "V012",
+   "kind": "PINS",
+   "work": "",
+   "fact": "SimX fetch selection takes the lowest-index warp that is active, not stalled and inside the mask; each fetch slice's mask holds its own warps (w mod FETCH_WIDTH) whose ibuffer is not full, or all of them when every ibuffer is full and an L1 is enabled.",
+   "source": "sim/simx/scheduler.cpp:207-216; sim/simx/core.cpp:562-587",
+   "access": ""
+  },
+  {
+   "eid": "V016",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Instructions carry fu_lock and fu_unlock flags; while a sequence holds the lock only the lock-holding warp is presented to the issue arbiter; WGMMA micro-op sequences set fu_lock on the first uop and fu_unlock on the last.",
+   "source": "hw/rtl/core/VX_scoreboard.sv:130-133,238-253; hw/rtl/tcu/VX_tcu_uops.sv:407-408",
+   "access": ""
+  },
+  {
+   "eid": "V017",
+   "kind": "PINS",
+   "work": "",
+   "fact": "When wide or matrix load/store extensions are enabled, a warp granted a yielding uop while another requesting warp also holds a yielding uop is masked from the issue arbiter for the next cycle; the source comment states this makes the greedy arbiter move on as it does between scalar instructions that arrive one per fetch.",
+   "source": "hw/rtl/core/VX_scoreboard.sv:135-156,255-262; hw/rtl/VX_define.vh:166-172",
+   "access": ""
+  },
+  {
+   "eid": "V019",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "VX_CFG_NUM_WARPS (default 4) and VX_CFG_NUM_THREADS (default 4) set warps per core and threads per warp; ci/blackbox.sh exposes them as --warps and --threads.",
+   "source": "VX_config.toml:59-60; ci/blackbox.sh:22",
+   "access": ""
+  },
+  {
+   "eid": "V021",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The default VX_CFG_FETCH_WIDTH is the lowest set bit of ISSUE_WIDTH; each of the FW frontend slices owns warps wid mod FW and has its own warp scheduler, fetch, decode and icache port.",
+   "source": "VX_config.toml:68-71; docs/designs/core_partitioning.md:32-36",
+   "access": ""
+  },
+  {
+   "eid": "V022",
+   "kind": "LIMIT",
+   "work": "",
+   "fact": "VX_frontend_xbar.sv, which VX_core.sv instantiates only when the core is not built from compute slices, static-asserts ISSUE_WIDTH a power of two, FETCH_WIDTH a power of two dividing ISSUE_WIDTH, and NUM_WARPS divisible by ISSUE_WIDTH; VX_cta_dispatch.sv asserts NUM_WARPS divisible by FETCH_WIDTH; VX_wctl_unit.sv asserts NUM_THREADS <= XLEN; VX_lsu_agu.sv asserts NUM_THREADS a power of two when LSU stack interleave is enabled (default) and NUM_THREADS > 1.",
+   "source": "hw/rtl/core/VX_frontend_xbar.sv:80-81; hw/rtl/core/VX_core.sv:408,543; hw/rtl/core/VX_cta_dispatch.sv:50; hw/rtl/core/VX_wctl_unit.sv:35; hw/rtl/core/VX_lsu_agu.sv:62,75,86; VX_config.toml:136",
+   "access": ""
+  },
+  {
+   "eid": "V023",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Warps are bound to structures by warp id: issue slice wid mod ISSUE_WIDTH, execution-unit block wid mod B; the design document states a warp never changes slice.",
+   "source": "docs/designs/core_partitioning.md:29-43; hw/rtl/VX_gpu_pkg.sv:770-776",
+   "access": ""
+  },
+  {
+   "eid": "V026",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG reports for per-partition fetch: sgemm at 16 warps x 16 threads, ISSUE_WIDTH 4, -31.6% cycles at FETCH_WIDTH 2.",
+   "source": "CHANGELOG.md:24-28",
+   "access": ""
+  },
+  {
+   "eid": "V027",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "VX_CFG_NUM_ALU_BLOCKS, VX_CFG_NUM_LSU_BLOCKS, VX_CFG_NUM_FPU_BLOCKS and VX_CFG_NUM_TCU_BLOCKS default to ISSUE_WIDTH; VX_CFG_NUM_SFU_BLOCKS defaults to 1.",
+   "source": "VX_config.toml:125,129,133,157,395",
+   "access": ""
+  },
+  {
+   "eid": "V028",
+   "kind": "PINS",
+   "work": "",
+   "fact": "When an execution unit has fewer blocks than issue slices, its lane dispatcher selects among issue-slice batches with a round-robin arbiter from the last granted batch.",
+   "source": "hw/rtl/core/VX_lane_dispatch.sv:126-139",
+   "access": ""
+  },
+  {
+   "eid": "V029",
+   "kind": "DOC",
+   "work": "",
+   "fact": "core_partitioning.md states that a fixed priority to the lowest batch made a warp's dispatch latency depend on its slice, made kernel time depend on which warp took a serial role, and that the low slices could starve the high ones.",
+   "source": "docs/designs/core_partitioning.md:105-110",
+   "access": ""
+  },
+  {
+   "eid": "V030",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Commit grants one writeback beat per issue slice per cycle by fixed priority: FPU first, then ALU, LSU, SFU, TCU.",
+   "source": "hw/rtl/core/VX_commit_slice.sv:40-64; docs/designs/microarchitecture.md:77-79",
+   "access": ""
+  },
+  {
+   "eid": "V044",
+   "kind": "PINS",
+   "work": "",
+   "fact": "There is one KMU per processor; it walks the grid two levels deep (intra-cluster offsets first, then cluster origins in X, Y, Z order), and cluster_dim = (1,1,1) gives the plain row-major walk.",
+   "source": "docs/designs/cta_dispatch_architecture.md:34,250-262; hw/rtl/VX_kmu.sv:153-334",
+   "access": ""
+  },
+  {
+   "eid": "V045",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Each launch router sends COMPUTE launches round-robin over its ready outputs (pointer advancing on end-of-message, i.e. once per CTA cluster) and FRAGMENT launches by the destination digit for bin-to-core affinity.",
+   "source": "hw/rtl/core/VX_kmu_bus_arb.sv:175-189; docs/designs/cta_dispatch_architecture.md:227-238",
+   "access": ""
+  },
+  {
+   "eid": "V046",
+   "kind": "LIMIT",
+   "work": "",
+   "fact": "The design document states the KMU is a single serial walker for the whole device emitting at most one CTA per cycle, and the per-core launch rate is 1 CTA per ceil(block_size/NT) cycles.",
+   "source": "docs/designs/cta_dispatch_architecture.md:733-744",
+   "access": ""
+  },
+  {
+   "eid": "V065",
+   "kind": "DOC",
+   "work": "",
+   "fact": "core_partitioning.md states that CTA launch, barriers, warp retirement and wspawn stay core-wide, and VX_warp_shared_unit takes one request per cycle, round-robin.",
+   "source": "docs/designs/core_partitioning.md:127-143",
+   "access": ""
+  },
+  {
+   "eid": "V067",
+   "kind": "COUNTER",
+   "work": "",
+   "fact": "Scheduler counters: SCHED_IDLE (cycles with no fetch candidate), ACTIVE_WARPS and STALLED_WARPS (per-cycle sums), ISSUED_WARPS and ISSUED_THREADS (per-cycle sums of fetched warps and their active threads).",
+   "source": "VX_types.toml:636-646; hw/rtl/core/VX_scheduler.sv:329-393",
+   "access": ""
+  },
+  {
+   "eid": "V069",
+   "kind": "COUNTER",
+   "work": "",
+   "fact": "Pipeline stall counters: STALL_FETCH, STALL_IBUF (TOML: ibuffer full), STALL_SCRB (TOML: 'scoreboard stalled due to data dependency'), STALL_OPDS (TOML: register bank conflict) and per-unit dispatch stalls STALL_ALU, STALL_FPU, STALL_LSU, STALL_SFU, STALL_TCU. In the RTL, STALL_SCRB adds one per issue slice per cycle in which any warp's staged instruction is valid but not ready, readiness combining register hazards with the target unit's going-full credit state; the count does not depend on whether another warp issues that cycle.",
+   "source": "VX_types.toml:648-666; hw/rtl/core/VX_scoreboard.sv:65-80; hw/rtl/core/VX_scoreboard_table.sv:121-122,174-180; hw/rtl/core/VX_issue_slice.sv:60; hw/rtl/core/VX_csr_mpm.sv:73-76",
+   "access": ""
+  },
+  {
+   "eid": "V070",
+   "kind": "COUNTER",
+   "work": "",
+   "fact": "Workload-mix counters INSTR_ALU, INSTR_FPU, INSTR_LSU, INSTR_SFU and INSTR_TCU count instructions per unit type.",
+   "source": "VX_types.toml:674-684",
+   "access": ""
+  },
+  {
+   "eid": "V073",
+   "kind": "COUNTER",
+   "work": "",
+   "fact": "The cycle counter advances only while the core is busy or accepts a CTA; instret adds the number of issue slices that committed in the cycle.",
+   "source": "hw/rtl/core/VX_scheduler.sv:146-178",
+   "access": ""
+  },
+  {
+   "eid": "V075",
+   "kind": "COUNTER",
+   "work": "",
+   "fact": "Accelerator counter classes: DXA transfers, GMEM reads, dedup savings and no-slot stalls; TCU tile-buffer stalls and reuse hits; TEX, RASTER and OM latency and stall cycles; RTU rays, tests and busy cycles.",
+   "source": "VX_types.toml:794-896",
+   "access": ""
+  },
+  {
+   "eid": "V076",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "The hierarchy is set by VX_CFG_NUM_CLUSTERS, VX_CFG_NUM_CORES (per cluster) and VX_CFG_SOCKET_SIZE (cores per socket), with NUM_SOCKETS = up(NUM_CORES/SOCKET_SIZE); sockets share L1 caches, clusters share an L2, and the L3 is shared among clusters.",
+   "source": "VX_config.toml:4-6; hw/rtl/VX_gpu_pkg.sv:211; docs/designs/microarchitecture.md:97-101; docs/simulation.md:136-137",
+   "access": ""
+  },
+  {
+   "eid": "V079",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "VX_CFG_PLATFORM_MEMORY_LATENCY (default 0, simulation-only) adds fixed DRAM read latency; dcache, L2 and L3 MSHR depths and VX_CFG_LSU_PENDING_LIMIT are derived from PEAK_BW / CLOCK_RATE x latency (Little's law) within clamps.",
+   "source": "VX_config.toml:105-121,143-146,294,341,366",
+   "access": ""
+  },
+  {
+   "eid": "V080",
+   "kind": "DOC",
+   "work": "",
+   "fact": "simulation.md states all simulators model each platform memory bank as an independent Ramulator JEDEC channel (HBM2, HBM3 or GDDR6), refresh is not modelled, and the default machine has an idle read of 14 cycles on an open row and 26 on a row conflict.",
+   "source": "docs/simulation.md:311-339",
+   "access": ""
+  },
+  {
+   "eid": "V088",
+   "kind": "DOC",
+   "work": "",
+   "fact": "Each core has one DXA, one TEX and one RTU accelerator path reached through VX_sfu_shared, and WGMMA tile buffers are shared by a core's TCU blocks.",
+   "source": "docs/designs/core_partitioning.md:132-138",
+   "access": ""
+  },
+  {
+   "eid": "V089",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG states DXA writes into shared memory and TCU WGMMA operand reads now share the LMEM DMA port round-robin, and that under the earlier fixed priority DXA starved the TCU for about 510 cycles per tiled-scatter transfer.",
+   "source": "CHANGELOG.md:128-130",
+   "access": ""
+  },
+  {
+   "eid": "V093",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The perf_gate core baselines cover raycast, sgemm, sgemm-mc, sgemmx, sgemv, softmax, stencil3d and vecadd, each at 4 and 16 threads on rtlsim.",
+   "source": "ci/baselines/perf/core.json (top-level keys)",
+   "access": ""
+  },
+  {
+   "eid": "V100",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "Hardware profiles in profiles/*.json name machines from tinygpu (1 core, 2 warps x 2 threads) to GPU shapes such as a100 (108 cores x 64 warps x 32 threads, ISSUE_WIDTH 4, FETCH_WIDTH 4); CONFIGS and blackbox flags override profile values.",
+   "source": "docs/simulation.md:222-273; profiles/a100.json:6-8,18,39",
+   "access": ""
+  },
+  {
+   "eid": "V106",
+   "kind": "DOC",
+   "work": "",
+   "fact": "tests/opencl contains the Rodinia suite (backprop, bfs, b+tree, cfd, dwt2d, gaussian, heartwall, hotspot, hotspot3D, hybridsort, kmeans, lavaMD, lud, myocyte, nn, nw, pathfinder, srad, streamcluster) wired into CI; codebase.md lists further test trees: riscv, kernel, regression, unittest, vulkan, hip, graphics, raytracing, runtime and mpi.",
+   "source": "CHANGELOG.md:259; docs/codebase.md:66-77",
+   "access": ""
+  },
+  {
+   "eid": "V110",
+   "kind": "DOC",
+   "work": "",
+   "fact": "synthesis_analysis.md covers synthesis, timing, area and power analysis for Vivado, Quartus, Yosys and Synopsys Design Compiler, including DUT flows for sub-components (core, issue, cache, fpu, tcu and others).",
+   "source": "docs/synthesis_analysis.md:1-3,181-216",
+   "access": ""
+  },
+  {
+   "eid": "V111",
+   "kind": "DOC",
+   "work": "",
+   "fact": "synthesis_analysis.md states vectorless power assumes a default toggle rate (typically 12.5%) and static probability 0.5, while SAIF/VCD-annotated power uses switching activity captured from rtlsim, opaesim or xrtsim runs (blackbox --saif).",
+   "source": "docs/synthesis_analysis.md:118-160,672-675; hw/syn/yosys/run_sta.tcl:97-114",
+   "access": ""
+  },
+  {
+   "eid": "V112",
+   "kind": "ABSENT",
+   "work": "",
+   "fact": "No architectural energy, power or thermal model is present in the simulators, runtime, RTL or configuration files.",
+   "source": "searched 'energy|wattch|mcpat|power model|dvfs|thermal|temperature' (case-insensitive) in sim, sw, hw/rtl, docs, ci, VX_config.toml, VX_types.toml: no matches",
+   "access": ""
+  },
+  {
+   "eid": "V113",
+   "kind": "PINS",
+   "work": "",
+   "fact": "In VX_socket.sv the per-core VX_clockgate instance (enable = reset or KMU launch valid or DCR request or core busy) is inside a comment block, and each VX_core receives the ungated clk.",
+   "source": "hw/rtl/VX_socket.sv:1131-1150",
+   "access": ""
+  },
+  {
+   "eid": "V114",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG [3.0] entry for VX_clockgate states it is instantiated for per-core gating in VX_socket.sv.",
+   "source": "CHANGELOG.md:235",
+   "access": ""
+  },
+  {
+   "eid": "V118",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG states fpga_gate gates post-implementation Fmax and area against goldens (default +/-5% with per-build overrides) and asic_gate gates Fmax and standard-cell area while recording WNS/TNS, SRAM area, cell count and power alongside.",
+   "source": "CHANGELOG.md:256-257",
+   "access": ""
+  },
+  {
+   "eid": "V120",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG entry for the hashed dcache set index lists per-workload cycle changes of both signs: sgemv 512x512 -20.1% (4 threads) and -23.9% (16 threads), mxfp8 tensor -4.8%, perf_gate geomean -1.1%, and two TCU tile layouts +1.1% and +1.8%.",
+   "source": "CHANGELOG.md:49-53",
+   "access": ""
+  },
+  {
+   "eid": "V123",
+   "kind": "DOC",
+   "work": "",
+   "fact": "docs/codebase.md describes VX_config.toml and VX_types.toml as the single source of truth for all build-time hardware parameters; AGENTS.md states configure regenerates the per-target headers (VX_config.h, *.vh) from VX_config.toml.",
+   "source": "docs/codebase.md:5-7; AGENTS.md:57",
+   "access": ""
+  },
+  {
+   "eid": "VA01",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Each warp's ibuffer is a FIFO (VX_elastic_buffer of depth VX_CFG_IBUF_SIZE); the scoreboard holds one staged instruction per warp in a pipe buffer, and only that staged instruction is presented to the issue arbiter; readiness is computed from the staged instruction and the ibuffer head only.",
+   "source": "hw/rtl/core/VX_ibuffer.sv:40-46; hw/rtl/core/VX_scoreboard.sv:82-95,161; hw/rtl/core/VX_scoreboard_table.sv:133-134,166-172",
+   "access": ""
+  },
+  {
+   "eid": "VA02",
+   "kind": "DOC",
+   "work": "",
+   "fact": "core_partitioning.md states that FETCH_WIDTH sets how many instructions the core can fetch per cycle, that ISSUE_WIDTH sets how many instructions issue per cycle, and that a unit with B < ISSUE_WIDTH blocks issues at most B instructions of that unit per cycle.",
+   "source": "docs/designs/core_partitioning.md:163-174",
+   "access": ""
+  },
+  {
+   "eid": "W1-007",
+   "kind": "PRIOR",
+   "work": "Wang et al., Barrier Exemption and Programmable Warp Priority (SASS control field), arXiv 2611.24437 (2026)",
+   "fact": "The paper reports that SASS control-code bits 124:122, appearing over 500000 times in closed-source libraries such as cuBLAS and cuDNN but never emitted by nvcc for user programs, control two mechanisms on Volta through Blackwell: barrier exemption (EXEMPT) and programmable warp priority (START, TILE, END) over three levels (high, normal, low); all warps start at normal; START raises to high, END after START returns to normal, END after TILE demotes to low.",
+   "source": "Abstract; Sec. IV-A, Fig. 3",
+   "access": "full"
+  },
+  {
+   "eid": "W1-012",
+   "kind": "PRIOR",
+   "work": "Rogers et al., Cache-Conscious Wavefront Scheduling, MICRO 2012",
+   "fact": "The paper defines loose round-robin (LRR) as prioritizing wavefronts in round-robin order, passing to the next one if the current one cannot issue, and greedy-then-oldest (GTO) as running one wavefront until it stalls and then picking the oldest ready wavefront by core-assignment time; its two-level baseline (2LVL-GTO) uses fetch group size 2 with GTO inside and across groups.",
+   "source": "Sec. 5.1",
+   "access": "full"
+  },
+  {
+   "eid": "W1-033",
+   "kind": "PRIOR",
+   "work": "Fung and Aamodt, Thread Block Compaction, HPCA 2011",
+   "fact": "The paper reports that dynamic warp formation can cause starvation eddies that reduce SIMD efficiency, increases non-coalesced memory accesses (2.7x extra stalls at the memory pipeline) and shared-memory bank conflicts, and that applications relying on implicit synchronization within a static warp (e.g., NVRT) execute incorrectly under DWF.",
+   "source": "Sec. 2.3, Figs. 1, 2, 6",
+   "access": "full"
+  },
+  {
+   "eid": "W1-037",
+   "kind": "PRIOR",
+   "work": "Meng, Tarjan, Skadron, Dynamic Warp Subdivision, ISCA 2010",
+   "fact": "The paper reports that stack-based re-convergence penalizes KMeans significantly because average SIMD width drops to 4 on 16-wide WPUs, that AggressSplit and LazySplit combined with BranchBypass both degrade performance, and that the warp-split table (84 bits per entry, capped at 16 entries) consumes less than 1% of WPU storage area, with these limits costing less than 1% of overall performance.",
+   "source": "Sec. 4.6; Sec. 5.2; Sec. 5.5; Sec. 5.6",
+   "access": "full"
+  },
+  {
+   "eid": "W1-042",
+   "kind": "PRIOR",
+   "work": "NVIDIA, Tuning CUDA Applications for Volta (CUDA docs archive)",
+   "fact": "The guide states each Volta SM has 4 warp-scheduler units, dependent issue latency for core FMA operations is four clock cycles versus six on Pascal, and occupancy limits are 64 concurrent warps, 64K 32-bit registers, 32 thread blocks and 96 KB shared memory per SM; it lists the best practice to avoid long sequences of diverged execution by threads within the same warp.",
+   "source": "Secs. 1.2, 1.4.1.1, 1.4.1.3",
+   "access": "full"
+  },
+  {
+   "eid": "W1-045",
+   "kind": "PRIOR",
+   "work": "NVIDIA, Tesla V100 GPU Architecture whitepaper WP-08608-001 v1.1 (2017)",
+   "fact": "The GV100 SM is divided into four processing blocks, each with one warp scheduler, one dispatch unit, a 64 KB register file and an L0 instruction cache, versus two blocks per GP100 SM each with one warp scheduler and two dispatch units.",
+   "source": "p. 13",
+   "access": "full"
+  },
+  {
+   "eid": "W1-052",
+   "kind": "PRIOR",
+   "work": "Shah et al., FlashAttention-3, NeurIPS 2024",
+   "fact": "The paper states the H100 SXM5 has 989 TFLOPS of FP16 matmul but only 3.9 TFLOPS of special functions such as exponential, and that for head dimension 128 there are 512x more matmul FLOPS than exponential operations.",
+   "source": "Sec. 3.1 (Pingpong scheduling)",
+   "access": "full"
+  },
+  {
+   "eid": "W1-055",
+   "kind": "PRIOR",
+   "work": "Volkov, Understanding Latency Hiding on GPUs, PhD thesis UC Berkeley 2016 (UCB/EECS-2016-143)",
+   "fact": "The thesis reports that prior GPU performance models mispredict observed throughput by factors of up to 1.7, most commonly by underestimating the occupancy needed for maximum throughput by up to about a factor of two, and that hiding arithmetic and memory latency together at intermediate arithmetic intensity can require more warps than hiding either alone (Sec. 1.4); it reports that mean memory latency tends to be larger when throughput is larger (Sec. 3.2).",
+   "source": "Abstract; Sec. 1.3-1.4; Sec. 3.2",
+   "access": "full"
+  },
+  {
+   "eid": "W2-001",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "tests/riscv/benchmarks runs the upstream riscv-tests benchmarks (the Makefile comment names dhrystone, qsort, towers) as plain RISC-V binaries on SimX and rtlsim; tests/riscv run-simx and run-rtlsim invoke both the ISA suites and these benchmarks.",
+   "source": "tests/riscv/benchmarks/Makefile:3-6,10-22; tests/riscv/Makefile:8-14",
+   "access": "source"
+  },
+  {
+   "eid": "W2-004",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "docs/simulation.md shows example blackbox output with per-core and aggregate retired instructions, cycles and IPC (e.g. 'PERF: instrs=482756, cycles=150340, IPC=3.211095'). The note under it calls the figures illustrative only, dependent on configuration, benchmark input size and simulator/microarchitecture revision, says recent revisions print a single aggregate line instead of the per-core breakdown, and says to use the figures to compare configurations relative to one another.",
+   "source": "docs/simulation.md:183-187,205-209,212-221",
+   "access": "source"
+  },
+  {
+   "eid": "W2-005",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "mlp_optimizations.md states gains are changes in total kernel cycles, each 'measured against the same configuration with the feature off'; its summary table defines Gain as 'the best measured change in cycles against the same configuration with the feature off (rtlsim unless marked)' and Area as a Beacon or Vivado measurement where one exists, 'n/m' meaning not measured (e.g. lane-gather writeback merge: sgemm -9.7% (16T) / -20.6% (32T), area '-2,428 LUT per gather').",
+   "source": "docs/designs/mlp_optimizations.md:16-18,26,54",
+   "access": "source"
+  },
+  {
+   "eid": "W2-007",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "The Xilinx synthesis baseline for the core DUT (configs '-DVX_CFG_NUM_THREADS=16 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_EXT_C_ENABLE -DVX_CFG_EXT_A_ENABLE', clock_mhz 300, device xcu55c-fsvh2892-2L-e, Vivado 2024.2) records lut 168414, ff 144158, lutram 8528, bram 137, dsp 96, uram 0, fmax_mhz 286.0, wns_ns -0.163. The Xilinx baseline records have no power or energy field; the yosys baseline records do have a power_mw field (W2A-01).",
+   "source": "ci/baselines/synthesis/xilinx/core.json: core.configs, core.result; ci/baselines/synthesis/yosys/core.json",
+   "access": "source"
+  },
+  {
+   "eid": "W2-008",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "core_partitioning.md states that lowering an execution unit's block count below the issue width 'trades that unit's throughput and area against arbitration', and that a frontend slice replicates the warp scheduler, fetch and decode while a backend slice replicates the issue logic and one block of every unit.",
+   "source": "docs/designs/core_partitioning.md:155-159,176-182",
+   "access": "source"
+  },
+  {
+   "eid": "W2-009",
+   "kind": "KNOB",
+   "work": "Vortex master 3fb83fda",
+   "fact": "The README specification lists 'configurable number of cores, warps, and threads' and 'configurable number of ALU, FPU, LSU, and SFU units per core'.",
+   "source": "README.md:38-39",
+   "access": "source"
+  },
+  {
+   "eid": "W2-015",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "tests/opencl/Makefile lists 47 OpenCL tests (including Rodinia ports, sgemm variants, saxpy, spmv, stencil, lbm, blackscholes, transpose and image tests) and excludes 14 from the default sweep (transpose, lbm, copybuf, histogram, atomicreduce, hybridsort and eight image_* tests). Comments give reasons for histogram/atomicreduce/hybridsort (need the A extension) and image_* (need an image-enabled PoCL build); no reason is stated for transpose, lbm and copybuf.",
+   "source": "tests/opencl/Makefile:4-40",
+   "access": "source"
+  },
+  {
+   "eid": "W2-016",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "tests/opencl/spmv, stencil and lbm each contain a parboil.h; spmv/main.cc and lbm/main.cc carry '(C) Copyright 2010 The Board of Trustees of the University of Illinois' headers and stencil/parboil.h carries '(c) 2010 The Board of Trustees of the University of Illinois.'; tests/opencl/transpose and blackscholes carry 'Copyright 1993-2010 NVIDIA Corporation' headers; hotspot and srad sources state they are ported from Rodinia.",
+   "source": "tests/opencl/lbm/main.cc:1-6; tests/opencl/spmv/main.cc:1-6; tests/opencl/stencil/parboil.h:1-5; tests/opencl/transpose/main.cc:2; tests/opencl/blackscholes/main.cc:2; tests/opencl/hotspot/main.cc:1; tests/opencl/srad/kernel.cl:1",
+   "access": "source"
+  },
+  {
+   "eid": "W2-017",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "tests/hip contains atomicreduce, histogram, sgemm and vecadd; tests/kernel contains conform, fibonacci, hello and vecadd.",
+   "source": "directory listings tests/hip, tests/kernel",
+   "access": "source"
+  },
+  {
+   "eid": "W2-018",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "Default OpenCL OPTS (set with '?=', overridable) are: sgemm '-n32'; vecadd '-n64'; saxpy '-n1024'; hotspot '-r 32 -c 32 -y 1 -i 4 -b 4'; srad '-r 32 -c 32 -n 2'; lud '-s 16'; nw '-n 32 -p 10'; kmeans '-f16 -p512'; backprop '-n 16'; bfs '$(SRC_DIR)/graph4k.txt'; stencil '32 32 8 1 -i $(SRC_DIR)/32x32x8.bin'; lbm '1 -i $(SRC_DIR)/32_32_8_ldc.of' (lbm is in the default-sweep EXCLUDE list).",
+   "source": "tests/opencl/{sgemm,vecadd,saxpy,hotspot,srad,lud,nw,kmeans,backprop,bfs,stencil,lbm}/Makefile OPTS lines",
+   "access": "source"
+  },
+  {
+   "eid": "W2-026",
+   "kind": "PRIOR",
+   "work": "Analyzing Modern NVIDIA GPU cores (Huerta et al.), arXiv 2503.20481, 2025 (arXiv page lists DOI 10.1145/3725843.3756041)",
+   "fact": "Section 5.1.2 names the issue policy 'Compiler Guided Greedy Then Youngest (CGGTY)': the scheduler selects from the same warp while it meets the eligibility criteria and, when switching, selects the youngest eligible warp.",
+   "source": "Section 5.1.2",
+   "access": "full"
+  },
+  {
+   "eid": "W2-029",
+   "kind": "PRIOR",
+   "work": "Analyzing Modern NVIDIA GPU cores (Huerta et al.), arXiv 2503.20481, 2025 (arXiv page lists DOI 10.1145/3725843.3756041)",
+   "fact": "Section 7.1 states 143 benchmarks from 12 suites, 83 of them distinct applications and the rest input-parameter variants; Table 3 lists suites including Cutlass, Deepbench, Parboil, Polybench, Rodinia 2 and Rodinia 3.",
+   "source": "Section 7.1; Table 3",
+   "access": "full"
+  },
+  {
+   "eid": "W2-031",
+   "kind": "PRIOR",
+   "work": "Energy-efficient Mechanisms for Managing Thread Context in Throughput Processors (Gebhart et al.), ISCA 2011",
+   "fact": "Section 3.2 describes a two-level scheduler that 'partitions warps into an active set eligible for execution and an inactive pending set', and states 'We choose to suspend active warps when they consume a value produced by a long latency operation'; instructions marked by the compiler as sourcing an operand produced by a long-latency operation trigger the suspension.",
+   "source": "Section 3.2",
+   "access": "full"
+  },
+  {
+   "eid": "W2-032",
+   "kind": "PRIOR",
+   "work": "Energy-efficient Mechanisms for Managing Thread Context in Throughput Processors (Gebhart et al.), ISCA 2011",
+   "fact": "Section 5.2 reports a two-level scheduler with 8 active warps achieves nearly identical performance to all 32 warps active, and 6 active warps lose 1% on compute and 5% on graphics shaders; the abstract reports the active thread count can be reduced by a factor of 4 with minimal performance impact, giving a 36% reduction of register file energy.",
+   "source": "Section 5.2; Abstract",
+   "access": "full"
+  },
+  {
+   "eid": "W2-033",
+   "kind": "PRIOR",
+   "work": "Energy-efficient Mechanisms for Managing Thread Context in Throughput Processors (Gebhart et al.), ISCA 2011",
+   "fact": "Section 4 states evaluation uses a custom trace-based simulator, 210 instruction traces of which 155 are shaders from 12 games, memory modeled as bandwidth constrained with a fixed 400-cycle latency, and energy from Synopsys Design Compiler with 40 nm standard cell libraries.",
+   "source": "Sections 4.1-4.3",
+   "access": "full"
+  },
+  {
+   "eid": "W2-037",
+   "kind": "PRIOR",
+   "work": "Rodinia benchmark suite website (University of Virginia)",
+   "fact": "The site lists 23 applications with dwarf, domain and parallel model, e.g. Structured Grid (Leukocyte, Heart Wall, HotSpot, SRAD, Particle Filter, Myocyte, Hotspot3D), Graph Traversal (MUMmerGPU, BFS, B+ Tree), Dense Linear Algebra (LUD, Kmeans, Streamcluster, Gaussian Elimination, k-NN), Unstructured Grid (CFD, Back Propagation), Dynamic Programming (NW, PathFinder), N-Body (LavaMD2), Spectral Method (GPUDWT), Sorting (Hybrid Sort), Finite State Machine (Huffman); it states 'The latest version, 3.1, was released in 2014'.",
+   "source": "home page benchmark table and introduction",
+   "access": "full"
+  },
+  {
+   "eid": "W2-038",
+   "kind": "PRIOR",
+   "work": "Rodinia: A benchmark suite for heterogeneous computing (Che et al.), IISWC 2009",
+   "fact": "The abstract states the choice of applications 'is inspired by Berkeley's dwarf taxonomy', that the benchmarks cover a wide range of parallel communication patterns, synchronization techniques and power consumption, and reports the insight of 'the growing importance of memory-bandwidth limitations and the consequent importance of data layout'.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W2-039",
+   "kind": "PRIOR",
+   "work": "Parboil: A Revised Benchmark Suite for Scientific and Commercial Throughput Computing (Stratton et al.), IMPACT-12-01, 2012",
+   "fact": "Table II lists 11 benchmarks (cutcp, mri-q, mri-grid, sad, stencil, tpacf, lbm, sgemm, spmv, bfs, histogram). Section I states the suite provides a baseline accelerated version of every benchmark, 'example architecture-optimized versions', a simple C or C++ implementation, and an unoptimized OpenMP version marking the major regions of parallelism.",
+   "source": "Section I; Table II",
+   "access": "full"
+  },
+  {
+   "eid": "W2-040",
+   "kind": "PRIOR",
+   "work": "Parboil: A Revised Benchmark Suite for Scientific and Commercial Throughput Computing (Stratton et al.), IMPACT-12-01, 2012",
+   "fact": "Section III states 'It would not be accurate to call any of the Parboil benchmarks a complete application' and that compared to end-to-end user applications 'these benchmarks are relatively simple'; Section I states the kernels exercise memory bandwidth, floating-point throughput, latency tolerance and cache effectiveness.",
+   "source": "Section III intro; Section I",
+   "access": "full"
+  },
+  {
+   "eid": "W2-041",
+   "kind": "PRIOR",
+   "work": "Parboil: A Revised Benchmark Suite for Scientific and Commercial Throughput Computing (Stratton et al.), IMPACT-12-01, 2012",
+   "fact": "The report states SpMV is memory-bandwidth bound when the matrix is large, LBM has been memory-bandwidth bound, stencil is limited by global memory bandwidth on tested GPUs, optimized CUTCP is compute-bound and MRI-Q is fundamentally compute-bound.",
+   "source": "Sections III.C, III.H, III.I, III.J, III.K",
+   "access": "full"
+  },
+  {
+   "eid": "W2-044",
+   "kind": "PRIOR",
+   "work": "Analyzing CUDA Workloads Using a Detailed GPU Simulator (Bakhoda et al.), ISPASS 2009",
+   "fact": "The study uses twelve CUDA applications (AES, BFS, CP, DG, LPS, LIB, MUM, NN, NQU, RAY, STO, WP), with CP attributed to Parboil, and also two CUDA SDK benchmarks (BLK, FWT); the abstract reports performance 'is more sensitive to interconnect bisection bandwidth rather than latency' for the studied applications.",
+   "source": "Abstract; Section 2.4; Table 1",
+   "access": "full"
+  },
+  {
+   "eid": "W2-047",
+   "kind": "PRIOR",
+   "work": "Accel-Sim: An Extensible Simulation Framework for Validated GPU Modeling (Khairy et al.), ISCA 2020",
+   "fact": "Section III states the correlator runs all applications in Rodinia 3.1, the CUDA SDK, Parboil, Polybench and CUTLASS (list continues), omitting a handful with prohibitive trace sizes; Section II-C states a tuner sweeps parameters 'such as warp scheduling, memory scheduling' and picks the combination with the highest average hardware correlation.",
+   "source": "Section III; Section II-C; Figure 4 caption",
+   "access": "full"
+  },
+  {
+   "eid": "W2-048",
+   "kind": "PRIOR",
+   "work": "Neither More Nor Less: Optimizing Thread-level Parallelism for GPGPUs (Kayiran et al.), PACT 2013",
+   "fact": "The abstract reports the proposed CTA scheduler (DYNCTA) 'provides 28% average improvement in performance compared to the existing CTA scheduler'; Section I states 'The average IPC improvement across all 31 applications with optimal TLP over maximum TLP is 39% (25% geometric mean)'.",
+   "source": "Abstract; Section I; Conclusions",
+   "access": "full"
+  },
+  {
+   "eid": "W2-050",
+   "kind": "PRIOR",
+   "work": "Neither More Nor Less: Optimizing Thread-level Parallelism for GPGPUs (Kayiran et al.), PACT 2013",
+   "fact": "Section II states the baseline assigns up to the resource-limited maximum CTAs per core 'in a load-balanced round-robin fashion'; the evaluation uses GPGPU-Sim v2.1.2b with 30 shader cores of 8 SIMT lanes, round-robin warp scheduling, and 31 applications from CUDA SDK, Rodinia, Parboil, MapReduce and third-party sources.",
+   "source": "Section II; Table I; Table II",
+   "access": "full"
+  },
+  {
+   "eid": "W2-051",
+   "kind": "PRIOR",
+   "work": "Neither More Nor Less: Optimizing Thread-level Parallelism for GPGPUs (Kayiran et al.), PACT 2013",
+   "fact": "Section I states 'The optimal TLP might be different for each application, and determining it would be impractical'; Section IV states 'opt might be different for intervals showing different behaviors'.",
+   "source": "Section I; Section IV",
+   "access": "full"
+  },
+  {
+   "eid": "W2-054",
+   "kind": "PRIOR",
+   "work": "Cache-Conscious Wavefront Scheduling (Rogers, O'Connor, Aamodt), MICRO 2012",
+   "fact": "Table 2 groups benchmarks as highly cache-sensitive (BFS, KMN, MEMC, GC), moderately cache-sensitive (WP, STMCL, SSSP, CFD) and cache-insensitive (NDL, BACKP, SRAD, LUD); Section 5.1 states that for most of the moderately cache-sensitive and cache-insensitive workloads 'the choice of wavefront scheduler makes little difference' and CCWS does not degrade performance.",
+   "source": "Section 4; Table 2; Section 5.1",
+   "access": "full"
+  },
+  {
+   "eid": "W2-055",
+   "kind": "PRIOR",
+   "work": "Cache-Conscious Wavefront Scheduling (Rogers, O'Connor, Aamodt), MICRO 2012",
+   "fact": "Section 1 states CCWS 'reduces energy-expensive L1D cache misses an additional 18% above the performance tuned configuration'; the reported quantities are cache miss counts.",
+   "source": "Section 1; Section 5.5",
+   "access": "full"
+  },
+  {
+   "eid": "W2-056",
+   "kind": "PRIOR",
+   "work": "Improving GPU Performance via Large Warps and Two-Level Warp Scheduling (Narasiman et al.), MICRO 2011",
+   "fact": "Section 3.2 describes grouping concurrently executing warps into fixed-size fetch groups, prioritizing one group with round-robin inside it, and switching groups once all its warps stall on a long-latency operation; it states pure round-robin 'tends to make all warps arrive at the same long latency operation at roughly the same time'; Section 5.3 reports a fetch group size of 8 warps works best.",
+   "source": "Sections 3.2, 5.3",
+   "access": "full"
+  },
+  {
+   "eid": "W2-057",
+   "kind": "PRIOR",
+   "work": "Improving GPU Performance via Large Warps and Two-Level Warp Scheduling (Narasiman et al.), MICRO 2011",
+   "fact": "The paper reports two-level scheduling alone improves performance by 9.9% and combined with the large warp microarchitecture by 19.1% over the baseline (11.5% over thread block compaction); Section 3.4 states 'Two-level warp scheduling does not require any additional storage cost'.",
+   "source": "Abstract; Sections 3.4, 5.1",
+   "access": "full"
+  },
+  {
+   "eid": "W2-058",
+   "kind": "PRIOR",
+   "work": "Improving GPU Performance via Large Warps and Two-Level Warp Scheduling (Narasiman et al.), MICRO 2011",
+   "fact": "Section 4 states evaluation uses a cycle-accurate simulator of parallel x86 threads modelling one GPU core with 1024 threads (32 warps of 32), 12 Pthreads benchmarks adapted from Rodinia, MineBench and the CUDA SDK plus blackjack, each 100-200 million dynamic instructions; the baseline is round-robin scheduling.",
+   "source": "Section 4; Table 1; Table 2; Section 5.1",
+   "access": "full"
+  },
+  {
+   "eid": "W2-061",
+   "kind": "PRIOR",
+   "work": "IPC Considered Harmful for Multiprocessor Workloads (Alameldeen, Wood), IEEE Micro 2006",
+   "fact": "The article states IPC relies on 'the incorrect assumption that instructions per program remains constant across all executions', that spin locks magnify small timing variations into different execution paths, and that 'idle loop instructions do not correspond to work done'.",
+   "source": "Introduction; section on ignoring idle time",
+   "access": "full"
+  },
+  {
+   "eid": "W2-062",
+   "kind": "PRIOR",
+   "work": "IPC Considered Harmful for Multiprocessor Workloads (Alameldeen, Wood), IEEE Micro 2006",
+   "fact": "For fma3d (Figure 1b) the article reports a 16-Mbyte L2 cache improves performance by 13 percent by runtime but degrades it by 28 percent by IPC; it states IPC is accurate only for runs executing the same instructions per program, which 'generally holds for the complete execution of singlethreaded, uniprocessor, user-level programs'.",
+   "source": "Experiment 1, Figure 1b; section on performance evaluation using IPC",
+   "access": "full"
+  },
+  {
+   "eid": "W2-063",
+   "kind": "PRIOR",
+   "work": "Amdahl's Law in the Multicore Era (Hill, Marty), IEEE Computer 2008",
+   "fact": "The article assumes a chip holds at most n base core equivalents (BCEs), limited by 'power, area, or some combination', with r BCEs buying a core of sequential performance perf(r); its graphs double performance at 4 BCEs and triple it at 9. For f = 0.975 and n = 256 it reports a best symmetric speedup of 51.2 (36 cores of 7.1 BCEs) and a best asymmetric speedup of 125.0.",
+   "source": "cost model section; symmetric and asymmetric sections",
+   "access": "full"
+  },
+  {
+   "eid": "W2-064",
+   "kind": "PRIOR",
+   "work": "Amdahl's Law in the Multicore Era (Hill, Marty), IEEE Computer 2008",
+   "fact": "The article recommends to 'view the entire chip's performance rather than focusing on core efficiencies' and states the models ignore dynamic and static power and that the specific quantitative results 'are suspect because the real world is much more complex'.",
+   "source": "conclusions; limitations",
+   "access": "full"
+  },
+  {
+   "eid": "W2-065",
+   "kind": "PRIOR",
+   "work": "Energy dissipation in general purpose microprocessors (Gonzalez, Horowitz), DOI 10.1109/4.535411, pp. 1277-1284 (retrieved page does not show journal, volume or year)",
+   "fact": "The abstract states the authors 'chose the energy-delay product to compare different processors' because processor energy depends on performance; careful design reduced energy dissipation 'by almost 25%', pipelining gives 'approximately a 2x improvement in energy-delay product', superscalar issue does not improve it further, and 50-80% of energy is dissipated in the clock network and on-chip memories.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W2-066",
+   "kind": "PRIOR",
+   "work": "System-Level Performance Metrics for Multiprogram Workloads (Eyerman, Eeckhout), IEEE Micro 28(3) 2008",
+   "fact": "The abstract states multiprogram assessment 'involves a balance between single-program performance and overall system performance', argues for developing metrics 'in a top-down fashion', and proposes average normalized turnaround time (user-oriented) and system throughput (system-oriented).",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W2-068",
+   "kind": "PRIOR",
+   "work": "An Integrated GPU Power and Performance Model (Hong, Kim), ISCA 2010",
+   "fact": "The abstract states 'when an application reaches the peak memory bandwidth, using more cores does not result in performance improvement', and reports that with the predicted optimal number of active cores up to 22.09% of runtime GPU energy is saved, 10.99% on average for five memory-bandwidth-limited benchmarks.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W2A-01",
+   "kind": "PRIOR",
+   "work": "Vortex master 3fb83fda",
+   "fact": "The yosys synthesis baseline records, for the core DUT (configs '-DVX_CFG_NUM_THREADS=8 -DVX_CFG_NUM_WARPS=8'; pdk asap7, corner tt, vt rvt, Yosys 0.69, OpenSTA 3.1.0), cell_area_um2 71902.189, cell_count 690400, fmax_mhz 1044.386 and power_mw 1160.0. run_sta.tcl prints 'SAIF_FILE not provided; power is vectorless/default.' when no SAIF activity file is given; the baseline record does not state whether a SAIF file was used.",
+   "source": "ci/baselines/synthesis/yosys/core.json: core.configs, core.result; hw/syn/yosys/run_sta.tcl:113-114,126-129; hw/syn/yosys/synth_summary.py:67,85",
+   "access": "source"
+  },
+  {
+   "eid": "W2A-02",
+   "kind": "PRIOR",
+   "work": "Vortex master 3fb83fda",
+   "fact": "VX_warp_sched.sv selects 'the slice's lowest ready warp': ready_warps = active_warps & ~stalled_warps, preferred_warps = ready_warps & ~ibuf_full, and a VX_priority_encoder picks the lowest-index candidate; with L1 enabled, once every ibuffer of the core is full any ready warp may fetch. VX_warp_sched_ctx.sv describes per-warp state as active, stalled, thread mask, PC, trap CSRs, ibuffer occupancy and in-flight instruction count.",
+   "source": "hw/rtl/core/VX_warp_sched.sv:213-235; hw/rtl/core/VX_warp_sched_ctx.sv:16-17",
+   "access": "source"
+  },
+  {
+   "eid": "W3-005",
+   "kind": "PRIOR",
+   "work": "Horowitz, Computing's Energy Problem (and what we can do about it), ISSCC 2014",
+   "fact": "At 45 nm, 0.9 V, the paper gives about 70 pJ per instruction for a simple in-order processor ('vs. a few pJ for an operation'), with an I-cache access of 25 pJ and a register-file access of 6 pJ in that breakdown, 20 pJ for a first-level cache fetch, and 1 to 2 nJ for a DRAM access ('a couple of orders-of-magnitude higher'); for the machine discussed in Sec. 5 it states over 50% of die energy is dissipated in caches and register files.",
+   "source": "Sec. 5; Sec. 6; Fig. 1.1.9 (per-operation values in the figure itself are not legible in the retrieved copy and are not used)",
+   "access": "full"
+  },
+  {
+   "eid": "W3-007",
+   "kind": "PRIOR",
+   "work": "Hennessy and Patterson, A New Golden Age for Computer Architecture, Communications of the ACM 62(2), 2019",
+   "fact": "The article states Dennard scaling 'faded to almost nothing by 2012' and that inefficiency now limits performance improvement to a few percent per year; it gives four reasons domain-specific architectures are more efficient (a more efficient form of parallelism for the domain, software-controlled memories, reduced precision such as 4-, 8- or 16-bit integers for inference, and domain-specific languages), reports TPU v1 29x faster than a general-purpose CPU on its inference workloads, and calls the stream of new DNN designs 'This avalanche of DNN architectures'.",
+   "source": "Sections on the end of Dennard scaling and Moore's law; 'Domain-specific architectures'",
+   "access": "full"
+  },
+  {
+   "eid": "W3-012",
+   "kind": "PRIOR",
+   "work": "Burtscher, Nasre, Pingali, A Quantitative Study of Irregular Programs on GPUs, IISWC 2012",
+   "fact": "The paper defines control-flow irregularity as 'the fraction of the executed instructions that are divergent branches' and memory-access irregularity as 'the fraction of the issued instructions that are replayed'; it reports SSSP memory-access irregularity of about 18-26% on RMAT graphs versus about 28-72% on US road networks and attributes the sensitivity to the input graph type, while irregularity 'does not change drastically for different input sizes'. Profiles are accumulated over all kernel invocations (no within-run breakdown).",
+   "source": "Sec. III; Sec. IV-A; Sec. V-B, Figs. 2-3; Sec. V-D",
+   "access": "full"
+  },
+  {
+   "eid": "W3-014",
+   "kind": "PRIOR",
+   "work": "Merrill, Garland, Grimshaw, Scalable GPU Graph Traversal, PPoPP 2012",
+   "fact": "The paper states 'Frontier plots reveal the concurrency exposed by each iteration' and that for wikipedia-20070206 'the bulk of the work ... is performed in only 1-2 iterations', while 'real-world datasets often have long sections of light work'; average search depth ranges from 19,314 (europe.osm) to 6 (kron_g500-logn20, random, RMAT). Its hybrid strategy chooses per BFS iteration, using the two-phase method when the edge queue holds more vertex identifiers than resident threads.",
+   "source": "Sec. 3.1, Table 1; Sec. 3.2, Fig. 3; Sec. 4.3; Sec. 5.4",
+   "access": "full"
+  },
+  {
+   "eid": "W3-017",
+   "kind": "PRIOR",
+   "work": "Heroux and Dongarra, Toward a New Metric for Ranking High Performance Computing Systems, Sandia report SAND2013-4744 (June 2013)",
+   "fact": "The report states 'HPL rankings of computer systems are no longer so strongly correlated to real application performance'; many important calculations 'have much lower computation-to-data-access ratios, access memory irregularly'; and 'designing a system for good HPL performance can actually lead to design choices that are wrong' for the real application mix, possibly adding unnecessary components or complexity.",
+   "source": "Introduction and sections on HPL relevance and Type 1/Type 2 patterns",
+   "access": "full"
+  },
+  {
+   "eid": "W3-018",
+   "kind": "PRIOR",
+   "work": "Gupta, Kim, Lee, Tse, Lee, Wei, Brooks, Wu, Chasing Carbon: The Elusive Environmental Footprint of Computing, arXiv 2011.02839 (2020; HPCA 2021)",
+   "fact": "The abstract separates emissions from operational energy use and from hardware manufacturing and infrastructure, states that operational emissions are falling while the overall footprint keeps rising, and states that 'most emissions related to modern mobile and data-center equipment come from hardware manufacturing and infrastructure'.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W3-019",
+   "kind": "PRIOR",
+   "work": "Azizi, Mahesri, Lee, Patel, Horowitz, Energy-Performance Tradeoffs in Processor Architecture and Circuit Design: A Marginal Cost Analysis, ISCA 2010",
+   "fact": "The paper presents energy-performance Pareto-optimal curves ('show the entire range of trade-offs') as more general than ED^n metrics, states that at an optimum 'the marginal costs of all parameters should be equal', and finds 'the single-issue in-order architecture is appropriate for very low energy design points, while the quad-issue out-of-order is only appropriate at very high performance points', with dual-issue designs efficient over large middle ranges.",
+   "source": "Sec. 4; Sec. 5",
+   "access": "full"
+  },
+  {
+   "eid": "W3-020",
+   "kind": "PRIOR",
+   "work": "Chen, Yang, Mars, Tang, Baymax: QoS Awareness and Increased Utilization for Non-Preemptive Accelerators in Warehouse Scale Computers, ASPLOS 2016",
+   "fact": "Under default MPS co-location on a GPU, the 99th-percentile latency of user-facing queries exceeded the QoS target in 40 of 88 co-locations, by up to 195.9x. Baymax issues a throughput-oriented kernel only if its predicted duration fits the QoS headroom left for every active user-facing query, and reports 91.3% higher utilization for pairwise co-locations (87.4% with all Rodinia workloads co-located) while keeping 99th-percentile latency within target.",
+   "source": "Sec. 1; Sec. 2.2; Sec. 5.2.2; Secs. 7.3, 7.5, 7.6",
+   "access": "full"
+  },
+  {
+   "eid": "W3-022",
+   "kind": "PRIOR",
+   "work": "NVIDIA, NVIDIA GPU Boost for Tesla K40 (application note)",
+   "fact": "The note defines the base clock as the clock that runs the TDP application (typically a DGEMM variant) under TDP test conditions, states 'HPC workloads vary in the power consumption and profile' so several workloads leave power headroom (K20X example, 235 W budget), lets users select boost clocks (810 or 875 MHz vs 745 MHz base) if measured power is below 235 W, and states that if power monitoring detects a possible limit violation 'the GPU comes down to a lower clock level as a precaution', returning once the spike subsides.",
+   "source": "Sections 'GPU Boost Basics', 'NVIDIA GPU Boost in Tesla K40', 'Best Practices', 'Application Behavior'; Fig. 1; Table 1 (base clock printed as 745 MHz in text, 735 MHz in Table 1)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-001",
+   "kind": "PRIOR",
+   "work": "Skadron, Stan, Huang, Velusamy, Sankaranarayanan, Tarjan, \"Temperature-Aware Microarchitecture\", Proc. 30th International Symposium on Computer Architecture (ISCA), 2003",
+   "fact": "Abstract: \"Modeling temperature at the microarchitecture level also shows that power metrics are poor predictors of temperature\". Sec. 3.6 (\"Importance of Directly Modeling Temperature\") says that averaging power over a window of time \"fails to account for lateral coupling among blocks, the role of the heat sink, etc.\" It also names \"the fallacy that temperature corresponds to instantaneous power dissipation, when in fact the thermal capacitance acts as a low-pass filter in translating power variations into temperature variations\". The authors computed correlation coefficients between temperature and the moving average of power for gcc over 500M simulated cycles, and \"consistently found very poor correlations, especially in the hottest blocks\". Table 1 (power-averaging interval of one million cycles) lists coefficients of 0.00 to 0.14, e.g. IntReg 84.5 C / 3.34 W / 0.11 and D-Cache 77.5 C / 9.04 W / 0.09. Sec. 5.3 says of Table 2 that \"IPC and peak operating temperature are only loosely correlated with average power dissipation\".",
+   "source": "Abstract; Sec. 3.6; Table 1 (\"Correlation of power and temperature\"); Sec. 5.3 (\"Benchmarks\") with Table 2 (\"Benchmark summary\")",
+   "access": "full"
+  },
+  {
+   "eid": "W4-002",
+   "kind": "PRIOR",
+   "work": "K. Skadron, M. R. Stan, W. Huang, S. Velusamy, K. Sankaranarayanan, D. Tarjan, \"Temperature-Aware Microarchitecture\", Proc. 30th International Symposium on Computer Architecture (ISCA), 2003",
+   "fact": "Table 1 (\"Correlation of power and temperature\") lists, for each unit, temperature, power and the correlation coefficient between temperature and the moving average of power. The run is gcc (\"a representative benchmark\"), with temperatures from HotSpot, a 500-million-cycle simulation and a one-million-cycle power-averaging interval, on a floorplan \"corresponding to the 21364\" with \"a power model based on power data for the Alpha 21364\". Rows: integer issue queue \"IntQ 72.5 [C] 0.23 [W] 0.05\", integer rename map \"IntMap 74.2 [C] 0.67 [W] 0.09\", \"IntExec 77.3 [C] 4.45 [W] 0.09\", \"IntReg 84.5 [C] 3.34 [W] 0.11\", \"D-Cache 77.5 [C] 9.04 [W] 0.09\". Sec. 3.6 says \"We consistently found very poor correlations, especially in the hottest blocks\", and that \"thermal capacitance acts as a low-pass filter in translating power variations into temperature variations\". Sec. 1 says \"cooling solutions are rising at $1–3 or more per watt of heat dissipated\".",
+   "source": "Sec. 3.6 \"Importance of Directly Modeling Temperature\" and Table 1 \"Correlation of power and temperature\"; Sec. 5.2 (power model); Sec. 1 Introduction (cooling cost)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-003",
+   "kind": "PRIOR",
+   "work": "Raghavan, Emurian, Shao, Papaefthymiou, Pipe, Wenisch, Martin, \"Computational Sprinting on a Hardware/Software Testbed\", ASPLOS 2013 (Houston, TX, March 16-20, 2013)",
+   "fact": "Abstract: \"thermal constraints ... preclude sustained operation of all transistors on a chip - a phenomenon called 'dark silicon.'\" Sprinting runs at \"power levels that far exceed the system's sustainable cooling capabilities, relying on thermal capacitance to buffer heat\". Sec. 1: \"Sprinting exploits thermal capacitance, the property that materials can buffer significant heat as they rise in temperature and subsequently dissipate this heat to the ambient after the sprint.\" Sec. 1 also states that \"maximum responsiveness requires sprint pacing in which a sprint intensity is selected such that the computation completes just as the thermal capacitance is exhausted.\" Sec. 2 (Core i7 2600 testbed, heat sink removed): the copper integrated heat spreader's \"total heat capacity\" is estimated at \"7.5 J/K\". \"for a temperature swing of 25 C to a maximum temperature of 75 C, the IHS can store 188 J of heat\". \"in theory\" this \"enables 4.7 s of sprinting at 40 W over sustainable TDP (50 W total)\". The paper adds that \"the actual achievable sprint duration at maximum intensity is somewhat less than this simple calculation suggests\" because \"lateral heat spreading is not instantaneous\".",
+   "source": "Abstract; Sec. 1 Introduction; Sec. 2 \"Sprinting Testbed Hardware\", paragraph \"Thermal capacitance from the integrated heat spreader\"",
+   "access": "full"
+  },
+  {
+   "eid": "W4-004",
+   "kind": "PRIOR",
+   "work": "Stojkovic, Zhang, Goiri, Choukse, Qiu, Fonseca, Torrellas, Bianchini (Microsoft Azure Research / UIUC), \"TAPAS: Thermal- and Power-Aware Scheduling for LLM Inference in Cloud Platforms\", arXiv:2501.02600v1 [cs.DC], 2025",
+   "fact": "Sec. 2.1: GPU servers' \"temperature needs to stay below a specific threshold (e.g., 85°C for GPUs). On exceeding the threshold, the hardware starts throttling the computation to prevent failures and permanent damage.\" About Fig. 7 (a regression of GPU temperature against inlet temperature and GPU load): \"The GPU temperature is sensitive to both the GPU load and the server inlet temperature.\" About Fig. 8 (the 8 GPUs of a DGX A100 running the same workload): \"Despite identical inlet temperatures and GPU utilization at each point in time, the temperatures of individual GPUs can differ by up to 10°C. This variation is due to server layout (e.g., components obstructing airflow to certain GPUs) and manufacturing variations in the GPUs themselves (i.e., process variation ...).\" Sec. 3.1 (100K random placements of 80 VMs across two rows): \"Figure 11(b) shows no correlation between maximum temperature and peak power for VM placements\". Sec. 3.3 (tensor parallelism TP8/TP4/TP2, Fig. 15): \"Lower parallelism impacts power more significantly during prompt phase and temperature during decode phase.\"",
+   "source": "Sec. 2.1 (Cooling Infrastructure; Figs. 7-8); Sec. 3.1 (Fig. 11b); Sec. 3.3 (Model parallelism, Fig. 15)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-007",
+   "kind": "PRIOR",
+   "work": "Skadron, Stan, Huang, Velusamy, Sankaranarayanan, Tarjan, \"Temperature-Aware Microarchitecture\", Proc. 30th ISCA, 2003 (IEEE)",
+   "fact": "Abstract: \"power metrics are poor predictors of temperature\". Sec. 1: \"Power-aware design alone has failed to stem this tide, requiring temperature-aware design\"; \"many low-power techniques have little or no effect on operating temperature, because they do not reduce power density in hot spots\"; hot spots and gradients \"evolve over time scales of hundreds of microseconds or milliseconds\"; \"Temperature-aware design is therefore a distinct albeit related area of study.\" Sec. 3.6 names \"the fallacy that temperature corresponds to instantaneous power dissipation, when in fact the thermal capacitance acts as a low-pass filter\", and reports for gcc \"very poor correlations, especially in the hottest blocks\" between temperature and the moving average of power. Table 1 (1M-cycle power-averaging interval) lists temperature, power and correlation coefficient, e.g. IntReg 84.5 C, 3.34 W, 0.11; IntExec 77.3 C, 4.45 W, 0.09; D-Cache 77.5 C, 9.04 W, 0.09. Sec. 5.4: the heat sink's \"time constant is on the order of several minutes\".",
+   "source": "Abstract; Sec. 1 Introduction; Sec. 3.6 \"Importance of Directly Modeling Temperature\" and Table 1 \"Correlation of power and temperature\"; Sec. 5.4 \"Package, Warmup, and Initial Temperatures\"",
+   "access": "full"
+  },
+  {
+   "eid": "W4-008",
+   "kind": "PRIOR",
+   "work": "Stojkovic, Zhang, Goiri, Choukse, Qiu, Fonseca, Torrellas, Bianchini (Microsoft Azure Research; UIUC), \"TAPAS: Thermal- and Power-Aware Scheduling for LLM Inference in Cloud Platforms\", arXiv:2501.02600 [cs.DC], 2025",
+   "fact": "Production GPU datacenter characterization. Sec. 2.1: \"the inlet temperature for each server is not homogeneous, and there are hotspots\"; \"The GPU temperature is sensitive to both the GPU load and the server inlet temperature\"; \"Despite identical inlet temperatures and GPU utilization at each point in time, the temperatures of individual GPUs can differ by up to 10°C\" (Fig. 8); \"There is a range of over 20°C across GPUs in the same datacenter\" (Fig. 9); \"On exceeding the threshold, the hardware starts throttling the computation\". Sec. 3.1: \"Figure 11(b) shows no correlation between maximum temperature and peak power for VM placements\". Sec. 3.3 (Fig. 15(a)): \"With TP2, the total server power reduces as we use less GPUs\"; \"Hence, the temperature of the hottest GPU increases.\" Sec. 2.1 says the collected temperature and power data are reported as \"averages every 10 minutes\".",
+   "source": "Sec. 2.1 (Cooling: datacenter layout, GPU temperature, GPU heterogeneity; Figs. 6-9); Sec. 3.1 Fig. 11(b); Sec. 3.3 Fig. 15(a)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-009",
+   "kind": "PRIOR",
+   "work": "NVIDIA, \"nvidia-smi\" documentation (NVIDIA System Management Interface)",
+   "fact": "The Clocks Event Reasons section (\"factors that are reducing the frequency of clocks\") lists power causes and thermal causes as separate entries. \"SW Power Cap\": \"SW Power Scaling algorithm is reducing the clocks below requested clocks because the GPU is consuming too much power.\" \"HW Thermal Slowdown\": \"HW Thermal Slowdowns are reducing the core clocks by a factor of 2 or more due to temperature being too high.\" \"HW Power Brake\": \"External Power Brake Assertion is triggered (e.g. by the system power supply).\" \"SW Thermal Slowdown\": \"SW Thermal capping algorithm is reducing clocks below requested clocks because GPU temperature is higher than Max Operating Temp\". The deprecated \"HW Slowdown\" entry \"is active if either HW Thermal Slowdown or HW Power Brake are active.\" The Temperature section defines separate thresholds. \"GPU Shutdown Temp\": \"The temperature at which a GPU will shutdown.\" \"GPU Slowdown Temp\": \"The temperature at which a GPU HW will begin optimizing clocks due to thermal conditions, in order to cool.\" \"GPU Max Operating Temp\": \"The temperature at which GPU SW will optimize its clock for thermal conditions.\" \"GPU Target Temperature Specification\": \"the temperature the GPU will attempt to maintain under load, when supported.\" \"Memory Current Temp\": \"Current temperature of GPU memory.\"",
+   "source": "GPU ATTRIBUTES -> Clocks Event Reasons; GPU ATTRIBUTES -> Temperature",
+   "access": "full"
+  },
+  {
+   "eid": "W4-010",
+   "kind": "PRIOR",
+   "work": "Intel, \"Thermal Design Power (TDP) in Intel® Processors\", Intel Support article 000055611, intel.com (last reviewed 04/04/2023)",
+   "fact": "The article states: \"TDP stands for Thermal Design Power, in watts, and refers to the power consumption under the maximum theoretical load\" and \"The TDP is the maximum power that one should be designing the system for.\" It says \"during turbo or certain workload types such as Intel® Advanced Vector Extensions (Intel® AVX) it can exceed the maximum TDP but only for a limited time\", until the processor hits \"a thermal throttle temperature\" or \"a power delivery limit.\" Under \"What is the purpose of TDP?\" it states: \"The purpose of defining TDP is to provide system designers/integrators with a power target ... in order to help with proper thermal solution selection.\" It calls the published TDP value \"the steady state design target\" and notes that \"in the 12th Generation and above, the TDP terminology is replaced with Processor Base Power.\"",
+   "source": "Intel Support article 000055611, Q&A headings \"What is the Thermal Design Power (TDP)?\", \"What is the purpose of TDP?\", \"How can I tell my processor's power requirements?\", \"What is the maximum power consumption for my processor?\", \"Is the Processor Base Power terminology the same as the TDP?\"",
+   "access": "full"
+  },
+  {
+   "eid": "W4-011",
+   "kind": "PRIOR",
+   "work": "Mark Horowitz, \"Computing's Energy Problem (and what we can do about it)\", ISSCC 2014 Session 1 Plenary 1.1, IEEE International Solid-State Circuits Conference, Digest of Technical Papers, 2014, pp. 10-14",
+   "fact": "Text: \"the programmable nature of a processor has high energy overhead, 70pJ/instruction, vs. a few pJ for an operation. Fetching the instruction, and clocking the state registers that keep the data organized, add a significant cost.\" Figure 1.1.9 (\"Rough energy costs for various operations in 45nm 0.9V\") \"also gives the energy breakdown of a simple in-order processor\"; its inset \"Instruction Energy Breakdown\" labels 70 pJ total, with 25pJ I-Cache Access, 6pJ Register File Access, plus Control and Add. Also: \"since FP arithmetic takes around 1/10 the energy of a simple instruction, forming a SIMD engine which performs the same operation on about 10 data lanes, easily makes the machine's instruction energy dominated by the FP operation, minimizing the cost of the programmability. This is the approach that GPUs have taken\". On heat: clock frequency scaling stopped in the early 2000s because \"processors hit the power wall for air cooling (using a low-cost heatsink, and air flow at a noise level acceptable for an office) which is around 100W.\" Figure 1.1.3: \"Power density in mW/mm2 vs. year.\"",
+   "source": "Section 2 body text p. 10 (power wall); Section 4 body text p. 11 (70pJ/instruction); p. 12 (FP 1/10, GPUs); Fig. 1.1.3 on p. 13; Fig. 1.1.9 on p. 14",
+   "access": "full"
+  },
+  {
+   "eid": "W4-014",
+   "kind": "PRIOR",
+   "work": "Mei, Wang, Chu, \"A Survey and Measurement Study of GPU DVFS on Energy Conservation\", arXiv:1610.01784 (2016)",
+   "fact": "Sec. II-B gives the power model \"Ptotal = Pdynamic + Pleakage + Pshort-circuit + PDC\" and \"Pdynamic = aCV^2 f\". It states that DVFS \"mainly affects the dynamic power\" and that \"nowadays the static power is also contributing considerably\". Sec. VI-B-1 / Fig. 6 (Maxwell): \"It is widely believed that the maximum core frequency increases linearly to the core voltage\", but the measured \"relationship between the maximum allowed core frequency and the core voltage is sublinear\", as also seen on Fermi. Sec. VI-B-2 (Maxwell core DFS): \"12 benefit from scaling up the core frequency (fGc>950MHz) while the other 30 benefit from scaling down\". Also \"half of the kernels achieve their minimum energy at core frequencies between 680 MHz and 880 MHz\", and \"up to 34% GPU energy can be saved\" (nn). Sec. VII: \"According to the Fermi DVFS experiments, scaling down the core voltage is vital to conserve energy.\"",
+   "source": "Sec. II-B Eq. (1)-(2); Sec. VI-B-1 Fig. 6; Sec. VI-B-2 Fig. 7; Sec. VII",
+   "access": "full"
+  },
+  {
+   "eid": "W4-015",
+   "kind": "PRIOR",
+   "work": "X. Mei, Q. Wang, X. Chu, \"A Survey and Measurement Study of GPU DVFS on Energy Conservation\", arXiv:1610.01784 (2016); describes other works [34] Kim/Imes/Hoffmann, [2] Abe et al., [37] Lee et al. (PACT 2011), [64] Sethia & Mahlke",
+   "fact": "Sec. I: Mei et al. state that \"simply transplanting the CPU DVFS strategy to GPU platforms could be ineffective [19], [3]\" and that \"scaling up the processor frequency (described as 'racing' in [34]) is proved to be energy efficient for the CPUs but not always for the GPUs [34], [2]\". Sec. III-B: Mei et al. describe Lee et al. [37] as having \"simulated the GPU DVFS as well as the core number scaling in GPGPUSim ... with the objective to improve the throughput\". They report that \"Their scaling scheme can provide an average of 20% higher throughput than the baseline GPU.\" The reference list gives [37]'s title as \"Improving throughput of power-constrained GPUs using dynamic voltage/frequency and core scaling\" (PACT 2011). Sec. III-B also describes Sethia et al. [64] as \"a dynamic runtime GPU core number, core and memory frequency scaling system, to either conserve the energy or improve the performance\".",
+   "source": "Sec. I (Introduction); Sec. III-B (Simulation Studies); References [37]",
+   "access": "secondary"
+  },
+  {
+   "eid": "W4-016",
+   "kind": "PRIOR",
+   "work": "Sunpyo Hong & Hyesoon Kim, \"An Integrated GPU Power and Performance Model\", ISCA '10, Saint-Malo, France, 2010",
+   "fact": "Abstract: the IPP model is proposed \"to predict the optimal number of active processors for a given application\". It rests on the intuition that \"when an application reaches the peak memory bandwidth, using more cores does not result in performance improvement.\" Sec. 5.1: \"The NVIDIA GTX280 GPU, which has 30 SMs ... is used in this work\". Sec. 1: \"by using fewer cores based on the IPP prediction, we can save up to 22.09% and on average 10.99% of runtime energy consumption for the five memory bandwidth-limited benchmarks\". Sec. 6.4.1: \"IPP returns 20 for all the evaluated memory bandwidth limited benchmarks and 30 for Cmem\". Fig. 17 compares this to \"the maximum number (30) of cores\". Sec. 6.4.1 gives \"Runtime+Idle\" savings, which use total GPU power, and \"Runtime\" savings, which use only runtime power. It states \"The average energy savings for Runtime cases is 10.99%\". Sec. 8: \"We demonstrated the power savings in the real machine.\" Sec. 3.5: \"Even though the evaluated GPU does not employ power gating, idle SMs do not consume as much power as active SMs do\". Sec. 6.4.2: \"we predict the GPU power consumption as a linear function of the number of active cores\". Fig. 17 shows the \"predicted amount of energy savings\" for power-gated cores, and \"When power gating is applied, the average energy savings is 25.85%\". Sec. 8: \"In our future work, we will incorporate dynamic voltage and frequency control systems in the power and performance model.\"",
+   "source": "Abstract; Sec. 1; Sec. 3.5 (Active SMs vs Power Consumption); Sec. 5.1; Sec. 6.4.1 and Fig. 17; Sec. 6.4.2; Sec. 8 (Conclusions)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-017",
+   "kind": "PRIOR",
+   "work": "Rajib Nath & Dean Tullsen, \"The CRISP Performance Model for Dynamic Voltage and Frequency Scaling in a GPGPU\", MICRO 2015",
+   "fact": "Sec. 2.2 / Fig. 2: the authors \"simulate an NVIDIA Fermi architecture using GPGPUSim and run nine kernels from the Rodinia benchmark suite at different core clock frequencies\" \"from 700MHz (baseline) to 100MHz (minimum)\" (Fig. 2 caption: \"Performance impact of core clock frequency scaling in a subset of GPGPU kernels\"). \"two of the kernels (cfd and km) are memory bound and insensitive to frequency changes\", while \"three others (ge, lm, and hw) are only partially sensitive\". \"For the memory bound kernels, it is possible to reduce clock frequency and thus save energy without any performance overhead.\" For lm and hw: \"At high frequency, they follow a flat slope, as if they were memory bound (e.g., between 700MHz and 300MHz in lm), but at lower frequencies, they scale like compute bound applications\". Sec. 1: GPUs \"have ranges such as 0.5V-1.0V (NVIDIA Fermi [18])\". Abstract: using CRISP to drive a runtime controller \"yields a 10.7% improvement in energy-delay product\".",
+   "source": "Abstract; Sec. 1 (Introduction); Sec. 2.2 \"DVFS in GPGPUs\", Fig. 2",
+   "access": "full"
+  },
+  {
+   "eid": "W4-018",
+   "kind": "PRIOR",
+   "work": "Straube, Lowe-Power, Nitta, Farrens, Akella (UC Davis), \"Improving Provisioned Power Efficiency in HPC Systems with GPU-CAPP\" (author-hosted PDF; filename indicates HiPC 2018, venue not stated in the retrieved text)",
+   "fact": "Simulation study (GPGPU-Sim + GPUWattch, GTX480 model, Rodinia). Sec. I, Fig. 1: \"The peak power of a GPU workload exceeds the average power by almost 4X!\" (LU at 700 MHz). Fig. 2: \"on average most workloads use less than 50% of the provisioned power\". The aim is \"to maximize the performance that can be achieved with a given power budget\" using fine-grained per-SM DVFS. Sec. III: the baseline \"fixed frequency system uses the frequency that does not violate the power constraint across all benchmarks\". Sec. I/IV: at a 23 W power target the \"speedup gained by GPU-CAPP over a similarly provisioned fixed frequency system is 26.5%\"; at 43 W, \"the average speedup of GPU-CAPP is 12%\". PPE improves \"from 61% to 88.8% at 23 W and from 54.4% to 65.6% at 43 W\". Sec. IV: \"The more power gap there is between the power target and the 200 MHz system, the more power can be applied to raise the performance.\"",
+   "source": "Abstract; Sec. I Fig. 1-2; Sec. III; Sec. IV Fig. 6-9",
+   "access": "full"
+  },
+  {
+   "eid": "W4-019",
+   "kind": "PRIOR",
+   "work": "Jie You, Jae-Won Chung, Mosharaf Chowdhury (University of Michigan), \"Zeus: Understanding and Optimizing GPU Energy Consumption of DNN Training\", arXiv:2208.06102 (2022); published at USENIX NSDI 2023",
+   "fact": "Sec. 2.2: \"Setting a GPU's power limit will have the device internally trigger dynamic voltage and frequency scaling (DVFS) such that its power draw does not exceed the power limit\". \"the optimal energy consumption (Power Limit Opt. in Figure 1) may happen at a lower power limit than the maximum and can reduce energy consumption by 3.0%-31.5%\" (six workloads on NVIDIA V100; footnote 5: power limit swept \"from 100W to 250W for NVIDIA V100\"). Sec. 1: \"Our analysis of four generations of NVIDIA GPUs shows that none of them are entirely power proportional, and drawing maximum power gives diminishing return.\" Sec. 2.3 Eq. (1): ETA(b,p) = TTA(b,p) x AvgPower(b,p), and \"When changes in configuration (b,p) lead to an increase in TTA, ETA does not always follow because AvgPower(b,p) can decrease more.\"",
+   "source": "Sec. 1 (Introduction, p.1); Sec. 2.2 'Impact of GPU power limit on energy efficiency' with Figure 1 and footnote 5 (pp.2-3); Sec. 2.3 Eq. (1) and Figure 2 (p.3); Appendix A Figure 15 (four GPU generations)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-020",
+   "kind": "PRIOR",
+   "work": "Majumdar, Piga, Paul, Greathouse, Huang, Albonesi (Cornell/AMD Research), \"Dynamic GPGPU Power Management Using Adaptive Model Predictive Control\" (author-hosted PDF; filename hpca17, venue not stated in the retrieved page text)",
+   "fact": "Table I (AMD A10-7850K): GPU DPM states range from \"DPM0 0.95 [V] 351 [MHz]\" to \"DPM4 1.225 [V] 720 [MHz]\". Sec. II-A: \"Power and thermal budgets may be shared across resources\". The GPU \"shares with the NB\" a power plane, and \"higher NB states can prevent reducing the GPU's voltage along with the frequency. This can limit the amount of power saved when changing GPU DVFS states.\" Sec. II-C / Fig. 2 (varying NB state and active CU count, not GPU clock): \"Compute-bound kernels perform better with more CUs\". \"the performance of unscalable kernels is not affected by hardware changes; these achieve high energy efficiency at the lowest GPU configuration.\"",
+   "source": "Table I; Sec. II-A; Sec. II-C, Fig. 2",
+   "access": "full"
+  },
+  {
+   "eid": "W4-021",
+   "kind": "PRIOR",
+   "work": "NVIDIA, \"NVIDIA GPU Boost for Tesla\" Application Note DA-06767-001_v03, Nov 2014",
+   "fact": "The app note says Tesla boards are \"designed for a specific power budget (for example, 235 W in the case of the Tesla K20X) assuming a highly optimized compute workload\". It says Figure 1 (average power of various workloads on K20X) \"shows that several workloads are not using the full 235 W and hence have power headroom\", and that GPU Boost \"allows customers to use available power headroom to select higher graphics clocks\". It also states that GPU Boost \"maximizes the GPU performance by automatically raising the GPU clock when there is thermal and power headroom available\" and \"if the power or thermal limit is reached, the GPU clock scales down\". It defines Base Clock as \"a clock defined to run the thermal design power (TDP) application under TDP test conditions\" (typically \"a variation of DGEMM\") and Boost Clocks as clocks \"available to the GPU when there is power headroom\". Table 1 lists K40 clocks of 745/810/875 MHz and K80 clocks of \"562 MHz to 875 MHz at 13 MHz increments\". Under the memory-bandwidth heading it says higher boost clocks \"does improve the effective memory bandwidth utilization for workloads that are sensitive to memory bandwidth\".",
+   "source": "pp. 2-3, \"NVIDIA GPU Boost for Tesla\" (Figure 1, Average Power Consumption); p. 5 Table 1; \"NVIDIA GPU Boost and Memory Bandwidth\" (p. 11)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-022",
+   "kind": "PRIOR",
+   "work": "Jiri Kraus (NVIDIA), \"Increase Performance with GPU Boost and K80 Autoboost\", NVIDIA Developer Blog (Parallel Forall), Nov 17, 2014",
+   "fact": "The post says GPU Boost \"boosts application performance by increasing GPU core and memory clock rates when sufficient power and thermal headroom are available\". It says \"Tesla K40 has a TDP (Thermal Design Power) of 235W and Tesla K80 has a TDP of 300W\", that \"These TDP ratings are upper limits\", and that \"the graph in Figure 1 shows that many HPC workloads do not come close to this power limit\" (Figure 1: \"Average GPU Power Consumption for Real Applications\"). It says K80 autoboost \"automatically selects the highest possible clock rate allowed by the thermal and power budget\". For the CUDA Samples Matrix Multiplication kernel on K40 and K80 it says \"For both GPUs increasing the clocks leads to a linear performance increase for this kernel.\" For GROMACS 5.0.2 (96k-atom water box), a K80 with autoboost runs \"up to 1.9x faster than with a Tesla K40 running at default clocks\" and \"up to 1.5x faster\" than a K40 running at 875 MHz. This is a comparison across two different GPU models.",
+   "source": "Intro paragraph; Figure 1 (average GPU power for real applications); section \"NVML Example Performance Results\" (matrix-multiplication chart, captioned Figure 2); section \"Tesla K80 and Autoboost\" (Figure 3, GROMACS results)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-023",
+   "kind": "PRIOR",
+   "work": "J. You, J.-W. Chung, M. Chowdhury, \"Zeus: Understanding and Optimizing GPU Energy Consumption of DNN Training\", USENIX NSDI 2023",
+   "fact": "The paper states that \"Setting a GPU's power limit will have the device internally trigger dynamic voltage and frequency scaling (DVFS)\" so power draw stays under the limit (Sec 2.2). It also says the power limit \"effectively controls both frequency and voltage via DVFS\" (Sec 7). Across four NVIDIA GPU generations it reports that \"none of them are entirely power proportional, and drawing maximum power gives diminishing return\" (Sec 1). It reports that the energy optimum \"may happen at a lower power limit than the maximum and can reduce energy consumption by 3.0%-31.5%\" (Sec 2.2), and \"23.8%-74.7% reduction\" when batch size and power limit are optimized together. It says energy reduction \"often has a non-linear relationship with the increase of training time\" (Sec 1). The V100 power-limit range is given as \"from 100W to 250W\" (Sec 2.2, footnote 5). GPUs tested: A40, V100, RTX6000, P100 (Table 2).",
+   "source": "Sec 1 (Introduction); Sec 2.2 (Impact of GPU power limit) incl. footnote 5; Sec 6.1 Table 2; Sec 7",
+   "access": "full"
+  },
+  {
+   "eid": "W4-024",
+   "kind": "PRIOR",
+   "work": "X. Mei, Q. Wang, X. Chu (Hong Kong Baptist University), \"A Survey and Measurement Study of GPU DVFS on Energy Conservation\", arXiv:1610.01784, 2016",
+   "fact": "The survey gives dynamic power as P_dynamic = aCV^2f (a = average utilization ratio, C = capacitance, V = supply voltage, f = frequency) and states \"DVFS changes the runtime supply voltage and the frequency, and it mainly affects the dynamic power\" (Sec II.B). Energy is \"calculated as the average power multiplied by the total running time\" (Sec VI.A). On the Fermi GTX560Ti, measured as whole-system power with an off-board meter, \"The energy savings on our Fermi platform at whole system level are 18.91% on average and 24.4% at maximum\". The paper also states \"Almost all the application get the minimum energy consumption at the lowest voltage/frequency\". For Fermi memory frequency it states \"the default memory frequency works well for many applications\" (Sec VI.B.3 Fermi DVFS). On the Maxwell GTX980 the authors \"fix the core voltage at the lower bound 0.987V and scale the core frequency only\". Under that setup, \"In the best case (nn), up to 34% GPU energy can be saved\". For memory frequency, \"34 kernels observe their minimum energy consumption at the default setting by the vendor\" (Sec VI.B.2 Maxwell DFS). The abstract states that \"The effect of scaling core voltage/frequency and memory voltage/frequency depends on not only the GPU architectures, but also the characteristic of GPU applications.\" The conclusions state that \"scaling down the core voltage is vital to conserve energy\" (Sec VII).",
+   "source": "Abstract; Sec II.B (GPU DVFS, Eq. 2); Sec VI.A (Experimental Methodology); Sec VI.B.2 (Maxwell DFS); Sec VI.B.3 (Fermi DVFS); Sec VII (Conclusions and Future Work)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-025",
+   "kind": "PRIOR",
+   "work": "J. Stojkovic, C. Zhang, I. Goiri, J. Torrellas, E. Choukse, \"DynamoLLM: Designing LLM Inference Clusters for Performance and Energy Efficiency\", arXiv:2408.00741",
+   "fact": "The paper profiles Llama2-70B and other LLMs on an NVIDIA DGX H100 with vLLM (Sec III). For each tensor-parallel degree (TP2/TP4/TP8) it measures energy at GPU frequencies 0.8, 1.2, 1.6 and 2.0 GHz (Tables I-II). Under 'Request loads' (Table II) it states: \"TP8 requires more GPUs to operate in parallel and, thus, consumes more energy\", while \"TP2 uses fewer GPUs but increases the execution time and forces individual GPUs to operate at high frequency\". At low load, \"the lowest-energy configuration is TP4 with 1.2 GHz\". Under high load, \"the system cannot operate on TP2 and requires TP4 or TP8\", and \"The lowest energy configuration is TP4 with 2 GHz\". For LL requests (Table I), \"the lowest power configuration that meets SLOs (TP8 at 1.2 GHz), is not the energy-optimal one due to the increased execution time\". It states \"Compute-bound models with large number of parameters are more sensitive to the GPU frequency and model parallelism\" (Table III). It reports that \"setting the GPU frequency takes around 50-80ms\" (Sec III-C). Its profiler sweeps \"GPU frequencies (800–1980MHz, with a step of 200MHz)\" (Sec IV-A). Azure production LLM traces \"exhibit a typical diurnal pattern\" (Sec III-B).",
+   "source": "Sec III (opening: DGX H100), Sec III-A 'Request lengths' (Table I), 'Request loads' (Table II), 'Requested model' (Table III); Sec III-B; Sec III-C; Sec IV-A",
+   "access": "full"
+  },
+  {
+   "eid": "W4-026",
+   "kind": "PRIOR",
+   "work": "P. Patel, E. Choukse, C. Zhang, I. Goiri, B. Warrier, N. Mahalingam, R. Bianchini (Microsoft Azure / Univ. of Washington), \"POLCA: Power Oversubscription in LLM Cloud Providers\", arXiv:2308.12908, 2023",
+   "fact": "The paper runs workloads on \"two NVIDIA DGX A100 machines\"; \"Each GPU supports power caps ranging from 100W–400W and SM clock frequencies from 0.2GHz–1.4GHz.\" It states \"we evaluate a subset of the supported GPU clock frequencies and power caps ranging between 1.1–1.4GHz and 325–400W\" (Sec 2.2). For inference (Fig 7: \"multiple inference models at varying GPU SM frequencies\"), it reports \"significant power (up to 20%) can be reclaimed for minimal performance loss (maximum up to 7%)\" (Fig 7a), and that \"the peak power reduction from locked frequency execution is substantially higher than the relative performance drop\". The impact is smaller for smaller inputs because \"there is less prompt phase computation that gets impacted by reduced frequencies\" (Fig 7b). It describes token sampling as \"a computationally light, and memory bandwidth-intensive phase\" (Sec 2.1). It says \"A power cap only impacts the prompt phase, whereas a frequency cap reduces the power in both the phases\" (Sec 5.1). For training, \"For Flan-T5 and GPT-NeoX, frequency capping reduces the peak server power by 22% while only impacting the performance by 10%\" (Sec 2.4, Fig 9).",
+   "source": "Sec 2.1; Sec 2.2; Sec 2.3 (Fig 6, Fig 7a/7b); Sec 2.4 (Fig 9); Sec 5.1",
+   "access": "full"
+  },
+  {
+   "eid": "W4-038",
+   "kind": "PRIOR",
+   "work": "Jouppi, Kurian, Li, Ma, Nagarajan, Nai, Patil, Subramanian, Swing, Towles, Young, Zhou, Zhou, Patterson (Google), \"TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings\" (Industrial Product), ISCA 2023, doi:10.1145/3579371.3589350",
+   "fact": "Table 1 caption: \"Workloads by DNN model type (% TPUs used). Over 90% of training at Google is on TPUs. ... Columns 2 to 4 show workloads for inference [25], training and inference [26], and inference [27]. The last workload is for training on TPU v4s over 30 days in October 2022.\" Column headers: TPU v1 7/2016 (Inference), TPU v3 4/2019 (Training & Inference), TPU v4 Lite 2/2020 (Inference), TPU v4 10/2022 (Training). Rows: MLP/DLRM 61% / 27% / 25% / 24%; RNN 29% / 21% / 29% / 2%; CNN 5% / 24% / 18% / 12%; Transformer -- / 21% / 28% / 57%; (BERT) -- / -- / (28%) / (26%); (LLM) -- / -- / -- / (31%). Contributions list (p.2): \"It documents the rapid change in production model types since 2016 for the fast changing ML field (Table 1).\" §7.7 \"How fast do ML workloads change?\": \"Table 1 above shows the rapid change for production workloads at Google. Note the drop in RNNs.\" and \"Two years after publication of GPT-3 [6], LLMs were >30% of the TPU v4 production workloads.\"",
+   "source": "p.2, Table 1 and the contributions list in §1 Introduction; §7.7 \"How fast do ML workloads change?\"",
+   "access": "full"
+  },
+  {
+   "eid": "W4-039",
+   "kind": "PRIOR",
+   "work": "Jouppi et al. (Google), \"TPU v4: An Optically Reconfigurable Supercomputer for Machine Learning with Hardware Support for Embeddings\", ISCA 2023",
+   "fact": "§7.7 \"How fast do ML workloads change?\": \"Table 1 above shows the rapid change for production workloads at Google. Note the drop in RNNs.\" \"Two years after the Transformer paper was published, it was >20% of the TPU v3 workload.\" BERT \"was >25% of Google's workload on TPU v4, and it remained significant in 2022.\" \"Two years after publication of GPT-3, LLMs were >30% of the TPU v4 production workloads.\" \"ML workloads can change dramatically in the two or more years it takes to design, build, and deploy a new ML supercomputer.\" §7.8 \"Do individual DNN models also change?\": for DLRM0 2017-2022, \"Weights grew 4.2x and embeddings grew 3.8x\", and \"a new version was released every ~6 weeks (43 total).\"",
+   "source": "p.11, §7.7 and §7.8, Figure 17",
+   "access": "full"
+  },
+  {
+   "eid": "W4-040",
+   "kind": "PRIOR",
+   "work": "Jouppi, Yoon, Ashcraft, Gottscho, Jablin, Kurian, Laudon, Li, Ma, Ma, Norrie, Patil, Prasad, Young, Zhou, Patterson (Google LLC), \"Ten Lessons From Three Generations Shaped Google's TPUv4i: Industrial Product\", ISCA 2021 (Industry Track)",
+   "fact": "The abstract lists among the lessons \"deep neural networks (DNN) grow 1.5X annually; DNN advances evolve workloads\". Lesson ⑨ \"DNN workloads evolve with DNN breakthroughs\": \"MLP and CNN from 2016 remain popular, although some apps switched from MLPs to BERT DNNs (28%), which explains the MLP drop (65% to 25%). BERT appeared in 2018, yet it's already 28% of the workload.\" It also says a transformer encoder plus LSTM decoder (RNN0) and a Wave RNN (RNN1) \"replaced LSTMs (29%)\". The Table 3 caption describes the last column as \"Google inference workload mix in July 2016 [21] vs February 2020 showing % of the inference workload per DNN, weighted by the TCO of the TPUv1/v2/v3 system\". In that \"% Use 2016/2020\" column, MLP0 is \"61%-25%\", CNN0 \"5%-18%\", RNN0 \"0%-29%\" and BERT0 \"0%-28%\". The prose gives the MLP share as 65% while Table 3 lists MLP0 at 61%. Lesson ⑧ \"DNNs grow ~1.5x/year in memory and compute\": Table 4, \"Annual increase in production applications of 2016\", lists memory/FLOPS increases of MLP0 2.16/2.16, CNN0 1.63/1.63, MLP1 1.26/1.26 and CNN1 0.97/1.46. Lesson ③ says \"benchmarks are inherently backward looking, since they don't normally factor in growth that can be important for perf/TCO over three years\".",
+   "source": "Abstract (p.1); §2 \"Ten Lessons Learned Since 2015\": lesson ③ (p.4), lesson ⑧ with Tables 3 and 4 (p.5), lesson ⑨ (p.6)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-041",
+   "kind": "PRIOR",
+   "work": "Hu et al., \"Characterization of Large Language Model Development in the Datacenter\" (Acme trace, Shanghai AI Lab), NSDI 2024",
+   "fact": "§1: \"In contrast to the common stereotype that LLM workloads are usually long-term, the workloads in our datacenter exhibit 2.7∼12.8× shorter average job duration compared to the DL workloads in previous traces.\" \"Prior DL workloads usually employ various model architectures (e.g., CNN, RNN)... In contrast, LLMs commonly embrace the Transformer architecture\", and \"The architectural homogeneity suggests a high level of uniformity in the LLM development pipeline\". Pretraining jobs \"only account for 3.2% of the total job count but consume 94.0% of the whole compute resource (i.e., GPU time) in Kalos\". §3.1 \"LLMs versus Prior DL Workloads\": GPU utilization \"exhibits a polarized pattern, primarily concentrated in two distinct states: 0% and 100%\". Median utilization is \"97% and 99%... in contrast to 48% and 4% observed in Philly and PAI\". Single-GPU jobs \"account for less than 2% resources in our two clusters, while taking over 68% GPU time in PAI\". Jobs of 256 or more GPUs held \"more than 96% of resources\" in Kalos. The text also says GPU-sharing-based scheduling \"may not be suitable for LLM development\".",
+   "source": "§1 key findings; §3.1 Figures 2(a), 2(b) and 3; §3.2 Figure 4",
+   "access": "full"
+  },
+  {
+   "eid": "W4-042",
+   "kind": "PRIOR",
+   "work": "Ivanov, Dryden, Ben-Nun, Li, Hoefler, \"Data Movement Is All You Need: A Case Study on Optimizing Transformers\", Proceedings of the 4th MLSys Conference (MLSys 2021), arXiv 2007.00072",
+   "fact": "Abstract: \"Transformers are one of the most important machine learning workloads today\". \"Due to Amdahl's Law and massive improvements in compute performance, training has now become memory-bound.\" §1 (p.1): \"transformers are becoming the dominant task for machine learning compute\". §1 (p.2): \"Over a third (37%) of the runtime in a BERT training iteration is spent in memory-bound operators: While tensor contractions account for over 99% of the arithmetic operations performed, they constitute only 61% of the runtime.\" Table 1 (p.4), \"Proportions for operator classes in PyTorch\", which per §3.2 gives \"the proportion of flop and runtime for a BERT encoder layer for each class\": tensor contraction 99.80% flop / 61.0% runtime; stat. normalization 0.17% / 25.5%; element-wise 0.03% / 13.5%.",
+   "source": "Abstract (p.1); §1 Introduction pp.1-2; Table 1 and §3.2 p.4",
+   "access": "full"
+  },
+  {
+   "eid": "W4-043",
+   "kind": "PRIOR",
+   "work": "Bodun Hu and Christopher J. Rossbach (UT Austin), \"Altis: Modernizing GPGPU Benchmarks\", arXiv:1906.10347v2 [cs.PF], 27 Aug 2020 (the arXiv PDF states no venue)",
+   "fact": "Abstract: Rodinia and SHOC \"were developed years ago when hardware was more limited, software supported fewer features, and production hardware-accelerated workloads were scarce\". It adds that \"new workloads such as deep neural networks (DNNs), graph analytics, and crypto-currencies have emerged in production environments, stressing the hardware and software in ways that previous benchmarks did not anticipate.\" §I: \"current GPGPU benchmark suites have not co-evolved with the hardware, programming frameworks and runtimes, or production workloads\". They \"do not use or stress newer features introduced over multiple generations of CUDA, such as HyperQ, dynamic parallelism, NVLink, preemptive context switch, and UVM\". Also: \"DNNs have become arguably the most important domain driving GPGPU technology trends, but the minimal neural network workloads in SHOC and Rodinia are not representative of the current state of the art in DNN models or algorithms.\"",
+   "source": "Abstract and §I Introduction, p.1",
+   "access": "full"
+  },
+  {
+   "eid": "W4-044",
+   "kind": "PRIOR",
+   "work": "Qinghao Hu, Zhisheng Ye, Zerui Wang, Guoteng Wang, Meng Zhang, Qiaoling Chen, Peng Sun, Dahua Lin, Xiaolin Wang, Yingwei Luo, Yonggang Wen, Tianwei Zhang (Shanghai AI Lab / NTU / PKU et al.), \"Characterization of Large Language Model Development in the Datacenter\" (Acme trace), arXiv:2403.07648v2 [cs.DC], 3 Apr 2024",
+   "fact": "The paper compares its 2023 LLM clusters (Seren, Kalos; trace 'Acme') with earlier DL traces. In §1 it states: \"In contrast to the common stereotype that LLM workloads are usually long-term, the workloads in our datacenter exhibit 2.7∼12.8× shorter average job duration compared to the DL workloads in previous traces\". It gives the reason as \"the presence of numerous short-term tasks such as evaluation\". §3.1 says \"both the Seren and Kalos have a median job duration of 2 minutes\" and \"Users usually request more resources (as shown in Table 2), averaging 5.7 GPUs in the Seren and 26.8 GPUs in the Kalos.\" Table 2 (§2.3) lists Avg. #GPUs as 1.9 for Philly (2017), 3.7 for Helios (2020), 0.7 for PAI (2020) and 6.3 for Acme (2023). §3.1 also states \"single-GPU jobs only account for less than 2% resources in our two clusters, while taking over 68% GPU time in PAI\". It says GPU utilization \"exhibits a polarized pattern, primarily concentrated in two distinct states: 0% and 100%.\" §3.3 says \"the median SM activity in both clusters is approximately 40%, which is twice the reported 20% in PAI.\" §3.2 says \"evaluation jobs constitute the majority of the total job count in both clusters\" and \"pretraining jobs only account for 0.9% and 3.2% of the total job count but consume 69.5% and 94.0% of the total GPU time\".",
+   "source": "§1 (Shorter Job Duration and Unfair Queuing Delay), §2.3 Table 2, §3.1 (Shorter Job Duration; High-skewed Workload Distribution; Polarized GPU Utilization), §3.2 (Irrelevance of Job Count and Resource Usage), §3.3 (Higher GPU Utilization)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-045",
+   "kind": "PRIOR",
+   "work": "Hu, Sun, Yan, Wen, Zhang, \"Characterization and Prediction of Deep Learning Workloads in Large-Scale GPU Datacenters\" (Helios trace), SC '21, 2021",
+   "fact": "The traces were \"collected over six months in 2020, which can represent the emerging DL algorithms and models\" (§1). The paper reports that \"Helios contains 32.6 times more jobs than Philly\", that \"the average number of GPUs required by our GPU jobs is over twice that of Philly\", and that the maximum request of 2048 GPUs \"is an order of magnitude higher than Philly\" (§2.3.2). It states: \"the Philly trace collected in 2017 may not be able to accurately reflect the characteristics of modern GPU clusters\" (§2.3.2). It cites \"a 10.5×year-by-year increase in the number of DL jobs in Microsoft datacenters\" (§2.3.2, citing [31]). It reports that \"multi-GPU jobs exhibit more stable monthly patterns\" while \"the numbers of single-GPU jobs fluctuate dramatically\" (§3.1.2).",
+   "source": "§1, §2.3.2, §3.1.2 (Implication #2)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-046",
+   "kind": "PRIOR",
+   "work": "Andersch, Palmer, Krashinsky, Stam, Mehta, Brito, Ramaswamy (NVIDIA), \"NVIDIA Hopper Architecture In-Depth\", NVIDIA Technical Blog, Mar 22, 2022",
+   "fact": "Under the heading \"Transformer engine\", NVIDIA states: \"Transformer models are the backbone of language models used widely today\". It also says transformer model size \"continues to increase exponentially, now reaching trillions of parameters\", and that \"transformer models have been growing much faster than most other AI models\". \"H100 includes a new transformer engine that uses software and custom NVIDIA Hopper Tensor Core technology\" to \"dramatically accelerate the AI calculations for transformers\". In the \"H100 SM key feature summary\" bullet list: \"New DPX instructions accelerate dynamic programming algorithms by up to 7x over the A100 GPU.\"",
+   "source": "Section \"Transformer engine\" (H2); \"H100 SM key feature summary\" (H3) bullet list",
+   "access": "full"
+  },
+  {
+   "eid": "W4-047",
+   "kind": "PRIOR",
+   "work": "Gholami, Yao, Kim, Hooper, Mahoney, Keutzer, \"AI and Memory Wall\", IEEE Micro, 2024 (arXiv:2403.14123)",
+   "fact": "The abstract says peak server hardware FLOPS has been \"scaling at 3.0x/2yrs\" over the past 20 years, \"outpacing the growth of DRAM and interconnect bandwidth, which have only scaled at 1.6 and 1.4 times every 2 years, respectively\". It also says scaling laws and data availability have \"resulted in an unprecedented surge in model size and compute requirements for serving/training LLMs.\"",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W4-048",
+   "kind": "PRIOR",
+   "work": "Yuxin Wang, Yuhan Chen, Zeyu Li, et al. (14 authors), \"BurstGPT: A Real-world Workload Dataset to Optimize LLM Serving Systems\", arXiv:2401.17644 (preprint, v5, May 2025)",
+   "fact": "The abstract says that \"due to the lack of open-source LLM serving workloads\", LLM serving systems \"are frequently evaluated under unrealistic workload assumptions\" and that \"performance may degrade when systems are deployed in real-world scenarios\". It presents BurstGPT as \"an LLM serving workload with 10.31 million traces from regional Azure OpenAI GPT services over 213 days\". It reports \"burstiness variations of requests in Azure OpenAI GPT services, revealing diversified concurrency patterns in different services and model types\".",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W4-049",
+   "kind": "PRIOR",
+   "work": "Konstantinos Menychtas, Kai Shen, Michael L. Scott (University of Rochester), \"Disengaged Scheduling for Fair, Protected Access to Fast Computational Accelerators\", ASPLOS '14, 2014",
+   "fact": "The introduction describes \"a work-conserving GPU that alternates between requests (compute “kernels,” rendering calls) from two concurrent applications\" and states: \"The application with larger requests will tend to receive more time. A greedy application may intentionally “batch” its work into larger requests to hog resources.\" It adds that \"A malicious application may launch a denial-of-service attack by submitting a request with an infinite loop.\"",
+   "source": "Section 1 (Introduction), PDF p.1",
+   "access": "full"
+  },
+  {
+   "eid": "W4-050",
+   "kind": "PRIOR",
+   "work": "Menychtas, Shen, Scott, \"Disengaged Scheduling for Fair, Protected Access to Fast Computational Accelerators\", ASPLOS '14, 2014",
+   "fact": "Section 3.1 starts from \"a standard token-based timeslice policy\" and gives an example: a task issuing requests \"each of which requires 0.9 timeslice to complete\" could, under a naive scheduler, \"steal 80% of each subsequent timeslice that belongs to some other task\". The authors' rule is to \"deduct their excess execution time from future timeslices of the submitting task\". When a task's \"accrued overuse exceeds a full timeslice, we skip the task's next turn to hold the token\". The paper says this scheduler \"can guarantee fair resource use in the face of unpredictable (and even unbounded) request run times\", but that \"it is not work-conserving\". Section 3.3 describes standard fair queueing, where \"The finish tag is the start tag plus the expected resource usage of the request\". The disengaged variant instead replaces \"the request start/finish tags in standard fair queueing with a probabilistically-updated per-task virtual time\". In the prototype, \"The request-size estimate developed during the sampling period\" acts as \"a resource-utilization proxy for the whole task's free-run period\".",
+   "source": "Section 3.1 (Timeslice with Overuse Control), PDF p.4; Section 3.3 (Disengaged Fair Queueing), PDF p.5-6",
+   "access": "full"
+  },
+  {
+   "eid": "W4-051",
+   "kind": "PRIOR",
+   "work": "Menychtas, Shen, Scott, \"Disengaged Scheduling for Fair, Protected Access to Fast Computational Accelerators\", ASPLOS '14, 2014",
+   "fact": "Concurrent runs on an Nvidia GPU paired each benchmark with a Throttle microbenchmark whose request size ranged \"from 19 µs to 1.7 ms\". Under direct device access, \"a large-request-size Throttle workload leads to large slowdown of some applications (more than 10× for DCT, 7× for FFT, 12× for glxgears), while a smaller request size Throttle can suffer significant slowdown against other applications (more than 3× for DCT and 7× for FFT)\". The paper explains: \"on accelerators that issue requests round-robin from different channels, the one with larger requests will receive a proportionally larger share of device time\". Under the authors' schedulers, \"in general, each co-scheduled task experiences the expected 2× slowdown\". The paper also reports exceptions. With glxgears vs. Throttle (19 µs) under Disengaged Fair Queueing, glxgears \"suffers a significantly higher slowdown than Throttle does\". With oclParticles (compute+graphics) vs. Throttle, the request-size estimate \"becomes an invalid proxy of resource usage during free-run periods\", and \"Throttle suffers a 2.3× to 2.7× slowdown, while oclParticles sees 1.3× to 1.5×\".",
+   "source": "Section 5.3 (Evaluation on Concurrent Executions), 'Fairness' paragraphs, PDF p.10; Figure 6 caption, PDF p.11",
+   "access": "full"
+  },
+  {
+   "eid": "W4-052",
+   "kind": "PRIOR",
+   "work": "Zhenning Wang, Jun Yang, Rami Melhem, Bruce Childers, Youtao Zhang, Minyi Guo, \"Simultaneous Multikernel GPU: Multi-tasking Throughput Processors via Fine-Grained Sharing\", IEEE 2016 (PDF prints \"978-1-4673-9211-2/16/$31 ©2016 IEEE\"; listed as HPCA-22 in search results, venue name not printed in the PDF text)",
+   "fact": "For the spatial-partitioning baseline (Spart): \"Fairness is ensured by allocating an equal number of SMs to kernels\". In SMK \"there are multiple static resources to allocate, and different kernels stress resources differently\" (some use registers more heavily than shared memory, others the opposite), so \"it is not straightforward to “equally” divide resources\". The authors write \"We adopt Dominant Resource Fairness (DRF)\", where allocation is \"determined by a kernel's dominant resource share, i.e., the maximum share that a kernel requires of any resource\" among registers, shared memory, active threads and TBs. Sec 5.4 states that \"fair share of static resources may not result in fairness in performance achieved by different kernels\". Performance fairness is defined as the smallest normalized IPC (normalized to isolated execution) divided by the largest; resource fairness is the smallest dominant share divided by the largest. Table 3 (averages under the resource-partitioning allocation) reports resource fairness 0.92 against performance fairness 0.54 (All pairs), and 0.94 against 0.49 for Compute+Memory pairs. The text states that \"the performance fairness values are in general quite low and do not even have a similar trend as resource fairness\".",
+   "source": "Section 5.2 (Resource Usage), PDF p.5; Section 5.4 and Table 3, PDF p.7; Table 3 discussion, PDF p.8 (printed page 364 ends on p.7)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-053",
+   "kind": "PRIOR",
+   "work": "Zhenning Wang, Jun Yang, Rami Melhem, Bruce Childers, Youtao Zhang, Minyi Guo, \"Simultaneous Multikernel GPU: Multi-tasking Throughput Processors via Fine-Grained Sharing\", IEEE 2016 (HPCA 2016; PDF shows (c)2016 IEEE, ISBN 978-1-4673-9211-2)",
+   "fact": "Sec 5.4 states: \"To achieve performance fairness, we define a fair allocation of computing cycles as one where a kernel has a share of cycles that is proportional to the amount required when the kernel is executed exclusively on one SM. The proportion is determined by the ratio of resources allocated in SMK (i.e., number of TBs) to resources used in isolated execution.\" For fairness it says \"we adopt the metric defined in [25], which is the smallest normalized IPC (normalized to isolated execution) divided by the largest normalized IPC of all kernels.\" Sec 6.1 lists three metrics: \"system throughput (STP), fairness, and average normalized turnaround time (ANTT)\". STP is \"the sum of the normalized IPCs of the benchmarks (normalized to the IPC of isolated execution)\", and \"Fairness (a value between 0 and 1) is the smallest normalized IPC divided by the largest normalized IPC of all kernels.\"",
+   "source": "Section 5.4 (Fair Allocation on Dynamic Resource via Warp-Scheduling): metric on PDF p.7-8, cycle-allocation definition on PDF p.8. Section 6.1 (Methodology): PDF p.9",
+   "access": "full"
+  },
+  {
+   "eid": "W4-054",
+   "kind": "PRIOR",
+   "work": "Mahajan, Balasubramanian, Singhvi, Venkataraman, Akella, Phanishayee, Chawla, \"THEMIS: Fair and Efficient GPU Cluster Scheduling\", arXiv:1907.01484v2 (29 Oct 2019); also published at NSDI '20 (17th USENIX Symposium on Networked Systems Design and Implementation)",
+   "fact": "Sharing incentive is formalized as: \"an app should not run slower on the shared cluster compared to a dedicated cluster with\" 1/N of the resources. The paper proposes \"a new metric called as finish-time fairness\", ρ, the ratio of shared finish-time T_sh to independent finish-time T_id. T_sh \"is the finish-time of the app in the shared cluster and it encompasses the slowdown due to the placement and any queuing delays\". T_id \"is the finish-time of the ML app in its own independent and exclusive\" 1/N share. The paper states \"sharing incentive for an ML app can be attained if\" ρ ≤ 1. On task durations it reports \"the median task roughly 3.75 hours long\", and it states \"Instantaneous fair schemes such as DRF fail to account for long task durations\" and that the metrics \"dominant resource share (DRF) or attained service (LAS) - do not capture placement preferences\".",
+   "source": "Section 3.1 (Fair Sharing Concerns for ML Apps), PDF p.3; Section 3.1.1 (ML Task Durations), PDF p.3; closing summary of Section 3.1.2 (Placement Preferences), PDF p.4; Section 3.2 (Metric: Finish-Time Fairness), PDF p.4",
+   "access": "full"
+  },
+  {
+   "eid": "W4-055",
+   "kind": "PRIOR",
+   "work": "Chaudhary, Ramjee, Sivathanu, Kwatra, Viswanatha (Microsoft Research India), \"Balancing Efficiency and Fairness in Heterogeneous GPU Clusters for Deep Learning\" (Gandiva_fair), EuroSys '20, 2020",
+   "fact": "The paper presents a scheduler that \"guarantees cluster-wide fair share of GPU minutes across users\". It first assumes \"all users have the same number of tickets\" and then defines a scheduler as inter-user fair if \"each active user receives a resource allocation of at least the total cluster GPU resources divided by the number of active users\". If a user cannot use their whole fair share, the scheduler should \"recursively apply the fairness definition to the remaining resources and active users\". Its example states: \"User C's fair share in this example is 8 GPUs/3 active users = 2.66 GPUs\", but \"since the user has only one 2-GPU job, user C's fair share is 2 GPUs\". The paper notes that \"user jobs can require anywhere from one GPU to 128 GPUs or more\". It says that size-based server partitioning (as in Gandiva) \"will result in unbalanced load\" because \"jobs of different sizes vary significantly\".",
+   "source": "Section 1 (Introduction), PDF p.2; Section 2.1 (Fairness), 'Inter-user fairness' paragraph, PDF p.3; Section 2.1, 'Inter-server gang scheduling' paragraph, PDF p.4",
+   "access": "full"
+  },
+  {
+   "eid": "W4-056",
+   "kind": "PRIOR",
+   "work": "Chaudhary, Ramjee, Sivathanu, Kwatra, Viswanatha, \"Balancing Efficiency and Fairness in Heterogeneous GPU Clusters for Deep Learning\" (Gandiva_fair), EuroSys '20, 2020",
+   "fact": "In Lottery scheduling for multi-GPU gang scheduling, \"we first normalize the tickets with their respective job sizes (divide tickets by number of GPUs)\". Skipping a job that does not fit and drawing again \"is called backfilling\" and \"can improve efficiency but at the cost of fairness\". Example: a 4-GPU server with 3 users (A, B, C), each with two jobs of 1, 2 and 4 GPUs respectively. With equal tickets, \"we should expect to see each of the 1/2/4-GPU jobs be scheduled for 66.7/33.3/16.7% of the available GPU-minutes, so that each of three user's two jobs in aggregate get 33.3% of the 4-GPU server.\" Table 2 (\"Percentage of GPU-minutes job was scheduled\") shows:\n- Lottery plus backfilling: A (1-GPU) 71.8/71.8, B (2-GPU) 36.7/36.7, C (4-GPU) 12.4/11.4.\n- Gang-Aware Lottery (100 intervals): A 66/66.5, B 46/24, C 20/12.\n- Gang-Aware Stride (6 intervals): A 66.7/66.7, B 33.3/33.3, C 16.7/16.7.\nOf lottery plus backfilling, the paper says \"We can see that this scheme is unfair. This unfairness is because 4-GPU jobs are more likely to be skipped compared to 1/2-GPU jobs.\"",
+   "source": "Section 3.1 (Split Stride Gang-scheduling, 'Small jobs') and Table 2, PDF p.5",
+   "access": "full"
+  },
+  {
+   "eid": "W4-057",
+   "kind": "PRIOR",
+   "work": "Konstantinos Menychtas, Kai Shen, Michael L. Scott (University of Rochester), \"Disengaged Scheduling for Fair, Protected Access to Fast Computational Accelerators\", ASPLOS '14, 2014",
+   "fact": "Sec. 1 (Introduction): \"Consider, for example, a work-conserving GPU that alternates between requests (compute 'kernels,' rendering calls) from two concurrent applications. The application with larger requests will tend to receive more time. A greedy application may intentionally 'batch' its work into larger requests to hog resources.\" Sec. 5.3 (Evaluation on Concurrent Executions): each benchmark is co-run with a Throttle microbenchmark \"at a controlled request size\" (request sizes 19 µs to 1.7 ms, per Fig. 6 caption). Fairness paragraph: \"The normalized run time in the direct device access scenario shows significantly unfair access to the GPU\"; \"a large-request-size Throttle workload leads to large slowdown of some applications (more than 10× for DCT, 7× for FFT, 12× for glxgears), while a smaller request size Throttle can suffer significant slowdown against other applications (more than 3× for DCT and 7× for FFT).\" \"on accelerators that issue requests round-robin from different channels, the one with larger requests will receive a proportionally larger share of device time. In comparison, our schedulers achieve much more even results—in general, each co-scheduled task experiences the expected 2× slowdown.\"",
+   "source": "Sec. 1 Introduction (p.1); Sec. 5.3 'Evaluation on Concurrent Executions', 'Fairness' paragraph (p.10); Figure 6 (p.11)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-058",
+   "kind": "PRIOR",
+   "work": "Menychtas, Shen, Scott, \"Disengaged Scheduling for Fair, Protected Access to Fast Computational Accelerators\", ASPLOS 2014",
+   "fact": "Sec. 3.1: \"Simply preventing a task from submitting requests outside its timeslice does not suffice for fairness.\" Example: a task whose requests each take \"0.9 timeslice\" could \"steal 80% of each subsequent timeslice that belongs to some other task\"; the scheduler must \"deduct their excess execution time from future timeslices of the submitting task.\" Sec. 3.3 describes fair queueing where the start/finish tags are \"surrogates for the request-issuing task's cumulative resource usage\" and the finish tag \"is the start tag plus the expected resource usage of the request.\"",
+   "source": "Sec. 3.1 'Timeslice with Overuse Control'; Sec. 3.3 'Disengaged Fair Queueing'",
+   "access": "full"
+  },
+  {
+   "eid": "W4-059",
+   "kind": "PRIOR",
+   "work": "NVIDIA, GPU Operator documentation, \"Time-Slicing GPUs in Kubernetes\" (GPU sharing page, latest docs version)",
+   "fact": "The docs say: \"The GPU simply provides an equal share of time to all GPU processes, across all of the pods.\" Requesting more than one time-sliced GPU \"does not guarantee that the pod receives access to a proportional amount of GPU compute power.\" Also: \"there is no memory or fault-isolation between replicas\" and \"Each pod can run as many processes on the underlying GPU without a limit.\"",
+   "source": "Section \"Understanding Time-Slicing GPUs\": the Note callout (equal share of time / proportional compute / unlimited processes) and the body paragraph contrasting time-slicing with MIG (no memory or fault-isolation)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-060",
+   "kind": "PRIOR",
+   "work": "NVIDIA, Multi-Process Service documentation, \"When to Use MPS\" and \"Appendix: Environment Variables\"",
+   "fact": "\"MPS allows the leftover GPU capacity to be occupied with CUDA kernels running from other processes.\" It is \"useful when each application process does not generate enough work to saturate the GPU\"; such applications \"are identified by having a small number of blocks-per-grid.\" Under Client Priority Level Control, the page says \"CUDA priority levels are not guarantees of execution order–they are only a performance hint to the CUDA Driver.\" Under Limitations: \"Only one user on a system may have an active MPS server\", and \"The MPS control daemon will queue MPS server activation requests from separate users, leading to serialized exclusive access of the GPU between users regardless of GPU exclusivity settings.\" The environment-variable appendix (https://docs.nvidia.com/deploy/mps/latest/appendix-environment-variables.html), under CUDA_MPS_ACTIVE_THREAD_PERCENTAGE, says: \"On Volta GPUs, this environment variable sets the portion of the available threads that can be used by the client contexts.\" When it is set in a client's environment, \"The new limit will only further constrain the limit set by the control daemon.\"",
+   "source": "MPS docs, 'When to Use MPS': sections 'Identifying Candidate Applications', 'Considerations > Client Priority Level Control' and 'Considerations > System Considerations > Limitations'. 'Appendix: Environment Variables': section 'CUDA_MPS_ACTIVE_THREAD_PERCENTAGE'",
+   "access": "full"
+  },
+  {
+   "eid": "W4-061",
+   "kind": "PRIOR",
+   "work": "Mahajan, Balasubramanian, Singhvi, Venkataraman, Akella, Phanishayee, Chawla, \"Themis: Fair and Efficient GPU Cluster Scheduling\", 17th USENIX NSDI 2020",
+   "fact": "Sec. 3.1.1, citing Fig. 4 (\"Distribution of Task GPU times\", from \"a large GPU cluster at Microsoft\"): the tasks are \"in general, very long, with the median task roughly 3.75 hours long\", in \"stark contrast with, e.g., big data analytics jobs\". DRF provides \"instantaneous resource fairness\". For big data analytics, \"where task durations are short, this approximates instantaneous resource fairness, as frequent task completions serve as opportunities to redistribute resources\". For ML apps, \"running the much longer-duration ML tasks to completion could lead to newly arriving jobs waiting inordinately long for resources\". Sec. 3.2 defines finish-time fairness ρ = T_sh/T_id. T_sh is the app's finish time in the shared cluster, including placement slowdown and queuing delays. T_id is the finish time \"in its own independent and exclusive 1/N share of the cluster\". The paper states that \"sharing incentive for an ML app can be attained if ρ≤1\", and footnote 2 says this \"assumes the presence of an admission control mechanism\".",
+   "source": "Sec. 3.1.1 'ML Task Durations' and Fig. 4 (p.291); Sec. 3.2 'Metric: Finish-Time Fairness' and footnote 2 (p.292)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-062",
+   "kind": "PRIOR",
+   "work": "Jeon et al., \"Analysis of Large-Scale Multi-Tenant GPU Clusters for DNN Training Workloads\" (Microsoft Philly trace), USENIX ATC 2019",
+   "fact": "Sec. 2.3: \"Jobs can be preempted based on fair share of resources among virtual clusters\" and preemption starts \"only when a majority (90%) of total GPUs are being used.\" Sec. 2.4 / Fig. 2: \"Jobs run from minutes to days or even weeks\" with \"around 0.5% jobs taking more than a week\", and \"jobs with more GPUs tend to run longer.\" Sec. 3.1.1: \"fragmentation delay is responsible for around 80% of the delay in terms of waiting time\" and \"dominates for larger jobs\". Fair-share delays \"are easy to mitigate with preemption\", while fragmentation delays are \"much harder to overcome.\"",
+   "source": "Sec. 2.3, Sec. 2.4 (Fig. 2), Sec. 3.1.1 (Table 2)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-063",
+   "kind": "PRIOR",
+   "work": "Qinghao Hu, Peng Sun, Shengen Yan, Yonggang Wen, Tianwei Zhang, \"Characterization and Prediction of Deep Learning Workloads in Large-Scale GPU Datacenters\" (SenseTime Helios trace), SC21, 2021",
+   "fact": "Sec. 3.2.1 / Fig. 6 (CDFs of job size by number of jobs and by GPU time): \"there are over 50% single-GPU jobs in each cluster, and the largest ratio is 90% in Earth\". \"However, they only occupy 3~12% of the total GPU time.\" Large jobs: \"the proportion of large-size jobs (≥8 GPUs) is smaller than 10%, they account for around 60% of computing resources.\" Sec. 3.3 / Fig. 8: \"the top 5% of users consume 45~60% GPU time\". Fig. 9(a): \"In Uranus, the top 1% of users (only 3) bear over 70% queuing time\". The statement of Implication #7 begins \"To alleviate the problem of unfair cluster queuing, it is recommended that the scheduler should consider...\"",
+   "source": "Sec. 3.2.1 Job Execution Time (Fig. 6); Sec. 3.3 User Characterization (Figs. 8, 9a), Implication #7",
+   "access": "full"
+  },
+  {
+   "eid": "W4-064",
+   "kind": "PRIOR",
+   "work": "Alibaba, clusterdata repository, cluster-trace-gpu-v2020 README (PAI trace for Weng et al., NSDI 2022)",
+   "fact": "The trace comes from \"a large production cluster with over 6,500 GPUs (on ~1800 machines)\" over \"the July and August of 2020\" and \"contains a hybrid of training and inference jobs.\" The field plan_gpu is the \"number of GPUs requested in percentage (i.e., 50.0 is 50% GPU)\". The worked example has one job requesting \"1 GPU (0% + 50% + 50%)\" across three instances, and \"Each task may consist of one or multiple instances\".",
+   "source": "README, trace description and schema (plan_gpu field)",
+   "access": "full"
+  },
+  {
+   "eid": "W1-060",
+   "kind": "PRIOR",
+   "work": "Tanasic et al., Enabling Preemptive Multiprogramming on GPUs, ISCA 2014",
+   "fact": "Versus non-preemptive priority queues, context switching gives 2x-15.6x and SM draining 1.6x-6x turnaround improvement for the high-priority process as process count grows; system-throughput overhead is 1.08x-1.12x (context switch) and 1.09x-1.38x (draining); dynamic spatial sharing improves fairness over FCFS by 1.1x-3.35x (context switch); draining cannot effectively preempt very long-running or persistent kernels.",
+   "source": "Sec. 3.2; Sec. 4.2-4.4, Figs. 5-8",
+   "access": "full"
+  },
+  {
+   "eid": "W1-014",
+   "kind": "PRIOR",
+   "work": "Rogers et al., Cache-Conscious Wavefront Scheduling, MICRO 2012",
+   "fact": "CCWS, which throttles wavefronts based on a lost-intra-wavefront-locality detector, reports a 24% harmonic-mean improvement over prior policies across HCS and moderately cache-sensitive benchmarks, 63% over GTO and 72% over 2LVL-GTO on HCS alone, and on average 25% fewer L1D misses.",
+   "source": "Abstract; Sec. 5.1, Fig. 7",
+   "access": "full"
+  },
+  {
+   "eid": "W1-016",
+   "kind": "PRIOR",
+   "work": "Rogers et al., Cache-Conscious Wavefront Scheduling, MICRO 2012",
+   "fact": "The paper reports that scheduler choice makes little difference on most moderately cache-sensitive and cache-insensitive workloads and that CCWS does not degrade them, because low MPKI produces few victim-tag hits and throttling does not engage.",
+   "source": "Sec. 5.1, Figs. 9-10; Sec. 5.5",
+   "access": "full"
+  },
+  {
+   "eid": "W1-054",
+   "kind": "PRIOR",
+   "work": "Volkov, Understanding Latency Hiding on GPUs, PhD thesis UC Berkeley 2016 (UCB/EECS-2016-143)",
+   "fact": "The thesis applies Little's law (mean concurrency = mean latency x throughput) to instructions; Table 3.1 (Maxwell, per SM) lists basic arithmetic at 6-cycle latency and 4 IPC peak requiring 24 instructions in flight, and memory access at 368-cycle latency and 0.081 IPC peak requiring 30 instructions in flight; Fermi memory latency is about 513 cycles. Warps needed depend on instruction-level parallelism and mix.",
+   "source": "Sec. 3.1-3.3; Table 3.1; Sec. 3.7",
+   "access": "full"
+  },
+  {
+   "eid": "W1-015",
+   "kind": "PRIOR",
+   "work": "Rogers et al., Cache-Conscious Wavefront Scheduling, MICRO 2012",
+   "fact": "Best static wavefront limiting (Best-SWL), using profiled per-benchmark limits (BFS 5, KMN 4, MEMC 7, GC 4, others 32), slightly outperforms CCWS on all benchmarks in Fig. 7; the paper attributes this to a start-up cost of detecting lost locality, a cool-down cost of backing off throttling, and the static scheme having oracle knowledge through profiling. In Sec. 5.6 it states that finding the optimal SWL limit would require profiling each instance, that SWL suffers in programs with phased execution, and that SWL is sub-optimal in a multi-programmed GPU.",
+   "source": "Sec. 5.1; Sec. 5.6; Table 3",
+   "access": "full"
+  }
+ ]
+}

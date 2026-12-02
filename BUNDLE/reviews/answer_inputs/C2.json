@@ -1,0 +1,1486 @@
+{
+ "cluster": "C2",
+ "name": "Levels, scale and evaluation",
+ "statement_note": "Cluster C2 (Levels, scale and evaluation): statement terms linked to its questions are \"warp scheduling\" (5.3.1); \"SimX\" (7.3, 7.3.1, 7.3.5); \"study the microarchitecture (four foci)\" (5); \"run small kernels on SimX\" (7.3, 7.3.5); \"explore resident warps and threads per warp\" (7.3, 7.3.1). The statement contains no term naming multiple cores, chip-wide scheduling levels, a baseline, an all-knowing scheduler, or growth in chip size.",
+ "questions": [
+  {
+   "id": "1.1.2",
+   "text": "Would some other part of the system have to take over its job?",
+   "method": "ARG",
+   "method_secondary": "SRC",
+   "study_item": "What compiler (if-conversion, M-007) and KMU already decide",
+   "evidence_ids": [
+    "M-007",
+    "W3-001",
+    "W3-002"
+   ]
+  },
+  {
+   "id": "3.1.6",
+   "text": "How does its cost grow as the chip grows?",
+   "method": "SRC",
+   "method_secondary": "SIM",
+   "study_item": "Matrix arbiter >8 warps/slice, serial KMU (V046); cores sweep",
+   "evidence_ids": [
+    "M-023",
+    "S067",
+    "S071",
+    "S074",
+    "SA03",
+    "V020",
+    "V021",
+    "V046",
+    "V065",
+    "V076",
+    "V116",
+    "W2-008"
+   ]
+  },
+  {
+   "id": "5",
+   "text": "What can a scheduler actually decide?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "S014",
+    "S025"
+   ]
+  },
+  {
+   "id": "5.3",
+   "text": "At what timescale is each choice made?",
+   "method": "SRC",
+   "method_secondary": "",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "V043",
+    "V055",
+    "W2-031"
+   ]
+  },
+  {
+   "id": "5.3.1",
+   "text": "Which choices are remade every cycle?",
+   "method": "SRC",
+   "method_secondary": "",
+   "study_item": "Existing 15 suffice",
+   "evidence_ids": [
+    "S003",
+    "S025",
+    "S047",
+    "S049",
+    "S051",
+    "SA01",
+    "SA05",
+    "V001",
+    "V002",
+    "V008",
+    "V031",
+    "VA02",
+    "W1-001",
+    "W1-012",
+    "W2-022"
+   ]
+  },
+  {
+   "id": "5.4",
+   "text": "Which choices interact with each other?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "S067",
+    "V014",
+    "V016",
+    "V030",
+    "W2-059"
+   ]
+  },
+  {
+   "id": "5.4.2",
+   "text": "How does a choice made across the whole chip limit the choices left to each core?",
+   "method": "SRC",
+   "method_secondary": "SIM",
+   "study_item": "KMU + cluster_dim co-residency (V049)",
+   "evidence_ids": [
+    "S045",
+    "S054",
+    "S071",
+    "V023",
+    "V045",
+    "V064",
+    "W2-042",
+    "W2-050"
+   ]
+  },
+  {
+   "id": "5.4.3",
+   "text": "Can a good choice at one level be undone by a poor choice at another?",
+   "method": "SIM",
+   "method_secondary": "ARG",
+   "study_item": "Per-core warp gains vs shared L2/DRAM contention at 1-8 cores (approx.)",
+   "evidence_ids": [
+    "M-023",
+    "V028",
+    "V029"
+   ]
+  },
+  {
+   "id": "5.4.4",
+   "text": "Should interacting choices be made jointly or one at a time?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Existing 2; thin",
+   "evidence_ids": [
+    "W1-030",
+    "W2-059"
+   ]
+  },
+  {
+   "id": "5.5",
+   "text": "Which choices belong to the scheduler, and which to the compiler, programmer, or memory system?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "S038",
+    "W2-020"
+   ]
+  },
+  {
+   "id": "6.1.6",
+   "text": "How old is its information by the time it is used?",
+   "method": "SRC",
+   "method_secondary": "SIM",
+   "study_item": "Release-to-issue delay; IBUF_SIZE sweep",
+   "evidence_ids": [
+    "M-026",
+    "V002",
+    "V005",
+    "V015"
+   ]
+  },
+  {
+   "id": "6.3.3",
+   "text": "What does it cost to carry information to the place where the decision is made?",
+   "method": "ARG",
+   "method_secondary": "SRC",
+   "study_item": "Missing LIT (P=1)",
+   "evidence_ids": [
+    "W3-005",
+    "W4-076",
+    "W4-078",
+    "W4-080",
+    "W4-081",
+    "W4-082",
+    "W4-083",
+    "W4-084",
+    "W4-086",
+    "W4-087",
+    "W4-088",
+    "W4-089"
+   ]
+  },
+  {
+   "id": "6.3.4",
+   "text": "How does that cost grow as the information must be more precise or more current?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Zero evidence; missing source",
+   "evidence_ids": [
+    "W4-077",
+    "W4-079",
+    "W4-080",
+    "W4-081",
+    "W4-082",
+    "W4-083",
+    "W4-084",
+    "W4-085",
+    "W4-087",
+    "W4-090"
+   ]
+  },
+  {
+   "id": "6.4.5",
+   "text": "Should the party that knows also be the party that decides?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "W2-027"
+   ]
+  },
+  {
+   "id": "7",
+   "text": "How would we know a scheduler is ideal?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "W3-003"
+   ]
+  },
+  {
+   "id": "7.1",
+   "text": "Ideal compared with what baseline?",
+   "method": "ARG",
+   "method_secondary": "",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "S017",
+    "S082"
+   ]
+  },
+  {
+   "id": "7.1.1",
+   "text": "What makes a baseline a fair point of comparison?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "V102",
+    "W2-006",
+    "W2-046",
+    "W2-060",
+    "W2A-05"
+   ]
+  },
+  {
+   "id": "7.1.2",
+   "text": "Should the baseline be the simplest reasonable scheduler or the best known one?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Existing 10 suffice; Vortex baseline = GreedyRR",
+   "evidence_ids": [
+    "S017",
+    "S082",
+    "W2-005",
+    "W2-006",
+    "W2-043",
+    "W2-046",
+    "W2-048",
+    "W2-050",
+    "W2-053",
+    "W2-058"
+   ]
+  },
+  {
+   "id": "7.1.4",
+   "text": "How much tuning effort should the baseline receive?",
+   "method": "LIT",
+   "method_secondary": "ARG",
+   "study_item": "Existing 6",
+   "evidence_ids": [
+    "V103",
+    "W2-039",
+    "W2-047",
+    "W2-053",
+    "W2-060",
+    "W2A-05"
+   ]
+  },
+  {
+   "id": "7.2",
+   "text": "What would an all-knowing scheduler do, and how far are we from it?",
+   "method": "ARG",
+   "method_secondary": "LIT",
+   "study_item": "Roll-up",
+   "evidence_ids": [
+    "V103",
+    "W2-048"
+   ]
+  },
+  {
+   "id": "7.2.4",
+   "text": "Is the gap the same at every level at which scheduling happens?",
+   "method": "ARG",
+   "method_secondary": "SIM",
+   "study_item": "Core vs chip gap (approx.)",
+   "evidence_ids": [
+    "V094"
+   ]
+  },
+  {
+   "id": "7.2.5",
+   "text": "Does the gap shrink or grow as chips get larger?",
+   "method": "SIM",
+   "method_secondary": "SRC",
+   "study_item": "Per-core IPC at 1-8 cores vs 1 core; serial KMU (V046)",
+   "evidence_ids": [
+    "M-023",
+    "V046",
+    "V076",
+    "V095"
+   ]
+  },
+  {
+   "id": "7.3",
+   "text": "What experiment separates the scheduler's effect from everything else?",
+   "method": "ARG",
+   "method_secondary": "SIM",
+   "study_item": "Method roll-up",
+   "evidence_ids": [
+    "M-030",
+    "S009",
+    "S015",
+    "S016",
+    "S018",
+    "S025",
+    "S037",
+    "S060",
+    "S061",
+    "S080",
+    "W2-028",
+    "W2-045",
+    "W2-067"
+   ]
+  },
+  {
+   "id": "7.3.1",
+   "text": "What must be held fixed when only the scheduler is changed?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "IW pin (M-006) + IW1 vs IW2 at 16 warps to split arbiter switch (I1)",
+   "evidence_ids": [
+    "M-006",
+    "M-022",
+    "S009",
+    "S016",
+    "S017",
+    "S025",
+    "S060",
+    "S063",
+    "SA05",
+    "V011",
+    "V091",
+    "V092",
+    "W1-063",
+    "W2-005",
+    "W2-010",
+    "W2-019",
+    "W2-033",
+    "W2-062",
+    "W2A-03"
+   ]
+  },
+  {
+   "id": "7.3.5",
+   "text": "Which conclusions drawn in simulation still hold on real hardware?",
+   "method": "LIT",
+   "method_secondary": "SRC",
+   "study_item": "Existing 41 suffice; no real HW",
+   "evidence_ids": [
+    "M-010",
+    "M-030",
+    "S009",
+    "S015",
+    "S018",
+    "S025",
+    "S033",
+    "S037",
+    "S060",
+    "S061",
+    "S063",
+    "S080",
+    "S081",
+    "S082",
+    "V011",
+    "V012",
+    "V059",
+    "V080",
+    "V090",
+    "V091",
+    "V094",
+    "V095",
+    "V096",
+    "V097",
+    "V098",
+    "V099",
+    "V101",
+    "V102",
+    "VA03",
+    "VA04",
+    "W1-005",
+    "W1-006",
+    "W1-063",
+    "W2-028",
+    "W2-033",
+    "W2-043",
+    "W2-045",
+    "W2-046",
+    "W2-058",
+    "W2-067",
+    "W2A-03",
+    "W2A-05"
+   ]
+  },
+  {
+   "id": "7.4.4",
+   "text": "Do gains at one level survive when measured across the whole chip?",
+   "method": "SIM",
+   "method_secondary": "",
+   "study_item": "Warp gains at 1 vs 4 cores",
+   "evidence_ids": [
+    "M-023",
+    "V072",
+    "W2-064"
+   ]
+  },
+  {
+   "id": "8.1.2",
+   "text": "Can there be an ideal for one level of scheduling apart from the others?",
+   "method": "ARG",
+   "method_secondary": "SRC",
+   "study_item": "Definitional",
+   "evidence_ids": [
+    "V021",
+    "V064",
+    "V076",
+    "V096"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "eid": "M-006",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "At 32 warps and 8 threads, leaving issue width at its default (2 at 32 warps) instead of pinning it to 1 changes cycles by vecadd 68k to 43k (1.61x), sgemm 197k to 119k (1.66x), sgemv 123k to 69k (1.78x), diverge 3.09M to 1.57M (1.97x).",
+   "source": "experiments/results.csv, E1 vs E3, warps=32, threads=8",
+   "access": "full"
+  },
+  {
+   "eid": "M-007",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "In the stock diverge kernel built at this commit, the per-thread if/else arms of nested_chain_1to8 compile to branch-free arithmetic (andi/ori/addi and the Zicond czero.eqz/czero.nez instructions); the remaining vx_split instructions test the uniform depth argument or a few low thread indices. The run-time counter reports 5 to 9 divergent branches per run out of about 0.1M to 1.8M branches.",
+   "source": "llvm-objdump of build/tests/regression/diverge/kernel.elf (function _ZL17nested_chain_1to8ijj); experiments/results.csv, E1 diverge",
+   "access": "full"
+  },
+  {
+   "eid": "M-010",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda",
+   "fact": "Re-running E1 at 4 warps x 4 threads on a second machine (same commit and toolchain v3.0.3) reproduced the cycle and instruction counts of all four kernels exactly; configurations run by both sweep drivers in this session also matched exactly.",
+   "source": "experiments/results.csv vs the earlier results_partial.csv",
+   "access": "full"
+  },
+  {
+   "eid": "M-022",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Speedup from issue width 2 and 4 over issue width 1 at the same warp count (4 threads per warp), median over kernels: 8 warps iw2 1.15x; 8 warps iw4 1.10x; 16 warps iw2 1.70x; 16 warps iw4 1.84x; 32 warps iw2 1.77x; 32 warps iw4 2.72x. Largest: madmax at 32 warps, iw 4: 4.00x.",
+   "source": "experiments/results.csv, exp I1 vs E1",
+   "access": "full"
+  },
+  {
+   "eid": "M-023",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "With L2 enabled and the same total work, speedup over 1 core at 8 warps x 4 threads per core: vecadd 2 cores 2.01x, 4 cores 3.98x; sgemm 2 cores 1.95x, 4 cores 3.78x; sgemv 2 cores 1.97x, 4 cores 3.88x; relu 2 cores 1.97x, 4 cores 3.91x; madmax 2 cores 2.00x, 4 cores 4.00x; conv3 2 cores 1.99x, 4 cores 3.98x; mstress 2 cores 1.00x, 4 cores 0.99x; dotproduct 2 cores 2.00x, 4 cores 4.01x; raycast 2 cores 2.00x, 4 cores 3.90x; ocl_srad 2 cores 1.99x, 4 cores 3.85x; diverge_loop 2 cores 1.99x, 4 cores 3.97x.",
+   "source": "experiments/results.csv, exps X3c1/X3c2/X3c4",
+   "access": "full"
+  },
+  {
+   "eid": "M-026",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Instruction buffer depth 1, 2 and 8 instead of 4 at 16 warps x 4 threads, speed relative to depth 4: vecadd 0.95x/0.99x/1.00x; sgemm 0.92x/0.98x/0.98x; sgemv 1.03x/1.02x/1.01x; relu 0.95x/1.00x/1.00x; madmax 1.00x/1.00x/1.00x; conv3 0.99x/1.00x/0.99x; mstress 1.02x/0.99x/1.00x; dotproduct 0.99x/1.00x/1.00x; raycast 1.00x/1.00x/1.00x; ocl_srad 1.00x/1.00x/1.00x; diverge_loop 1.01x/1.01x/1.01x.",
+   "source": "experiments/results.csv, exps X5ib1/2/8 vs E1",
+   "access": "full"
+  },
+  {
+   "eid": "M-030",
+   "kind": "MEASURE",
+   "work": "Our SimX runs, Vortex master 3fb83fda (workload sweep, 3 Dec 2026)",
+   "fact": "Determinism and observation checks: of the 18 divergence runs from 2 Dec (Ubuntu 24.04, cloud VM), 12 have configurations that were rerun on 3 Dec on a different machine (Rocky 8, different host compiler) and 12 of those 12 gave identical cycles; 162 of 162 runs with the dcache (--perf=4) or memory (--perf=7) counter class gave the same cycles as the core class (--perf=1); 29 older configurations (4x4 for 4 kernels, plus 32 warps, 16x16, 1x2, +200/+400 latency, default issue width, divergence kernels) also reproduced every counter exactly.",
+   "source": "experiments/results.csv, results_e4.csv, exps P4/P7; experiments/repro_node04/",
+   "access": "full"
+  },
+  {
+   "eid": "S003",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement names \"warp scheduling\" as the first of four focus areas within the microarchitecture.",
+   "source": "statement: \"focusing on warp scheduling\"",
+   "access": ""
+  },
+  {
+   "eid": "S009",
+   "kind": "SCOPE",
+   "work": "",
+   "fact": "The statement names \"SimX\" as the platform on which kernels are run.",
+   "source": "statement: \"Run small kernels on SimX\"",
+   "access": ""
+  },
+  {
+   "eid": "S014",
+   "kind": "METHOD",
+   "work": "",
+   "fact": "The statement prescribes studying the microarchitecture (\"Study\"), \"focusing on\" four named areas: warp scheduling, instruction execution, dependency tracking and branch divergence.",
+   "source": "statement: \"Study the Vortex GPU microarchitecture, focusing on warp scheduling, instruction execution, dependency tracking, and branch divergence\"",
+   "access": ""
+  },
+  {
+   "eid": "S015",
+   "kind": "METHOD",
+   "work": "",
+   "fact": "The statement prescribes running small kernels on SimX.",
+   "source": "statement: \"Run small kernels on SimX\"",
+   "access": ""
+  },
+  {
+   "eid": "S016",
+   "kind": "METHOD",
+   "work": "",
+   "fact": "The statement prescribes exploring how two quantities, the number of resident warps and threads per warp, affect performance.",
+   "source": "statement: \"explore how the number of resident warps and threads per warp affects performance\"",
+   "access": ""
+  },
+  {
+   "eid": "S017",
+   "kind": "METHOD",
+   "work": "",
+   "fact": "The statement's prescribed exploration names no scheduling policy, scheduler variant or baseline to compare; the only varied quantities it names are the number of resident warps and threads per warp.",
+   "source": "statement: full text (Run ... explore how the number of resident warps and threads per warp affects performance)",
+   "access": ""
+  },
+  {
+   "eid": "S018",
+   "kind": "METHOD",
+   "work": "",
+   "fact": "The statement names SimX as its only execution platform; it does not mention RTL simulation, an FPGA run or physical hardware.",
+   "source": "statement: \"Run small kernels on SimX\"",
+   "access": ""
+  },
+  {
+   "eid": "S025",
+   "kind": "UNNAMED",
+   "work": "",
+   "fact": "Cluster C2 (Levels, scale and evaluation): statement terms linked to its questions are \"warp scheduling\" (5.3.1); \"SimX\" (7.3, 7.3.1, 7.3.5); \"study the microarchitecture (four foci)\" (5); \"run small kernels on SimX\" (7.3, 7.3.5); \"explore resident warps and threads per warp\" (7.3, 7.3.1). The statement contains no term naming multiple cores, chip-wide scheduling levels, a baseline, an all-knowing scheduler, or growth in chip size.",
+   "source": "statement: full text (title, three sentences)",
+   "access": ""
+  },
+  {
+   "eid": "S033",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "The abstract describes Vortex as \"a PCIe-based soft GPU that supports OpenCL and OpenGL\" and states \"we implemented the complete software and hardware stacks of Vortex on FPGA\". Section 5.1 describes host-to-FPGA transfers over PCIe via OPAE, with input data copied into FPGA local memory and results read back to host-visible shared memory [paraphrase].",
+   "source": "paper: Abstract; Section 5.1",
+   "access": ""
+  },
+  {
+   "eid": "S037",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 1 states that GPGPU architecture research has mostly relied on simulation at the intermediate-language level, attributing this to the scarcity of open hardware implementations [paraphrase].",
+   "source": "paper: Section 1 (Introduction)",
+   "access": ""
+  },
+  {
+   "eid": "S038",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 1 states that Vortex runs GPGPU applications and accelerates the 3D graphics pipeline \"by adding only six new instructions to the standard RISC-V ISA\", and lists as a contribution a proposal of \"a minimal subset that covers the essential SIMT microarchitectural capabilities\".",
+   "source": "paper: Section 1 (Introduction, contributions list)",
+   "access": ""
+  },
+  {
+   "eid": "S045",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Table 2 lists bar with operands %barID, %numW; Section 3.2 describes bar as synchronizing wavefronts at a barrier, with the barrier ID indicating local or global scope [paraphrase].",
+   "source": "paper: Section 3.2; Table 2",
+   "access": ""
+  },
+  {
+   "eid": "S047",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1 states Vortex \"implements a standard five-stage in-order RISC-V pipeline augmented by the following SIMT hardware components\".",
+   "source": "paper: Section 4.1; Figure 4",
+   "access": ""
+  },
+  {
+   "eid": "S049",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1.1 places the wavefront scheduler in the fetch stage, deciding what to fetch from the instruction cache, and describes two parts: wavefront masks used to choose the next wavefront and a wavefront table holding each wavefront's private state [paraphrase].",
+   "source": "paper: Section 4.1.1 (Wavefront Scheduler)",
+   "access": ""
+  },
+  {
+   "eid": "S051",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1.1 states: \"In each cycle, the scheduler selects one wavefront from the visible wavefront mask and invalidates that wavefront. When a visible wavefront mask is zero, the active mask is refilled by checking which wavefronts are currently active and not stalled.\" The text names the active mask as the one refilled.",
+   "source": "paper: Section 4.1.1 (Wavefront Scheduler)",
+   "access": ""
+  },
+  {
+   "eid": "S054",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1.3 describes a barrier table whose entries hold a counter of wavefronts yet to reach the barrier and \"a mask of wavefronts stalled by the barrier\"; when the counter reaches zero the stalled wavefronts are released; multi-core configurations use a similar table for global barriers, selected by the barrier ID's most significant bit [paraphrase in part].",
+   "source": "paper: Section 4.1.3 (Wavefront Barriers)",
+   "access": ""
+  },
+  {
+   "eid": "S060",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.5 describes four simulation drivers: OPAE (Intel's AFU Simulation Environment, ASE), VLSIM (Verilator simulation of the full RTL with AFU interface and memory in software), RTLSIM (processor RTL without the AFU, emulating an SoC in which host and accelerator share one memory interface) and SIMX; \"All drivers share a common API that applications use when executing on the platform.\"",
+   "source": "paper: Section 4.5 (Hardware Simulation); Figure 8",
+   "access": ""
+  },
+  {
+   "eid": "S061",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.5 states the SIMX driver \"implements a cycle-level simulator for Vortex and is ideal for architecture design-space exploration\"; Section 6.5 states \"The simulation tools in Section 4.5 enable the design-space exploration of more complex architectures that cannot fit on FPGAs.\" The retrieved text contains no comparison of SIMX against RTL or FPGA results and states no accuracy figure.",
+   "source": "paper: Sections 4.5, 6.5",
+   "access": ""
+  },
+  {
+   "eid": "S063",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.1 states \"We synthesized Vortex RTL on both Intel Aria 10 GX FPGA and Intel Stratix 10 FPGAs with speed grade 2\" and \"Our evaluation setup consisted of a 3.5 GHz Intel Xeon E5-1650 for the host processor\"; Section 6.5 states the design is \"connected to the FPGA multi-bank memory system (2 on A10 and 8 on S10)\".",
+   "source": "paper: Sections 6.1, 6.5",
+   "access": ""
+  },
+  {
+   "eid": "S067",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.1 states \"Increasing the number of wavefronts involves the following changes to the hardware\", listing wavefront scheduler logic, GPR tables, IPDOM stacks, \"increasing the number of register scoreboards,\" and wavefront table entries, with ALUs multiplexed among wavefronts rather than added; it states the cost of adding wavefronts depends on the number of threads per wavefront [paraphrase in part].",
+   "source": "paper: Section 6.2.1 (Design Space Configurations)",
+   "access": ""
+  },
+  {
+   "eid": "S071",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.2.1 states \"We picked 4W-4T primarily to allow scaling to 16/32 cores on the target FPGAs while achieving good performance.\"",
+   "source": "paper: Section 6.2.1 (Design Space Configurations)",
+   "access": ""
+  },
+  {
+   "eid": "S074",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Table 4 (\"Hardware synthesis for all core configurations\") reports cores / ALM% / Regs / BRAM% / DSP / fmax(MHz) / FPGA: 1 / 13 / 78K / 10 / 2 / 234 / A10; 2 / 19 / 111K / 15 / 5 / 225 / A10; 4 / 30 / 176K / 25 / 9 / 223 / A10; 8 / 53 / 305K / 45 / 19 / 210 / A10; 16 / 85 / 525K / 83 / 38 / 203 / A10; 32 / 70 / 1057K / 23 / 20 / 200 / S10.",
+   "source": "paper: Section 6.2.2; Table 4",
+   "access": ""
+  },
+  {
+   "eid": "S080",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.5 states \"Figure 21 shows the effect of memory scaling for a 16-core, 16-wavefront, 16-thread processor\" configuration \"as we increase the memory latency and bandwidth\" \"using SIMX (Section 4.5) with the baseline RTL design parameters.\" The retrieved text names no benchmarks for Figure 21 and states no numeric result; the plotted values were not retrieved.",
+   "source": "paper: Section 6.5 (Using Vortex in Architecture Research); Figure 21",
+   "access": ""
+  },
+  {
+   "eid": "S081",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.6 states \"Early during Vortex development [24], we synthesized an 8-wavefront-4-thread single-core Vortex configuration using a 15-nm educational cell library, obtaining a 46.8mW design running at 300 MHz\"; Figures 16 and 17 are cited for \"the GDS layout and power design distribution\"; no area value in mm2 appears in the text. It states \"Vortex's microarchitecture was optimized for FPGAs\" and that porting to ASIC \"requires changes to address platform differences with FPGAs such as clock tree, reset distribution, power management, memories, and performance, which is outside the scope of our current work.\"",
+   "source": "paper: Section 6.6 (Porting Vortex to ASIC Design Flow); Figures 16, 17",
+   "access": ""
+  },
+  {
+   "eid": "S082",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Table 6 (\"Comparisons of open-source GPPGUs\") compares HWACHA, Simty, MIAOW, FlexiGrip, FGPU, NyuziRaster and Vortex on ISA, execution model, cache system, memory system, graphics support, threads x cores, RTL, host interface, software stack and cycle-level simulation; the Vortex row lists RISCV, SIMT, \"sharedm, L1,L2,L3\", FPGA, shaders and texture units, 16x32, RTL yes, PCIe, OpenCL/OpenGL, cycle-level simulation yes. Section 7 states \"Vortex can scale up to 512 total threads on FPGA.\"",
+   "source": "paper: Section 7 (Related Work); Table 6",
+   "access": ""
+  },
+  {
+   "eid": "SA01",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 4.1.1 states the fourth mask is \"a visible wavefront mask to support hierarchical scheduling policy [51]\"; reference [51] is titled \"Improving GPU Performance via Large Warps and Two-level Warp Scheduling\".",
+   "source": "paper: Section 4.1.1 (Wavefront Scheduler); References [51]",
+   "access": ""
+  },
+  {
+   "eid": "SA03",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.3 states \"We analyzed the performance of our high-bandwidth caches for our baseline 4W-4T processor configuration\"; Section 6.2.2 states \"We managed to fit a baseline processor configuration with up to 16 cores on the Intel Arria 10 (A10) and up to 32 cores on the Intel Stratix 10 (S10) FPGA where we reached scaling up to 32 cores at a 200 MHz clock speed.\"",
+   "source": "paper: Sections 6.2.2, 6.3",
+   "access": ""
+  },
+  {
+   "eid": "SA05",
+   "kind": "PAPER",
+   "work": "",
+   "fact": "Section 6.3 states \"only the data-cache implements virtual-multi-porting\" and \"The instruction cache doesn't need it since SIMT execution needs to fetch only one instruction at a cycle\"; for this experiment \"we focused only on single-core performance and varied the number of virtual ports on the data cache bank.\"",
+   "source": "paper: Section 6.3 (High-bandwidth Cache)",
+   "access": ""
+  },
+  {
+   "eid": "V001",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Each frontend slice picks the lowest-index warp from a priority encoder over ready_warps = active & ~stalled, restricted to warps whose ibuffer is not full; with an L1 present, once every ibuffer of the core is full any ready warp is a candidate; without an L1 only warps with ibuffer room are candidates.",
+   "source": "hw/rtl/core/VX_warp_sched.sv:213-235",
+   "access": ""
+  },
+  {
+   "eid": "V002",
+   "kind": "PINS",
+   "work": "",
+   "fact": "A warp's stalled bit is set when it is selected for fetch and cleared at decode when the decoded instruction is not a warp-stalling one; decode drives unlock = ~is_wstall.",
+   "source": "hw/rtl/core/VX_warp_sched_ctx.sv:173-175,246-252; hw/rtl/core/VX_decode.sv:1229,1243",
+   "access": ""
+  },
+  {
+   "eid": "V005",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Per-warp ibuffer occupancy is counted in the warp scheduler and the full flag is registered; the source comment states the registered full keeps arbitration off the critical path.",
+   "source": "hw/rtl/core/VX_warp_sched_ctx.sv:339-354",
+   "access": ""
+  },
+  {
+   "eid": "V008",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The issue arbiter in each issue slice is VX_generic_arbiter with TYPE \"M\" (matrix) when PER_ISSUE_WARPS > 8 and TYPE \"R\" (round-robin) otherwise, with STICKY = 1 commented 'Greedy'; with STICKY the grant stays on the previous grantee while it still requests; with one warp per issue slice the arbiter is a pass-through.",
+   "source": "hw/rtl/core/VX_scoreboard.sv:190-203; hw/rtl/libs/VX_rr_arbiter.sv:36-45,461-465; hw/rtl/libs/VX_matrix_arbiter.sv:57",
+   "access": ""
+  },
+  {
+   "eid": "V011",
+   "kind": "PINS",
+   "work": "",
+   "fact": "SimX selects the issue arbiter as ArbiterType::GreedyMatrix when PER_ISSUE_WARPS > 8 and ArbiterType::GreedyRR otherwise; the SimX ArbiterType enum has Priority, RoundRobin, Matrix, GreedyRR and GreedyMatrix.",
+   "source": "sim/simx/core.cpp:113; sim/common/simobject_lib.h:46-52",
+   "access": ""
+  },
+  {
+   "eid": "V012",
+   "kind": "PINS",
+   "work": "",
+   "fact": "SimX fetch selection takes the lowest-index warp that is active, not stalled and inside the mask; each fetch slice's mask holds its own warps (w mod FETCH_WIDTH) whose ibuffer is not full, or all of them when every ibuffer is full and an L1 is enabled.",
+   "source": "sim/simx/scheduler.cpp:207-216; sim/simx/core.cpp:562-587",
+   "access": ""
+  },
+  {
+   "eid": "V014",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The scoreboard keeps a per-execution-unit credit counter of depth DISPATCH_QSIZE (VX_CFG_DISPATCH_QUEUE_SIZE = 4 by default); an instruction is not ready while its target unit is 'going full' (one-slot guard band), and the unit's release returns the credit.",
+   "source": "hw/rtl/core/VX_scoreboard.sv:38-60; hw/rtl/core/VX_scoreboard_table.sv:174-178; VX_config.toml:65",
+   "access": ""
+  },
+  {
+   "eid": "V015",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Issue readiness per warp is held in a flop (operands_ready_r) whose next value is computed for both the fire and hold outcomes from state that does not depend on the current grant.",
+   "source": "hw/rtl/core/VX_scoreboard_table.sv:121-134,180-210",
+   "access": ""
+  },
+  {
+   "eid": "V016",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Instructions carry fu_lock and fu_unlock flags; while a sequence holds the lock only the lock-holding warp is presented to the issue arbiter; WGMMA micro-op sequences set fu_lock on the first uop and fu_unlock on the last.",
+   "source": "hw/rtl/core/VX_scoreboard.sv:130-133,238-253; hw/rtl/tcu/VX_tcu_uops.sv:407-408",
+   "access": ""
+  },
+  {
+   "eid": "V020",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The default VX_CFG_ISSUE_WIDTH is derived as pow(2, clog2(up(NUM_WARPS/16))), giving one issue slice for up to 16 warps; core_partitioning.md states the default as up(NUM_WARPS / 16).",
+   "source": "VX_config.toml:66-67; docs/designs/core_partitioning.md:45",
+   "access": ""
+  },
+  {
+   "eid": "V021",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The default VX_CFG_FETCH_WIDTH is the lowest set bit of ISSUE_WIDTH; each of the FW frontend slices owns warps wid mod FW and has its own warp scheduler, fetch, decode and icache port.",
+   "source": "VX_config.toml:68-71; docs/designs/core_partitioning.md:32-36",
+   "access": ""
+  },
+  {
+   "eid": "V023",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Warps are bound to structures by warp id: issue slice wid mod ISSUE_WIDTH, execution-unit block wid mod B; the design document states a warp never changes slice.",
+   "source": "docs/designs/core_partitioning.md:29-43; hw/rtl/VX_gpu_pkg.sv:770-776",
+   "access": ""
+  },
+  {
+   "eid": "V028",
+   "kind": "PINS",
+   "work": "",
+   "fact": "When an execution unit has fewer blocks than issue slices, its lane dispatcher selects among issue-slice batches with a round-robin arbiter from the last granted batch.",
+   "source": "hw/rtl/core/VX_lane_dispatch.sv:126-139",
+   "access": ""
+  },
+  {
+   "eid": "V029",
+   "kind": "DOC",
+   "work": "",
+   "fact": "core_partitioning.md states that a fixed priority to the lowest batch made a warp's dispatch latency depend on its slice, made kernel time depend on which warp took a serial role, and that the low slices could starve the high ones.",
+   "source": "docs/designs/core_partitioning.md:105-110",
+   "access": ""
+  },
+  {
+   "eid": "V030",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Commit grants one writeback beat per issue slice per cycle by fixed priority: FPU first, then ALU, LSU, SFU, TCU.",
+   "source": "hw/rtl/core/VX_commit_slice.sv:40-64; docs/designs/microarchitecture.md:77-79",
+   "access": ""
+  },
+  {
+   "eid": "V031",
+   "kind": "DOC",
+   "work": "",
+   "fact": "microarchitecture.md describes the execution model as 'a single warp issued per cycle' and warp execution as time-multiplexed (warp 0 at cycle 0, warp 1 at cycle 1).",
+   "source": "docs/designs/microarchitecture.md:5,15-16",
+   "access": ""
+  },
+  {
+   "eid": "V043",
+   "kind": "PINS",
+   "work": "",
+   "fact": "The CTA dispatcher has two FSM states: IDLE accepts one CTA, DISPATCH emits one warp per cycle until the last warp, picking free warps with a priority encoder over ~(active_warps | dispatched_warps); a CTA of N threads expands over ceil(N/NUM_THREADS) cycles.",
+   "source": "docs/designs/cta_dispatch_architecture.md:518-533",
+   "access": ""
+  },
+  {
+   "eid": "V045",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Each launch router sends COMPUTE launches round-robin over its ready outputs (pointer advancing on end-of-message, i.e. once per CTA cluster) and FRAGMENT launches by the destination digit for bin-to-core affinity.",
+   "source": "hw/rtl/core/VX_kmu_bus_arb.sv:175-189; docs/designs/cta_dispatch_architecture.md:227-238",
+   "access": ""
+  },
+  {
+   "eid": "V046",
+   "kind": "LIMIT",
+   "work": "",
+   "fact": "The design document states the KMU is a single serial walker for the whole device emitting at most one CTA per cycle, and the per-core launch rate is 1 CTA per ceil(block_size/NT) cycles.",
+   "source": "docs/designs/cta_dispatch_architecture.md:733-744",
+   "access": ""
+  },
+  {
+   "eid": "V055",
+   "kind": "DOC",
+   "work": "",
+   "fact": "command_processor.md states that a CP engine accepts a new command only in S_IDLE, and that fetch, decode, execute and retire of successive commands in one queue are strictly serial.",
+   "source": "docs/designs/command_processor.md:282-286",
+   "access": ""
+  },
+  {
+   "eid": "V059",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The VM status table states the RTL CP has no page walker and DEV_CAPS.VM_ENABLED = 0 on FPGA, making VM simulation-only.",
+   "source": "docs/designs/virtual_memory_subsystem.md:904",
+   "access": ""
+  },
+  {
+   "eid": "V064",
+   "kind": "PINS",
+   "work": "",
+   "fact": "Global barriers are counted by one device-level VX_gbar_unit in Vortex.sv behind a per-cluster arbiter.",
+   "source": "hw/rtl/Vortex.sv:446-462; CHANGELOG.md:176-179",
+   "access": ""
+  },
+  {
+   "eid": "V065",
+   "kind": "DOC",
+   "work": "",
+   "fact": "core_partitioning.md states that CTA launch, barriers, warp retirement and wspawn stay core-wide, and VX_warp_shared_unit takes one request per cycle, round-robin.",
+   "source": "docs/designs/core_partitioning.md:127-143",
+   "access": ""
+  },
+  {
+   "eid": "V072",
+   "kind": "COUNTER",
+   "work": "",
+   "fact": "ci/blackbox.sh --perf=<class> enables PERF_ENABLE and selects a counter class: 1 core, 3 icache, 4 dcache, 5 l2cache, 6 l3cache, 7 mem, 11 tcu, 12 raster, 13 tex, 14 om, 15 rtu, 16 dxa (exported as VORTEX_PROFILING).",
+   "source": "ci/blackbox.sh:36-37,82,210; VX_types.toml:607-624",
+   "access": ""
+  },
+  {
+   "eid": "V076",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "The hierarchy is set by VX_CFG_NUM_CLUSTERS, VX_CFG_NUM_CORES (per cluster) and VX_CFG_SOCKET_SIZE (cores per socket), with NUM_SOCKETS = up(NUM_CORES/SOCKET_SIZE); sockets share L1 caches, clusters share an L2, and the L3 is shared among clusters.",
+   "source": "VX_config.toml:4-6; hw/rtl/VX_gpu_pkg.sv:211; docs/designs/microarchitecture.md:97-101; docs/simulation.md:136-137",
+   "access": ""
+  },
+  {
+   "eid": "V080",
+   "kind": "DOC",
+   "work": "",
+   "fact": "simulation.md states all simulators model each platform memory bank as an independent Ramulator JEDEC channel (HBM2, HBM3 or GDDR6), refresh is not modelled, and the default machine has an idle read of 14 cycles on an open row and 26 on a row conflict.",
+   "source": "docs/simulation.md:311-339",
+   "access": ""
+  },
+  {
+   "eid": "V090",
+   "kind": "DOC",
+   "work": "",
+   "fact": "simulation.md names SimX a 'cycle-approximate' and 'cycle-level' in-house C++ simulator; the SimX design document calls it a module-by-module twin of the RTL used as the RTL oracle for cycle-parity debugging.",
+   "source": "docs/simulation.md:7-9; docs/designs/simx_simulator_architecture.md:1-3,26-28",
+   "access": ""
+  },
+  {
+   "eid": "V091",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The model_parity check runs the same app, args and configs on SimX and rtlsim, requires exactly equal retired instructions and cycle counts within a tolerance of 5% by default, and is validated for RV32 only.",
+   "source": "ci/testcases/core.yaml:10-15,30-42",
+   "access": ""
+  },
+  {
+   "eid": "V092",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The perf_gate check runs on rtlsim against checked-in golden cycle counts within +/-2%, with exact retired-instruction match and a config hash; an improvement beyond 2% also fails until a human updates the baseline.",
+   "source": "ci/testcases/core.yaml:17-21; CHANGELOG.md:254",
+   "access": ""
+  },
+  {
+   "eid": "V094",
+   "kind": "DOC",
+   "work": "",
+   "fact": "cta_dispatch_architecture.md states that no model_parity cell exercises clustered multi-core launch, that the RTL fan-out picks a ready core while SimX hands a cluster to the first core that asks, and that model_parity-copy-mcast and model_parity-wgmma-dxa-mcast are known_issue xfails with about a 9% cycle gap because SimX does not model the decoupled LSU pending pool.",
+   "source": "docs/designs/cta_dispatch_architecture.md:920-930",
+   "access": ""
+  },
+  {
+   "eid": "V095",
+   "kind": "DOC",
+   "work": "",
+   "fact": "SimX models the KMU-to-core transport as flat per-core launch lanes with LAUNCH_CREDITS = 2; where two levels fan out, the upper level's shared skids are not modelled.",
+   "source": "docs/designs/cta_dispatch_architecture.md:765-780; sim/simx/kmu/kmu.h:58",
+   "access": ""
+  },
+  {
+   "eid": "V096",
+   "kind": "DOC",
+   "work": "",
+   "fact": "core_partitioning.md states SimX models timing, not structure: its core has one pipeline parameterized by the same widths, held to the RTL by model_parity in every structure.",
+   "source": "docs/designs/core_partitioning.md:184-189",
+   "access": ""
+  },
+  {
+   "eid": "V097",
+   "kind": "DOC",
+   "work": "",
+   "fact": "The CHANGELOG [3.0] states multi-threaded SimX gives cycles bit-identical across thread counts, and SIMX_FUNCTIONAL mode has unit latency and no backpressure with non-physical cycle counts excluded from perf_gate and model_parity.",
+   "source": "CHANGELOG.md:261-262",
+   "access": ""
+  },
+  {
+   "eid": "V098",
+   "kind": "DOC",
+   "work": "",
+   "fact": "simulation.md states FireSim runs the RTL host-decoupled with a FASED DRAM timing model, cycle-accurate against the RTL; the CHANGELOG states its cycle counts are reproducible run to run.",
+   "source": "docs/simulation.md:18-26; CHANGELOG.md:207",
+   "access": ""
+  },
+  {
+   "eid": "V099",
+   "kind": "DOC",
+   "work": "",
+   "fact": "docs/bug_fixes.md states SimX is the reference when SimX and RTL diverge; AGENTS.md states any change that moves RTL cycles must land with the matching SimX timing update.",
+   "source": "docs/bug_fixes.md:63; AGENTS.md:95",
+   "access": ""
+  },
+  {
+   "eid": "V101",
+   "kind": "DOC",
+   "work": "",
+   "fact": "simulation.md states the profiles other than tinygpu (10 to 304 cores) are SimX-scale machines for architecture studies, not FPGA builds.",
+   "source": "docs/simulation.md:279-281",
+   "access": ""
+  },
+  {
+   "eid": "V102",
+   "kind": "DOC",
+   "work": "",
+   "fact": "ci/profile_check.py compares a profile's model against the part's reference numbers (lane counts, DRAM bandwidth, chase latencies, stream and sgemm cycles) and exits 1 beyond a 10% tolerance by default.",
+   "source": "docs/simulation.md:283-299",
+   "access": ""
+  },
+  {
+   "eid": "V103",
+   "kind": "PINS",
+   "work": "",
+   "fact": "ci/roofline.py runs a kernel through blackbox.sh, searches a 25-entry knob table (threads, warps, issue width, ALU/FPU/LSU block counts, cores, ibuffer size, LSU pending size, dcache/icache/L2 size, ways, banks, MSHRs and write-back, memory banks and data size) with --config=single|random|fast|best (fast = coordinate descent) to maximize IPC, and plots a FLOP/cycle roofline; no entry in the table selects a scheduling policy.",
+   "source": "ci/roofline.py:9-31,59-85,146; AGENTS.md:129",
+   "access": ""
+  },
+  {
+   "eid": "V116",
+   "kind": "ABSENT",
+   "work": "",
+   "fact": "No per-unit area figure for the warp scheduler, scoreboard or CTA dispatcher is recorded in the synthesis baselines; they hold per-DUT totals, and Beacon holds per-unit logic levels.",
+   "source": "inspected keys of ci/baselines/synthesis/{beacon,beacon_asic,xilinx,yosys}/core.json: per-unit entries exist only under Beacon 'units' (logic levels)",
+   "access": ""
+  },
+  {
+   "eid": "VA02",
+   "kind": "DOC",
+   "work": "",
+   "fact": "core_partitioning.md states that FETCH_WIDTH sets how many instructions the core can fetch per cycle, that ISSUE_WIDTH sets how many instructions issue per cycle, and that a unit with B < ISSUE_WIDTH blocks issues at most B instructions of that unit per cycle.",
+   "source": "docs/designs/core_partitioning.md:163-174",
+   "access": ""
+  },
+  {
+   "eid": "VA03",
+   "kind": "LIMIT",
+   "work": "",
+   "fact": "SimX declares MAX_NUM_WARPS = 64 and WarpMask as std::bitset<MAX_NUM_WARPS>, and its Arbiter asserts at most 64 requesters; the RTL CP register file and the C++ CP model static-assert VX_CFG_NUM_WARPS < 128 with the message 'GPU_DEV_CAPS exact-count fields overflow'.",
+   "source": "sim/simx/constants.h:70; sim/simx/types.h:96; sim/common/simobject_lib.h:54,67; hw/rtl/cp/VX_cp_axil_regfile.sv:140-142; sim/common/cmd_processor.cpp:30-32",
+   "access": ""
+  },
+  {
+   "eid": "VA04",
+   "kind": "KNOB",
+   "work": "",
+   "fact": "simulation.md states that a profile's pointer-chase latencies calibrate, in order, VX_CFG_L1_LINK_LATENCY, VX_CFG_L2_LINK_LATENCY and VX_CFG_PLATFORM_MEMORY_LATENCY; profiles/a100.json sets VX_CFG_L2_LINK_LATENCY = 61 and VX_CFG_PLATFORM_MEMORY_LATENCY = 11, its sources entries stating they were calibrated in SimX to a 200-cycle L2 hit and a 290-cycle global memory latency; VX_config.toml defaults all three to 0.",
+   "source": "docs/simulation.md:301-309; profiles/a100.json:45,54,87-88; VX_config.toml:111,311,348",
+   "access": ""
+  },
+  {
+   "eid": "W1-001",
+   "kind": "PRIOR",
+   "work": "Huerta et al., Analyzing Modern NVIDIA GPU Cores, arXiv 2503.20481 (2025)",
+   "fact": "The paper reports that the issue scheduler of the studied NVIDIA GPU (RTX A6000; model also applied to Turing) keeps issuing from the same warp while it is eligible and, when it switches, selects the youngest eligible warp; the authors name this Compiler Guided Greedy Then Youngest (CGGTY) and state it was confirmed only for warps of the same CTA.",
+   "source": "Sec. 5.1.2; Fig. 4",
+   "access": "full"
+  },
+  {
+   "eid": "W1-005",
+   "kind": "PRIOR",
+   "work": "Huerta et al., Analyzing Modern NVIDIA GPU Cores, arXiv 2503.20481 (2025)",
+   "fact": "Table 5 (RTX A6000) reports simulation MAPE of 56.61% with instruction prefetching disabled, 43.94% with a 1-entry stream buffer, 18.55% (4), 14.67% (8), 13.98% (16), 14.35% (32) and 15.2% with a perfect I-cache; speed-up over no prefetching is 1.47x at 16 entries and 1.58x with a perfect I-cache. Control-flow-heavy benchmarks (dwt2d, lud, nw) show large inaccuracies without a stream buffer.",
+   "source": "Sec. 5.2; Sec. 7.3, Table 5",
+   "access": "full"
+  },
+  {
+   "eid": "W1-006",
+   "kind": "PRIOR",
+   "work": "Huerta et al., Analyzing Modern NVIDIA GPU Cores, arXiv 2503.20481 (2025)",
+   "fact": "The paper reports an average 13.98% MAPE in execution cycles against an NVIDIA RTX A6000, 18.24% lower than prior state-of-the-art simulators. It states that the Accel-sim core model resembles NVIDIA GPUs based on Tesla (released 2006) and lacks components present in modern NVIDIA GPUs; it describes previous academic models as assuming per-warp scoreboards, GTO issue and an operand collector, and states that modern NVIDIA GPUs do not use an operand collector.",
+   "source": "Abstract; Sec. 2; Sec. 5.3",
+   "access": "full"
+  },
+  {
+   "eid": "W1-012",
+   "kind": "PRIOR",
+   "work": "Rogers et al., Cache-Conscious Wavefront Scheduling, MICRO 2012",
+   "fact": "The paper defines loose round-robin (LRR) as prioritizing wavefronts in round-robin order, passing to the next one if the current one cannot issue, and greedy-then-oldest (GTO) as running one wavefront until it stalls and then picking the oldest ready wavefront by core-assignment time; its two-level baseline (2LVL-GTO) uses fetch group size 2 with GTO inside and across groups.",
+   "source": "Sec. 5.1",
+   "access": "full"
+  },
+  {
+   "eid": "W1-030",
+   "kind": "PRIOR",
+   "work": "Liu et al., Barrier-Aware Warp Scheduling (BAWS), ICS 2016",
+   "fact": "BAWS (Most-Waiting-First issue plus Critical-Fetch-First fetch) reports 17% average (up to 35%) over LRR and 9% (up to 30%) over GTO on barrier-intensive workloads; Most-Waiting-First alone is 1.1-1.4% above GTO on average. On 14 non-barrier Rodinia benchmarks Sec. 6.5 reports 5.7% average (up to 22%) over LRR, while the Conclusion states 4% average (up to 17%). The warp priority table costs 48 bits (6 bytes) per SM.",
+   "source": "Sec. 6.1-6.5, Figs. 8-11; Sec. 4.1.2",
+   "access": "full"
+  },
+  {
+   "eid": "W1-063",
+   "kind": "PRIOR",
+   "work": "Khairy et al., Accel-Sim, ISCA 2020",
+   "fact": "On Volta across 80 workloads (1,945 kernel instances), GPGPU-Sim 3.x shows 94% mean absolute cycle error versus 15% for Accel-Sim in SASS trace mode (34% in PTX mode); FR-FCFS improves performance about 20% over FCFS in GPGPU-Sim but about 2.5x in Accel-Sim; warp scheduling is a swept tuning parameter and is named as one reason L1 hit-rate correlation is hard to match.",
+   "source": "Sec. II-C; Sec. V-A, V-C, Fig. 4; Sec. VI, Fig. 9; Table VII",
+   "access": "full"
+  },
+  {
+   "eid": "W2-005",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "mlp_optimizations.md states gains are changes in total kernel cycles, each 'measured against the same configuration with the feature off'; its summary table defines Gain as 'the best measured change in cycles against the same configuration with the feature off (rtlsim unless marked)' and Area as a Beacon or Vivado measurement where one exists, 'n/m' meaning not measured (e.g. lane-gather writeback merge: sgemm -9.7% (16T) / -20.6% (32T), area '-2,428 LUT per gather').",
+   "source": "docs/designs/mlp_optimizations.md:16-18,26,54",
+   "access": "source"
+  },
+  {
+   "eid": "W2-006",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "AGENTS.md states every configuration builds the same scheduler, fetch, ibuffer, issue, scoreboard, operand collection, dispatch and commit stages, a change there 'is paid by all of them in logic depth, area, verification and the cost of every later change', and a feature editing a shared stage needs 'a measured gain that the best isolated design cannot reach', knob-off identity and maintainer approval.",
+   "source": "AGENTS.md:148",
+   "access": "source"
+  },
+  {
+   "eid": "W2-008",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "core_partitioning.md states that lowering an execution unit's block count below the issue width 'trades that unit's throughput and area against arbitration', and that a frontend slice replicates the warp scheduler, fetch and decode while a backend slice replicates the issue logic and one block of every unit.",
+   "source": "docs/designs/core_partitioning.md:155-159,176-182",
+   "access": "source"
+  },
+  {
+   "eid": "W2-010",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "The perf_gate comment states each workload is swept over SIMD widths 4 and 16 while NUM_WARPS stays at its default; the comment gives the purpose as isolating 'SIMD width from multi-warp latency hiding'.",
+   "source": "ci/testcases/core.yaml:50-56",
+   "access": "source"
+  },
+  {
+   "eid": "W2-019",
+   "kind": "DOC",
+   "work": "Vortex master 3fb83fda",
+   "fact": "core.yaml states the parity and perf workloads are sized for steady state to dominate (at least about 300k cycles) with cycle numbers reflecting execution rather than boot/dispatch skew, and that stencil3d runs at n32 because n64 is about 35M cycles, 'too heavy for the full tier'.",
+   "source": "ci/testcases/core.yaml:7-10,107-108",
+   "access": "source"
+  },
+  {
+   "eid": "W2-020",
+   "kind": "PRIOR",
+   "work": "Dissecting the NVIDIA Volta GPU Architecture via Microbenchmarking (Jia et al.), arXiv 1804.06826, 2018",
+   "fact": "The report states Volta uses one 128-bit word to encode each instruction together with its control information, while pre-Volta architectures interleave and bundle control words with instructions, one control word per 3 instructions on Pascal and Maxwell and per 7 on Kepler.",
+   "source": "Section 2 p.11; Section 2.1 p.12",
+   "access": "full"
+  },
+  {
+   "eid": "W2-022",
+   "kind": "PRIOR",
+   "work": "Dissecting the NVIDIA Volta GPU Architecture via Microbenchmarking (Jia et al.), arXiv 1804.06826, 2018",
+   "fact": "The report describes the 4-bit stall-cycles field as how long the scheduler waits before issuing the next instruction, and the yield bit as making the scheduler prefer to issue the next instruction from the current warp.",
+   "source": "Section 2.1 p.13",
+   "access": "full"
+  },
+  {
+   "eid": "W2-027",
+   "kind": "PRIOR",
+   "work": "Analyzing Modern NVIDIA GPU cores (Huerta et al.), arXiv 2503.20481, 2025 (arXiv page lists DOI 10.1145/3725843.3756041)",
+   "fact": "Table 7 reports for dependence management: control bits, speed-up 1 and area overhead 0.09%; scoreboarding with 63 consumers, speed-up 0.97x and area overhead 5.32%; unlimited consumers, 0.97x. Section 7.5 states a scoreboard needs 332 entries per warp and, at 63 consumers per entry, 2324 bits per warp.",
+   "source": "Table 7; Section 7.5",
+   "access": "full"
+  },
+  {
+   "eid": "W2-028",
+   "kind": "PRIOR",
+   "work": "Analyzing Modern NVIDIA GPU cores (Huerta et al.), arXiv 2503.20481, 2025 (arXiv page lists DOI 10.1145/3725843.3756041)",
+   "fact": "Table 4 lists MAPE of the paper's model vs Accel-sim: RTX 3080 17.15% vs 27.95%; RTX 3080 Ti 18% vs 28.19%; RTX 3090 17.93% vs 28.5%; RTX A6000 13.98% vs 32.22%; RTX 2080 Ti 19.73% vs 26.67%.",
+   "source": "Table 4; Abstract",
+   "access": "full"
+  },
+  {
+   "eid": "W2-031",
+   "kind": "PRIOR",
+   "work": "Energy-efficient Mechanisms for Managing Thread Context in Throughput Processors (Gebhart et al.), ISCA 2011",
+   "fact": "Section 3.2 describes a two-level scheduler that 'partitions warps into an active set eligible for execution and an inactive pending set', and states 'We choose to suspend active warps when they consume a value produced by a long latency operation'; instructions marked by the compiler as sourcing an operand produced by a long-latency operation trigger the suspension.",
+   "source": "Section 3.2",
+   "access": "full"
+  },
+  {
+   "eid": "W2-033",
+   "kind": "PRIOR",
+   "work": "Energy-efficient Mechanisms for Managing Thread Context in Throughput Processors (Gebhart et al.), ISCA 2011",
+   "fact": "Section 4 states evaluation uses a custom trace-based simulator, 210 instruction traces of which 155 are shaders from 12 games, memory modeled as bandwidth constrained with a fixed 400-cycle latency, and energy from Synopsys Design Compiler with 40 nm standard cell libraries.",
+   "source": "Sections 4.1-4.3",
+   "access": "full"
+  },
+  {
+   "eid": "W2-039",
+   "kind": "PRIOR",
+   "work": "Parboil: A Revised Benchmark Suite for Scientific and Commercial Throughput Computing (Stratton et al.), IMPACT-12-01, 2012",
+   "fact": "Table II lists 11 benchmarks (cutcp, mri-q, mri-grid, sad, stencil, tpacf, lbm, sgemm, spmv, bfs, histogram). Section I states the suite provides a baseline accelerated version of every benchmark, 'example architecture-optimized versions', a simple C or C++ implementation, and an unoptimized OpenMP version marking the major regions of parallelism.",
+   "source": "Section I; Table II",
+   "access": "full"
+  },
+  {
+   "eid": "W2-042",
+   "kind": "PRIOR",
+   "work": "Analyzing CUDA Workloads Using a Detailed GPU Simulator (Bakhoda et al.), ISPASS 2009",
+   "fact": "The abstract states 'running fewer threads concurrently than on-chip resources might otherwise allow can improve performance by reducing contention in the memory system'; Section 4.7 reports AES and MUM see 8.6x and 5.4x higher average memory latency at 200% vs 50% resources and states 'always scheduling the maximal number of CTAs supported by a shader core is not always the best scheduling policy'.",
+   "source": "Abstract; Section 4.7; Figure 16",
+   "access": "full"
+  },
+  {
+   "eid": "W2-043",
+   "kind": "PRIOR",
+   "work": "Analyzing CUDA Workloads Using a Detailed GPU Simulator (Bakhoda et al.), ISPASS 2009",
+   "fact": "Section 4.1 reports a correlation coefficient of 0.899 between simulated and hardware normalized IPC for a GeForce 8600GTS (Figure 8(b)); Table 2 lists the warp scheduling policy as 'Round Robin among ready warps'.",
+   "source": "Section 4.1; Figure 8; Section 2.1; Table 2",
+   "access": "full"
+  },
+  {
+   "eid": "W2-045",
+   "kind": "PRIOR",
+   "work": "Accel-Sim: An Extensible Simulation Framework for Validated GPU Modeling (Khairy et al.), ISCA 2020",
+   "fact": "The abstract reports Accel-Sim 'decreases cycle error 79 percentage points, over a wide range of 80 workloads, consisting of 1,945 kernel instances'. Section V-A, modeling Volta, reports (rounded to 2 significant digits) a 1.00 correlation with hardware and 15% mean absolute error for Accel-Sim, versus 0.87 correlation and 94% error for GPGPU-Sim 3.x. Table I lists GPGPU-Sim 3.x as validated on Fermi with 14 workloads, 35% error, 3 KIPS, and Accel-Sim on Kepler, Pascal, Volta, Turing with 80 workloads, 15% error, 12.5 KIPS trace-driven and 6 KIPS execution-driven.",
+   "source": "Abstract; Section V-A; Table I",
+   "access": "full"
+  },
+  {
+   "eid": "W2-046",
+   "kind": "PRIOR",
+   "work": "Accel-Sim: An Extensible Simulation Framework for Validated GPU Modeling (Khairy et al.), ISCA 2020",
+   "fact": "The abstract states the case studies 'demonstrate how incorrect baseline assumptions can hide new areas of opportunity and lead to potentially incorrect design decisions'; Section I states that out-of-order memory access scheduling (FR-FCFS vs FCFS in Section VI), 'which appears relatively ineffective using an older model, yields a significant performance improvement' in the new model.",
+   "source": "Abstract; Section I; Section VI",
+   "access": "full"
+  },
+  {
+   "eid": "W2-047",
+   "kind": "PRIOR",
+   "work": "Accel-Sim: An Extensible Simulation Framework for Validated GPU Modeling (Khairy et al.), ISCA 2020",
+   "fact": "Section III states the correlator runs all applications in Rodinia 3.1, the CUDA SDK, Parboil, Polybench and CUTLASS (list continues), omitting a handful with prohibitive trace sizes; Section II-C states a tuner sweeps parameters 'such as warp scheduling, memory scheduling' and picks the combination with the highest average hardware correlation.",
+   "source": "Section III; Section II-C; Figure 4 caption",
+   "access": "full"
+  },
+  {
+   "eid": "W2-048",
+   "kind": "PRIOR",
+   "work": "Neither More Nor Less: Optimizing Thread-level Parallelism for GPGPUs (Kayiran et al.), PACT 2013",
+   "fact": "The abstract reports the proposed CTA scheduler (DYNCTA) 'provides 28% average improvement in performance compared to the existing CTA scheduler'; Section I states 'The average IPC improvement across all 31 applications with optimal TLP over maximum TLP is 39% (25% geometric mean)'.",
+   "source": "Abstract; Section I; Conclusions",
+   "access": "full"
+  },
+  {
+   "eid": "W2-050",
+   "kind": "PRIOR",
+   "work": "Neither More Nor Less: Optimizing Thread-level Parallelism for GPGPUs (Kayiran et al.), PACT 2013",
+   "fact": "Section II states the baseline assigns up to the resource-limited maximum CTAs per core 'in a load-balanced round-robin fashion'; the evaluation uses GPGPU-Sim v2.1.2b with 30 shader cores of 8 SIMT lanes, round-robin warp scheduling, and 31 applications from CUDA SDK, Rodinia, Parboil, MapReduce and third-party sources.",
+   "source": "Section II; Table I; Table II",
+   "access": "full"
+  },
+  {
+   "eid": "W2-053",
+   "kind": "PRIOR",
+   "work": "Cache-Conscious Wavefront Scheduling (Rogers, O'Connor, Aamodt), MICRO 2012",
+   "fact": "Section 5.1 compares LRR, GTO, 2LVL-GTO and Best-SWL with CCWS; for Best-SWL 'All possible limitation values (32 to 1) were run and the best performing case is picked' per benchmark (Table 3: BFS 5, KMN 4, MEMC 7, GC 4, others 32). Section 5.1 states 'Best-SWL is able to slightly outperform CCWS on all the benchmarks', attributes this to a start-up cost in detecting loss of locality, and states that if the VTA cache is doubled in size CCWS slightly outperforms Best-SWL on some workloads. Section 5.6 states finding the SWL limit 'would require profiling of each instance' of a workload.",
+   "source": "Section 4; Table 3; Section 5.1; Section 5.6",
+   "access": "full"
+  },
+  {
+   "eid": "W2-058",
+   "kind": "PRIOR",
+   "work": "Improving GPU Performance via Large Warps and Two-Level Warp Scheduling (Narasiman et al.), MICRO 2011",
+   "fact": "Section 4 states evaluation uses a cycle-accurate simulator of parallel x86 threads modelling one GPU core with 1024 threads (32 warps of 32), 12 Pthreads benchmarks adapted from Rodinia, MineBench and the CUDA SDK plus blackjack, each 100-200 million dynamic instructions; the baseline is round-robin scheduling.",
+   "source": "Section 4; Table 1; Table 2; Section 5.1",
+   "access": "full"
+  },
+  {
+   "eid": "W2-059",
+   "kind": "PRIOR",
+   "work": "OWL: Cooperative Thread Array Aware Scheduling Techniques for Improving GPGPU Performance (Jog et al.), 2013; Pure page lists ACM SIGPLAN Notices 48(4):395-406 (ASPLOS proceedings issue not named on page)",
+   "fact": "The abstract describes four coordinated schemes: CTA-aware two-level warp scheduling, locality-aware warp scheduling, bank-level-parallelism-aware warp scheduling, and opportunistic memory-side prefetching; on a 28-core GPGPU platform with highly memory-intensive applications it reports 33% average improvement over round-robin warp scheduling.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W2-060",
+   "kind": "PRIOR",
+   "work": "Debunking the 100X GPU vs. CPU Myth (Lee et al.), ISCA 2010",
+   "fact": "The abstract reports the gap between an Nvidia GTX280 and an Intel Core i7 960 'narrows to only 2.5x on average' over 14 kernels, against prior claims of 10X to 1000X; Section 4.2 states 'Many studies compare optimized GPU code to unoptimized CPU code' and that comparing a high-performance GPU to a mobile CPU is not an optimal comparison.",
+   "source": "Abstract; Section 4.2; Table 1",
+   "access": "full"
+  },
+  {
+   "eid": "W2-062",
+   "kind": "PRIOR",
+   "work": "IPC Considered Harmful for Multiprocessor Workloads (Alameldeen, Wood), IEEE Micro 2006",
+   "fact": "For fma3d (Figure 1b) the article reports a 16-Mbyte L2 cache improves performance by 13 percent by runtime but degrades it by 28 percent by IPC; it states IPC is accurate only for runs executing the same instructions per program, which 'generally holds for the complete execution of singlethreaded, uniprocessor, user-level programs'.",
+   "source": "Experiment 1, Figure 1b; section on performance evaluation using IPC",
+   "access": "full"
+  },
+  {
+   "eid": "W2-064",
+   "kind": "PRIOR",
+   "work": "Amdahl's Law in the Multicore Era (Hill, Marty), IEEE Computer 2008",
+   "fact": "The article recommends to 'view the entire chip's performance rather than focusing on core efficiencies' and states the models ignore dynamic and static power and that the specific quantitative results 'are suspect because the real world is much more complex'.",
+   "source": "conclusions; limitations",
+   "access": "full"
+  },
+  {
+   "eid": "W2-067",
+   "kind": "PRIOR",
+   "work": "Measuring Experimental Error in Microprocessor Simulation, ISCA 2001 (authors not shown on retrieved page)",
+   "fact": "The abstract reports that, validating a simulator against a Compaq DS-10L workstation and using the microbenchmark suite as the workloads, simulator error was reduced to an arithmetic mean of 2%; low-level optimizations reduced average error from 40% to less than 20% on SPEC2000 macrobenchmarks; and 'researchers would draw different conclusions, in some cases, if using validated simulators'.",
+   "source": "Abstract",
+   "access": "abstract"
+  },
+  {
+   "eid": "W2A-03",
+   "kind": "PRIOR",
+   "work": "Vortex master 3fb83fda",
+   "fact": "core.yaml states check model_parity runs the same app/args/configs on SimX and rtlsim and asserts retired instructions match exactly and cycle counts agree within 'tolerance:' (default 5%), describing SimX as 'the timing model of the RTL'; check perf_gate pins to rtlsim ('HW-truth cycles') and asserts cycles against a checked-in golden baseline within +/-2%.",
+   "source": "ci/testcases/core.yaml:11-22",
+   "access": "source"
+  },
+  {
+   "eid": "W2A-05",
+   "kind": "PRIOR",
+   "work": "Accel-Sim: An Extensible Simulation Framework for Validated GPU Modeling (Khairy et al.), ISCA 2020",
+   "fact": "The paper states its GPGPU-Sim 3.x Volta configuration was obtained by scaling resources and is 'a best-effort attempt to model the Volta card using GPGPU-Sim 3.x' without the paper's modeling updates, while the Accel-Sim configuration is generated by its tuner from microbenchmark results (38 microbenchmarks).",
+   "source": "Section V-A; Section II-C; Table IV",
+   "access": "full"
+  },
+  {
+   "eid": "W3-001",
+   "kind": "PRIOR",
+   "work": "NVIDIA, Kepler GK110 Architecture Whitepaper (2012)",
+   "fact": "The whitepaper states that for Kepler NVIDIA 'recognized that this information is deterministic (the math pipeline latencies are not variable)', so the compiler can determine up front when instructions will be ready to issue; this allowed replacing 'several complex and power-expensive blocks' with a simple hardware block that extracts the pre-determined latency information and uses it to mask warps from eligibility at the inter-warp scheduler stage. No power or area saving is quantified.",
+   "source": "Section 'Quad Warp Scheduler' (under SMX Processing Core Architecture; p. 9 per table of contents)",
+   "access": "full"
+  },
+  {
+   "eid": "W3-002",
+   "kind": "PRIOR",
+   "work": "Chips and Cheese, 'Inside Kepler: Nvidia's Strong Start on 28 nm' (third-party analysis article)",
+   "fact": "The article states that Kepler uses 'static software assisted scheduling': every seven instructions are preceded by a 64-bit control word, 'Hardware unconditionally trusts the scheduling info', Fermi's large multi-ported register scoreboard was replaced with a simpler structure, and the scheme 'was successful enough to be used in every Nvidia generation afterward'.",
+   "source": "Sections 'SMX Frontend' / 'Static Scheduling'; 'Final Words'",
+   "access": "full"
+  },
+  {
+   "eid": "W3-003",
+   "kind": "PRIOR",
+   "work": "Jain and Lin, Rethinking Belady's Algorithm to Accommodate Prefetching (author PDF named isca18; venue not printed in the text)",
+   "fact": "The paper states that Belady's MIN 'provably minimizes the number of cache misses', that Belady and Palermo (1974) prove MIN identical to Mattson's OPT, and that MIN and its variants 'are impractical because they rely on knowledge of the future'; Hawkeye instead 'reconstructs Belady's optimal solution for past accesses and learns this optimal solution', with OPTgen implementable using set sampling.",
+   "source": "Sec. I; Sec. II.A; Sec. IV; Sec. IV.A",
+   "access": "full"
+  },
+  {
+   "eid": "W3-005",
+   "kind": "PRIOR",
+   "work": "Horowitz, Computing's Energy Problem (and what we can do about it), ISSCC 2014",
+   "fact": "At 45 nm, 0.9 V, the paper gives about 70 pJ per instruction for a simple in-order processor ('vs. a few pJ for an operation'), with an I-cache access of 25 pJ and a register-file access of 6 pJ in that breakdown, 20 pJ for a first-level cache fetch, and 1 to 2 nJ for a DRAM access ('a couple of orders-of-magnitude higher'); for the machine discussed in Sec. 5 it states over 50% of die energy is dissipated in caches and register files.",
+   "source": "Sec. 5; Sec. 6; Fig. 1.1.9 (per-operation values in the figure itself are not legible in the retrieved copy and are not used)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-076",
+   "kind": "PRIOR",
+   "work": "T. G. Rogers, M. O'Connor, T. M. Aamodt, \"Cache-Conscious Wavefront Scheduling\", MICRO-45, 2012",
+   "fact": "CCWS keeps a per-wavefront victim tag array (VTA) of L1D eviction tags so it can detect lost locality. Area accounting: \"The major source of area overhead to support CCWS comes from the victim tag array.\" With a 48-bit virtual address space, \"we require 40 bits for each tag entry in our VTA\". Per CACTI 5.3 the tag array \"would consume 0.026 mm2 per core at 55nm or 0.78 mm2 for the entire 30 core system. This represents 0.17% of GeForce GTX 285 area\". Additional costs left out of that estimate: \"Adding an additional 5-bits to each L1D cache line for the WID costs 160 bytes per core\"; \"32 lost-locality score values, each represented in 10 bits which are stored in a max heap\"; \"two counter registers, one for the number of instructions issued and another for the total VTA hit signals\". Table 3 configuration: VTA \"8-way\", \"16 entries per wavefront\", \"(512 total entries)\".",
+   "source": "Section 5.7 \"Area Estimation\" (p. 9); Table 3 (p. 7)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-077",
+   "kind": "PRIOR",
+   "work": "T. G. Rogers, M. O'Connor, T. M. Aamodt, \"Cache-Conscious Wavefront Scheduling\", MICRO-45, 2012",
+   "fact": "Figure 13 sweeps VTA size at 1, 2, 4, 8, 16, 32 and 512 entries per wavefront (EPW). Section 5.3 text: \"With a larger victim tag array the system is able to detect lost intra-wavefront locality occurring at further access distances.\" It continues \"However, if the VTA size is increased too much, the lost-locality detector's time sensitivity is diminished.\" It also says \"at the 512 entry design point, each wavefront has a VTA that can track as much data as the entire L1D\", and that \"The increase in detected lost-locality results in excessive wavefront constraining on some workloads.\" The selected point is \"the best-performing configuration with 16 entries per wavefront\". Section 5.1 says the evaluated CCWS configuration \"has been optimized to provide the highest performance per unit area. If the VTA cache is doubled in size, CCWS is able to slightly outperform Best-SWL on some workloads.\" It also notes \"a start-up cost associated with detecting the loss of locality and a cool-down cost to back off the wavefront throttling.\"",
+   "source": "Section 5.3 \"Sensitivity to Victim Tag Array Size\" (PDF pp. 7-8; proceedings pp. 78-79), Figure 13 (PDF p. 9; proceedings p. 80); Section 5.1 \"Performance\" (PDF p. 6; proceedings p. 77)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-078",
+   "kind": "PRIOR",
+   "work": "M. K. Qureshi, Y. N. Patt, \"Utility-Based Cache Partitioning\", High Performance Systems Group, The University of Texas at Austin, Technical Report TR-HPS-2006-009, September 25, 2006",
+   "fact": "Table 3, \"Storage Overhead of a UMON circuit with 32 Sets\": \"Size of each ATD entry (1 valid bit + 24-bit tag + 4-bit LRU) 29 bits\"; \"ATD overhead per sampled set (29 bits/way * 16 ways) 58 B\"; \"Total ATD overhead (32 sampled sets * 58 B/set) 1856 B\"; \"Overhead of hit counters (16 counters * 4B each) 64 B\"; \"Total UMON overhead (1856B + 64B) 1920 B\"; \"% increase in L2 area due to 1 UMON (1920B/1088kB) 0.17%\". Section 5.5 says Table 3 assumes \"a 40-bit physical address space\" and that \"Each UMON requires 1920B of storage overhead (less than 0.2% of the area of the baseline 1MB cache)\". It also gives \"UMON overhead of less than 1% with four cores\". It adds that \"The storage overhead of UMON can further be reduced by using partial tags in the ATD\", and that \"each UMON also contains an adder for incrementing the hit counters and a shifter to halve the hit counters after each partitioning interval\". The abstract describes the monitor as a \"hardware circuit that requires less than 2kB of storage\", and says that the information it collects \"is used by a partitioning algorithm to decide the amount of cache resources allocated to each application\".",
+   "source": "Section 5.5 \"Hardware Overhead of UCP\" and Table 3 (printed p. 14; PDF p. 16); Abstract (printed p. 1; PDF p. 3)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-079",
+   "kind": "PRIOR",
+   "work": "M. K. Qureshi, Y. N. Patt, \"Utility-Based Cache Partitioning\", Technical Report TR-HPS-2006-009, High Performance Systems Group, The University of Texas at Austin, September 25, 2006",
+   "fact": "Section 3.2 describes three utility-monitor (UMON) organizations. UMON-local \"can perform partitioning on a per-set basis\", but \"it requires a huge overhead because of the extra tag entry and hit counter for each line in the cache\". UMON-global \"reduces the number of hit counters required to implement UMON by a factor of number of sets in the cache. However, the number of tag entries required to implement UMON still remains equal to the number of lines in the cache.\" Section 3.3 (\"Reducing Storage Overhead Using DSS\"): \"If each tag entry is 4 bytes then the UMON overhead per cache line is 8 bytes for a two-core system and 16 bytes for a four-core system. Considering that the baseline cache is 64 byte in size, the overhead of UMON-global is still substantial.\" With Dynamic Set Sampling (DSS), \"the behavior of the cache can be approximated by sampling only a few sets\". Section 3.4 (\"Analytical Model for Dynamic Set Sampling\") uses Chebyshev's inequality for \"bounding the value of |u_s - u_g|\" (Figure 6, \"Bounds on Number of Sampled Sets\"). It states that \"as few as 32 sets are sufficient for UMON-DSS to approximate UMON-global\" and \"Unless stated otherwise, we use 32 sets for UMON-DSS.\" Section 5.4: \"Figure 10 compares the performance of four UCP configurations: the first samples 8 sets, the second samples 16 sets, the third is the default UCP configuration with 32 sampled sets, and the last is the UMON-global configuration which contains all the sets.\" Figure 10 caption: \"The performance of the workload galgel-twolf reduces if the number of sampled sets is reduced to 8.\"",
+   "source": "PDF page numbering (printed page numbers are 2 lower): Section 3.2 (PDF pp. 7-8); Section 3.3 and Figure 5 (PDF p. 8); Section 3.4 and Figure 6 (PDF pp. 9-10); Section 5.4 and the Figure 10 caption (PDF pp. 15-16)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-080",
+   "kind": "PRIOR",
+   "work": "O. Kayiran, N. C. Nachiappan, A. Jog, R. Ausavarungnirun, M. T. Kandemir, G. H. Loh, O. Mutlu, C. R. Das, \"Managing GPU Concurrency in Heterogeneous Architectures\", MICRO-47, 2014",
+   "fact": "Congestion metrics are collected \"at each memory partition separately\". A centralized unit, \"the CM-CPU logic\", \"periodically (with an interval of 1024 cycles)\" aggregates them and \"sends the modulation decision to the GPU cores\". The logic \"is placed next to the global CTA scheduler\", which \"has a dedicated connection to all the GPU cores\". It \"also needs to communicate with the memory partitions ... requiring dedicated connections with the memory partitions.\" Footnote 8: \"We chose an interval of 1024 cycles empirically (but we did not optimize the value). Such a small interval enables quick adaptation to fast fluctuations in memory and network congestion.\" Hardware overhead: each memory partition \"requires two 10-bit counters to sample the congestion metrics\", and the CTA scheduler \"requires two 13-bit counters and two adders\" plus \"two 13-bit registers to hold the congestion thresholds\". In total: \"16 bytes per GPU core, 3 bytes per memory partition, and 8 bytes for the CTA scheduler\". Footnote 13 on the per-core 99-bit table: \"There are nine entries in the table. Each entry requires 11 bits because it is incremented by two warp schedulers during a 1024-cycle interval.\"",
+   "source": "Section 4.1 \"CPU-Centric Concurrency Management (CM-CPU)\" and Figure 11 (p. 7), footnote 8; Section 5 \"Hardware Overhead\" paragraph (pp. 9-10), footnote 13",
+   "access": "full"
+  },
+  {
+   "eid": "W4-081",
+   "kind": "PRIOR",
+   "work": "NVIDIA, Nsight Compute \"Kernel Profiling Guide\" (vendor documentation, document version v2026.4.0, 2026)",
+   "fact": "Replay: kernels \"might need to be replayed one or more times, since not all metrics can be collected in a single pass\"; \"the number of metrics originating from hardware (HW) performance counters that the GPU can collect at the same time is limited\". Kernel Replay: \"all metrics requested for a specific kernel instance in NVIDIA Nsight Compute are grouped into one or more passes\". Overhead: \"collecting more metrics can significantly increase overhead by requiring more replay passes and increasing the total amount of memory that needs to be restored during replay\"; \"The overhead incurred by hardware metrics is very low. Software-patched metrics incur the highest overhead\". Warp Sampling: \"The tool selects the minimum interval for the device. On small devices, this can be every 32 cycles. On larger chips with more multiprocessors, this may be 2048 cycles.\" Profiler Metrics table: profiler__pmsampler_merged_samples = \"Number of samples merged per pass group during PM sampling due to HW back pressure while streaming results\"; smsp__pcsamp_dropped_bytes = \"Bytes dropped during statistical warp stall sampling due to backpressure\".",
+   "source": "Sec. 2.2.3 \"Replay\" (incl. \"Kernel Replay\" subheading), Sec. 2.2.6 \"Overhead\", Sec. 2.4.16 \"Profiler Metrics\" table, Sec. 2.5.2 \"Warp Sampling\" (under 2.5 \"Sampling\")",
+   "access": "full"
+  },
+  {
+   "eid": "W4-082",
+   "kind": "PRIOR",
+   "work": "NVIDIA, Nsight Compute Kernel Profiling Guide (vendor documentation), current online version",
+   "fact": "Overhead section: \"only a limited number of metrics can be collected in a single pass of the kernel execution\"; \"If more metrics are requested, the kernel launch is replayed multiple times\"; \"collecting more metrics can significantly increase overhead by requiring more replay passes\". Kernel Replay: the save-and-restore time \"increases the more memory is accessed, especially written, by a kernel\". PM Sampling, Counter Domains: \"There is a limited number of counters in each domain that can be collected concurrently in the same pass\". PM Sampling, Support: \"only those requiring a single pass can be collected\". Profiler metric profiler__pmsampler_merged_samples: \"Number of samples merged per pass group during PM sampling due to HW back pressure while streaming results\". Warp Sampling: \"On small devices, this can be every 32 cycles\"; \"On larger chips with more multiprocessors, this may be 2048 cycles.\"",
+   "source": "Sec. 2.2.3 Replay (Kernel Replay); Sec. 2.2.6 Overhead; Sec. 2.4.16 Profiler Metrics (profiler__pmsampler_merged_samples); Sec. 2.5.1 PM Sampling (Counter Domains, Support); Sec. 2.5.2 Warp Sampling",
+   "access": "full"
+  },
+  {
+   "eid": "W4-083",
+   "kind": "PRIOR",
+   "work": "NVIDIA, CUPTI documentation, \"2. Usage — Cupti\" (CUDA Profiling Tools Interface user guide), v2026.4.0, vendor documentation",
+   "fact": "PC Sampling configuration attributes: \"Valid values for the sampling periods are between 5 to 31 both inclusive\" (period sets the sampling interval to 2^samplingPeriod cycles). \"Low sampling period means a high sampling frequency which can result in dropping of samples.\" \"Very high sampling period can cause low sampling frequency and no sample generation.\" Hardware buffer size (default 512 MB): \"Less hardware buffer size with low sampling periods, can cause overflow and dropping of PC data.\" \"High hardware buffer size can impact application execution due to lower amount of device memory being available.\" Scratch buffer: \"Very small scratch buffer size can cause runtime overhead\". PC sampling continuous mode \"does not interrupt kernel execution and incurs minimal runtime overhead\". For the Profiling API, because of limited counter registers, multi-pass collection works by \"replaying the exact same set of GPU workloads multiple times\", each replay being a pass.",
+   "source": "Section 2.10 CUPTI PC Sampling API (introduction) and 2.10.1 Configuration Attributes table (Sampling period, Hardware buffer size, Scratch buffer size rows); Section 2.14.1 Multi Pass Collection under 2.14 CUPTI Profiling API",
+   "access": "full"
+  },
+  {
+   "eid": "W4-084",
+   "kind": "PRIOR",
+   "work": "NVIDIA, DCGM (Data Center GPU Manager) User Guide, Feature Overview (vendor documentation), latest version (page shows no doc version)",
+   "fact": "\"By default, DCGM provides the metrics at a sample rate of 1Hz (every 1000ms).\" \"Users can query the metrics at any configurable frequency (minimum is 100ms) from DCGM\". Multiplexing: \"Some metrics require multiple passes to be collected and therefore all metrics cannot be collected together.\" \"DCGM supports automatic multiplexing of metrics by statistically sampling the requested metrics and performing the groupings internally.\" Example: \"SM Activity | SM Occupancy cannot be collected together with Tensor Utilization on V100 but can be done on T4.\" \"A side-effect of multiplexing is that collection at higher frequencies will result in zeroes returned as DCGM attempts to\" group metrics together for collection. The intro also says DCGM gives \"device-level metrics at low performance overhead in a continuous manner\", with no overhead figure given.",
+   "source": "Profiling Metrics (intro); Profiling Metrics > Metrics (sample rate); Profiling Metrics > Multiplexing of Profiling Counters",
+   "access": "full"
+  },
+  {
+   "eid": "W4-085",
+   "kind": "PRIOR",
+   "work": "Intel, VTune Profiler User Guide 2025.4, 'Configure GPU Analysis from Command Line' (vendor documentation)",
+   "fact": "gpu-sampling-interval knob (gpu-hotspots, runss, runsa analysis types): \"Set the interval between GPU samples between 10 and 1000 microseconds.\" \"Default is 1000us. An interval of less than 100us is not recommended.\" The gpu-counters-mode value full-compute is described as: \"collect both overview and compute-basic metrics with the allow-multiple-runs option enabled\" \"to analyze all types of EUs array stalled/idle issues in the same view.\"",
+   "source": "Knob table under \"The following knobs are supported for GPU analysis:\": gpu-sampling-interval entry and gpu-counters-mode (full-compute) entry (text past character 100k of the page)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-086",
+   "kind": "PRIOR",
+   "work": "AMD, ROCProfiler 'rocprof' documentation, ROCm docs 5.7.0 (vendor documentation)",
+   "fact": "\"The number of counters which can be dumped by one run is limited by GPU HW by number of counter registers per block.\" Example list output: \"block GRBM has 2 counters\", \"block TCC has 4 counters\". \"To collect several metric groups a full application replay is used by defining several 'pmc:' lines in the input file.\"",
+   "source": "Sec. 2.1.1.2.2 HW limitations; Sec. 2.1.1.1 (--list-basic example output)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-087",
+   "kind": "PRIOR",
+   "work": "NVIDIA, 'NVIDIA Tesla V100 GPU Architecture: The World's Most Advanced Data Center GPU' (Volta whitepaper), WP-08608-001_v1.1, August 2017",
+   "fact": "Prior GPUs: \"The Pascal warp uses a single program counter shared amongst all 32 threads, combined with an active mask that specifies which threads of the warp are active at any given time.\" \"The Pascal SIMT execution model maximizes efficiency by reducing the quantity of resources required to track thread state\"; \"Tracking thread state in aggregate for the whole warp, however, means that when the execution pathway diverges, the threads which take different branches lose concurrency until they reconverge.\" Volta: \"It does this by maintaining execution state per thread, including a program counter and call stack\". \"Volta includes a schedule optimizer which determines how to group active threads from the same warp together into SIMT units.\" Block-diagram caption: \"Volta maintains per-thread scheduling resources such as program counter (PC) and call stack (S), while earlier architectures maintained these resources per warp.\"",
+   "source": "'Independent Thread Scheduling' section: 'Prior NVIDIA GPU SIMT Models' (printed p. 26, with Figure 20) and 'Volta SIMT Model' (printed p. 27, with Figure 21 'Volta Warp with Per-Thread Program Counter and Call Stack' and the unnumbered block-diagram caption). These are PDF pages 31-32 of 58.",
+   "access": "full"
+  },
+  {
+   "eid": "W4-088",
+   "kind": "PRIOR",
+   "work": "Jeon, Venkataraman, Phanishayee, Qian, Xiao, Yang, 'Analysis of Large-Scale Multi-Tenant GPU Clusters for DNN Training Workloads' (Microsoft Philly trace), USENIX ATC 2019",
+   "fact": "Sec. 2.4 lists three log sources the authors collected for their analysis pipeline: YARN scheduler logs, framework stdout/stderr logs, and logs from the \"Ganglia monitoring system that reports per-minute statistics on hardware usage on every server, including CPU, memory, network, GPU utilizations\". These were \"Combined with GPU allocation status in YARN scheduler logs\". Sec. 3.2: \"For each individual GPU, Ganglia [33] reports aggregate performance counters every minute, including utilization of processing cycles and memory, temperature, power usage, etc\". \"our current generation of GPUs only report coarse-grained utilization for processing cycles that can only be used to detect if any of the streaming multiprocessors (SMs) are being utilized [3]. They do not report what fraction of the SMs are being actually used within a single GPU. Therefore, our analysis presents an “upper bound” of actual effective SM utilization.\"",
+   "source": "Sec. 2.4 Data Collection and Analysis (PDF p.5, conference p.950); Sec. 3.2 GPU utilization (PDF p.7, conference p.952)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-089",
+   "kind": "PRIOR",
+   "work": "Sheinberg, Gupta, Li (Princeton University), 'Plenty of Room in the Middle: Revealing Opportunities on a GPU Cluster via Fine-Grained Monitoring', arXiv:2610.36329v1 [cs.AI] (preprint, no peer-reviewed venue listed), Oct 2026",
+   "fact": "Sec. 2.3: \"For our data collection, the sample period is configured to 100 ms, aligning with modern OS preemptive scheduling time slices.\" \"The local buffer size is configured to 600 samples to amortize the overhead of writing to DB\". \"On a host node with 4 GPUs, the sample loop takes about 800 microseconds\"; \"Every 60 seconds, the tool spends about 60 ms to write\" \"24k rows totaling 1 MB to DB\". Overhead is stated as \"≈0.9% on a single CPU core\"; \"The total DB storage is about 1.5 GB/day per node\"; \"The overhead on GPUs is negligible\". Sec. 6 Limitations, 'Sampling Rate': \"We used the highest sampling frequency, 10 Hz, offered by DCGM\". Abstract: \"previous monitoring efforts have operated at second- or minute-level frequencies\".",
+   "source": "Sec. 2.3 'Design, Implementation and Deployment' (under Sec. 2 'Monitoring Framework and Environment'); Sec. 6 Limitations, 'Sampling Rate' paragraph; abstract (arXiv HTML v1)",
+   "access": "full"
+  },
+  {
+   "eid": "W4-090",
+   "kind": "PRIOR",
+   "work": "Pedersen, Ahn, Migdal, Neale, Konyuchenko (NVIDIA), 'Instant GPU Efficiency Visibility at Fleet Scale', arXiv:2605.20799v1 [cs.DC] (preprint, no venue listed), 2026",
+   "fact": "Sec. IV-C: OFU is computed from tensor pipe activity, which the hardware averages over the collection window, and the SM clock, which is sampled at an instant. \"To quantify the impact on OFU, we collected both counters at 1-second intervals, the minimum supported by nvidia-smi dmon,\" \"over 3,000 seconds of sustained FP16 matrix multiplication on a GB200 GPU, then subsampled at coarser intervals (5–30 s)\". Deviation was measured against the 1-second baseline. \"Even at 30-second intervals (∼100 samples over a 50-minute window),\" \"the 95% confidence interval remains below ±0.22 percentage points\". \"At 5-second intervals the bound drops below ±0.07 percentage points.\" \"A practical constraint is that the DCGM hardware counter for tensor pipe activity averages over at most 30-second windows.\"",
+   "source": "Sec. IV-C \"SM Clock Sampling Noise\", Table I (\"Errors from clock frequency sampling rates\")",
+   "access": "full"
+  }
+ ]
+}
