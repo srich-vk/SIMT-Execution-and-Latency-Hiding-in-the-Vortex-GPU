@@ -87,6 +87,8 @@ run_line() { # worker_dir plan_line
       done
       cp "$stamp" "$log.stamp" 2>/dev/null
     fi
+    # gen_config.py crashing (e.g. python3 < 3.7 on PATH) makes common.mk silently replace CONFIGS
+    if grep -q -E 'gen_config.py|SyntaxError' "$log" && grep -q 'SyntaxError' "$log"; then st=CFGERR; echo "DRIVER: gen_config.py failed" >> "$log"; fi
     local nperf; nperf=$(grep -c '^PERF: instrs=' "$log")
     if [ $st = PASS ] && [ "$nperf" -eq 0 ]; then st=NOPERF; fi
     if [ $st = PASS ] && [ "$nperf" -gt 1 ] && [ "${ALLOW_MULTIPERF:-0}" != 1 ]; then st=MULTIPERF; fi
@@ -129,6 +131,6 @@ worker() { # id
 }
 
 [ "${JOIN_QUEUE:-0}" = 1 ] || rm -f "$CTR"   # JOIN_QUEUE=1: add workers to a running sweep of the same plan
-for i in $(seq 1 "$NW"); do worker "$i" & sleep 2; done
+for i in $(seq 1 "$NW"); do worker "$i" & sleep "${START_GAP:-2}"; done
 wait
 echo "SWEEP_DONE $(date) $PLAN" >> "$(dirname "$OUT")/progress.txt"

@@ -1,0 +1,6 @@
+exp,app,warps,threads,latency,issue_width,status,wall_s,cycles,instrs,ipc,idle_pct,occupancy,simt_util,stall_scrb_pct,stall_ibuf_pct,stall_opds_pct,stall_lsu_pct,load_lat,branches,divergent
+DMi,vecadd,4,4,0,1,PASS,29,380193,110608,0.291,71,4.0,4.0,32,0,0,0,29.44,12288,0
+DMi,vecadd,16,4,0,1,PASS,32,149849,110656,0.738,26,14.9,4.0,76,0,0,0,27.57,12288,0
+DMi,vecadd,32,16,0,1,PASS,35,37089,27776,0.749,25,29.3,16.0,97,0,0,0,51.11,3072,0
+DMi,vecadd,8,16,0,1,PASS,40,51288,27680,0.540,46,7.9,16.0,79,0,0,0,35.53,3072,0
+DMi,pathfinder,4,4,0,1,PASS,45,9563623,3018988,0.316,69,4.0,4.0,51,0,0,0,15.86,328062,1022

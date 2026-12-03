@@ -1,0 +1,2 @@
+L2c8x2E 8 2 0 1 relu cfg=-DVX_DBG_STALL_TIMEOUT=1000000,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=8;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2c8x2E 8 2 0 1 arith cfg=-DVX_DBG_STALL_TIMEOUT=1000000,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=8;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4

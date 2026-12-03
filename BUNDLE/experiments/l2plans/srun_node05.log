@@ -1,0 +1,2 @@
+/home/sricharan.v/warpscope/BUNDLE/experiments/run_node.sh: line 14: 2049226 Terminated              bash "$HERE/run_sweep2.sh" "$R/${NODE}_$v.txt" "$R/res_$v.csv" 14
+/home/sricharan.v/warpscope/BUNDLE/experiments/run_node.sh: line 14: 2049227 Terminated              bash "$HERE/run_sweep2.sh" "$R/${NODE}_$v.txt" "$R/res_$v.csv" 14

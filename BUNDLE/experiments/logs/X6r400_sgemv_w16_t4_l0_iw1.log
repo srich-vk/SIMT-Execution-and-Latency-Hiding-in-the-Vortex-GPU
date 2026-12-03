@@ -1,0 +1,35 @@
+DRIVER: exp=X6r400 app=sgemv W=16 T=4 lat=0 iw=1 opts=cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400 args=-m256 -n256 build=/scratch/sricharan.v/vortex/build_p07
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/regression/sgemv" runtime-simx > /dev/null
+Running: OPTS="-m256 -n256" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/regression/sgemv" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_p07/tests/regression/sgemv'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_p07/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_p07/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p07/sw/runtime/stub'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p07/sw/runtime/stub'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_p07/sw/runtime/simx DESTDIR=/scratch/sricharan.v/vortex/build_p07/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p07/sw/runtime/simx'
+DESTDIR=/scratch/sricharan.v/vortex/build_p07/sw/runtime make -C /scratch/sricharan.v/vortex/build_p07/sim/simx /scratch/sricharan.v/vortex/build_p07/sw/runtime/libsimx.so
+make[2]: Entering directory '/scratch/sricharan.v/vortex/build_p07/sim/simx'
+make[2]: Leaving directory '/scratch/sricharan.v/vortex/build_p07/sim/simx'
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p07/sw/runtime/simx'
+LD_LIBRARY_PATH=/scratch/sricharan.v/vortex/build_p07/sw/runtime:/scratch/sricharan.v/mamba/envs/vx/lib VORTEX_DRIVER=simx ./sgemv -m256 -n256
+Matrix dimensions: 256 x 256
+Opening device connection
+Allocating device memory
+Uploading matrix A
+Uploading vector x
+Loading kernel
+Launching kernel
+Downloading results
+Elapsed time: 414 ms
+Verifying results
+Cleaning up
+PERF: scheduler: idle=43%, occupancy=15.9 (99%), simt_util=4.0 (100%)
+PERF: stalls: fetch=0%, ibuf=1%, scrb=98%, opds=7%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=20%, lsu=49%, sfu=1%, fpu=30%
+PERF: branches: total=4352, divergent=0 (rate=0%)
+PERF: memory: ifetch_lat=6.10, load_lat=30.77, loads=132352, stores=256
+PERF: instrs=67904, cycles=118522, IPC=0.573
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_p07/tests/regression/sgemv'

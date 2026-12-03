@@ -1,0 +1,4 @@
+NODE_DONE node05 Thu Dec  3 07:57:40 IST 2026
+SWEEP_DONE Thu Dec  3 08:02:06 IST 2026 /scratch/sricharan.v/runs/node05/node05_def.txt
+SWEEP_DONE Thu Dec  3 08:05:23 IST 2026 /scratch/sricharan.v/runs/node05/node05_z.txt
+NODE_DONE node05 Thu Dec  3 08:05:23 IST 2026

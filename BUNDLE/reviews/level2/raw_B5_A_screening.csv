@@ -1,0 +1,32 @@
+title,url,stage,decision,reason
+GPUWattch: Enabling Energy Optimizations in GPGPUs (ISCA 2013),https://people.ece.ubc.ca/taylerh/doc/gpuwattch.isca2013.pdf,full text,include,Validated SIMT GPU power model with component breakdown and lane clock gating; 2 records
+An Integrated GPU Power and Performance Model (ISCA 2010),https://faculty.cc.gatech.edu/~hyesoon/hong_isca10.pdf,full text,include,"Measured/empirical per-component GPU power model (REG, FDS)"
+An Integrated GPU Power and Performance Model (typeset/scispace mirror),https://scispace.com/pdf/an-integrated-gpu-power-and-performance-model-bccugq0d2v.pdf,retrieval,exclude,Empty page returned; author copy used instead
+Energy-efficient Mechanisms for Managing Thread Context in Throughput Processors (ISCA 2011),https://www.cs.utexas.edu/~skeckler/pubs/RF_ISCA_11.pdf,full text,include,RF/operand-delivery energy and scheduler; pJ parameters
+A Hierarchical Thread Scheduler and Register File for Energy-efficient Throughput Processors (ACM TOCS),https://www.cs.virginia.edu/~skadron/Papers/gebhart_tocs.pdf,full text,include,Extended RF hierarchy; fetch/decode/schedule share
+GPUs and the Future of Parallel Computing (IEEE Micro 2011),https://research.nvidia.com/publication/2011-09_gpus-and-future-parallel-computing,full text,include (abstract only),"No full text found (NVIDIA page links only to IEEE Xplore; UT Austin publication list has no PDF); abstract-only record, no numbers"
+GPUs and the Future of Parallel Computing - AcaWiki summary,https://acawiki.org/GPUs_and_the_Future_of_Parallel_Computing,title/abstract,exclude,Secondary community summary
+Keckler echelon 2011 (LSU course mirror),https://www.ece.lsu.edu/koppel/gp/refs/Keckler-echelon-2011.pdf,retrieval,exclude,File exceeded 10 MB fetch limit; not retrieved
+Keckler/Dally keynote and SC slides (energy per flop figures),https://images.nvidia.com/events/sc15/pdfs/SC_15_Keckler_distribute.pdf,title/abstract,exclude,Slides seen only in search snippets; not retrieved; numbers not used
+Computing's Energy Problem (and what we can do about it) (ISSCC 2014),https://www.Gwern.net/doc/cs/hardware/2014-horowitz-2.pdf,full text,include,Energy per op vs instruction vs memory; SIMD amortization argument
+"Exploring the Tradeoffs between Programmability and Efficiency in Data-Parallel Accelerators (Maven, ISCA 2011)",https://www.csl.cornell.edu/~cbatten/pdfs/lee-maven-isca2011.pdf,full text,include,VLSI area and gate-level energy of MIMD/vector-SIMD/VT; 2 records
+Maven TOCS 2013 extended version,https://www.csl.cornell.edu/~cbatten/pdfs/lee-maven-tocs2013.pdf,title/abstract,exclude,Not retrieved (time); ISCA version used
+Vortex: Extending the RISC-V ISA for GPGPU and 3D-Graphics Research (MICRO 2021) - project site copy,https://vortex.cc.gatech.edu/publications/vortex_micro21_final.pdf,retrieval,exclude,HTTP 404; arXiv 2110.10857 used instead
+Vortex: Extending the RISC-V ISA for GPGPU and 3D-Graphics Research (arXiv 2110.10857),https://arxiv.org/pdf/2110.10857,full text,include,FPGA area vs warps/threads; ASIC port note
+Vortex: OpenCL Compatible RISC-V GPGPU (arXiv 2020),https://arxiv.org/pdf/2002.12151,full text,include,15 nm synthesis power/area vs warps x threads
+Scaling the Power Wall: A Path to Exascale (SC 2014),https://research.nvidia.com/sites/default/files/pubs/2014-11_Scaling-the-Power//villa.sc2014.pdf,full text,include,"Warp width 32 vs 4 temporal SIMT, scalarization, energy model"
+AccelWattch: A Power Modeling Framework for Modern GPUs (MICRO 2021),https://paragon.cs.northwestern.edu/papers/2021-MICRO-AccelWattch-Kandiah.pdf,full text,include,Modern GPU component breakdown; first-lane vs additional-lane power
+Spatz: Clustering Compact RISC-V-Based Vector Units to Maximize Computing Efficiency,https://arxiv.org/pdf/2309.10137,full text,include,Vector-side post-layout energy/area/power breakdown (CPU-class)
+"Spatz: A Compact Vector Processing Unit (earlier version, arXiv 2207.07970)",https://arxiv.org/pdf/2207.07970,title/abstract,exclude,Superseded by 2309.10137 (authors note numbers not comparable)
+Understanding Sources of Inefficiency in General-Purpose Chips (ISCA 2010),https://www.Gwern.net/doc/cs/hardware/2010-hameed.pdf,full text,include,CPU-class energy breakdown incl. SIMD extension
+Virgo: Cluster-level Matrix Unit Integration in GPUs (arXiv 2408.12073v2),https://arxiv.org/html/2408.12073v2,full text,include,Vortex-based SIMT core power breakdown in 16 nm; read via HTML (first ~100k chars)
+e-GPU: An Open-Source and Configurable RISC-V GPU for TinyAI (arXiv 2505.08421),https://arxiv.org/pdf/2505.08421,full text,include,Vortex-based compute unit area/leakage vs threads in 16 nm
+Verified Instruction-Level Energy Consumption Measurement for NVIDIA GPUs (CF 2020),https://arxiv.org/pdf/2002.07795,full text,exclude,"Compares GPU generations, not execution organizations or control-vs-datapath; Table I energies in mJ from subtraction method, no component breakdown"
+"Power-efficient computing for compute-intensive GPGPU applications (Gilani et al., HPCA 2013)",https://www.aminer.cn/pub/53e9991cb7602d970215b6c8/power-efficient-computing-for-compute-intensive-gpgpu-applications,title/abstract,exclude,"Full text not retrieved (no open PDF found); relevant to scalar unit, pass to B3"
+A Survey of Methods For Analyzing and Improving GPU Energy Efficiency (Mittal & Vetter),https://arxiv.org/pdf/1404.4629,title/abstract,exclude,Secondary survey; primary sources used
+"Understanding GPU Power: A Survey of Profiling, Modeling, and Simulation Methods",https://www.ornl.gov/publication/understanding-gpu-power-survey-profiling-modeling-and-simulation-methods,title/abstract,exclude,Secondary survey
+"Wattchmen: High Fidelity, Flexible GPU Energy Modeling (arXiv 2603.26435)",https://arxiv.org/pdf/2603.26435,title/abstract,exclude,Not retrieved (coordinator time limit); candidate for later round
+HINT: hardware-intent representation for LLM RTL generation (Vortex-derived VPU area),https://arxiv.org/pdf/2608.07625,title/abstract,exclude,Off-topic (LLM RTL generation); not retrieved
+G-GPU: A Fully-Automated Generator of GPU-like ASIC Accelerators,https://arxiv.org/pdf/2111.06166,title/abstract,exclude,"Not retrieved (time); generator paper, not Vortex"
+Modeling performance and power for energy-efficient GPGPU computing (Hong PhD thesis),https://core.ac.uk/download/16274008.pdf,title/abstract,exclude,Thesis duplicate of ISCA 2010 paper
+GPUWattch Energy Model Manual,https://gpgpu-sim.org/gpuwattch/,title/abstract,exclude,Tool documentation; paper used

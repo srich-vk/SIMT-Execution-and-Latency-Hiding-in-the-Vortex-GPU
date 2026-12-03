@@ -1,0 +1,2 @@
+exp,app,warps,threads,latency,issue_width,status,wall_s,cycles,instrs,ipc,idle_pct,occupancy,simt_util,stall_scrb_pct,stall_ibuf_pct,stall_opds_pct,stall_lsu_pct,load_lat,branches,divergent
+DMi,arith,16,4,0,1,PASS,54,4879167,3411469,0.699,30,15.9,4.0,100,0,5,0,30.84,393659,0

@@ -1,0 +1,3 @@
+exp,app,warps,threads,latency,issue_width,status,wall_s,cycles,instrs,ipc,idle_pct,occupancy,simt_util,stall_scrb_pct,stall_ibuf_pct,stall_opds_pct,stall_lsu_pct,load_lat,branches,divergent
+DMi,sgemm,4,4,0,1,PASS,24,806400,334864,0.415,58,4.0,4.0,22,0,3,0,14.10,13312,0
+DMi,mixfu,4,4,0,1,PASS,29,13896395,5800976,0.417,58,4.0,4.0,37,0,7,0,10.84,202752,0

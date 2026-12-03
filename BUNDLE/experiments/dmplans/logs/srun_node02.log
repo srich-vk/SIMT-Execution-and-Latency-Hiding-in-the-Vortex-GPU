@@ -1,0 +1,3 @@
+srun: Job step aborted: Waiting up to 32 seconds for job step to finish.
+slurmstepd: error: *** STEP 145909.0 ON node02 CANCELLED AT 2026-12-03T09:30:48 ***
+srun: error: node02: task 0: Terminated

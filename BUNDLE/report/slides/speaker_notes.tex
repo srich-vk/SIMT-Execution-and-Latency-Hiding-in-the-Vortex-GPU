@@ -1,0 +1,18 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% Speaker notes only: one page per slide, a small picture of the slide at the top, the notes below.
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{array}
+\setbeameroption{show only notes}
+\setbeamertemplate{note page}{%
+  \vspace{0.4em}\hspace{1em}\insertslideintonotes{0.18}\par\vspace{0.6em}%
+  \hspace*{1em}\begin{minipage}{0.88\paperwidth}\footnotesize\insertnote\end{minipage}}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamertemplate{itemize item}{\textbullet}
+\begin{document}
+\input{body}
+\end{document}

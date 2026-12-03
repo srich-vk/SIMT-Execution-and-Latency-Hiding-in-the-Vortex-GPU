@@ -1,0 +1,21 @@
+L2pbE 16 4 0 1 relu cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbE 16 4 0 1 vecadd cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbD 16 4 0 1 relu
+L2pbE 8 16 0 1 relu cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbD 16 4 0 1 vecadd
+L2pbE 8 16 0 1 vecadd cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbD 8 16 0 1 relu
+L2pbE 16 4 0 1 sgemmx,async_barrier cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbD 8 16 0 1 vecadd
+L2pbD 8 16 0 1 sgemmx,async_barrier,jacobi,raycast,mstress
+L2pbD 16 4 0 1 sgemmx,async_barrier,jacobi
+L2pbE 8 16 0 1 sgemmx,async_barrier,jacobi cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbE 16 4 0 1 dotproduct,madmax,dropout,mixfu,pathfinder,diverge cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbD 16 4 0 1 dotproduct,madmax,dropout,mixfu,pathfinder,diverge,sort,uniform_ld,diverge_large,sgemv,sgemm,diverge_loop
+L2pbE 8 16 0 1 dotproduct,madmax,dropout,mixfu,pathfinder,diverge,sort,uniform_ld,diverge_large,sgemv,sgemm,diverge_loop cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbE 16 4 0 1 mstress,arith,conv3 cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbD 16 4 0 1 raycast,mstress,arith,conv3
+L2pbE 8 16 0 1 raycast,mstress,arith,conv3 cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbE 16 4 0 1 jacobi,raycast cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2pbD 8 16 0 1 arith,conv3,dotproduct,madmax,dropout,mixfu,pathfinder,diverge,sort,uniform_ld,diverge_large,sgemv,sgemm,diverge_loop
+L2pbE 16 4 0 1 sort,uniform_ld,diverge_large,sgemv,sgemm,diverge_loop cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200

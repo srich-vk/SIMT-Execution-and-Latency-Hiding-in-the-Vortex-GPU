@@ -1,0 +1,21 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% Same slides, with the speaker notes on a second screen (right half of each page).
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage{array}
+\usepackage{pgfpages}
+\setbeameroption{show notes on second screen=right}
+\setbeamertemplate{note page}{\vspace{0.3em}\scriptsize\insertnote}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=black}
+\setbeamercolor{normal text}{fg=black}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{enumerate item}{fg=black}
+\setbeamerfont{frametitle}{size=\Large}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber\hspace{1em}\vspace{0.6em}}
+\begin{document}
+\input{body}
+\end{document}

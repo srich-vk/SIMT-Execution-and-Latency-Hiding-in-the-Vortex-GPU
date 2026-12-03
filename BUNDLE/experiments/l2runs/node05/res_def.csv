@@ -1,0 +1,2 @@
+exp,app,warps,threads,latency,issue_width,status,wall_s,cycles,instrs,ipc,idle_pct,occupancy,simt_util,stall_scrb_pct,stall_ibuf_pct,stall_opds_pct,stall_lsu_pct,load_lat,branches,divergent
+G0,vecadd,4,4,0,1,PASS,218,350980,110608,0.315,68,4.0,4.0,26,0,0,0,20.74,12288,0

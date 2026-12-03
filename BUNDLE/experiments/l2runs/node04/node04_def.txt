@@ -1,0 +1,35 @@
+G0 4 4 0 1 vecadd
+L2ln4E 16 32 0 1 vecadd cfg=-DVX_CFG_NUM_ALU_LANES=4,-DVX_CFG_NUM_FPU_LANES=4,-DVX_CFG_NUM_SFU_LANES=4,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2ln8E 16 32 0 1 relu cfg=-DVX_CFG_NUM_ALU_LANES=8,-DVX_CFG_NUM_FPU_LANES=8,-DVX_CFG_NUM_SFU_LANES=8,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2ln8D 16 32 0 1 relu cfg=-DVX_CFG_NUM_ALU_LANES=8,-DVX_CFG_NUM_FPU_LANES=8,-DVX_CFG_NUM_SFU_LANES=8
+M3r400 16 4 0 1 relu cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400
+L2c1x16E 8 16 0 1 relu cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=1;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2bE 8 16 0 1 relu cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2ln4D 8 32 0 1 ocl_cfd cfg=-DVX_CFG_NUM_ALU_LANES=4,-DVX_CFG_NUM_FPU_LANES=4,-DVX_CFG_NUM_SFU_LANES=4
+M3r400 32 16 0 1 relu cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400
+L2ln8E 16 32 0 1 ocl_cfd cfg=-DVX_CFG_NUM_ALU_LANES=8,-DVX_CFG_NUM_FPU_LANES=8,-DVX_CFG_NUM_SFU_LANES=8,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2c4x4E 8 4 0 1 arith,conv3,ocl_srad,ocl_hotspot,dotproduct,madmax,dropout,mixfu,ocl_bfs,pathfinder cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=4;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2bE 8 32 0 1 vecadd cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+M3r200 16 4 0 1 ocl_hotspot,dotproduct,madmax,dropout,mixfu,ocl_bfs,pathfinder cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2c2x8D 8 8 0 1 ocl_cfd,sgemmx,async_barrier,jacobi,raycast cores=2;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2ln8E 16 32 0 1 async_barrier,jacobi cfg=-DVX_CFG_NUM_ALU_LANES=8,-DVX_CFG_NUM_FPU_LANES=8,-DVX_CFG_NUM_SFU_LANES=8,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2bE 16 32 0 1 jacobi,raycast,mstress,arith,conv3,ocl_srad,ocl_hotspot cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+M3r1600 16 4 0 1 jacobi,raycast,mstress,arith,conv3,ocl_srad,ocl_hotspot cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=1600
+M3r400 16 4 0 1 mstress,arith,conv3,ocl_srad,ocl_hotspot,dotproduct cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400
+M3r400 32 16 0 1 vecadd cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400
+L2ln8D 8 32 0 1 jacobi,raycast,mstress cfg=-DVX_CFG_NUM_ALU_LANES=8,-DVX_CFG_NUM_FPU_LANES=8,-DVX_CFG_NUM_SFU_LANES=8
+L2c4x4E 8 4 0 1 async_barrier,jacobi,raycast,mstress cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=4;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2ln4D 8 32 0 1 ocl_bfs,pathfinder,ocl_pathfinder,diverge,sort cfg=-DVX_CFG_NUM_ALU_LANES=4,-DVX_CFG_NUM_FPU_LANES=4,-DVX_CFG_NUM_SFU_LANES=4
+L2ln4E 16 32 0 1 madmax,dropout,mixfu cfg=-DVX_CFG_NUM_ALU_LANES=4,-DVX_CFG_NUM_FPU_LANES=4,-DVX_CFG_NUM_SFU_LANES=4,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2bE 8 16 0 1 ocl_cfd,sgemmx,async_barrier cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2ln4D 8 32 0 1 mstress,arith cfg=-DVX_CFG_NUM_ALU_LANES=4,-DVX_CFG_NUM_FPU_LANES=4,-DVX_CFG_NUM_SFU_LANES=4
+M3r400 16 4 0 1 async_barrier,jacobi,raycast cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400
+L2c2x8D 8 8 0 1 vecadd cores=2;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2c8x2E 8 2 0 1 ocl_cfd,sgemmx cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=8;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2ln16D 16 32 0 1 dotproduct,madmax,dropout,mixfu,ocl_bfs,pathfinder,ocl_pathfinder,diverge,sort,uniform_ld,ocl_nw,diverge_large,sgemv,sgemm,diverge_loop cfg=-DVX_CFG_NUM_ALU_LANES=16,-DVX_CFG_NUM_FPU_LANES=16,-DVX_CFG_NUM_SFU_LANES=16
+L2ln4D 16 32 0 1 sgemmx cfg=-DVX_CFG_NUM_ALU_LANES=4,-DVX_CFG_NUM_FPU_LANES=4,-DVX_CFG_NUM_SFU_LANES=4
+L2ln8E 8 32 0 1 sgemmx cfg=-DVX_CFG_NUM_ALU_LANES=8,-DVX_CFG_NUM_FPU_LANES=8,-DVX_CFG_NUM_SFU_LANES=8,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2ln4D 8 32 0 1 jacobi cfg=-DVX_CFG_NUM_ALU_LANES=4,-DVX_CFG_NUM_FPU_LANES=4,-DVX_CFG_NUM_SFU_LANES=4
+L2ln4D 16 32 0 1 uniform_ld,ocl_nw,diverge_large,sgemv,sgemm,diverge_loop cfg=-DVX_CFG_NUM_ALU_LANES=4,-DVX_CFG_NUM_FPU_LANES=4,-DVX_CFG_NUM_SFU_LANES=4
+L2ln8E 8 32 0 1 diverge_large,sgemv,sgemm,diverge_loop cfg=-DVX_CFG_NUM_ALU_LANES=8,-DVX_CFG_NUM_FPU_LANES=8,-DVX_CFG_NUM_SFU_LANES=8,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200
+L2ln16E 16 32 0 1 ocl_nw,diverge_large,sgemv,sgemm,diverge_loop cfg=-DVX_CFG_NUM_ALU_LANES=16,-DVX_CFG_NUM_FPU_LANES=16,-DVX_CFG_NUM_SFU_LANES=16,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200

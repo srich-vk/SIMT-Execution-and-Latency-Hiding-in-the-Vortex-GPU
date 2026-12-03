@@ -1,0 +1,154 @@
+27 kernels x 15 configurations; types: {'B': 5, 'E': 3, 'A': 11, 'D': 4, 'C': 4}
+
+=== V1. Warp width at a fixed number of hardware threads (W x T = N): best width and lane utilization
+ N=32: best T per type: {'A': {8: 1, 16: 10}, 'B': {8: 4, 16: 1}, 'C': {4: 1, 16: 3}, 'D': {4: 1, 8: 2, 16: 1}, 'E': {8: 2, 16: 1}}
+ N=128: best T per type: {'A': {16: 3, 32: 8}, 'B': {32: 5}, 'C': {16: 3, 32: 1}, 'D': {16: 1, 32: 3}, 'E': {16: 2, 32: 1}}
+ N=512: best T per type: {'A': {16: 1, 32: 10}, 'B': {32: 5}, 'C': {32: 4}, 'D': {32: 4}, 'E': {16: 1, 32: 2}}
+ lane utilization (simt_util / T) at N=128, by width T = 4 / 8 / 16 / 32:
+   A conv3           util 100% 100% 100% 100%   cycles vs T=4: 1.00 0.55 0.36 0.27
+   A jacobi          util 100% 100% 100% 100%   cycles vs T=4: 1.00 0.51 0.29 0.28
+   A madmax          util 100% 100% 100% 100%   cycles vs T=4: 1.00 0.50 0.25 0.13
+   A mixfu           util 100% 100% 100% 100%   cycles vs T=4: 1.00 0.50 0.25 0.16
+   A ocl_hotspot     util  92%  88%  88%  44%   cycles vs T=4: 1.00 0.54 0.32 0.55
+   A ocl_pathfinder  util 100% 100%  99%  99%   cycles vs T=4: 1.00 0.54 0.32 0.25
+   A ocl_srad        util  98%  96%  95%  48%   cycles vs T=4: 1.00 0.52 0.30 0.50
+   A pathfinder      util 100% 100% 100%  99%   cycles vs T=4: 1.00 0.54 0.36 0.32
+   A sgemm           util 100% 100% 100% 100%   cycles vs T=4: 1.00 0.51 0.33 0.26
+   A sgemmx          util 100% 100% 100%  50%   cycles vs T=4: 1.00 0.50 0.26 0.36
+   A sort            util 100% 100% 100% 100%   cycles vs T=4: 1.00 0.50 0.25 0.16
+   B arith           util 100% 100% 100% 100%   cycles vs T=4: 1.00 0.72 0.44 0.39
+   B dropout         util  95%  95%  95%  95%   cycles vs T=4: 1.00 0.54 0.32 0.28
+   B relu            util 100% 100% 100% 100%   cycles vs T=4: 1.00 0.55 0.36 0.34
+   B sgemv           util 100% 100% 100% 100%   cycles vs T=4: 1.00 0.83 0.75 0.68
+   B vecadd          util 100% 100% 100% 100%   cycles vs T=4: 1.00 0.54 0.34 0.33
+   C mstress         util 100% 100% 100% 100%   cycles vs T=4: 1.00 1.06 0.87 0.95
+   C ocl_bfs         util  82%  72%  64%  32%   cycles vs T=4: 1.00 0.58 0.47 0.84
+   C ocl_cfd         util  72%  66%  63%  32%   cycles vs T=4: 1.00 0.55 0.30 0.40
+   C uniform_ld      util  75%  72%  72%  72%   cycles vs T=4: 1.00 0.50 0.25 0.19
+   D diverge         util 100% 100%  99%  99%   cycles vs T=4: 1.00 0.50 0.27 0.24
+   D diverge_large   util  62%  60%  59%  59%   cycles vs T=4: 1.00 0.52 0.30 0.27
+   D diverge_loop    util  72%  74%  73%  73%   cycles vs T=4: 1.00 0.55 0.35 0.33
+   D raycast         util  68%  55%  43%  30%   cycles vs T=4: 1.00 0.67 0.62 0.83
+   E async_barrier   util 100%  99%  98%  49%   cycles vs T=4: 1.00 0.50 0.28 0.49
+   E dotproduct      util 100%  99%  96%  91%   cycles vs T=4: 1.00 0.59 0.48 0.45
+   E ocl_nw          util  95%  90%  81%  40%   cycles vs T=4: 1.00 0.68 0.56 0.71
+
+=== V2. Warps needed to saturate (cycles within 5% of the best over warps 1..32, 4 threads) vs added latency
+ vecadd      lat+0: sat 32 warps (load_lat 18) | lat+100: sat 32 warps (load_lat 45) | lat+200: sat 32 warps (load_lat 76) | lat+400: sat 32 warps (load_lat 146)
+ sgemm       lat+0: sat 16 warps (load_lat 19) | lat+100: sat 16 warps (load_lat 27) | lat+200: sat 32 warps (load_lat 43) | lat+400: sat 32 warps (load_lat 90)
+ sgemv       lat+0: sat  8 warps (load_lat 30) | lat+100: sat 16 warps (load_lat 41) | lat+200: sat 16 warps (load_lat 56) | lat+400: sat 32 warps (load_lat 89)
+ conv3       lat+0: sat 16 warps (load_lat 21) | lat+100: sat 16 warps (load_lat 24) | lat+200: sat 16 warps (load_lat 28) | lat+400: sat 32 warps (load_lat 42)
+ mstress     lat+0: sat  8 warps (load_lat 92) | lat+100: sat 32 warps (load_lat 174) | lat+200: sat 32 warps (load_lat 244) | lat+400: sat 32 warps (load_lat 425)
+ chase.cold  lat+0: sat  1 warps (load_lat 47) | lat+100: sat  1 warps (load_lat 147) | lat+200: sat  1 warps (load_lat 247) | lat+400: sat  1 warps (load_lat 447)
+
+=== L4a. Feature vector per kernel at 16 warps x 4 threads (counters from --perf=4/7 runs)
+ I = FP thread-ops per DRAM byte; S = best speedup over 1x16 within the grid (achieved parallelism);
+ d = lane loss at 16-wide warps; r = dcache miss rate; s = SFU-class share (barriers, warp control)
+   A conv3           I=    1.27  S=11.90  d=  0%  r=  3%  s= 13%
+   A jacobi          I=    0.06  S=14.99  d=  0%  r=  7%  s= 16%
+   A madmax          I=  996.49  S= 6.48  d=  0%  r=  9%  s=  0%
+   A mixfu           I=  241.71  S=10.05  d=  0%  r=  9%  s=  4%
+   A ocl_hotspot     I=    1.50  S= 8.07  d= 12%  r=  1%  s= 10%
+   A ocl_pathfinder  I=    0.00  S=13.66  d=  1%  r=  3%  s= 12%
+   A ocl_srad        I=    0.63  S= 7.27  d=  5%  r=  4%  s= 11%
+   A pathfinder      I=    0.00  S=14.81  d=  0%  r= 11%  s= 28%
+   A sgemm           I=    2.22  S=11.15  d=  0%  r=  2%  s=  3%
+   A sgemmx          I=    1.97  S= 5.03  d=  0%  r= 20%  s=  2%
+   A sort            I=    0.00  S= 9.75  d=  0%  r=  0%  s=  0%
+   B arith           I=    0.00  S= 5.70  d=  0%  r= 12%  s=  0%
+   B dropout         I=    0.73  S=15.65  d=  5%  r= 11%  s= 21%
+   B relu            I=    0.39  S=19.16  d=  0%  r= 18%  s= 35%
+   B sgemv           I=    0.30  S= 2.65  d=  0%  r= 12%  s=  1%
+   B vecadd          I=    0.09  S=18.40  d=  0%  r= 19%  s= 33%
+   C mstress         I=    0.00  S= 1.45  d=  0%  r= 71%  s=  0%
+   C ocl_bfs         I=    0.00  S= 9.12  d= 34%  r=  4%  s= 21%
+   C ocl_cfd         I=    0.26  S= 4.94  d= 36%  r= 26%  s=  6%
+   C uniform_ld      I=    0.00  S=11.43  d= 28%  r= 25%  s=  8%
+   D diverge         I=    0.00  S=14.30  d=  1%  r=  0%  s=  0%
+   D diverge_large   I=    0.00  S=15.77  d= 41%  r=  2%  s= 18%
+   D diverge_loop    I=    0.99  S=19.12  d= 27%  r= 15%  s= 19%
+   D raycast         I=    0.59  S=12.73  d= 57%  r= 19%  s= 20%
+   E async_barrier   I=    2.40  S= 7.53  d=  3%  r=  7%  s=  5%
+   E dotproduct      I=    0.53  S=14.78  d=  2%  r= 15%  s= 33%
+   E ocl_nw          I=    0.00  S= 5.34  d= 19%  r= 13%  s= 13%
+
+=== L4b. Model cycles(W,T) = max( a/(T*u_T), b, c/(W*T) ), fitted per kernel on the E1 grid
+ u_T = lane utilization at width T, taken from the other configurations with the same T (no leakage).
+ leave-one-configuration-out error, 405 predictions: median 4.1%, 90th pct 20.4%, max 97.5%
+ binding term at 16x16, by type: {('A', 'bandwidth/fixed'): 1, ('A', 'issue/lanes'): 10, ('B', 'bandwidth/fixed'): 2, ('B', 'issue/lanes'): 3, ('C', 'bandwidth/fixed'): 2, ('C', 'issue/lanes'): 2, ('D', 'bandwidth/fixed'): 1, ('D', 'issue/lanes'): 3, ('E', 'bandwidth/fixed'): 2, ('E', 'issue/lanes'): 1}
+ out of sample, memory data rate 200/400/1600 (162 runs): median error 4.6%, 90th pct 109.1%; worst [('352%', 'ocl_srad', 200, '32x16'), ('357%', 'raycast', 200, '32x16'), ('369%', 'async_barrier', 200, '32x16')]
+ out of sample, 32-thread warps on 16/8/4 lanes (adds a lane-throughput ceiling, no refit) (81 runs): median error 26.1%, 90th pct 64.1%; worst [('75%', 'madmax', 8), ('77%', 'diverge', 4), ('80%', 'madmax', 4)]
+
+=== L4c. General-purpose vs application-specific design (regret over the measured grid)
+ area proxy (FPGA LUTs, Vortex MICRO'21 Table 3, 5 points): LUT ~ 7684 + 3312*T + 113*W*T (fit error 6%; extrapolated beyond T=8, W*T=32)
+
+ [edge (T<=8, W*T<=64)]  candidate configurations: 5
+   best for GP (A-E equal)      : 16w x  4t  score 0.917   (runner-up 4x8 0.890)
+   best for ML (A,B)            :  4w x  8t  score 0.951   (runner-up 16x4 0.899)
+   best for graphics (D,B,A)    : 16w x  4t  score 0.930   (runner-up 4x8 0.904)
+   best for scientific (A,B,E)  :  4w x  8t  score 0.927   (runner-up 16x4 0.917)
+   GP design 16x4: per-kernel loss vs each kernel's own best: median 1.00x, 90th pct 1.59x, worst 1.99x (madmax)
+   GP score bootstrap 95% CI (resampling kernels within types): [0.835, 0.946]
+   Wilcoxon 16x4 vs runner-up 4x8: n=27, W+=187, z=-0.05, two-sided p=0.962
+   argmax under 2000 random type weightings: {'16x4': '77%', '4x8': '23%'}
+   ML (A,B)            : cost of generality 1.057x (GP design on this domain); cost of specialization on the GP mix 1.030x; domain design on other domains (fraction of their best): {'graphics (D,B,A)': 0.97, 'scientific (A,B,E)': 1.0}
+   graphics (D,B,A)    : cost of generality 1.000x (GP design on this domain); cost of specialization on the GP mix 1.000x; domain design on other domains (fraction of their best): {'ML (A,B)': 0.95, 'scientific (A,B,E)': 0.99}
+   scientific (A,B,E)  : cost of generality 1.011x (GP design on this domain); cost of specialization on the GP mix 1.030x; domain design on other domains (fraction of their best): {'ML (A,B)': 1.0, 'graphics (D,B,A)': 0.97}
+
+ [datacenter (all 15)]  candidate configurations: 15
+   best for GP (A-E equal)      : 16w x 32t  score 0.981   (runner-up 32x16 0.673)
+   best for ML (A,B)            : 16w x 32t  score 0.987   (runner-up 32x16 0.632)
+   best for graphics (D,B,A)    : 16w x 32t  score 0.992   (runner-up 32x16 0.607)
+   best for scientific (A,B,E)  : 16w x 32t  score 0.991   (runner-up 32x16 0.675)
+   GP design 16x32: per-kernel loss vs each kernel's own best: median 1.00x, 90th pct 1.02x, worst 1.31x (mstress)
+   GP score bootstrap 95% CI (resampling kernels within types): [0.964, 1.000]
+   Wilcoxon 16x32 vs runner-up 32x16: n=27, W+=373, z=4.42, two-sided p=0.000
+   argmax under 2000 random type weightings: {'16x32': '100%'}
+   ML (A,B)            : cost of generality 1.000x (GP design on this domain); cost of specialization on the GP mix 1.000x; domain design on other domains (fraction of their best): {'graphics (D,B,A)': 1.0, 'scientific (A,B,E)': 1.0}
+   graphics (D,B,A)    : cost of generality 1.000x (GP design on this domain); cost of specialization on the GP mix 1.000x; domain design on other domains (fraction of their best): {'ML (A,B)': 1.0, 'scientific (A,B,E)': 1.0}
+   scientific (A,B,E)  : cost of generality 1.000x (GP design on this domain); cost of specialization on the GP mix 1.000x; domain design on other domains (fraction of their best): {'ML (A,B)': 1.0, 'graphics (D,B,A)': 1.0}
+
+ [datacenter, perf per area]  candidate configurations: 15
+   best for GP (A-E equal)      : 16w x  8t  score 0.831   (runner-up 8x16 0.823)
+   best for ML (A,B)            :  8w x 16t  score 0.879   (runner-up 16x8 0.842)
+   best for graphics (D,B,A)    :  8w x 16t  score 0.873   (runner-up 16x8 0.856)
+   best for scientific (A,B,E)  :  8w x 16t  score 0.870   (runner-up 16x8 0.866)
+   GP design 16x8: per-kernel loss vs each kernel's own best: median 1.12x, 90th pct 1.51x, worst 2.77x (mstress)
+   GP score bootstrap 95% CI (resampling kernels within types): [0.776, 0.891]
+   Wilcoxon 16x8 vs runner-up 8x16: n=27, W+=146, z=-1.03, two-sided p=0.302
+   argmax under 2000 random type weightings: {'16x8': '39%', '8x16': '28%', '8x4': '27%', '16x4': '6%'}
+   ML (A,B)            : cost of generality 1.043x (GP design on this domain); cost of specialization on the GP mix 1.009x; domain design on other domains (fraction of their best): {'graphics (D,B,A)': 1.0, 'scientific (A,B,E)': 1.0}
+   graphics (D,B,A)    : cost of generality 1.021x (GP design on this domain); cost of specialization on the GP mix 1.009x; domain design on other domains (fraction of their best): {'ML (A,B)': 1.0, 'scientific (A,B,E)': 1.0}
+   scientific (A,B,E)  : cost of generality 1.005x (GP design on this domain); cost of specialization on the GP mix 1.009x; domain design on other domains (fraction of their best): {'ML (A,B)': 1.0, 'graphics (D,B,A)': 1.0}
+
+=== L5. What limits each kernel (counter signatures at 32w x 16t, the largest configuration), and the cause
+ rules: occupancy < 70% -> not enough work (inherent or implementation); lane util < 60% with divergent branches -> divergence;
+        lane util < 60% without divergence -> work-group/size shape (implementation); cycles rising from 16x4 to 32x4 with
+        dcache miss rate rising -> interference; idle > 30% at full occupancy -> latency or a structure limit; else issue-bound
+   A conv3           occ 100% util 100% idle  37% div   0% miss 4x4/16x4/32x16   3%/  3%/ 10%  -> latency or a structure limit
+   A jacobi          occ  99% util 100% idle  30% div   0% miss 4x4/16x4/32x16   1%/  7%/ 72%  -> issue-bound (enough parallelism)
+   A madmax          occ 100% util 100% idle  77% div   0% miss 4x4/16x4/32x16   9%/  9%/ 38%  -> latency or a structure limit
+   A mixfu           occ 100% util 100% idle  47% div   0% miss 4x4/16x4/32x16   9%/  9%/ 26%  -> latency or a structure limit
+   A ocl_hotspot     occ  99% util  88% idle  25% div  11% miss 4x4/16x4/32x16   0%/  1%/ 37%  -> issue-bound (enough parallelism)
+   A ocl_pathfinder  occ 100% util 100% idle  32% div   1% miss 4x4/16x4/32x16   3%/  3%/ 27%  -> latency or a structure limit
+   A ocl_srad        occ  98% util  95% idle  32% div   5% miss 4x4/16x4/32x16   6%/  4%/ 39%  -> latency or a structure limit
+   A pathfinder      occ  88% util 100% idle  33% div   1% miss 4x4/16x4/32x16  12%/ 11%/ 30%  -> latency or a structure limit
+   A sgemm           occ  95% util 100% idle  30% div   0% miss 4x4/16x4/32x16   7%/  2%/ 13%  -> issue-bound (enough parallelism)
+   A sgemmx          occ 100% util 100% idle  59% div   0% miss 4x4/16x4/32x16  22%/ 20%/ 14%  -> latency or a structure limit
+   A sort            occ 100% util 100% idle  50% div   0% miss 4x4/16x4/32x16   0%/  0%/  0%  -> latency or a structure limit
+   B arith           occ 100% util 100% idle  59% div   0% miss 4x4/16x4/32x16  11%/ 12%/ 38%  -> latency or a structure limit
+   B dropout         occ  92% util  95% idle  26% div  20% miss 4x4/16x4/32x16  13%/ 11%/ 39%  -> issue-bound (enough parallelism)
+   B relu            occ  89% util 100% idle  19% div   0% miss 4x4/16x4/32x16  28%/ 18%/ 50%  -> issue-bound (enough parallelism)
+   B sgemv           occ  49% util 100% idle  80% div   0% miss 4x4/16x4/32x16  11%/ 12%/ 59%  -> not enough work (occupancy)
+   B vecadd          occ  89% util 100% idle  25% div   0% miss 4x4/16x4/32x16  34%/ 19%/ 56%  -> issue-bound (enough parallelism)
+   C mstress         occ  99% util 100% idle  83% div   0% miss 4x4/16x4/32x16  15%/ 71%/ 97%  -> interference (more warps -> more misses, slower)
+   C ocl_bfs         occ  97% util  68% idle  23% div   7% miss 4x4/16x4/32x16   4%/  4%/ 20%  -> issue-bound (enough parallelism)
+   C ocl_cfd         occ  99% util  64% idle  61% div  14% miss 4x4/16x4/32x16  26%/ 26%/ 67%  -> latency or a structure limit
+   C uniform_ld      occ 100% util  72% idle  43% div  33% miss 4x4/16x4/32x16  23%/ 25%/ 82%  -> latency or a structure limit
+   D diverge         occ  96% util  99% idle  38% div   0% miss 4x4/16x4/32x16   0%/  0%/  0%  -> latency or a structure limit
+   D diverge_large   occ  99% util  59% idle  36% div  25% miss 4x4/16x4/32x16   1%/  2%/ 59%  -> divergence
+   D diverge_loop    occ  95% util  74% idle  21% div   9% miss 4x4/16x4/32x16  27%/ 15%/ 38%  -> issue-bound (enough parallelism)
+   D raycast         occ  92% util  43% idle  24% div  21% miss 4x4/16x4/32x16   5%/ 19%/ 51%  -> divergence
+   E async_barrier   occ 100% util  98% idle  37% div   0% miss 4x4/16x4/32x16  14%/  7%/ 26%  -> latency or a structure limit
+   E dotproduct      occ 100% util  99% idle  27% div   1% miss 4x4/16x4/32x16  25%/ 15%/ 51%  -> issue-bound (enough parallelism)
+   E ocl_nw          occ  27% util  81% idle  59% div  12% miss 4x4/16x4/32x16  11%/ 13%/ 28%  -> not enough work (occupancy)

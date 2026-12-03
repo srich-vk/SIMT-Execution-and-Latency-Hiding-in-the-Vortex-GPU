@@ -1,0 +1,5 @@
+DRIVER: exp=L2pzbD app=mixfu W=8 T=16 lat=0 iw=1 opts= args=-n64 -i192 build=/scratch/sricharan.v/vortex/build_zb04
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE" make -C "./ci/../tests/regression/mixfu" runtime-simx > /dev/null
+make[1]: *** [Makefile:38: /scratch/sricharan.v/vortex/build_zb04/sw/runtime/libsimx.so] Terminated
+make: *** [../common.mk:241: runtime-simx] Terminated

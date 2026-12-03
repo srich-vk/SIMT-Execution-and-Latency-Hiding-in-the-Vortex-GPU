@@ -1,0 +1,53 @@
+DRIVER: exp=L2c4x4E app=ocl_hotspot W=8 T=4 lat=0 iw=1 opts=cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=4;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4 args=-r 64 -c 64 -y 1 -i 4 -b 4 build=/scratch/sricharan.v/vortex/build_w11
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE" make -C "./ci/../tests/opencl/hotspot" runtime-simx > /dev/null
+Running: OPTS="-r 64 -c 64 -y 1 -i 4 -b 4" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE" make -C "./ci/../tests/opencl/hotspot" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_w11/tests/opencl/hotspot'
+g++ -std=c++17 -Wall -Wextra -Wfatal-errors -Werror -pthread -I/scratch/sricharan.v/tools/pocl/include -DCL_TARGET_OPENCL_VERSION=120 -DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE -O2 -DNDEBUG -c /scratch/sricharan.v/vortex/tests/opencl/hotspot/main.cc -o main.cc.o
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE"    make -C /scratch/sricharan.v/vortex/build_w11/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_w11/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_w11/sw/runtime/stub'
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_w11/sw/runtime/stub'
+g++ -std=c++17 -Wall -Wextra -Wfatal-errors -Werror -pthread -I/scratch/sricharan.v/tools/pocl/include -DCL_TARGET_OPENCL_VERSION=120 -DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE -O2 -DNDEBUG main.cc.o -Wl,-rpath,/scratch/sricharan.v/tools/llvm-vortex/lib -L/scratch/sricharan.v/vortex/build_w11/sw/runtime -lvortex -L/scratch/sricharan.v/mamba/envs/vx/lib -lOpenCL -o hotspot
+cp /scratch/sricharan.v/vortex/tests/opencl/hotspot/kernel.cl kernel.cl
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE"    make -C /scratch/sricharan.v/vortex/build_w11/sw/runtime/simx DESTDIR=/scratch/sricharan.v/vortex/build_w11/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_w11/sw/runtime/simx'
+DESTDIR=/scratch/sricharan.v/vortex/build_w11/sw/runtime make -C /scratch/sricharan.v/vortex/build_w11/sim/simx /scratch/sricharan.v/vortex/build_w11/sw/runtime/libsimx.so
+make[2]: Entering directory '/scratch/sricharan.v/vortex/build_w11/sim/simx'
+make[2]: Leaving directory '/scratch/sricharan.v/vortex/build_w11/sim/simx'
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_w11/sw/runtime/simx'
+LD_LIBRARY_PATH=/scratch/sricharan.v/mamba/envs/vx/lib:/scratch/sricharan.v/tools/pocl/lib:/scratch/sricharan.v/vortex/build_w11/sw/runtime:/scratch/sricharan.v/tools/llvm-vortex/lib:/scratch/sricharan.v/mamba/envs/vx/lib POCL_VORTEX_XLEN=32 LLVM_PREFIX=/scratch/sricharan.v/tools/llvm-vortex POCL_VORTEX_BINTOOL="OBJCOPY=/scratch/sricharan.v/tools/llvm-vortex/bin/llvm-objcopy /scratch/sricharan.v/vortex/sw/kernel/scripts/vxbin.py" POCL_VORTEX_CFLAGS="-march=rv32imaf -mabi=ilp32f --target=riscv32-unknown-elf -O3 -mcmodel=medany --sysroot=/scratch/sricharan.v/tools/riscv32-gnu-toolchain/riscv32-unknown-elf --gcc-toolchain=/scratch/sricharan.v/tools/riscv32-gnu-toolchain -fno-rtti -fno-exceptions -nostartfiles -nostdlib -fdata-sections -ffunction-sections -I/scratch/sricharan.v/vortex/build_w11/sw -I/scratch/sricharan.v/vortex/build_w11/hw -I/scratch/sricharan.v/vortex/sw/kernel/include -DVX_CFG_XLEN=32 -DVX_CFG_XLEN_32 -DNDEBUG -DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE -DVX_CFG_NUM_CORES=4 -DVX_CFG_L2_ENABLE -D__VORTEX__ -Xclang -target-feature -Xclang +xvortex -Xclang -target-feature -Xclang +zicond -mllvm -disable-loop-idiom-all	 -Wall -Wextra -Wfatal-errors -Werror" POCL_VORTEX_LDFLAGS="-fuse-ld=lld -Wl,-z,norelro -Wl,-Bstatic,--gc-sections,-T/scratch/sricharan.v/vortex/sw/kernel/scripts/link32.ld,--defsym=STARTUP_ADDR=0x80000000 /scratch/sricharan.v/vortex/build_w11/sw/kernel/libvortex2.a -L/scratch/sricharan.v/tools/libc32/lib -lm -lc /scratch/sricharan.v/tools/libcrt32/lib/baremetal/libclang_rt.builtins-riscv32.a" OCL_ICD_VENDORS=/scratch/sricharan.v/tools/pocl/etc/OpenCL/vendors VORTEX_DRIVER=simx ./hotspot -r 64 -c 64 -y 1 -i 4 -b 4
+HotSpot: rows=64 cols=64 pyramid_height=1 iterations=4 block_size=4
+Elapsed time: 18720 ms
+PERF: core0: scheduler: idle=44%, occupancy=8.0 (100%), simt_util=3.7 (94%)
+PERF: core0: stalls: fetch=0%, ibuf=0%, scrb=73%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core0: inst_mix: alu=61%, lsu=26%, sfu=10%, fpu=4%
+PERF: core0: branches: total=111051, divergent=8507 (rate=8%)
+PERF: core0: memory: ifetch_lat=6.01, load_lat=11.90, loads=736549, stores=399810
+PERF: core0: instrs=1186461, cycles=2104081, IPC=0.564
+PERF: core1: scheduler: idle=44%, occupancy=8.0 (100%), simt_util=3.7 (94%)
+PERF: core1: stalls: fetch=0%, ibuf=0%, scrb=73%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core1: inst_mix: alu=61%, lsu=26%, sfu=10%, fpu=4%
+PERF: core1: branches: total=111599, divergent=8456 (rate=8%)
+PERF: core1: memory: ifetch_lat=6.01, load_lat=11.90, loads=741264, stores=402312
+PERF: core1: instrs=1193135, cycles=2109885, IPC=0.565
+PERF: core2: scheduler: idle=44%, occupancy=8.0 (100%), simt_util=3.7 (94%)
+PERF: core2: stalls: fetch=0%, ibuf=0%, scrb=73%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core2: inst_mix: alu=61%, lsu=26%, sfu=10%, fpu=4%
+PERF: core2: branches: total=111325, divergent=8380 (rate=8%)
+PERF: core2: memory: ifetch_lat=6.01, load_lat=11.93, loads=740184, stores=401672
+PERF: core2: instrs=1190754, cycles=2106730, IPC=0.565
+PERF: core3: scheduler: idle=44%, occupancy=8.0 (100%), simt_util=3.7 (94%)
+PERF: core3: stalls: fetch=0%, ibuf=0%, scrb=73%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: core3: inst_mix: alu=61%, lsu=26%, sfu=10%, fpu=4%
+PERF: core3: branches: total=111577, divergent=8433 (rate=8%)
+PERF: core3: memory: ifetch_lat=6.01, load_lat=11.91, loads=741443, stores=402382
+PERF: core3: instrs=1193138, cycles=2110488, IPC=0.565
+PERF: scheduler: idle=44%, occupancy=8.0 (100%), simt_util=3.7 (94%)
+PERF: stalls: fetch=0%, ibuf=0%, scrb=73%, opds=1%, alu=0%, lsu=0%, sfu=0%, fpu=0%
+PERF: inst_mix: alu=61%, lsu=26%, sfu=10%, fpu=4%
+PERF: branches: total=445552, divergent=33776 (rate=8%)
+PERF: memory: ifetch_lat=6.01, load_lat=11.91, loads=2959440, stores=1606176
+PERF: instrs=4763488, cycles=2110488, IPC=2.257
+PASSED!
+make: Leaving directory '/scratch/sricharan.v/vortex/build_w11/tests/opencl/hotspot'

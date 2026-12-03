@@ -1,0 +1,32 @@
+title,url,stage,decision,reason
+"Exploring the tradeoffs between programmability and efficiency in data-parallel accelerators (Maven, ISCA 2011)",https://www.csl.cornell.edu/~cbatten/pdfs/lee-maven-isca2011.pdf,full text,include,Seed; full VLSI comparison MIMD/vector-SIMD/VT; 4 records (SIMT side analytical via TOCS)
+"Exploring the Tradeoffs ... (Maven, ACM TOCS 2013)",https://www.csl.cornell.edu/~cbatten/pdfs/lee-maven-tocs2013.pdf,full text,include,Extended version; used for SIMT analytical claim and uT-vs-vector memory quote where glyphs survive
+"Efficient VLSI Implementations of Vector-Thread Architectures (Lee MS thesis, EECS-2011-129)",https://www2.eecs.berkeley.edu/Pubs/TechRpts/2011/EECS-2011-129.pdf,full text,exclude,Duplicate of ISCA 2011 results; no SIMT implementation
+Threads or Vectors? Evaluating SPMD and Vector Accelerators for Resource Constrained RISC-V Architectures (CF 2026),https://pulp-platform.org/docs/cf2026/Amirhossein_Kiamarzi_CF26r.pdf,full text (slides),include,Seed; only slide deck retrievable; paper not found
+Ventus: A High-performance Open-source GPGPU Based on RISC-V and Its Vector Extension (ICCD 2024),https://raw.githubusercontent.com/THU-DSP-LAB/ventus-gpgpu/master/docs/ICCD2024_Ventus_Presentation.pdf,full text (slides),include,Seed; IEEE page empty; numbers from authors' slides
+RISC-V-Based GPGPU With Vector Capabilities for High-Performance Computing (TVLSI 2025),https://api.semanticscholar.org/graph/v1/paper/DOI:10.1109/TVLSI.2025.3574427,abstract,include-abstract-only,Seed; paywalled; abstract numbers not used; folded into Ventus record
+"Ara2 (IEEE TC 2024, arXiv 2311.07493)",https://arxiv.org/pdf/2311.07493v2,full text,include,Seed; multi-core vs single-core vector at fixed FPUs
+Analysis of the RISC-V Vector Extension for Vulkan Graphics Kernels (ISPASS 2025 poster),https://vortex.cc.gatech.edu/assets/js/data.js?v=20261015r,abstract,include-abstract-only,Seed; only abstract on Vortex site; IEEE 11096397 not fetched; no numbers used
+e-GPU: An Open-Source and Configurable RISC-V GPU for TinyAI (arXiv 2505.08421),https://arxiv.org/pdf/2505.08421v3,full text,exclude,"Seed; compares Vortex-based SIMT only against scalar host CPU, no SIMD/vector side"
+Hwacha Preliminary Evaluation Results v3.8.1 (EECS-2015-264),https://www2.eecs.berkeley.edu/Pubs/TechRpts/2015/EECS-2015-264.pdf,full text,include,Seed (Hwacha reports); vector-fetch vs Mali-T628 (VLIW SIMD GPU)
+Hwacha vector-fetch architecture/microarchitecture manuals (EECS-2015-262/263),https://www2.eecs.berkeley.edu/Pubs/TechRpts/2015/EECS-2015-262.pdf,title,exclude,Not fetched: manuals without comparison; evaluation is in EECS-2015-264
+Vector Processors for Energy-Efficient Embedded Systems (MES 2016),https://people.eecs.berkeley.edu/%7Ekrste/papers/dabbelt-mes2016.pdf,full text,include,Hwacha vs Rocket MIMD arrays at matched FU bandwidth and memory
+"Spatz: Clustering Compact RISC-V-Based Vector Units (TCAD, arXiv 2309.10137)",https://arxiv.org/pdf/2309.10137,full text,include,Vector cluster vs SPMD (SSR) scalar cluster; 2 records
+Decoupled Control Flow and Data Access in RISC-V GPGPUs (arXiv 2512.00032),https://arxiv.org/html/2512.00032v1,full text,include,Vortex vs Spatz/Ara2 table; vector-style decoupling on SIMT; 2 records
+Exploring the Design Space of SPMD Divergence Management on Data-Parallel Architectures (MICRO 2014),https://www.cs.utexas.edu/users/skeckler/pubs/MICRO_2014_Predication.pdf,full text,include,Vector-style predication vs SIMT stack on K20c silicon
+C-for-Metal: High Performance SIMD Programming on Intel GPUs (CGO 2021),https://arxiv.org/pdf/2101.11049,full text,include,Explicit SIMD vs SIMT on same Intel GPU
+Tradeoffs in designing accelerator architectures for visual computing (MICRO 2008),https://rigel.crhc.illinois.edu/pub/micro2008-visarch.pdf,full text,include,SIMD-lockstep warps vs MIMD and word-level SIMD; 2 records
+VESICA: Fused Vector Extension for RISC-V Embedded GPUs (ICCAD 2026),https://vortex.cc.gatech.edu/assets/js/data.js?v=20261015r,title,exclude,Listed on Vortex site; no abstract or text retrievable; recheck later
+Ara: 1 GHz+ scalable energy-efficient RISC-V vector processor (arXiv 1906.00478),https://arxiv.org/pdf/1906.00478,title/snippet,exclude,No head-to-head SIMT comparison (search snippet only)
+Simty: generalized SIMT execution on RISC-V (CARRV 2017),https://carrv.github.io/2017/slides/collange-simty-carrv2017-slides.pdf,title/snippet,exclude,"SIMT design, no vector comparison; B3/B1"
+SIMTight (ICCD 2024),https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor24-iccd.pdf,title/snippet,exclude,Scalarization within SIMT; belongs to B3
+Simt-X (TACO 2020),https://api.crossref.org/works/10.1145%2F3392032,title/snippet,exclude,SIMT on OoO CPU vs CPU; not SIMT vs vector; not retrieved
+Microarchitectural mechanisms to exploit value structure in SIMT (ISCA 2013),https://www.csl.cornell.edu/~ji/papers/kim-vstruct-isca2013.pdf,title/snippet,exclude,B3 scope
+Affine computation in SIMT GPUs (ISCA 2017),https://www.cs.utexas.edu/users/lin/papers/isca17.pdf,title/snippet,exclude,B3 scope
+sdv-micro2021 (Cornell),https://www.cs.cornell.edu/~asampson/media/papers/sdv-micro2021.pdf,title,not-screened,Appeared twice in results; not opened before stop
+MPU: Memory-centric SIMT processor via near-bank computing,https://arxiv.org/pdf/2103.06653,title/snippet,exclude,"SIMT near-bank vs GPU, no vector side"
+Flexible Vector Integration in Embedded RISC-V SoCs (arXiv 2507.17771),https://arxiv.org/abs/2507.17771v1,title/snippet,exclude,Vector vs scalar CPU only
+Hardware vs Software Implementation of Warp-Level Features in Vortex (arXiv 2505.03102),https://arxiv.org/abs/2505.03102,abstract (Vortex site),exclude,B3 scope
+Compiling SIMT Programs on Multi- and Many-Core Processors with Wide Vector Units (HiPC 2018),https://api.semanticscholar.org/graph/v1/paper/search,title,exclude,"Compiler mapping, not architecture comparison; not retrieved"
+dblp venue sweep (search API),https://dblp.org/search/publ/api?q=SIMT%20vector&format=json&h=80,search,failed,Blocked by bot protection; sweep done through WebSearch instead
+Semantic Scholar API sweep,https://api.semanticscholar.org/graph/v1/paper/search,search,partial,Two queries returned; others HTTP 429 rate-limited

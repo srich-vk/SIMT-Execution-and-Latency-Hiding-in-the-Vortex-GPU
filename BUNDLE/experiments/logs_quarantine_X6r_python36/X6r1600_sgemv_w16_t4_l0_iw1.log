@@ -1,0 +1,26 @@
+DRIVER: exp=X6r1600 app=sgemv W=16 T=4 lat=0 iw=1 opts=cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=1600 args=-m256 -n256 build=/scratch/sricharan.v/vortex/build_p13
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=1600 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE
+  File "/scratch/sricharan.v/vortex/build_p13/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=1600 -DVX_CFG_NUM_WARPS=16 -DVX_CFG_NUM_THREADS=4 -DPERF_ENABLE" make -C "./ci/../tests/regression/sgemv" runtime-simx > /dev/null
+  File "/scratch/sricharan.v/vortex/build_p13/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+  File "/scratch/sricharan.v/vortex/build_p13/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+  File "/scratch/sricharan.v/vortex/build_p13/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+  File "/scratch/sricharan.v/vortex/build_p13/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+make[2]: *** [Makefile:212: /scratch/sricharan.v/vortex/build_p13/sw/runtime/obj/operands.o] Terminated
+make[1]: *** [Makefile:38: /scratch/sricharan.v/vortex/build_p13/sw/runtime/libsimx.so] Terminated
+make: *** [../common.mk:241: runtime-simx] Terminated

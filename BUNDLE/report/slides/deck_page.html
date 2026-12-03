@@ -1,0 +1,60 @@
+<title>What does an ideal SIMT model look like?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: a single column with the two downloads. Plain, like the deck. */
+  :root { --bg: #ffffff; --fg: #1d1d1f; --muted: #5f6368; --btn: #1d1d1f; --btn-fg: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #161719; --fg: #ececee; --muted: #a2a5ab; --btn: #ececee; --btn-fg: #161719; color-scheme: dark } }
+  :root[data-theme="dark"] { --bg: #161719; --fg: #ececee; --muted: #a2a5ab; --btn: #ececee; --btn-fg: #161719; color-scheme: dark }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; padding-block: 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 16px; }
+  h1 { font-size: 1.4rem; font-weight: 600; margin: 0; text-wrap: balance; }
+  .actions { display: grid; gap: 10px; justify-items: start; }
+  button { font: inherit; padding: 10px 18px; border-radius: 6px; border: 1px solid var(--btn); background: var(--btn); color: var(--btn-fg); cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--muted); outline-offset: 2px; }
+  button:disabled { opacity: .5; cursor: default; }
+  #status { color: var(--muted); min-height: 1.5em; margin: 0; }
+</style>
+
+<div class="wrap">
+  <h1>What does an ideal SIMT model look like?</h1>
+  <div class="actions">
+    <button id="save-slides" type="button" disabled>Download slides (PDF, 21 slides)</button>
+    <button id="save-notes" type="button" disabled>Download slides with speaker notes beside them (PDF)</button>
+    <button id="save-speaker" type="button" disabled>Download speaker notes only (PDF)</button>
+  </div>
+  <p id="status" aria-live="polite">Preparing the PDFs&hellip;</p>
+</div>
+
+<script>
+  const status = document.getElementById("status");
+  const files = { "save-slides": ["slides.pdf", "simt_survey_slides.pdf"], "save-notes": ["slides_notes.pdf", "simt_survey_slides_with_notes.pdf"], "save-speaker": ["speaker_notes.pdf", "simt_survey_speaker_notes.pdf"] };
+  const blobs = {};
+  let downloads = null;
+
+  Promise.all(Object.entries(files).map(([id, [src]]) =>
+    fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => { blobs[id] = b; })
+  )).then(() => window.claude?.use ? window.claude.use("downloads") : null)
+    .then(d => {
+      downloads = d;
+      if (!downloads) { status.textContent = "Downloads aren't available in this view. Open the page in claude.ai in a browser."; return; }
+      for (const id of Object.keys(files)) document.getElementById(id).disabled = false;
+      status.textContent = "";
+    })
+    .catch(() => { status.textContent = "The PDFs didn't load. Reload the page to try again."; });
+
+  for (const [id, [, name]] of Object.entries(files)) {
+    document.getElementById(id).addEventListener("click", () => {
+      if (!downloads || !blobs[id]) return;
+      status.textContent = "";
+      downloads.save({ filename: name, data: blobs[id] })
+        .then(() => { status.textContent = "Saved " + name + "."; })
+        .catch(e => {
+          const c = e && e.code;
+          if (c === "declined") status.textContent = "Not saved.";
+          else if (c === "rate_limited") status.textContent = "A save prompt is already open. Try again in a moment.";
+          else if (c === "host_unavailable") status.textContent = "This app can't save files. Open the page in a browser to download.";
+          else status.textContent = "Downloads aren't available here.";
+        });
+    });
+  }
+</script>

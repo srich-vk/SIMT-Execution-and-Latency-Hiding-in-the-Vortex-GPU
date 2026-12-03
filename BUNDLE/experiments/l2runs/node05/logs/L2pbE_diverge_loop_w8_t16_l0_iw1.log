@@ -1,0 +1,8 @@
+DRIVER: exp=L2pbE app=diverge_loop W=8 T=16 lat=0 iw=1 opts=cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 args=-n4096 build=/scratch/sricharan.v/vortex/build_b04
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE" make -C "./ci/../tests/regression/diverge_loop" runtime-simx > /dev/null
+Running: OPTS="-n4096" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE" make -C "./ci/../tests/regression/diverge_loop" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_b04/tests/regression/diverge_loop'
+CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=8 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE"     make -C /scratch/sricharan.v/vortex/build_b04/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_b04/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_b04/sw/runtime/stub'
+make: *** [../common.mk:204: /scratch/sricharan.v/vortex/build_b04/sw/runtime/libvortex.so] Terminated

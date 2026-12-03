@@ -249,3 +249,45 @@ exactly):
   0.82 to 1.33 per cycle. At 4 threads the dcache has one bank (sim/simx/constants.h:83-87; VX_config.toml:319),
   and each sgemv load becomes 4 row-strided requests. NUM_LSU_BLOCKS=2 at issue width 1 aborts SimX, so the dcache
   port cannot be isolated from the rest of issue width 2: the conclusion is by elimination. Evidence M-035.
+
+## 3 Dec (night) — environment incident during the bandwidth sweep (X6r)
+
+Installing `libffi readline tcl` into env `vx` (needed by the synthesis tools) made micromamba remove the env's
+python 3.11, so `python3` fell back to the system 3.6 while the bandwidth sweep was running. With 3.6,
+`ci/gen_config.py` raises a SyntaxError and `tests/regression/common.mk:27` silently replaces CONFIGS.
+- 31 of the 75 X6r logs contained the error; no other run in `logs/` or `traces/` was affected (checked).
+- All 31 X6r rows and their logs were moved (not deleted) to `results_quarantine_X6r_python36.csv`
+  and `logs_quarantine_X6r_python36/`; the sweep was rerun after reinstalling python 3.11 (the reinstall swapped
+  tcl/tk 9.0 back to tk 8.6; yosys and OpenSTA still run; vecadd 4×4 again gives 350,980 cycles).
+- The driver now marks any run whose log contains the gen_config SyntaxError as `CFGERR`.
+
+## 3 Dec — level-2/3 batch on five RCE nodes; synthesis dropped (limitation)
+
+**Batch.**
+- Plans come from `experiments/gen_plans_l2.py` (exp labels L2bE, L2ln*, L2c*, M3r*, L2pz*, G0).
+- Each node runs `experiments/run_node.sh` under its own SLURM allocation: node01 44 CPUs, node02 70, node03 62, node04 36, node05 44.
+- The Vortex tree, toolchain and envs were copied to every node's local `/scratch/sricharan.v` from one tarball (`/home/sricharan.v/xfer/vx.tar.zst`).
+- **Gate:** on every node, vecadd 4×4 gives 350,980 cycles, the same as all earlier runs.
+
+**Compiler variants.**
+- `-mllvm -vortex-branch-divergence=0` is not "predication instead of the IPDOM stack". It disables divergence handling: 11 of the first 36 runs failed, and dotproduct hung with "nothing is executing".
+- The b and zb variants were stopped and are not used.
+- The stack-vs-predication comparison uses Zicond on vs off only (L2pz*), which changes how much the compiler if-converts.
+
+**Edge memory + L2.** Two runs (relu 1×16, arith 4×4) tripped SimX's issue-stall watchdog, which stops a run once one instruction has waited 200,000 cycles. To be rerun with a longer watchdog before being counted as failures.
+
+**Synthesis and power: not done.** Recorded as a limitation, by decision on 3 Dec.
+- **Elaboration fails at two configurations.** 16 threads × 8 warps and 32 threads × 4 warps fail before synthesis starts, because the flow's own RAM-folding preprocessing emits `$bits(...)` with hierarchical interface references that the slang front end rejects (`VX_wctl_unit`). Fixing it means patching Vortex's synthesis scripts.
+- **The other five configurations were stopped after about 2 minutes, before giving area.** They were 4×4, 8×4, 16×4, 4×8 and 4×16.
+- **Power needs more than we have time for.** It needs RTL simulation of a kernel, roughly 1000× slower than SimX. The repo's switching-activity flow is also written for ASAP7, not Nangate45.
+- **Decision.** Area and clock alone were judged not worth the time. No perf/mm² or perf/W comes from Vortex itself; level 1 and the energy side of level 2 rest on the literature.
+- **Lane-sweep confound.**
+  - Vortex derives `FPU_QUEUE_SIZE = 2 × (SIMD_WIDTH / NUM_FPU_LANES)` (VX_config.toml:158). Fewer FPU lanes therefore also raise the FP in-flight limit, the limit already shown to cap ocl_cfd and madmax. In the unpinned runs ocl_cfd and sgemmx got *faster* on fewer lanes.
+  - The 16-warp lane sweep was rerun with `FPU_QUEUE_SIZE=2` pinned (exp `L2ln{K}Dq2`, 81 runs on node04).
+  - Both are kept: the pinned runs isolate the lanes, and the unpinned runs are Vortex's own design point.
+- **Zicond check.**
+  - Turning Zicond off changes the cycles of 8 of the 21 regression kernels; the other 13 are identical.
+  - Disassembly confirms the `czero` instructions disappear, e.g. diverge 15 → 0 and raycast 8 → 0.
+- **Merged batch.**
+  - `experiments/results_l2.csv` (953 rows, all PASS) is built by `experiments/merge_l2.py`.
+  - The 9 edge+L2 watchdog failures all PASS with `VX_DBG_STALL_TIMEOUT=1000000`.

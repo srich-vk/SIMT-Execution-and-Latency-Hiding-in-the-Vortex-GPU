@@ -1,0 +1,32 @@
+title,url,stage,decision,reason
+Ara: A 1 GHz+ Scalable and Energy-Efficient RISC-V Vector Processor (TVLSI),https://arxiv.org/pdf/1906.00478,full text,include,"Lane-scaling PPA, Ara vs Ariane, Ara vs Hwacha; 3 records"
+Spatz: A Compact Vector Processing Unit for Shared-L1 Clusters (ICCAD 2022),https://arxiv.org/pdf/2207.07970,full text,include,Vector vs scalar PE energy/area at equal MACUs; 3 records
+AccelWattch: A Power Modeling Framework for Modern GPUs (MICRO 2021),https://paragon.cs.northwestern.edu/papers/2021-MICRO-AccelWattch-Kandiah.pdf,full text,include,"Measured power gating, divergence power, component breakdown; 3 records"
+AccelWattch artifact (GitHub/Zenodo/accel-sim page),https://zenodo.org/records/5398781,title/abstract,exclude,"Artifact, not a study; primary paper used"
+"Vortex: Extending the RISC-V ISA for GPGPU and 3D-Graphics (MICRO 2021), gatech copy",https://vortex.cc.gatech.edu/publications/vortex_micro21_final.pdf,full text,exclude,HTTP 404; same paper retrieved from NSF PAR
+"Vortex MICRO 2021, ACM DL",https://dl.acm.org/doi/pdf/10.1145/3466752.3480128,full text,exclude,HTTP 403; same paper retrieved from NSF PAR
+"Vortex: Extending the RISC-V ISA for GPGPU and 3D-Graphics (MICRO 2021), NSF PAR",https://par.nsf.gov/servlets/purl/10518427,full text,include,Threads vs warps FPGA area/IPC (Table 3); 1 record; core-count scaling table not used
+Vortex: OpenCL Compatible RISC-V GPGPU (arXiv 2002.12151),https://arxiv.org/pdf/2002.12151,full text,include,15 nm synthesis warps x threads power/area; 1 record
+Vortex OpenCL Compatible RISC V GPGPU (academia.edu copies),https://www.academia.edu/102909152/Vortex_OpenCL_Compatible_RISC_V_GPGPU,title/abstract,exclude,Duplicate of arXiv 2002.12151
+A 45nm 1.3GHz 16.7 DP GFLOPS/W RISC-V Processor with Vector Accelerators (ESSCIRC 2014),https://people.eecs.berkeley.edu/~krste/papers/eos18-esscirc2014.pdf,full text,include,Hwacha silicon efficiency vs BG/Q and Cell; 1 record
+"Programmable Fine-Grained Power Management ... RISC-V Vector Processors in 28nm FD-SOI (Hurricane-2, SSCL 2020)",https://alonamid.github.io/papers/hurricane2-sscl-preprint.pdf,full text,include,Vector vs scalar silicon; lanes vs tiles FireSim; 2 records
+Vector Processors for Energy-Efficient Embedded Systems (MES 2016),https://people.eecs.berkeley.edu/~krste/papers/dabbelt-mes2016.pdf,full text,include,Hwacha vs MIMD Rocket arrays at equal FU bandwidth; 1 record
+"Lee Y. PhD thesis, Decoupled Vector-Fetch Architecture with a Scalarizing Compiler (EECS-2016-117)",https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/EECS-2016-117.html,title/abstract,defer,"Not retrieved (time); 28 nm Hwacha area/energy, candidate for adversarial round"
+Berkeley tech report EECS-2015-265,https://www2.eecs.berkeley.edu/Pubs/TechRpts/2015/EECS-2015-265.pdf,title/abstract,defer,Not retrieved; topic unverified
+escholarship qt2mr167rk (search hit),https://escholarship.org/content/qt2mr167rk/qt2mr167rk.pdf,title/abstract,defer,Not retrieved; title unverified
+GPUWattch: Enabling Energy Optimizations in GPGPUs (ISCA 2013),https://people.ece.ubc.ca/taylerh/doc/gpuwattch.isca2013.pdf,full text,include,Power breakdown G80 vs Fermi; lane clock gating under divergence; 2 records
+GPUWattch manual / hackmd summary / hgpu listing,https://gpgpu-sim.org/gpuwattch/,title/abstract,exclude,Secondary; primary paper used
+A Survey of Methods For Analyzing and Improving GPU Energy Efficiency (arXiv 1404.4629),https://arxiv.org/pdf/1404.4629,title/abstract,exclude,Secondary survey
+Energy Efficient Computing Systems survey (arXiv 2007.09976),https://arxiv.org/pdf/2007.09976,title/abstract,exclude,Secondary survey
+"Lim et al., TODAES 2014 (GPU power modelling)",https://hparch.gatech.edu/papers/lim_todaes14.pdf,title/abstract,defer,Not retrieved (time)
+"Exploring the Tradeoffs between Programmability and Efficiency in Data-Parallel Accelerators (Maven, ISCA 2011)",https://www.csl.cornell.edu/~cbatten/pdfs/lee-maven-isca2011.pdf,full text,include,"VLSI area/energy of MIMD, vector-SIMD, VT; divergence and memory energy; 3 records"
+Maven TOCS 2013 extended version,https://www.csl.cornell.edu/~cbatten/pdfs/lee-maven-tocs2013.pdf,title/abstract,defer,Not retrieved; extended version of ISCA 2011
+"Advanced Dynamic Scalarisation for RISC-V GPGPUs (SIMTight, ICCD 2024)",https://www.cl.cam.ac.uk/~tmj32/papers/docs/naylor24-iccd.pdf,full text,include,FPGA area cost of scalarisation and density vs Vortex; 1 record
+Ventus: A High-performance Open-source GPGPU Based on RISC-V and Its Vector Extension (ICCD 2024),https://ieeexplore.ieee.org/document/10818098,title/abstract,defer,"Not retrieved; search snippet indicates performance-only (CPI, instruction count)"
+"RISC-V-Based GPGPU With Vector Capabilities for High-Performance Computing (Ventus, TVLSI 2025)",https://gitlink.org.cn/THU-DSP-LAB/ventus-gpgpu,title/abstract,defer,"Paywalled, not retrieved; may hold area data"
+Design of an ASIC Vector Engine for a RISC-V Architecture (MDPI Chips 2025),https://www.mdpi.com/2674-0729/4/3/33,full text,exclude,No power/energy and no SIMT comparison; isolated unit synthesis
+e-GPU: An Open-Source and Configurable RISC-V GPU for TinyAI (arXiv 2505.08421),https://arxiv.org/pdf/2505.08421,full text,include,Vortex-derived GPU 16 nm area/leakage/energy vs threads; 1 record
+Decoupled Control Flow and Data Access in RISC-V GPGPUs (arXiv 2512.00032),https://arxiv.org/pdf/2512.00032,title/abstract,defer,Not retrieved (time)
+Great Expectations: Benchmarking RVV 1.0 in HPC (arXiv 2608.28097),https://arxiv.org/pdf/2608.28097,title/abstract,exclude,"CPU RVV benchmarking, no area/energy vs SIMT per title"
+Is RISC-V ready for HPC? Sophon SG2044 (arXiv 2508.13840),https://arxiv.org/pdf/2508.13840,title/abstract,exclude,"CPU platform evaluation, outside B5 scope"
+Semidynamics RISC-V vector unit news (Tom's Hardware),https://www.tomshardware.com/news/risc-v-vector-unit--semidynamics,title/abstract,exclude,"Press article, not a study"

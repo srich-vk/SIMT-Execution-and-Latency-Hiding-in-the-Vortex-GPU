@@ -1,0 +1,34 @@
+DRIVER: exp=X6r200 app=sgemmx W=32 T=16 lat=0 iw=1 opts=cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 args=-n256 build=/scratch/sricharan.v/vortex/build_p05
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE
+  File "/scratch/sricharan.v/vortex/build_p05/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE" make -C "./ci/../tests/regression/sgemmx" runtime-simx > /dev/null
+  File "/scratch/sricharan.v/vortex/build_p05/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+  File "/scratch/sricharan.v/vortex/build_p05/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+  File "/scratch/sricharan.v/vortex/build_p05/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+  File "/scratch/sricharan.v/vortex/build_p05/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+  File "/scratch/sricharan.v/vortex/build_p05/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+  File "/scratch/sricharan.v/vortex/build_p05/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+make[2]: *** [Makefile:212: /scratch/sricharan.v/vortex/build_p05/sw/runtime/obj/mem/local_mem_switch.o] Terminated
+make[1]: *** [Makefile:38: /scratch/sricharan.v/vortex/build_p05/sw/runtime/libsimx.so] Terminated
+make: *** [../common.mk:241: runtime-simx] Terminated

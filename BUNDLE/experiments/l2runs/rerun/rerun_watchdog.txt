@@ -1,0 +1,7 @@
+L2c2x8E 8 8 0 1 arith cfg=-DVX_DBG_STALL_TIMEOUT=1000000,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=2;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2c2x8E 8 8 0 1 relu cfg=-DVX_DBG_STALL_TIMEOUT=1000000,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=2;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2c4x4E 8 4 0 1 relu cfg=-DVX_DBG_STALL_TIMEOUT=1000000,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=4;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2c1x16E 8 16 0 1 arith cfg=-DVX_DBG_STALL_TIMEOUT=1000000,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=1;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2c8x2E 8 2 0 1 uniform_ld cfg=-DVX_DBG_STALL_TIMEOUT=1000000,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=8;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2c1x16E 8 16 0 1 relu cfg=-DVX_DBG_STALL_TIMEOUT=1000000,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=1;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4
+L2c4x4E 8 4 0 1 arith cfg=-DVX_DBG_STALL_TIMEOUT=1000000,-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=200;cores=4;l2=1;args.sort=-n8;args.uniform_ld=-n1024;args.mstress=-n 512;args.diverge=-n8 -d4

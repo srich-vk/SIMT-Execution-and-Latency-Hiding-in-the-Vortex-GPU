@@ -1,0 +1,35 @@
+title,url,stage,decision,reason
+A Variable Warp Size Architecture (ISCA 2015),https://www.cs.utexas.edu/users/skeckler/pubs/ISCA_2015_VWS.pdf,full text,include,warp width sweep + VWS; 2 records
+Dynamic Warp Subdivision (ISCA 2010),https://www.cs.virginia.edu/~skadron/Papers/meng_dws_isca10.pdf,full text,include,SIMD width sweep + DWS; 2 records
+Thread Block Compaction (HPCA 2011),https://people.ece.ubc.ca/aamodt/papers/wwlfung.hpca2011.pdf,full text,include,TBC vs PDOM and vs DWF; 2 records
+SIMD Re-Convergence At Thread Frontiers (MICRO 2011),https://casl.gatech.edu/wp-content/uploads/2013/01/micro2011-thread-frontiers.pdf,full text,include,1 record
+Spatiotemporal SIMT and Scalarization (TACO 2015),https://api-depositonce.tu-berlin.de/server/api/core/bitstreams/f0f25380-dc07-49a1-8de7-2935848ea270/content,full text,include,"TSIMT, STSIMT, scalarization; 3 records; DOI via Crossref"
+Exploring the Design Space of SPMD Divergence Management (MICRO 2014),https://www.cs.utexas.edu/users/skeckler/pubs/MICRO_2014_Predication.pdf,full text,include,silicon; predication vs stack; 2 records
+MIMD Synchronization on SIMT Architectures (MICRO 2016),https://people.ece.ubc.ca/aamodt/papers/eltantawy.micro2016.pdf,full text,include,1 record (silicon SSDE); AWARE comparison not written (wrap-up)
+NVIDIA Tesla V100 GPU Architecture whitepaper,https://www.ece.lsu.edu/gp/refs/volta-architecture-whitepaper.pdf,full text,include,vendor doc; ITS
+US9830156B2 Temporal SIMT execution optimization (Krashinsky),https://patents.google.com/patent/US9830156B2,full text,include,temporal SIMT seed; no numbers
+SIMTurn (arXiv 2611.17827),https://arxiv.org/pdf/2611.17827,full text,include,implemented on Vortex; 2 records
+Investigating Warp Size Impact in GPUs (arXiv 1205.4967),https://arxiv.org/pdf/1205.4967,full text,include,warp size vs SIMD width
+Dynamic Warp Formation and Scheduling (MICRO 2007),https://people.ece.ubc.ca/aamodt/papers/wwlfung.micro2007.pdf,full text,include,2 records
+A Scalable Multi-Path Microarchitecture (HPCA 2014),https://people.ece.ubc.ca/aamodt/papers/eltantawy.hpca2014.pdf,full text,include,1 record
+Improving GPU Performance via Large Warps and Two-Level Warp Scheduling (MICRO 2011),https://users.ece.cmu.edu/~omutlu/pub/large-gpu-warps_micro11.pdf,full text,include,1 record
+SIMD Divergence Optimization through Intra-Warp Compaction (ISCA 2013),https://hgpu.org/?p=9892,abstract,exclude,full text not retrievable (author host down); abstract only; stopped at wrap-up
+GPUs and the Future of Parallel Computing (IEEE Micro 2011),https://research.nvidia.com/publication/2011-09_gpus-and-future-parallel-computing,title/abstract,exclude,full text paywalled; abstract has no comparison; temporal SIMT covered by patent and TACO 2015
+Dynamic Warp Resizing in High-Performance SIMT (arXiv 1208.2374),https://arxiv.org/abs/1208.2374,title,deferred,not retrieved (wrap-up)
+DWS extended results / TR CS-2009-02,https://libraopen.lib.virginia.edu/public_view/8k71nh08w,title,exclude,earlier/extended version of ISCA 2010 paper
+warpshuffle TR 2009,https://www.cs.virginia.edu/~skadron/Papers/warpshuffle_tr09.pdf,title,deferred,not retrieved
+Increasing memory miss tolerance for SIMD cores (SC09),https://research.nvidia.com/sites/default/files/pubs/2009-11_Increasing-Memory-Miss/SC09-DivOnMiss.pdf,title,deferred,not retrieved
+CAPRI (ISCA 2012),https://lph.ece.utexas.edu/merez/uploads/MattanErez/capri_isca2012.pdf,title,deferred,not retrieved (wrap-up)
+Dual-Path Execution Model (HPCA 2013),https://www.cis.upenn.edu/~devietti/classes/cis601-spring2017/slides/dual-path-execution-model.pdf,title,deferred,only course slides seen; primary not retrieved
+Convergence and scalarization for data-parallel architectures (CGO 2013),https://people.eecs.berkeley.edu/%7Ekrste/papers/scalarization-cgo2013.pdf,title,deferred,scalarization; not retrieved
+DARM control-flow melding (arXiv 2107.05681),https://arxiv.org/abs/2107.05681,title,deferred,compiler divergence reduction; not retrieved
+Benchmarking the cost of thread divergence in CUDA (arXiv 1504.01650),https://arxiv.org/abs/1504.01650,title,deferred,existing-GPU microbenchmark; better fit B4
+Warp Scheduling for Fine-Grained Synchronization (HPCA 2018),https://doi.org/10.1109/hpca.2018.00040,title,deferred,not retrieved
+Dynamic warp formation (TACO 2009),https://doi.org/10.1145/1543753.1543756,title,exclude,journal extension of MICRO 2007 (primary retrieved)
+Narasiman TR-HPS-2010-006 / dissertation,https://utw10235.utweb.utexas.edu/pub/TR-HPS-2010-006.pdf,title,exclude,earlier version / duplicate of MICRO 2011
+Volta Tuning Guide / NVIDIA developer blog,https://docs.nvidia.com/cuda/archive/9.0/volta-tuning-guide/index.html,title,exclude,secondary to whitepaper
+Echelon lecture slides (UW CSE548),https://courses.cs.washington.edu/courses/cse548/13wi/lecture15-2.pdf,title,exclude,secondary lecture
+"USPTO patents (11768715, 11726785, 12182569, 8959319, 10067768, 9612811, 9921838, 10936323, 10379869, 9606797, WO2015050681A1)",https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10067768,title,exclude,patents without evaluation; 10067768 (convergence barrier) flagged for B4
+SIMT-aware lockstep verification (arXiv 2609.13311),https://arxiv.org/abs/2609.13311,title,exclude,"verification methodology, no organization comparison"
+"Other arXiv hits (2608.21396, 2610.31630, 2606.16566, 2506.11209, 1608.05794 and unrelated)",http://export.arxiv.org/api/query?search_query=all:divergence%20AND%20all:SIMT,title,exclude,off-topic for B3
+dblp venue search (warp size; divergence reconvergence),https://dblp.org/search/publ/api?q=warp%20size%20GPU,search,not executed,blocked by bot protection

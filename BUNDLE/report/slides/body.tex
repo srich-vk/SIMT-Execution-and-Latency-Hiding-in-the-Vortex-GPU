@@ -1,0 +1,406 @@
+% Slide content. Built by slides.tex (no notes), slides_notes.tex (notes on a second screen)
+% and speaker_notes.tex (notes only). Slide text: the authors' own wording, titles, plots, tables
+% and one conclusion line per part. Notes follow one order: what the slide asks, how we measured,
+% what the plot shows, the conclusion. Plain vocabulary: warp = group of threads running the same
+% instruction; lane = one physical ALU/FPU; "fraction of best" = a kernel's speed divided by its
+% speed in its own fastest design, averaged over kernels.
+% Every number comes from experiments/results.csv, experiments/results_l2.csv,
+% scripts/l2_analysis.py (report/level2_5_results.txt) or a retrieved source in reviews/level2/.
+
+\begin{frame}[plain]
+  \vspace{2.2cm}
+  {\LARGE What does an ideal SIMT model look like?}\par\bigskip
+  {\large A survey}\par\vspace{1.4cm}
+  Adithya J (2024101012)\par
+  Sricharan V (2024112022)
+  \note{\begin{itemize}
+    \item The question: what should an ideal SIMT GPU look like, how many warps, how many threads per warp, how many lanes, for which kind of chip and which kind of work.
+    \item We answer it with published studies and with our own runs on Vortex, an open-source GPU.
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------ motivation
+\begin{frame}{What does an ideal SIMT model look like?}
+  The thought comes to mind, are dedicated schedulers really even needed? Why not cpu?
+  \begin{center}\includegraphics[width=0.62\textwidth]{figs/idle_vs_warps.pdf}\end{center}
+  \note{\begin{itemize}
+    \item What the slide asks: does a GPU need its own warp scheduler, or would a CPU do?
+    \item How we measured: one Vortex core, 4 threads per warp, only the number of warps changes. ``Idle'' = cycles in which no warp had an instruction ready.
+    \item What the plot shows: with 1 warp the core sits idle about 90\% of the time, waiting on memory. With 32 warps idle drops to 15--19\% (sgemm 89\% to 15\%, vecadd 92\% to 19\%), and the kernels finish 8--10x sooner. While one warp waits, the scheduler issues from another.
+    \item mstress is the exception: past 8 warps it gets worse (57\% idle at 32), because the extra warps fight over the cache. That comes back in the last part.
+    \item From the literature: a tuned GPU vs a tuned CPU is about 2.5x on average, set by flops and memory bandwidth (Lee et al., ISCA'10). And in a CPU core over 90\% of the energy goes to fetching and decoding instructions, not to the arithmetic (Hameed et al., ISCA'10). A warp spends one instruction on many threads, which pays that back.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{Ok, so schedulers are needed.. But what really is ideal??}
+  The first question that we ask is: ``what are the constraints?''\\
+  Constraints are basically PPA!
+  \note{\begin{itemize}
+    \item PPA = power, performance, area. Every answer later depends on how big and how hungry the chip is allowed to be.
+    \item Order: the chip budget (edge vs datacenter), how SIMT is executed, iGPU vs dGPU memory, general purpose vs application specific, and what happens when there isn't much parallelism.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{How do we actually test this?}
+  Vortex: open source RISC-V SIMT GPU\\
+  SimX: its cycle-approximate simulator
+  \begin{center}\small\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{lll}
+    \toprule
+    type & what it stresses & kernels \\
+    \midrule
+    A & dense compute & sgemm, conv3, madmax, sort, stencils \ldots\ (11) \\
+    B & streaming / bandwidth & vecadd, relu, sgemv, arith, dropout (5) \\
+    C & irregular / latency & bfs, cfd, mstress, uniform\_ld (4) \\
+    D & divergent control & diverge, diverge\_loop, diverge\_large, raycast (4) \\
+    E & sync / reduction & async\_barrier, dotproduct, nw (3) \\
+    \bottomrule
+  \end{tabular}\end{adjustbox}\end{center}
+  \note{\begin{itemize}
+    \item We can't build GPUs, but Vortex's simulator lets us change the design (warps, threads per warp, lanes, cores, memory) and run real kernels on it.
+    \item The 27 kernels are Vortex's own test programs, sorted into five types by what limits them. We sorted them by reading their code, not their names.
+    \item The full method is on the slide before the conclusions.
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------ PPA
+\begin{frame}{Let's explore PPA:}
+  We will consider 2 scenarios:
+  \begin{itemize}
+    \item High performance edge (apple m5 pro, rtx 4090, amd 9070xt)
+    \item Datacenter cloud class (AMD MI 450x, B200/300, Rubin, etc)
+  \end{itemize}\medskip
+  Now this serves as the base to explore further.
+  \note{\begin{itemize}
+    \item The two scenarios are budgets, not designs: how much power, chip area and memory bandwidth you are allowed.
+    \item An edge chip gets less of all three. A datacenter chip gets more.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{We can't tape out an M5.. so what's an envelope on Vortex?}
+  \begin{columns}[T]
+    \begin{column}{0.36\textwidth}\small
+      edge: $\le$ 8 threads per warp, $\le$ 64 threads,\\ 4x less memory bandwidth\par\medskip
+      datacenter: up to 32 threads per warp, 512 threads\par\medskip
+      chip size $\approx$ 7.7k + 3.3k per lane\\ \hspace*{2.2em}+ 0.11k per thread
+    \end{column}
+    \begin{column}{0.62\textwidth}
+      \includegraphics[width=\textwidth]{figs/envelope.pdf}
+    \end{column}
+  \end{columns}\medskip
+  \textbf{Conclusion:} edge $\rightarrow$ 16 warps $\times$ 4 threads. Datacenter $\rightarrow$ 16 $\times$ 32 for raw speed, 16 $\times$ 8 for speed per chip size.
+  \note{\begin{itemize}
+    \item What the slide asks: we can't build real chips, so what counts as an edge design and a datacenter design on Vortex?
+    \item Our answer, a budget. Edge: small chip, at most 8 threads per warp and 64 threads in total, 4x less memory bandwidth. Datacenter: up to 32 threads per warp and 512 threads, full bandwidth.
+    \item Chip size: our own synthesis failed, so we used the Vortex paper's FPGA sizes (MICRO'21, Table 3) and fitted the formula (6\% error). Lanes are expensive (3.3k each), extra warps are cheap (0.11k per thread).
+    \item The plot: each dot is one design, warps x threads. Further right = bigger chip. Higher = faster on our 27 kernels (each kernel's speed divided by its fastest of the 15 designs, averaged). Red = small enough for the edge.
+    \item What it shows: bigger chips are faster, 16x32 is fastest. Among edge designs 16x4 is best: many cheap warps instead of wide, expensive ones. Speed per chip size is best in the middle, 16x8. Few, wide warps (1x16, 2x16) are big and still slow, too few warps to hide memory waits.
+    \item Inside the edge budget alone, 16x4 reaches 0.92 of each kernel's fastest edge design; 16x32 reaches 0.98 of the fastest of all 15; per chip size 16x8 reaches 0.83.
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------ SIMD vs SIMT
+\begin{frame}{SIMD or SIMT?}
+  How is the actual SIMT model executed though?
+  \begin{center}\small\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{llll}
+    \toprule
+    & group of threads & physical lanes & divergence handled by \\
+    \midrule
+    NVIDIA Tesla & warp, 32 & 8 lanes, 4 cycles & hardware stack \\
+    NVIDIA Volta+ & warp, 32 & -- & per-thread PC + mask \\
+    AMD GCN & wave64 & SIMD16, 4 cycles & compiler mask + scalar unit \\
+    AMD RDNA & wave32 (wave64 = 2x32) & SIMD32, 1 cycle & compiler mask \\
+    Intel Gen9 & SIMD8/16/32 & 4-wide FPUs, iterated & -- \\
+    Arm Valhall & warp, 16 & 16-wide FMA & -- \\
+    Apple & SIMD-group, 32 & not documented & compiler mask stack* \\
+    \bottomrule
+  \end{tabular}\end{adjustbox}\end{center}
+  \note{\begin{itemize}
+    \item What the slide asks: Apple calls it SIMD, NVIDIA calls it SIMT. How does each one actually run threads?
+    \item From the vendors' own documents: every one of them groups scalar threads (a warp, wave or SIMD-group, 16 to 64 threads) and runs the group on SIMD lanes. Often there are fewer lanes than threads, so one instruction takes several cycles (Tesla 32 threads on 8 lanes, GCN 64 on 16).
+    \item Apple's own words: SIMD-groups ``are also known as waves or warps'', 32 wide on every Apple GPU. *How Apple handles divergence comes from reverse engineering (applegpu G13), not from Apple.
+    \item So the names differ, the model is the same. What really differs: how many threads per group vs how many lanes, and who handles branches that split a group (hardware or compiler).
+    \item History went the same way: Arm Midgard to Bifrost, AMD VLIW4 to GCN, NVIDIA's vector ISA to scalar threads at Tesla, all to keep lanes busy without the compiler having to find vectors.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{So what can we change on Vortex?}
+  \begin{center}\small\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{lll}
+    \toprule
+    question & knob & values \\
+    \midrule
+    how many threads per warp? & threads per warp, total fixed & 4, 8, 16, 32 \\
+    more threads than lanes? & lanes for a 32-thread warp & 32, 16, 8, 4 \\
+    one wide core or many narrow ones? & cores $\times$ threads, 16 lanes total & 1x16, 2x8, 4x4, 8x2 \\
+    hardware or compiler for divergence? & compiler if-conversion (Zicond) & on, off \\
+    \bottomrule
+  \end{tabular}\end{adjustbox}\end{center}
+  \note{\begin{itemize}
+    \item Vortex has no vector instructions, so it can't run Apple-style explicit SIMD code. What it can do is change the four things the vendors differ in. Each row is one experiment.
+    \item Everything here also ran with 4x less memory bandwidth; at our input sizes that changed almost nothing in these results.
+    \item From the literature: vector designs win on regular math, many small cores win on irregular code, reductions and branchy code (Maven ISCA'11, ``Threads or Vectors?'' CF'26).
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{How many threads should a warp have?}
+  \begin{center}\includegraphics[width=0.66\textwidth]{figs/width_util.pdf}\end{center}
+  \note{\begin{itemize}
+    \item What the slide asks: with the same 128 threads, is it better to have many narrow warps or a few wide ones?
+    \item How we measured: 128 threads in total, split as 32 warps x 4 up to 4 warps x 32. ``Active lanes'' = the share of a warp's threads that actually do work on each instruction.
+    \item What the plot shows: branchy kernels lose lanes as warps widen, because more threads in a warp means more of them take the other branch and sit idle: raycast 68\% active at 4 wide, 30\% at 32; bfs 82\% to 32\%.
+    \item async\_barrier and cfd drop to about half exactly at 32: their thread groups are 16 threads, so half of a 32-thread warp is empty. That is how the code was written, not divergence.
+    \item Which width is fastest at 128 threads: 32 threads per warp for dense (8 of 11), streaming (5 of 5) and divergent (3 of 4); 16 for irregular (3 of 4) and sync (2 of 3). Wide warps still win most of the time because they issue fewer instructions.
+    \item Same direction as Fung (MICRO'07: 82.7\% of lanes used at 4 wide, 49\% at 16 wide) and Rogers (ISCA'15: no single width is best).
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{Can a warp have more threads than the hardware has lanes?}
+  \begin{center}\includegraphics[width=0.62\textwidth]{figs/lanes.pdf}\end{center}
+  \note{\begin{itemize}
+    \item What it means: a warp is a group of threads (here 32); lanes are the physical ALUs, each doing one thread's operation per cycle. With 32 threads on 8 lanes, the hardware runs the same instruction in 4 passes, 8 threads at a time. One fetch and decode, four cycles of execution.
+    \item Real GPUs do this: NVIDIA Tesla ran 32 threads on 8 lanes, AMD GCN runs 64 on 16. Fewer lanes cost less area and power.
+    \item How we measured: 16 warps of 32 threads; only the number of lanes changes, 32 down to 4.
+    \item What the plot shows: the dashed line is what you'd lose if speed dropped with the lanes removed. Kernels that are busy computing follow it: madmax and mixfu are 8x slower on 4 lanes. Kernels that mostly wait on memory barely notice: mstress 1.02x, sgemv 1.32x, arith 1.38x, because their lanes were idle anyway. On average: 1.23x / 1.83x / 3.12x slower for 2x / 4x / 8x fewer lanes.
+    \item Detail: Vortex normally lets more FP instructions be in flight when lanes shrink; we held that fixed so only the lanes change (with it free: 1.12x / 1.45x / 2.29x).
+    \item Lucas (TACO'15) found 32-thread warps on 4 lanes about 6\% faster than full lanes on their kernels.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{One wide core or many narrow ones?}
+  \begin{center}\includegraphics[width=0.76\textwidth]{figs/cores_split.pdf}\end{center}
+  \note{\begin{itemize}
+    \item What the slide asks: with the same 16 lanes, is one core with 16 threads per warp better, or 8 cores with 2 threads per warp?
+    \item How we measured: 1x16, 2x8, 4x4 and 8x2 (cores x threads), 8 warps per core, shared L2 cache on, the same total work. Bars are cycles relative to 1 core x 16 (lower is faster).
+    \item What the plot shows: kernels limited by the lanes don't care (madmax, sort, relu stay at 1.0). Kernels limited by something every core has one of, like the instruction issue slot or the cache port, get much faster when split: sgemv 0.33, mstress 0.31, raycast 0.52, arith 0.52. Kernels with barriers get slower: async\_barrier 1.28, sgemmx 1.22. On average 0.92 / 0.86 / 0.83.
+    \item Catch: 8 cores also means 8 instruction front ends and 8 caches, which cost area we couldn't measure. The Maven study (ISCA'11) measured it: one front end shared by 4 lanes is 16\% smaller than 4 separate cores.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{Can Compilers help us?}
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      We know compilers can ease the hardware's burden only if the loops are statically analyzable.\par\medskip
+      It can't do much in data-dependent control flow graphs.\par\medskip
+      Our experiment results conclude the same as well!
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \includegraphics[width=\textwidth]{figs/compiler.pdf}
+    \end{column}
+  \end{columns}
+  \note{\begin{itemize}
+    \item What the slide asks: when threads in a warp branch different ways, can the compiler handle it instead of the hardware?
+    \item How we measured: the compiler can turn a short if/else into straight-line code that computes both sides and picks one (if-conversion, Zicond). We built every kernel with it on and off.
+    \item What the plot shows: 13 of 21 kernels compile to the same code either way, so only 8 are plotted. Bars above 1 mean if-conversion helped: pathfinder 1.19--1.24x. Below 1 mean it hurt: relu and raycast are faster without it (0.89--0.95x), because if-conversion runs both sides. On average: no change (1.00).
+    \item diverge: with if-conversion 8 split branches, without it 912, but the same cycles and the same share of idle lanes. The compiler changes how the split is done, not how many threads sit out.
+    \item The other compiler switch (vortex-branch-divergence=0) just turns branch handling off and the kernels hang, so we couldn't use it.
+    \item Lee et al. (MICRO'14) found the same on NVIDIA hardware: compiler-only handling within 2.7\% of the hardware, and the shipping compiler's if-conversion helped 6 of 24 programs and hurt 11.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{SIMD or SIMT: conclusion}
+  \begin{center}\small
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}}
+    \toprule
+    decision & ideal & measured \\
+    \midrule
+    threads per warp (128 threads) & 32 for dense, streaming, divergent; 16 for irregular, sync & 8/11, 5/5, 3/4; 3/4, 2/3 kernels \\ \addlinespace
+    lanes for a 32-thread warp & 32 for compute-bound; 4--8 for memory-bound & madmax 8.0x, mstress 1.02x slower at 4 lanes \\ \addlinespace
+    16 lanes as cores $\times$ threads & 8 $\times$ 2 when a per-core unit limits; 1 $\times$ 16 with barriers & sgemv 0.33x; async\_barrier 1.28x \\ \addlinespace
+    compiler if-conversion & per kernel, no gain on average & 1.00 on average; 8 of 21 change \\
+    \bottomrule
+  \end{tabular}\end{center}\medskip
+  \textbf{Conclusion:} all vendors run SIMT as groups of scalar threads on SIMD lanes. What to choose depends on what limits the work: lanes for compute, warps and cores for memory and issue.
+  \note{\begin{itemize}
+    \item Threads per warp: wider is usually faster, even though branchy code leaves more lanes idle.
+    \item Lanes: having fewer lanes than threads is free for kernels that wait on memory, and costs the full ratio for kernels that compute.
+    \item Cores: splitting lanes over more cores helps when each core's issue slot or cache port is the limit; its extra area isn't priced here.
+    \item Compiler: it can swap branches for predication, but the threads that sit out still sit out.
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------ iGPU vs dGPU
+\begin{frame}{iGPU vs dGPU:}
+  Does having a unified DDR5 memory (like we observe in macbooks) change the design against let's say HBM4?
+  \begin{center}\includegraphics[width=0.74\textwidth]{figs/memory_rate.pdf}\end{center}
+  \textbf{Conclusion:} with 4x less bandwidth, 25 of 27 kernels stay within 6\% at 16 $\times$ 4. At 32 $\times$ 16 the bandwidth-bound ones slow down: mstress 3.8x, arith 1.8x, sgemv 1.7x, jacobi 1.6x.
+  \note{\begin{itemize}
+    \item What the slide asks: an iGPU shares slower memory with the CPU (like a MacBook's unified LPDDR); a dGPU has its own fast memory (GDDR/HBM) but data must be copied to it. Does that change the design?
+    \item Total time = launch + data copied / link speed + kernel time. A dGPU wins only if its faster kernel pays for the copy.
+    \item How we measured: Vortex's simulator doesn't charge for copies and has no LPDDR model, so we measured the kernel-time part: we cut the memory data rate from 800 to 200 (4x less bandwidth) and also tried 400 and 1600.
+    \item What the plot shows: each line is a kernel; y = time relative to normal bandwidth. Left, a small design (16 warps x 4): only mstress (3.0x) and sgemv (1.15x) slow down. Right, a big design (32 x 16): mstress 3.8x, arith 1.8x, sgemv 1.7x, jacobi 1.6x; the rest within 7\%.
+    \item So bandwidth only matters once the design runs enough threads to ask for it. For most kernels shared memory costs nothing in kernel time, and a dGPU only adds the copy.
+    \item Not measured: large data sets, which is the main reason for HBM capacity.
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------ GP vs AS
+\begin{frame}{Application specific vs General Purpose:}
+  How should my scheduler look for general purpose computing vs an ultra specific design like let's say for ML?
+  \begin{center}\includegraphics[width=0.96\textwidth]{figs/app_specific.pdf}\end{center}
+  \centering\scriptsize score = fraction of each kernel's fastest speed, averaged (1.0 = every kernel at its best); box = best design for that row
+  \note{\begin{itemize}
+    \item What the slide asks: does a chip built for one domain (ML, graphics, scientific) want a different design than a general-purpose chip, and how much does general purpose lose?
+    \item Rows are workloads: the five types, then domains as mixes of types (ML = dense + streaming; graphics = divergent + streaming + dense; scientific = dense + streaming + sync), then general purpose (all five equally).
+    \item Columns are designs, warps x threads, from small to big chip. Left: the 5 designs inside the edge budget, scored on speed. Right: all 15 designs, scored on speed per chip size.
+    \item Score: for each kernel, its speed in this design divided by its speed in its own best design; averaged over the row's kernels. 1.0 means every kernel at its best. Darker = closer to 1.0. Box = the best design for that row.
+    \item What it shows: the types disagree. Dense code wants more threads per warp (4x8 on the edge, 8x16 per chip size). Irregular code wants fewer (8x4 per chip size). Divergent and sync code sit at 16x4 / 16x8. Domains mix types, so their rows are flatter and their boxes sit near the general-purpose box.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{Application specific vs General Purpose: results}
+  \begin{center}\small\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{lcccc}
+    \toprule
+     & \multicolumn{2}{c}{edge (speed)} & \multicolumn{2}{c}{datacenter (speed per chip size)} \\
+    design for & ideal & general purpose is slower by & ideal & general purpose is slower by \\
+    \midrule
+    general purpose & 16 $\times$ 4 & -- & 16 $\times$ 8 & -- \\
+    ML & 4 $\times$ 8 & 5.7\% & 8 $\times$ 16 & 4.4\% \\
+    graphics & 16 $\times$ 4 & 0\% & 8 $\times$ 16 & 2.1\% \\
+    scientific & 4 $\times$ 8 & 1.1\% & 8 $\times$ 16 & 0.5\% \\
+    \midrule
+    dense only (A) & 4 $\times$ 8 & 19\% & 8 $\times$ 16 & 13\% \\
+    irregular only (C) & 4 $\times$ 8 & 2.6\% & 8 $\times$ 4 & 26\% \\
+    divergent / sync only (D, E) & 16 $\times$ 4 & 0\% & 16 $\times$ 8 & 0\% \\
+    \bottomrule
+  \end{tabular}\end{adjustbox}\end{center}\medskip
+  \textbf{Conclusion:} ML wants more threads per warp than general purpose (4 $\times$ 8, 8 $\times$ 16); graphics matches general purpose on the edge. A domain-specific design is at most 6\% faster; a design for a single workload type up to 26\%.
+  \note{\begin{itemize}
+    \item This is the heatmap's boxes written out. ``Slower by'' = the row's best score divided by its score in the general-purpose design. ML on the edge: 0.951 / 0.899 = 1.057, so 5.7\%.
+    \item The other way round: the ML design (4x8) still keeps 97\% of the best on the general mix at the edge; per chip size the domain design (8x16) keeps 99\%.
+    \item Why domains differ so little: each mixes several types, and their preferences average out. Single types differ more: dense code is 13--19\% slower on the general design, irregular code 26\% per chip size.
+    \item How sure: resampling the kernels gives a 95\% range for the general-purpose score of 0.835--0.946 (edge) and 0.776--0.891 (per chip size); the top two designs are statistically tied in both (Wilcoxon p = 0.96 and 0.30). For raw datacenter speed, 16x32 wins every row.
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------ low parallelism
+\begin{frame}{What if there isn't much parallelism to extract?}
+  There might not be inherent parallelism, or the algorithm could have been written poorly, or cache thrashing and other things like this come into the picture.
+  \begin{center}\small
+  \begin{tabular}{lcccc}
+    \toprule
+    warps needed to stay busy & +0 & +100 & +200 & +400 cycles memory latency \\
+    \midrule
+    sgemv & 8 & 16 & 16 & 32 \\
+    sgemm & 16 & 16 & 32 & 32 \\
+    conv3 & 16 & 16 & 16 & 32 \\
+    mstress & 8 & 32 & 32 & 32 \\
+    vecadd & 32 & 32 & 32 & 32 \\
+    \bottomrule
+  \end{tabular}\end{center}
+  \note{\begin{itemize}
+    \item What the slide asks: what if the work doesn't give enough threads to hide the waits?
+    \item The rule (Little's law): the number of things you need in flight = how long each wait is x how fast you want to go. Longer waits need more warps.
+    \item How we measured: 4 threads per warp, 1 to 32 warps, and extra memory latency added (0 to 400 cycles). ``Warps needed'' = the fewest warps within 5\% of the best.
+    \item What the table shows: as the waits get longer, every kernel needs more warps; at +400 cycles all five need 32. Measured load wait grows with it: sgemv 30 to 89 cycles, mstress 92 to 425. If the core can't hold that many warps, it just sits idle.
+    \item Detail: Vortex also enlarges its queues for outstanding memory requests when latency goes up; pinning them back costs up to 4.9x.
+    \item A small edge chip holds fewer warps, so this hits it harder.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{What limits each kernel?}
+  \begin{center}\small\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{lcl}
+    \toprule
+    cause & kernels & what the counters show (32 warps $\times$ 16) \\
+    \midrule
+    enough parallelism, limited by issue & 9 & lanes full, rarely idle \\
+    waiting on memory or a hardware queue & 13 & idle $>$ 30\% even with every warp loaded \\
+    divergence & 2 (raycast, diverge\_large) & $<$ 60\% of lanes active, many split branches \\
+    not enough work & 2 (sgemv, nw) & $<$ 70\% of warps have work \\
+    cache thrashing & 1 (mstress) & more warps $\rightarrow$ more cache misses, slower \\
+    \bottomrule
+  \end{tabular}\end{adjustbox}\end{center}\medskip
+  \textbf{Conclusion:} 13 of 27 kernels are held back by waiting on memory or a hardware queue, 2 by too little work, 2 by divergence and 1 by cache thrashing. With +400 cycles of latency all five tested kernels need 32 warps.
+  \note{\begin{itemize}
+    \item What the slide asks: for each kernel, why does it stop getting faster?
+    \item How we measured: the biggest design (32 warps x 16), reading the counters, with fixed rules applied in order: warps without work, cache thrashing, divergence, thread-group shape, idle time.
+    \item Hardware queues found earlier by changing one at a time: only 2 FP instructions can be in flight (madmax 2.43x faster with 8, cfd 1.97x); the dispatch queue (sort 1.57x, uniform\_ld 1.44x).
+    \item Too little work: sgemv was written with one row per thread, so it stops at 256 threads (how the code was written). nw is a wavefront, each step waits on the last (inherent), only 27\% of warps busy.
+    \item Cache thrashing: mstress misses 15\% at 4x4, 71\% at 16x4, 97\% at 32x16; it is fastest at 8 warps.
+  \end{itemize}}
+\end{frame}
+
+% ------------------------------------------------------------------ methodology, conclusions
+\begin{frame}{Benchmark methodology}
+  \begin{center}\small\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{llccr}
+    \toprule
+    experiment & what changes & values & kernels & runs \\
+    \midrule
+    warps $\times$ threads & warps per core, threads per warp & 1--64 $\times$ 2--32 & 27 & 531 \\
+    lanes & lanes for 32-thread warps & 32, 16, 8, 4 (FP queue free / fixed) & 27 & 405 \\
+    cores $\times$ threads & 16 lanes split over cores, L2 on & 1$\times$16, 2$\times$8, 4$\times$4, 8$\times$2 & 27 & 216 \\
+    latency & added memory latency (queues free / fixed) & +0, +100, +200, +400 & 6 & 211 \\
+    bandwidth & memory data rate & 200, 400, 800, 1600 & 27 & 302 \\
+    issue width & instructions issued per cycle & 1, 2, 4 & 27 & 162 \\
+    queues & FPU, dispatch, instruction buffer sizes & 1--16 & 8--27 & 150 \\
+    cores & cores with L2 & 1, 2, 4 & 11 & 108 \\
+    compiler & if-conversion & on, off & 21 & 84 \\
+    edge baselines & the above at 4x less bandwidth & -- & 27 & 81 \\
+    counters, cache, size & counter sets, cache 8/64 KB, input size & -- & 4--27 & 224 \\
+    \midrule
+    \multicolumn{4}{l}{total, every run passing its own output check} & 2,483 \\
+    \bottomrule
+  \end{tabular}\end{adjustbox}\end{center}
+  \small Fixed unless varied: 1 core, 1 instruction per cycle, data rate 800, no added latency, same input per kernel.
+  \note{\begin{itemize}
+    \item Each run: build Vortex with the design, run the kernel in the simulator, the kernel checks its own answer, then we read the hardware counters.
+    \item A run counts only if the kernel prints PASSED and the build really has the settings we asked for (we check the generated config; once, a broken Python silently dropped them and those runs were thrown away).
+    \item One thing changes per experiment; the same input every time, so the work is the same and cycle counts compare directly.
+    \item The simulator gives the same answer every time: vecadd 4x4 = 350,980 cycles on all 5 cluster nodes, and 29 older runs reproduce exactly. It is approximate, so we compare designs by ratios, not by absolute cycles.
+    \item When one setting secretly moved another, we fixed it: the FP queue (grows when lanes shrink), the memory request queues (grow with latency). 9 runs hit the simulator's 200,000-cycle stall alarm at low bandwidth; all pass with a longer alarm.
+    \item Averages across kernels are geometric means; ranges come from resampling the kernels; paired designs are compared with a Wilcoxon test.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{Conclusions and Limitations:}
+  \begin{center}\scriptsize\begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{llcccc}
+    \toprule
+    chip budget & memory & general purpose & ML & graphics & scientific \\
+    \midrule
+    edge (speed) & dGPU & 16 $\times$ 4 & 4 $\times$ 8 \ (+5.7\%) & 16 $\times$ 4 & 4 $\times$ 8 \ (+1.1\%) \\
+                 & iGPU & \multicolumn{4}{c}{not measured (only 16 $\times$ 4 was run)} \\
+    \midrule
+    datacenter (speed) & dGPU & 16 $\times$ 32 & 16 $\times$ 32 & 16 $\times$ 32 & 16 $\times$ 32 \\
+                       & iGPU$^\dagger$ & 16 $\times$ 32 & 16 $\times$ 32 & 16 $\times$ 32 & 16 $\times$ 32 \\
+    \midrule
+    datacenter (speed per chip size) & dGPU & 16 $\times$ 8 & 8 $\times$ 16 \ (+4.4\%) & 8 $\times$ 16 \ (+2.1\%) & 8 $\times$ 16 \ (+0.5\%) \\
+                                     & iGPU$^\dagger$ & 16 $\times$ 4 & 8 $\times$ 16 \ (+5.6\%) & 8 $\times$ 16 \ (+5.4\%) & 8 $\times$ 16 \ (+2.2\%) \\
+    \midrule
+    \multicolumn{2}{l}{not much parallelism (+400 cycles latency)} & \multicolumn{4}{c}{as many warps as the core holds: 32 warps $\times$ 4 for all 5 tested kernels} \\
+    \bottomrule
+  \end{tabular}\end{adjustbox}\end{center}
+  \scriptsize Each cell: the best warps $\times$ threads for that choice; (+x\%) = how much faster it is than the general-purpose design. $^\dagger$ chosen among the 4 designs measured at low bandwidth (8 $\times$ 16, 16 $\times$ 4, 16 $\times$ 32, 32 $\times$ 16).\par\smallskip
+  Limitations: simulator is approximate; no synthesis or power (chip size from FPGA numbers); 27 stock kernels, small inputs; copy over the link not modeled; no vector instructions on Vortex.
+  \note{\begin{itemize}
+    \item How to read it: pick your chip budget (row group), your memory (dGPU or iGPU) and your workload (column); the cell is the warps x threads that came out best.
+    \item Edge with a dGPU: general purpose and graphics want 16 warps of 4 threads; ML and scientific want 4 warps of 8 threads, but they only gain 5.7\% and 1.1\% over 16x4.
+    \item Datacenter for raw speed: the biggest design, 16x32, wins everything, with either memory.
+    \item Datacenter for speed per chip size: domains want 8x16. With slower (iGPU) memory, the general-purpose choice moves to 16x4, more warps with fewer threads, while the domains stay at 8x16 and gain up to 5.6\% over it.
+    \item Not much parallelism: when memory waits get long, the answer is the most warps the core can hold; all five tested kernels needed 32.
+    \item The choices inside SIMT (lanes, cores, compiler) are on the SIMD or SIMT conclusion slide.
+    \item Limitations: ratios between designs are reliable, absolute cycle counts less so; perf per watt can't be measured here; only small inputs; the explicit-SIMD side comes from the literature.
+  \end{itemize}}
+\end{frame}
+
+\begin{frame}{References:}
+  \scriptsize
+  \begin{itemize}\setlength{\itemsep}{1pt}
+    \item Lindholm et al., NVIDIA Tesla: A Unified Graphics and Computing Architecture, IEEE Micro, 2008.
+    \item Fung et al., Dynamic Warp Formation and Scheduling for Efficient GPU Control Flow, MICRO, 2007.
+    \item Rogers et al., A Variable Warp Size Architecture, ISCA, 2015.
+    \item Lee et al., Exploring the Design Space of SPMD Divergence Management on Data-Parallel Architectures, MICRO, 2014.
+    \item Lee et al., Exploring the Tradeoffs between Programmability and Efficiency in Data-Parallel Accelerators (Maven), ISCA, 2011.
+    \item Lee et al., Debunking the 100X GPU vs. CPU Myth, ISCA, 2010.
+    \item Hameed et al., Understanding Sources of Inefficiency in General-Purpose Chips, ISCA, 2010.
+    \item Lucas et al., Spatiotemporal SIMT and Scalarization for Improving GPU Efficiency, ACM TACO, 2015.
+    \item Perotti et al., Ara2: Exploring Single- and Multi-Core Vector Processing, IEEE TC, 2024.
+    \item Volkov, Understanding Latency Hiding on GPUs, PhD thesis, UC Berkeley, 2016.
+    \item Tine et al., Vortex: Extending the RISC-V ISA for GPGPU and 3D-Graphics Research, MICRO, 2021.
+    \item Vendor docs: NVIDIA V100 whitepaper (2017); AMD GCN (Hot Chips 2012), RDNA (2019); Intel Gen9 compute architecture (2015); Arm Bifrost (Hot Chips 2016), Valhall (2020); Apple WWDC22 session 10159; applegpu G13 reference (reverse engineering).
+  \end{itemize}
+\end{frame}

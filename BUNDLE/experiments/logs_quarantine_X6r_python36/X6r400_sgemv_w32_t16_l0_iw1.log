@@ -1,0 +1,29 @@
+DRIVER: exp=X6r400 app=sgemv W=32 T=16 lat=0 iw=1 opts=cfg=-DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400 args=-m256 -n256 build=/scratch/sricharan.v/vortex/build_p10
+CONFIGS=-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE
+Running: CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE" make -C "./ci/../tests/regression/sgemv" runtime-simx > /dev/null
+Running: OPTS="-m256 -n256" CONFIGS="-DVX_CFG_PLATFORM_MEMORY_LATENCY=0 -DVX_CFG_ISSUE_WIDTH=1 -DVX_CFG_PLATFORM_MEMORY_DATA_RATE=400 -DVX_CFG_NUM_WARPS=32 -DVX_CFG_NUM_THREADS=16 -DPERF_ENABLE" make -C "./ci/../tests/regression/sgemv" run-simx
+make: Entering directory '/scratch/sricharan.v/vortex/build_p10/tests/regression/sgemv'
+  File "/scratch/sricharan.v/vortex/build_p10/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+  File "/scratch/sricharan.v/vortex/build_p10/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+CONFIGS=""     make -C /scratch/sricharan.v/vortex/build_p10/sw/runtime/stub DESTDIR=/scratch/sricharan.v/vortex/build_p10/sw/runtime
+make[1]: Entering directory '/scratch/sricharan.v/vortex/build_p10/sw/runtime/stub'
+  File "/scratch/sricharan.v/vortex/build_p10/ci/gen_config.py", line 49
+    from __future__ import annotations
+    ^
+SyntaxError: future feature annotations is not defined
+make[1]: Nothing to be done for 'all'.
+make[1]: Leaving directory '/scratch/sricharan.v/vortex/build_p10/sw/runtime/stub'
+g++ -std=c++17 -Wall -Wextra -pedantic -Wfatal-errors -Werror -DOMPI_SKIP_MPICXX -DMPICH_SKIP_MPICXX -I/scratch/sricharan.v/vortex/sw/runtime/include -I/scratch/sricharan.v/vortex/sw/kernel/include -I/scratch/sricharan.v/vortex/build_p10/sw -I/scratch/sricharan.v/vortex/build_p10/hw -I/scratch/sricharan.v/vortex/sw/common   -O2 -DNDEBUG /scratch/sricharan.v/vortex/tests/regression/sgemv/main.cpp /scratch/sricharan.v/vortex/build_p10/sw/runtime/libvortex.so -L/scratch/sricharan.v/vortex/build_p10/sw/runtime -lvortex -o sgemv
+/scratch/sricharan.v/tools/llvm-vortex/bin/clang++ --target=riscv32-unknown-elf --sysroot=/scratch/sricharan.v/tools/riscv32-gnu-toolchain/riscv32-unknown-elf --gcc-toolchain=/scratch/sricharan.v/tools/riscv32-gnu-toolchain -Xclang -target-feature -Xclang +xvortex -Xclang -target-feature -Xclang +zicond -mllvm -disable-loop-idiom-all  -Wno-unused-command-line-argument -march=rv32imaf -mabi=ilp32f -Wall -Wextra -Wfatal-errors -Werror -Wno-unused-command-line-argument -O3 -mcmodel=medany -fno-rtti -fno-exceptions -nostartfiles -nostdlib -fdata-sections -ffunction-sections -I/scratch/sricharan.v/vortex/sw/kernel/include -I/scratch/sricharan.v/vortex/build_p10/sw -I/scratch/sricharan.v/vortex/build_p10/hw -I/scratch/sricharan.v/vortex/sw/common -DNDEBUG -D__VORTEX__   -c /scratch/sricharan.v/vortex/tests/regression/sgemv/kernel.cpp
+/scratch/sricharan.v/tools/llvm-vortex/bin/clang++ --target=riscv32-unknown-elf --sysroot=/scratch/sricharan.v/tools/riscv32-gnu-toolchain/riscv32-unknown-elf --gcc-toolchain=/scratch/sricharan.v/tools/riscv32-gnu-toolchain -Xclang -target-feature -Xclang +xvortex -Xclang -target-feature -Xclang +zicond -mllvm -disable-loop-idiom-all  -Wno-unused-command-line-argument -march=rv32imaf -mabi=ilp32f -Wall -Wextra -Wfatal-errors -Werror -Wno-unused-command-line-argument -O3 -mcmodel=medany -fno-rtti -fno-exceptions -nostartfiles -nostdlib -fdata-sections -ffunction-sections -I/scratch/sricharan.v/vortex/sw/kernel/include -I/scratch/sricharan.v/vortex/build_p10/sw -I/scratch/sricharan.v/vortex/build_p10/hw -I/scratch/sricharan.v/vortex/sw/common -DNDEBUG -D__VORTEX__   -DNEED_GP -DNEED_TLS -DNEED_INITFINI -DKMU_ENABLE -c /scratch/sricharan.v/vortex/sw/kernel/src/vx_start.S -o vx_start.o
+/scratch/sricharan.v/vortex/sw/kernel/src/vx_start.S:98:10: error: immediate must be an integer in the range [-2147483648, 4294967295]
+  li sp, ((4294705152) - (((4294705152) % (((VX_CFG_NUM_THREADS) << (13))))))
+         ^
+make: *** [../common.mk:221: vx_start.o] Error 1
+make: Leaving directory '/scratch/sricharan.v/vortex/build_p10/tests/regression/sgemv'

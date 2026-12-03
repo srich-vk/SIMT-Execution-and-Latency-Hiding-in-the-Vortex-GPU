@@ -1,0 +1,35 @@
+title,url,stage,decision,reason
+"Exploring the Tradeoffs between Programmability and Efficiency in Data-Parallel Accelerators (Maven, ISCA 2011)",https://www.csl.cornell.edu/~cbatten/pdfs/lee-maven-isca2011.pdf,full text,include,"Seed verified; 4 records (memory style, pattern, cores vs lanes, divergence)"
+Threads or Vectors? Evaluating SPMD and Vector Accelerators for Resource Constrained RISC-V Architectures (CF 2026),https://pulp-platform.org/docs/cf2026/Amirhossein_Kiamarzi_CF26r.pdf,full text,include (secondary),"Seed: only authors' slide deck retrieved; paper text not found; MIMD/SPMD vs vector, not SIMT"
+Ventus: A High-performance Open-source GPGPU Based on RISC-V and Its Vector Extension (ICCD 2024),https://raw.githubusercontent.com/THU-DSP-LAB/ventus-gpgpu/master/docs/ICCD2024_Ventus_Presentation.pdf,full text,include (secondary),Seed: only slides retrieved; IEEE Xplore page returned empty; TVLSI 2025 version not retrieved
+Ventus (IEEE Xplore 10818098),https://ieeexplore.ieee.org/document/10818098,full text,exclude,Page returned no content
+RISC-V-Based GPGPU With Vector Capabilities for High-Performance Computing (TVLSI 2025),https://doi.org/10.1109/TVLSI.2025.3574427,title/abstract,exclude,Not retrieved (paywalled); metadata from search only
+Ara2: Exploring Single- and Multi-Core Vector Processing (IEEE TC 2024),https://arxiv.org/pdf/2311.07493v2,full text,include,Seed verified; vector vs vector (cores x lanes at 16 FPUs)
+ispc: A SPMD Compiler for High-Performance CPU Programming (InPar 2012),https://www.pharr.org/matt/assets/ispc.pdf,full text,include,Seed verified; 3 records
+Debunking the 100X GPU vs. CPU Myth (ISCA 2010),https://www.cs.umd.edu/class/fall2019/cmsc714/readings/Lee-GPU.pdf,full text,include,Seed verified; 3 records
+Exploring the Design Space of SPMD Divergence Management on Data-Parallel Architectures (MICRO 2014),https://www.cs.utexas.edu/users/skeckler/pubs/MICRO_2014_Predication.pdf,full text,include,Forward citation of Maven; HW stack vs SW predication on silicon
+Convergence and Scalarization for Data-Parallel Architectures (CGO 2013),https://people.eecs.berkeley.edu/~krste/papers/scalarization-cgo2013.pdf,full text,include,Forward citation of Maven; SIMT redundancy vs vector-style scalar factoring
+"Comparative Performance Analysis of Intel Xeon Phi, GPU, and CPU (arXiv 2013)",https://arxiv.org/pdf/1311.0378,full text,include,Real-hardware SIMD many-core vs SIMT GPU; 2 records
+Performance Evaluation of a Next-Generation SX-Aurora TSUBASA Vector Supercomputer (ISC 2023),https://arxiv.org/pdf/2304.11921,full text,include,Real-hardware long-vector vs A100 at same 7nm node
+Decoupled Control Flow and Data Access in RISC-V GPGPUs (arXiv 2025),https://arxiv.org/pdf/2512.00032v1,full text,include,Vortex baseline vs Spatz/Ara2 area efficiency (extrapolated); extensions
+Vector Processors for Energy-Efficient Embedded Systems (MES 2016),https://people.eecs.berkeley.edu/~krste/papers/dabbelt-mes2016.pdf,full text,include,Resource-matched MIMD vs Hwacha vector; backward from Maven lineage
+CuPBoP: CUDA for Parallelized and Broad-range Processors (arXiv 2022),https://ar5iv.labs.arxiv.org/html/2206.07896,full text,exclude,"Retrieved; SIMT-on-CPU translation framework, GPU vs CPU on different servers, SIMD not used; niche for RQ1, dropped at wrap-up"
+COX: CUDA on X86 by Exposing Warp-Level Functions to CPUs (arXiv 2021),https://ar5iv.labs.arxiv.org/html/2112.10034,full text,exclude,Retrieved via summarizer only; numbers not verbatim-checked; niche
+Hardware vs. Software Implementation of Warp-Level Features in Vortex RISC-V GPU (arXiv 2025),https://arxiv.org/html/2505.03102v1,full text,exclude,Retrieved via summarizer only; within-SIMT (B3) not RQ1; numbers not verbatim-checked
+"Exploiting Uniform Vector Instructions for GPGPU Performance, Energy Efficiency, and Opportunistic Reliability Enhancement (ICS 2013)",https://hzhou.wordpress.ncsu.edu/files/2022/12/ics13.pdf,full text,exclude,Retrieved; GCN-style scalar path within SIMT is B3 scope; dropped to keep record cap
+Dynamic Inter-Thread Vectorization Architecture: Extracting DLP from TLP (SBAC-PAD 2016),https://sol.sbc.org.br/index.php/sbac-pad/article/view/34852,title/abstract,exclude,Abstract only; full text redirects to IEEE; HAL blocked by bot protection
+"DITVA (JPDC 2018, HAL hal-01655904)",https://hal.archives-ouvertes.fr/hal-01655904,full text,exclude,HAL returned access-denied page
+SIMT-X: Extending Single-Instruction Multi-Threading to Out-of-Order Cores (TACO 2020),https://api.crossref.org/works/10.1145%2F3392032,title/abstract,exclude,No full text found; metadata from search only
+Characterizing scalar opportunities in GPGPU applications (ISPASS 2013),https://search.isc.ac/inventory/49/2627133.htm,title/abstract,exclude,No full text found
+Power-efficient computing for compute-intensive GPGPU applications (HPCA 2013),https://dblp.uni-trier.de/rec/conf/hpca/GilaniKS13.html,title/abstract,exclude,No full text found
+Whole-function vectorization (CGO 2011),https://compilers.cs.uni-saarland.de/projects/wfv/,title/abstract,exclude,Not retrieved
+Reguly et al. unstructured-mesh CFD on Xeon Phi/GPU (CCPE 2015),https://people.maths.ox.ac.uk/gilesm/files/CCPE_2015.pdf,title/abstract,exclude,Not retrieved (time)
+"Treibig, Hager, Wellein: SIMD gather for CT back-projection (arXiv 1401.7494)",https://arxiv.org/pdf/1401.7494.pdf,title/abstract,exclude,Not retrieved (time)
+CPU and/or GPU: Revisiting the GPU Vs. CPU Myth (arXiv 1303.2171),https://ar5iv.arxiv.org/html/1303.2171,title/abstract,exclude,Not retrieved (time)
+Maven extended version (ACM TOCS 2013),https://www.csl.cornell.edu/~cbatten/pdfs/lee-maven-tocs2013.pdf,title/abstract,exclude,Duplicate of ISCA 2011 study; ISCA version used
+Spatz: Clustering Compact RISC-V-Based Vector Units (arXiv 2309.10137),https://arxiv.org/pdf/2309.10137,title/abstract,exclude,Not retrieved; covered by CF26 and Sarda et al.
+Lee Debunking ISCA50 retrospective (2023),https://sites.coecis.cornell.edu/isca50retrospective/files/2023/06/Lee_2010_Debunking.pdf,title/abstract,exclude,Secondary summary; primary retrieved
+VESPA soft vector processor (FPL 2009),https://www.eecg.utoronto.ca/~steffan/papers/yiannac_fpl09.pdf,title/abstract,exclude,"Vector vs scalar soft processor, no SIMT arm"
+Soft GPGPU versus IP cores (arXiv 2406.03227),https://arxiv.org/pdf/2406.03227,title/abstract,exclude,"Soft GPU vs fixed IP, no vector arm"
+e-GPU: open-source configurable RISC-V GPU for TinyAI (arXiv 2505.08421),https://arxiv.org/pdf/2505.08421,title/abstract,exclude,No SIMT-vs-vector comparison
+Vortex: Extending the RISC-V ISA for GPGPU and 3D-Graphics (MICRO 2021),https://arxiv.org/pdf/2110.10857,title/abstract,exclude,"Platform paper, no head-to-head vs vector; B3/B4 seed"

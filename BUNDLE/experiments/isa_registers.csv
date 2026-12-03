@@ -1,0 +1,22 @@
+app,functions,int_regs_used,fp_regs_used,regs_used_of_64,unused_share,elf
+vecadd,kernel_main,5,2,7,0.890625,/scratch/sricharan.v/vortex/build_w01/tests/regression/vecadd/kernel.elf
+sgemv,kernel_main,8,9,17,0.734375,/scratch/sricharan.v/vortex/build_w01/tests/regression/sgemv/kernel.elf
+relu,kernel_main,5,2,7,0.890625,/scratch/sricharan.v/vortex/build_w01/tests/regression/relu/kernel.elf
+dropout,kernel_main,6,3,9,0.859375,/scratch/sricharan.v/vortex/build_w01/tests/regression/dropout/kernel.elf
+arith,main process_remaining_threads process_thread_groups process_thread_groups_stub process_threads vx_printf vx_serial vx_spawn_threads,24,0,24,0.625,/scratch/sricharan.v/vortex/build_w01/tests/regression/arith/kernel.elf
+sgemm,kernel_main,17,8,25,0.609375,/scratch/sricharan.v/vortex/build_w01/tests/regression/sgemm/kernel.elf
+mixfu,_Z13mixfu_computejjjj kernel_main,21,13,34,0.46875,/scratch/sricharan.v/vortex/build_w01/tests/regression/mixfu/kernel.elf
+madmax,kernel_main,7,16,23,0.640625,/scratch/sricharan.v/vortex/build_w01/tests/regression/madmax/kernel.elf
+sort,kernel_main,10,0,10,0.84375,/scratch/sricharan.v/vortex/build_w01/tests/regression/sort/kernel.elf
+jacobi,__adddf3 __divdf3 __extendsfdf2 __fe_getround __fe_raise_inexact __subdf3 __truncdfsf2 kernel_main,29,3,32,0.5,/scratch/sricharan.v/vortex/build_w02/tests/regression/jacobi/kernel.elf
+sgemmx,kernel_main,29,32,61,0.046875,/scratch/sricharan.v/vortex/build_w01/tests/regression/sgemmx/kernel.elf
+uniform_ld,kernel_main,26,0,26,0.59375,/scratch/sricharan.v/vortex/build_w02/tests/regression/uniform_ld/kernel.elf
+mstress,kernel_main,9,0,9,0.859375,/scratch/sricharan.v/vortex/build_w02/tests/regression/mstress/kernel.elf
+conv3,kernel_main,15,9,24,0.625,/scratch/sricharan.v/vortex/build_w01/tests/regression/conv3/kernel.elf
+pathfinder,kernel_main,11,0,11,0.828125,/scratch/sricharan.v/vortex/build_w01/tests/regression/pathfinder/kernel.elf
+dotproduct,kernel_main,14,3,17,0.734375,/scratch/sricharan.v/vortex/build_w01/tests/regression/dotproduct/kernel.elf
+diverge,_ZL17nested_chain_1to8ijj _ZL6hackerP5key_tj kernel_main,23,0,23,0.640625,/scratch/sricharan.v/vortex/build_w01/tests/regression/diverge/kernel.elf
+diverge_loop,kernel_main,12,7,19,0.703125,/scratch/sricharan.v/vortex/build_w02/tests/regression/diverge_loop/kernel.elf
+diverge_large,_ZL3mixjj _ZL9large_cfgj kernel_main,19,0,19,0.703125,/scratch/sricharan.v/vortex/build_w02/tests/regression/diverge_large/kernel.elf
+raycast,_Z12BVHIntersectRK5ray_tjPK10bvh_node_tPKjPK5tri_tP9ray_hit_t _Z13TLASIntersectRK5ray_tjPK11tlas_node_tPK11blas_node_tPK10bvh_node_tPKjPK5tri_tP9ray_hit_t _Z5TraceRK5ray_tPK12kernel_arg_t kernel_main,29,32,61,0.046875,/scratch/sricharan.v/vortex/build_w02/tests/regression/raycast/kernel.elf
+async_barrier,kernel_main,25,6,31,0.515625,/scratch/sricharan.v/vortex/build_w01/tests/regression/async_barrier/kernel.elf

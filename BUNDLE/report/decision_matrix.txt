@@ -1,0 +1,52 @@
+check iGPU (data rate 200), 54 measured runs: median error 34.6%, 90th pct 231.4%
+check +400 latency, 35 measured runs: median error 495.1%, 90th pct 1682.2%
+
+envelope               memory workload         parallelism         ideal   score  runner-up      vs GP design  source
+edge                   dGPU  general purpose  normal              16x4    0.917   4x8   0.890        -       measured
+edge                   dGPU  general purpose  latency not hidden  16x4    1.000  16x2   0.503        -       model
+edge                   dGPU  ML               normal               4x8    0.951  16x4   0.899    +5.7%       measured
+edge                   dGPU  ML               latency not hidden  16x4    1.000  16x2   0.514    +0.0%       model
+edge                   dGPU  graphics         normal              16x4    0.930   4x8   0.904    +0.0%       measured
+edge                   dGPU  graphics         latency not hidden  16x4    1.000  16x2   0.509    +0.0%       model
+edge                   dGPU  scientific       normal               4x8    0.927  16x4   0.917    +1.1%       measured
+edge                   dGPU  scientific       latency not hidden  16x4    1.000  16x2   0.512    +0.0%       model
+edge                   iGPU  general purpose  normal               4x8    0.911  16x4   0.908        -       model
+edge                   iGPU  general purpose  latency not hidden  16x4    0.992  16x2   0.517        -       model
+edge                   iGPU  ML               normal               4x8    0.922  16x4   0.899    +0.0%       model
+edge                   iGPU  ML               latency not hidden  16x4    1.000  16x2   0.514    +0.0%       model
+edge                   iGPU  graphics         normal              16x4    0.921   4x8   0.919    +0.2%       model
+edge                   iGPU  graphics         latency not hidden  16x4    1.000  16x2   0.509    +0.0%       model
+edge                   iGPU  scientific       normal              16x4    0.918   4x8   0.916    +0.1%       model
+edge                   iGPU  scientific       latency not hidden  16x4    1.000  16x2   0.512    +0.0%       model
+datacenter, raw        dGPU  general purpose  normal              16x32   0.981  32x16  0.673        -       measured
+datacenter, raw        dGPU  general purpose  latency not hidden  16x32   0.986  32x16  0.945        -       model
+datacenter, raw        dGPU  ML               normal              16x32   0.987  32x16  0.632    +0.0%       measured
+datacenter, raw        dGPU  ML               latency not hidden  16x32   0.988  32x16  0.950    +0.0%       model
+datacenter, raw        dGPU  graphics         normal              16x32   0.992  32x16  0.607    +0.0%       measured
+datacenter, raw        dGPU  graphics         latency not hidden  16x32   0.983  32x16  0.945    +0.0%       model
+datacenter, raw        dGPU  scientific       normal              16x32   0.991  32x16  0.675    +0.0%       measured
+datacenter, raw        dGPU  scientific       latency not hidden  16x32   0.991  32x16  0.944    +0.0%       model
+datacenter, raw        iGPU  general purpose  normal              16x32   0.960  32x16  0.896        -       model
+datacenter, raw        iGPU  general purpose  latency not hidden  16x32   0.975  32x16  0.934        -       model
+datacenter, raw        iGPU  ML               normal              16x32   0.960   4x32  0.867    +0.0%       model
+datacenter, raw        iGPU  ML               latency not hidden  16x32   0.988  32x16  0.950    +0.0%       model
+datacenter, raw        iGPU  graphics         normal              16x32   0.966  32x16  0.895    +0.0%       model
+datacenter, raw        iGPU  graphics         latency not hidden  16x32   0.983  32x16  0.945    +0.0%       model
+datacenter, raw        iGPU  scientific       normal              16x32   0.971  32x16  0.880    +0.0%       model
+datacenter, raw        iGPU  scientific       latency not hidden  16x32   0.991  32x16  0.944    +0.0%       model
+datacenter, per area   dGPU  general purpose  normal              16x8    0.831   8x16  0.823        -       measured
+datacenter, per area   dGPU  general purpose  latency not hidden  32x16   0.942  32x4   0.864        -       model
+datacenter, per area   dGPU  ML               normal               8x16   0.879  16x8   0.842    +4.4%       measured
+datacenter, per area   dGPU  ML               latency not hidden  32x16   0.994  32x4   0.884    +0.0%       model
+datacenter, per area   dGPU  graphics         normal               8x16   0.873  16x8   0.855    +2.1%       measured
+datacenter, per area   dGPU  graphics         latency not hidden  32x16   0.996  32x4   0.860    +0.0%       model
+datacenter, per area   dGPU  scientific       normal               8x16   0.870  16x8   0.866    +0.5%       measured
+datacenter, per area   dGPU  scientific       latency not hidden  32x16   0.995  32x4   0.874    +0.0%       model
+datacenter, per area   iGPU  general purpose  normal               8x4    0.864  16x4   0.820        -       model
+datacenter, per area   iGPU  general purpose  latency not hidden  32x16   0.854  32x4   0.853        -       model
+datacenter, per area   iGPU  ML               normal               8x4    0.847  16x4   0.826    +0.0%       model
+datacenter, per area   iGPU  ML               latency not hidden  32x4    0.906  32x16  0.843    +7.5%       model
+datacenter, per area   iGPU  graphics         normal               8x4    0.853  16x4   0.820    +0.0%       model
+datacenter, per area   iGPU  graphics         latency not hidden  32x16   0.903  32x4   0.873    +0.0%       model
+datacenter, per area   iGPU  scientific       normal               8x4    0.840  16x4   0.836    +0.0%       model
+datacenter, per area   iGPU  scientific       latency not hidden  32x16   0.901  32x4   0.900    +0.0%       model
