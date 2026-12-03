@@ -27,7 +27,7 @@ For every question:
 - **On Vortex:**
   - Equal-area pairs: N more warps vs the cache or scratchpad size that costs the same synthesised area, across the kernel set.
   - Scratchpad-tiled vs cached versions of the same algorithm.
-  - No hardware prefetcher turned up in the source, so the prefetching side comes from literature.
+  - Vortex has no memory prefetcher. Searching `hw/rtl`, `sim`, `docs` and `VX_config.toml` for "prefetch", "next line" and "stream buffer" finds only generic elastic pipeline buffers (`hw/rtl/libs/VX_stream_buffer.sv`) and a comment inside the atomic-operations unit (`hw/rtl/cache/VX_amo_unit.sv:136`). The prefetching side therefore comes from literature.
 - **Feeds:** 1, 5.
 
 ### 2. Should the hardware manage the machine, or the compiler and programmer?
