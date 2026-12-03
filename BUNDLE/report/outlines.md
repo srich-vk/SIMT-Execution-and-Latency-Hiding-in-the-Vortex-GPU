@@ -1,5 +1,7 @@
 # Outlines: final report and 12-minute talk
 
+> **Note (3 Dec):** section A below is superseded by `survey_structure.md` (the five-level structure). The slide outline in section B will be redone on that structure.
+
 Both build on what exists in `BUNDLE/`. Every number below comes from `report/simx_workloads.pdf` (computed from `experiments/results.csv`). Each section names the files to draw from.
 
 **Framing:** the assigned project (SimX study of warps and threads) is the core. The team's survey question, "What should an ideal GPU scheduler look like?", is how we interpret it. The survey follows the 2 Dec decision: the 9 clusters as sections, deep on C7, C4, C0, C6 and C2, short on C1, C3, C5 and C8. The starred questions 4.5 and 5.2 anchor it.
